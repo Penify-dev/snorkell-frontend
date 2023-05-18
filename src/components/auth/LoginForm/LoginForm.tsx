@@ -5,7 +5,7 @@ import { BaseForm } from '@app/components/common/forms/BaseForm/BaseForm';
 import { useAppDispatch } from '@app/hooks/reduxHooks';
 import { doLogin } from '@app/store/slices/authSlice';
 import { notificationController } from '@app/controllers/notificationController';
-import { ReactComponent as FacebookIcon } from '@app/assets/icons/facebook.svg';
+import { FaGithub } from 'react-icons/fa';
 import { ReactComponent as GoogleIcon } from '@app/assets/icons/google.svg';
 import * as S from './LoginForm.styles';
 import * as Auth from '@app/components/layouts/AuthLayout/AuthLayout.styles';
@@ -89,9 +89,9 @@ export const LoginForm: React.FC = () => {
         <BaseForm.Item noStyle>
           <Auth.SocialButton type="default" htmlType="submit">
             <Auth.SocialIconWrapper>
-              <FacebookIcon />
+              <FaGithub />
             </Auth.SocialIconWrapper>
-            {t('login.facebookLink')}
+            {t('login.githubLink')}
           </Auth.SocialButton>
         </BaseForm.Item>
         <Auth.FooterWrapper>

@@ -7,7 +7,7 @@ import { useAppDispatch } from '@app/hooks/reduxHooks';
 import { doSignUp } from '@app/store/slices/authSlice';
 import { notificationController } from '@app/controllers/notificationController';
 import { ReactComponent as GoogleIcon } from '@app/assets/icons/google.svg';
-import { ReactComponent as FacebookIcon } from '@app/assets/icons/facebook.svg';
+import { FaGithub } from 'react-icons/fa';
 import * as Auth from '@app/components/layouts/AuthLayout/AuthLayout.styles';
 import * as S from './SignUpForm.styles';
 
@@ -89,24 +89,6 @@ export const SignUpForm: React.FC = () => {
         >
           <Auth.FormInputPassword placeholder={t('common.password')} />
         </Auth.FormItem>
-        <Auth.FormItem
-          label={t('common.confirmPassword')}
-          name="confirmPassword"
-          dependencies={['password']}
-          rules={[
-            { required: true, message: t('common.requiredField') },
-            ({ getFieldValue }) => ({
-              validator(_, value) {
-                if (!value || getFieldValue('password') === value) {
-                  return Promise.resolve();
-                }
-                return Promise.reject(new Error(t('common.confirmPasswordError')));
-              },
-            }),
-          ]}
-        >
-          <Auth.FormInputPassword placeholder={t('common.confirmPassword')} />
-        </Auth.FormItem>
         <Auth.ActionsWrapper>
           <BaseForm.Item name="termOfUse" valuePropName="checked" noStyle>
             <Auth.FormCheckbox>
@@ -139,9 +121,9 @@ export const SignUpForm: React.FC = () => {
         <BaseForm.Item noStyle>
           <Auth.SocialButton type="default" htmlType="submit">
             <Auth.SocialIconWrapper>
-              <FacebookIcon />
+              <FaGithub />
             </Auth.SocialIconWrapper>
-            {t('signup.facebookLink')}
+            {t('signup.githubLink')}
           </Auth.SocialButton>
         </BaseForm.Item>
         <Auth.FooterWrapper>

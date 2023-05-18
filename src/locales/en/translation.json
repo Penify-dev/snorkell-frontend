@@ -516,6 +516,7 @@
   "login": {
     "facebookLink": "Continue with Facebook",
     "googleLink": "Continue with Google",
+    "githubLink": "Continue with GitHub",
     "loginInfo": "Enter your email address and password to access admin panel",
     "noAccount": "Don’t have an account? Create one",
     "rememberMe": "Remember me",
@@ -755,6 +756,7 @@
     "and": "and",
     "facebookLink": "Sign up with Facebook",
     "googleLink": "Sign up with Google",
+    "githubLink": "Sign up with GitHub",
     "loginLink": "here",
     "privacyOPolicy": "Privacy Policy",
     "termOfUse": "Terms of Use"
