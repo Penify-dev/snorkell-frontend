@@ -142,7 +142,7 @@
     "copy": "Copy",
     "country": "Country",
     "nft-dashboard": "NFT Dashboard",
-    "medical-dashboard": "Medical Dashboard",
+    "medical-dashboard": "Snorkell Dashboard",
     "dataDisplay": "Data display",
     "dataTables": "Data Tables",
     "dateTime": "Date & Time",
@@ -612,7 +612,7 @@
     "triggers": "Popover triggers"
   },
   "profile": {
-    "fullness": "fullness of your profile",
+    "fullness": "Profile fullness",
     "nav": {
       "notifications": {
         "actionRequired": "Action required",
