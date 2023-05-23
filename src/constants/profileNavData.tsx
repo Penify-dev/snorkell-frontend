@@ -1,4 +1,4 @@
-import { BellOutlined, DollarOutlined, SecurityScanOutlined, UserOutlined } from '@ant-design/icons';
+import { DollarOutlined, SecurityScanOutlined, UserOutlined } from '@ant-design/icons';
 import React from 'react';
 
 interface ProfileNavItem {
@@ -24,13 +24,13 @@ export const profileNavData: ProfileNavItem[] = [
     color: 'success',
     href: 'security-settings',
   },
-  {
-    id: 3,
-    name: 'profile.nav.notifications.title',
-    icon: <BellOutlined />,
-    color: 'error',
-    href: 'notifications',
-  },
+  // {
+  //   id: 3,
+  //   name: 'profile.nav.notifications.title',
+  //   icon: <BellOutlined />,
+  //   color: 'error',
+  //   href: 'notifications',
+  // },
   {
     id: 4,
     name: 'profile.nav.payments.title',

@@ -1,6 +1,9 @@
 import { httpApi } from '@app/api/http.api';
-import './mocks/auth.api.mock';
+// import './mocks/auth.api.mock';
 import { UserModel } from '@app/domain/UserModel';
+// import axios from 'axios';
+// import { AxiosRequestConfig } from 'axios';
+import * as qs from 'qs';
 
 export interface AuthData {
   email: string;
@@ -13,6 +16,15 @@ export interface SignUpRequest {
   email: string;
   password: string;
 }
+
+const transformSignUpRequestForBackend = (signUpData: SignUpRequest) => {
+  return {
+    ...signUpData,
+    first_name: signUpData.firstName,
+    last_name: signUpData.lastName,
+    username: signUpData.email,
+  };
+};
 
 export interface ResetPasswordRequest {
   email: string;
@@ -34,13 +46,32 @@ export interface LoginRequest {
 export interface LoginResponse {
   token: string;
   user: UserModel;
+  tokenType: string;
 }
 
-export const login = (loginPayload: LoginRequest): Promise<LoginResponse> =>
-  httpApi.post<LoginResponse>('login', { ...loginPayload }).then(({ data }) => data);
+export interface SignUpResponse {
+  token: string;
+  token_type: string;
+  user: UserModel;
+}
 
-export const signUp = (signUpData: SignUpRequest): Promise<undefined> =>
-  httpApi.post<undefined>('signUp', { ...signUpData }).then(({ data }) => data);
+export const login = (loginPayload: LoginRequest): Promise<LoginResponse> => {
+  console.log(loginPayload, 'loginPayload');
+  return httpApi
+    .post<LoginResponse>('login', qs.stringify({ ...loginPayload, username: loginPayload.email }))
+    .then(({ data }) => {
+      console.log(data, 'data');
+      return data;
+    });
+};
+
+export const signUp = async (signUpData: SignUpRequest): Promise<SignUpResponse> => {
+  const transformSignUpRequest = transformSignUpRequestForBackend(signUpData);
+  return await httpApi.post<SignUpResponse>('/signup', qs.stringify({ ...transformSignUpRequest })).then(({ data }) => {
+    console.log(data);
+    return data;
+  });
+};
 
 export const resetPassword = (resetPasswordPayload: ResetPasswordRequest): Promise<undefined> =>
   httpApi.post<undefined>('forgotPassword', { ...resetPasswordPayload }).then(({ data }) => data);

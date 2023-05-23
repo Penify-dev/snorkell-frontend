@@ -17,39 +17,38 @@ export const DesktopHeader: React.FC<DesktopHeaderProps> = ({ isTwoColumnsLayout
     <S.SearchColumn xl={16} xxl={17}>
       <BaseRow justify="space-between">
         <BaseCol xl={15} xxl={12}>
-          <HeaderSearch />
+          {/* <HeaderSearch /> */}
         </BaseCol>
-        <BaseCol>
+        {/* <BaseCol>
           <S.GHButton />
-        </BaseCol>
+        </BaseCol> */}
       </BaseRow>
     </S.SearchColumn>
   ) : (
     <>
       <BaseCol lg={10} xxl={8}>
-        <HeaderSearch />
+        {/* <HeaderSearch /> */}
       </BaseCol>
-      <BaseCol>
+      {/* <BaseCol>
         <S.GHButton />
-      </BaseCol>
+      </BaseCol> */}
     </>
   );
 
   return (
     <BaseRow justify="space-between" align="middle">
       {leftSide}
-
       <S.ProfileColumn xl={8} xxl={7} $isTwoColumnsLayout={isTwoColumnsLayout}>
         <BaseRow align="middle" justify="end" gutter={[5, 5]}>
           <BaseCol>
             <BaseRow gutter={[{ xxl: 5 }, { xxl: 5 }]}>
-              <BaseCol>
+              {/* <BaseCol>
                 <HeaderFullscreen />
-              </BaseCol>
+              </BaseCol> */}
 
-              <BaseCol>
+              {/* <BaseCol>
                 <NotificationsDropdown />
-              </BaseCol>
+              </BaseCol> */}
 
               <BaseCol>
                 <SettingsDropdown />

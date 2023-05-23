@@ -13,17 +13,20 @@ export const ProfileDropdown: React.FC = () => {
 
   const user = useAppSelector((state) => state.user.user);
 
+  // If no image, use the default image consisting of the user's initials
+  const imgUrl = user?.imgUrl ? user.imgUrl : `https://ui-avatars.com/api/?name=${user.firstName}+${user.lastName}`;
+
   return user ? (
     <BasePopover content={<ProfileOverlay />} trigger="click">
       <S.ProfileDropdownHeader as={BaseRow} gutter={[10, 10]} align="middle">
         <BaseCol>
-          <BaseAvatar src={user.imgUrl} alt="User" shape="circle" size={40} />
+          <BaseAvatar src={imgUrl} alt="User" shape="circle" size={40} />
         </BaseCol>
-        {isTablet && (
+        {/* {isTablet && (
           <BaseCol>
-            <span>{`${user.firstName} ${user.lastName[0]}`}</span>
+            <span>{`${user.firstName} ${user.lastName}`}</span>
           </BaseCol>
-        )}
+        )} */}
       </S.ProfileDropdownHeader>
     </BasePopover>
   ) : null;
