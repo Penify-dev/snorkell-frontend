@@ -40,11 +40,9 @@ export const ProfileInfo: React.FC<ProfileInfoProps> = ({ profileData }) => {
     };
   }
   const { totalKeys, emptyKeys } = countKeys({ ...profileData });
-  console.log(totalKeys, emptyKeys);
   let profilePercentage = (emptyKeys / totalKeys) * 100;
   // console.log({ profilePercentage });
   profilePercentage = Math.ceil(profilePercentage / 5) * 5;
-  console.log({ profilePercentage });
   const [fullness] = useState(profilePercentage);
 
   return profileData ? (
