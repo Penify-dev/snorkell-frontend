@@ -9,9 +9,43 @@ interface ProfileInfoProps {
 }
 
 export const ProfileInfo: React.FC<ProfileInfoProps> = ({ profileData }) => {
-  const [fullness] = useState(90);
-
   const { t } = useTranslation();
+  interface KeyCountResult {
+    totalKeys: number;
+    emptyKeys: number;
+  }
+  function countKeys(obj: Record<string, any>): KeyCountResult {
+    let totalKeys = 0;
+    let emptyKeys = 0;
+
+    for (const key in obj) {
+      if (Object.prototype.hasOwnProperty.call(obj, key)) {
+        totalKeys++;
+
+        const value = obj[key];
+
+        if (typeof value === 'object' && value !== null) {
+          const nestedCount = countKeys(value);
+          totalKeys += nestedCount.totalKeys;
+          emptyKeys += nestedCount.emptyKeys;
+        } else if (value === '' || value === null || value === undefined) {
+          emptyKeys++;
+        }
+      }
+    }
+
+    return {
+      totalKeys,
+      emptyKeys,
+    };
+  }
+  const { totalKeys, emptyKeys } = countKeys({ ...profileData });
+  console.log(totalKeys, emptyKeys);
+  let profilePercentage = (emptyKeys / totalKeys) * 100;
+  // console.log({ profilePercentage });
+  profilePercentage = Math.ceil(profilePercentage / 5) * 5;
+  console.log({ profilePercentage });
+  const [fullness] = useState(profilePercentage);
 
   return profileData ? (
     <S.Wrapper>

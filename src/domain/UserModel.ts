@@ -12,7 +12,7 @@ export interface UserModel {
     number: string;
     verified: boolean;
   };
-  sex: 'male' | 'female';
+  sex: 'male' | 'female' | 'other';
   birthday: string;
   lang: 'en' | 'de';
   country: string;

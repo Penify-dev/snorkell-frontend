@@ -272,13 +272,13 @@ export const components: Component[] = [
     categories: ['data tables'],
     keywords: ['security settings', 'data tables'],
   },
-  {
-    name: 'Notifications (settings)', // Have to explain bcz user can understand it like a page with a list of his notifications
-    title: 'profile.nav.notifications.settings',
-    url: `/profile/notifications`,
-    categories: ['data tables'],
-    keywords: ['notifications', 'data tables'],
-  },
+  // {
+  //   name: 'Notifications (settings)', // Have to explain bcz user can understand it like a page with a list of his notifications
+  //   title: 'profile.nav.notifications.settings',
+  //   url: `/profile/notifications`,
+  //   categories: ['data tables'],
+  //   keywords: ['notifications', 'data tables'],
+  // },
   {
     name: 'Payments',
     title: 'profile.nav.payments.title',
