@@ -44,9 +44,12 @@ export const ProfileInfo: React.FC<ProfileInfoProps> = ({ profileData }) => {
   // console.log({ profilePercentage });
   profilePercentage = Math.ceil(profilePercentage / 5) * 5;
   const [fullness] = useState(profilePercentage);
-  const imgUrl = profileData?.imgUrl
-    ? profileData.imgUrl
-    : `https://ui-avatars.com/api/?name=${profileData.firstName}+${profileData.lastName}`;
+  let imgUrl = '';
+  if (profileData) {
+    imgUrl = profileData?.imgUrl
+      ? profileData.imgUrl
+      : `https://ui-avatars.com/api/?name=${profileData.firstName}+${profileData.lastName}`;
+  }
   return profileData ? (
     <S.Wrapper>
       <S.ImgWrapper>

@@ -14,7 +14,10 @@ export const ProfileDropdown: React.FC = () => {
   const user = useAppSelector((state) => state.user.user);
 
   // If no image, use the default image consisting of the user's initials
-  const imgUrl = user?.imgUrl ? user.imgUrl : `https://ui-avatars.com/api/?name=${user.firstName}+${user.lastName}`;
+  let imgUrl = '';
+  if (user) {
+    imgUrl = user?.imgUrl ? user.imgUrl : `https://ui-avatars.com/api/?name=${user?.firstName}+${user?.lastName}`;
+  }
 
   return user ? (
     <BasePopover content={<ProfileOverlay />} trigger="click">

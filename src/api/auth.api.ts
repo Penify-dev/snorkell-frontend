@@ -58,7 +58,7 @@ export interface SignUpResponse {
 export const login = (loginPayload: LoginRequest): Promise<LoginResponse> => {
   console.log(loginPayload, 'loginPayload');
   return httpApi
-    .post<LoginResponse>('login', qs.stringify({ ...loginPayload, username: loginPayload.email }))
+    .post<LoginResponse>('/login', qs.stringify({ ...loginPayload, username: loginPayload.email }))
     .then(({ data }) => {
       console.log(data, 'data');
       return data;

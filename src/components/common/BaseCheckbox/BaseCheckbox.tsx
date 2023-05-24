@@ -8,8 +8,8 @@ interface BaseCheckboxInterface extends React.FC<BaseCheckboxProps> {
   Group: typeof S.CheckboxGroup;
 }
 
-export const BaseCheckbox: BaseCheckboxInterface = (props) => {
-  return <S.Checkbox {...props} />;
-};
+export const BaseCheckbox = React.forwardRef<HTMLInputElement, BaseCheckboxProps>((props, ref) => (
+  <S.Checkbox ref={ref} {...props} />
+)) as unknown as BaseCheckboxInterface;
 
 BaseCheckbox.Group = S.CheckboxGroup;
