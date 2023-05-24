@@ -59,18 +59,14 @@ export const login = (loginPayload: LoginRequest): Promise<LoginResponse> => {
   console.log(loginPayload, 'loginPayload');
   return httpApi
     .post<LoginResponse>('/login', qs.stringify({ ...loginPayload, username: loginPayload.email }))
-    .then(({ data }) => {
-      console.log(data, 'data');
-      return data;
-    });
+    .then(({ data }) => data);
 };
 
 export const signUp = async (signUpData: SignUpRequest): Promise<SignUpResponse> => {
   const transformSignUpRequest = transformSignUpRequestForBackend(signUpData);
-  return await httpApi.post<SignUpResponse>('/signup', qs.stringify({ ...transformSignUpRequest })).then(({ data }) => {
-    console.log(data);
-    return data;
-  });
+  return await httpApi
+    .post<SignUpResponse>('/signup', qs.stringify({ ...transformSignUpRequest }))
+    .then(({ data }) => data);
 };
 
 export const resetPassword = (resetPasswordPayload: ResetPasswordRequest): Promise<undefined> =>
