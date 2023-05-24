@@ -14,7 +14,8 @@ export const ProfileInfo: React.FC<ProfileInfoProps> = ({ profileData }) => {
     totalKeys: number;
     emptyKeys: number;
   }
-  function countKeys(obj: Record<string, any>): KeyCountResult {
+
+  function countKeys(obj: Record<string, unknown>): KeyCountResult {
     let totalKeys = 0;
     let emptyKeys = 0;
 
@@ -25,7 +26,7 @@ export const ProfileInfo: React.FC<ProfileInfoProps> = ({ profileData }) => {
         const value = obj[key];
 
         if (typeof value === 'object' && value !== null) {
-          const nestedCount = countKeys(value);
+          const nestedCount = countKeys(value as Record<string, unknown>);
           totalKeys += nestedCount.totalKeys;
           emptyKeys += nestedCount.emptyKeys;
         } else if (value === '' || value === null || value === undefined) {
