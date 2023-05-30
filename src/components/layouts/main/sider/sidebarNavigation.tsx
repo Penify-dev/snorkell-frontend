@@ -29,9 +29,9 @@ export const sidebarNavigation: SidebarNavigationItem[] = [
   //   icon: <NftIcon />,
   // },
   {
-    title: 'common.medical-dashboard',
-    key: 'medical-dashboard',
-    url: '/medical-dashboard',
+    title: 'common.snorkell-dashboard',
+    key: 'snorkell-dashboard',
+    url: '/snorkell-dashboard',
     icon: <DashboardOutlined />,
   },
   // {

@@ -130,7 +130,7 @@ const MedicalDashboardPage: React.FC = () => {
 
   return (
     <>
-      <PageTitle>{t('common.medical-dashboard')}</PageTitle>
+      <PageTitle>{t('common.snorkell-dashboard')}</PageTitle>
       {isDesktop ? desktopLayout : mobileAndTabletLayout}
     </>
   );
