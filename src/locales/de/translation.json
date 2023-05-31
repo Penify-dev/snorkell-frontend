@@ -237,7 +237,8 @@
   "snorkell-dashboard": {
     "google": "Google",
     "github": "Github",
-    "intellij": "Intellij"
+    "intellij": "Intellij",
+    "connect-your-account": "Verbinden Sie Ihr Konto"
   },
   "dataDisplay": {
     "avatars": {
