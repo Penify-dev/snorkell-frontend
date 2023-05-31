@@ -21,14 +21,12 @@ export const TrendingCollections: React.FC = () => {
   const trendingList = useMemo(() => {
     return {
       mobile: configConnectors.map((item, index) => <TrendingCollection key={index} {...item} />).slice(0, 3),
-      tablet: configConnectors.slice(0, 3).map((item) => (
-        <>
-          <BaseCol span={8}>
-            <S.CardWrapper>
-              <TrendingCollection {...item} />
-            </S.CardWrapper>
-          </BaseCol>
-        </>
+      tablet: configConnectors.slice(0, 3).map((item, index) => (
+        <BaseCol span={8} key={index}>
+          <S.CardWrapper>
+            <TrendingCollection {...item} />
+          </S.CardWrapper>
+        </BaseCol>
       )),
     };
   }, []);
