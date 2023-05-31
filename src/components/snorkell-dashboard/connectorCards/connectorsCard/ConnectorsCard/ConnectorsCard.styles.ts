@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 import { default as AntIcon } from '@ant-design/icons';
-import { DashboardCard } from '@app/components/medical-dashboard/DashboardCard/DashboardCard';
+import { DashboardCard } from '@app/components/snorkell-dashboard/DashboardCard/DashboardCard';
 import { ConnectorColor } from '@app/constants/config/connectors';
 import { Text } from '../ConnectorsInfo/ConnectorsInfo.styles';
 

@@ -16,22 +16,22 @@ interface ConfigConnector {
 export const connectors: ConfigConnector[] = [
   {
     id: 1,
-    name: 'protein',
-    title: 'medical-dashboard.protein',
+    name: 'google',
+    title: 'snorkell-dashboard.google',
     color: 'success',
     Icon: GoogleColoredIcon,
   },
   {
     id: 2,
-    name: 'fat',
-    title: 'medical-dashboard.fat',
+    name: 'github',
+    title: 'snorkell-dashboard.github',
     color: 'success',
     Icon: GithubIcon,
   },
   {
     id: 3,
-    name: 'bones',
-    title: 'medical-dashboard.bones',
+    name: 'intellij',
+    title: 'snorkell-dashboard.intellij',
     color: 'success',
     Icon: IntellijIcon,
   },
