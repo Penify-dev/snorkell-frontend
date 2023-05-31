@@ -3,9 +3,6 @@ import { ReactComponent as BonesIcon } from '@app/assets/icons/bones.svg';
 import { ReactComponent as FatIcon } from '@app/assets/icons/fat.svg';
 import { ReactComponent as ProteinIcon } from '@app/assets/icons/protein.svg';
 import { ReactComponent as WaterBalanceIcon } from '@app/assets/icons/water.svg';
-import { ReactComponent as IntellijIcon } from '@app/assets/icons/intellij.svg';
-import { ReactComponent as GoogleColoredIcon } from '@app/assets/icons/googlecolored.svg';
-import { GithubIcon } from '@app/components/header/components/GithubButton/GitHubButton';
 
 export type StatisticColor = 'primary' | 'error' | 'secondary' | 'success';
 
@@ -23,20 +20,27 @@ export const statistics: ConfigStatistic[] = [
     name: 'protein',
     title: 'medical-dashboard.protein',
     color: 'success',
-    Icon: GoogleColoredIcon,
+    Icon: ProteinIcon,
   },
   {
     id: 2,
     name: 'fat',
     title: 'medical-dashboard.fat',
-    color: 'success',
-    Icon: GithubIcon,
+    color: 'error',
+    Icon: FatIcon,
   },
   {
     id: 3,
     name: 'bones',
     title: 'medical-dashboard.bones',
-    color: 'success',
-    Icon: IntellijIcon,
+    color: 'primary',
+    Icon: BonesIcon,
+  },
+  {
+    id: 4,
+    name: 'water',
+    title: 'medical-dashboard.water',
+    color: 'secondary',
+    Icon: WaterBalanceIcon,
   },
 ];

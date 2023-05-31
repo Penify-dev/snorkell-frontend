@@ -1,11 +1,11 @@
 import styled from 'styled-components';
 import { default as AntIcon } from '@ant-design/icons';
 import { DashboardCard } from '@app/components/medical-dashboard/DashboardCard/DashboardCard';
-import { StatisticColor } from '@app/constants/config/statistics';
-import { Text } from '../StatisticsInfo/StatisticsInfo.styles';
+import { ConnectorColor } from '@app/constants/config/connectors';
+import { Text } from '../ConnectorsInfo/ConnectorsInfo.styles';
 
-interface StatisticsProps {
-  $color: StatisticColor;
+interface ConnectorsProps {
+  $color: ConnectorColor;
 }
 
 export const IconWrapper = styled.div`
@@ -13,10 +13,10 @@ export const IconWrapper = styled.div`
 `;
 
 export const Icon = styled(AntIcon)`
-  font-size: 1.5rem;
+  font-size: 4rem;
 `;
 
-export const StatisticCard = styled(DashboardCard)<StatisticsProps>`
+export const ConnectorsCard = styled(DashboardCard)<ConnectorsProps>`
   line-height: 1;
   overflow: hidden;
 

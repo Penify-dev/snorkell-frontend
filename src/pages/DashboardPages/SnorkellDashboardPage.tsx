@@ -1,14 +1,14 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { PageTitle } from '@app/components/common/PageTitle/PageTitle';
-import { StatisticsCards } from '@app/components/medical-dashboard/statisticsCards/StatisticsCards';
 import { References } from '@app/components/common/References/References';
 import * as S from './DashboardPage.styles';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
 import { useResponsive } from '@app/hooks/useResponsive';
+import { ConnectorsCards } from '@app/components/snorkell-dashboard/connectorCards/ConnectorsCards';
 
-const MedicalDashboardPage: React.FC = () => {
+const SnorkellDashboardPage: React.FC = () => {
   const { isDesktop } = useResponsive();
 
   const { t } = useTranslation();
@@ -19,7 +19,7 @@ const MedicalDashboardPage: React.FC = () => {
         <BaseRow gutter={[30, 30]}>
           <BaseCol span={24}>
             <BaseRow gutter={[30, 30]}>
-              <StatisticsCards />
+              <ConnectorsCards />
             </BaseRow>
           </BaseCol>
         </BaseRow>
@@ -30,7 +30,7 @@ const MedicalDashboardPage: React.FC = () => {
 
   const mobileAndTabletLayout = (
     <BaseRow gutter={[20, 20]}>
-      <StatisticsCards />
+      <ConnectorsCards />
     </BaseRow>
   );
 
@@ -42,4 +42,4 @@ const MedicalDashboardPage: React.FC = () => {
   );
 };
 
-export default MedicalDashboardPage;
+export default SnorkellDashboardPage;
