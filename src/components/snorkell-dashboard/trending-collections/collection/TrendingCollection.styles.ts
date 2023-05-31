@@ -4,10 +4,19 @@ import { SnorkellCard } from '@app/components/snorkell-dashboard/common/Snorkell
 import { FONT_SIZE, FONT_WEIGHT, FONT_FAMILY, media, BORDER_RADIUS } from '@app/styles/themes/constants';
 import { BaseTypography } from '@app/components/common/BaseTypography/BaseTypography';
 interface CardInternalProps {
-  $img: string;
+  $img: string | null;
 }
 
 export const CollectionImage = styled.img`
+  animation: imgOut 0.5s;
+  width: 100%;
+  height: 126px;
+  object-fit: cover;
+  border-top-left-radius: ${BORDER_RADIUS};
+  border-top-right-radius: ${BORDER_RADIUS};
+`;
+
+export const StyledSvgImage = styled.div`
   animation: imgOut 0.5s;
   width: 100%;
   height: 126px;
@@ -79,7 +88,7 @@ export const AuthorAvatarWrapper = styled.div`
   top: -45px;
   border-radius: 50%;
 
-  border: 2px solid var(--text-secondary-color);
+  border: 2px solid var(--text-primary-color);
 `;
 
 export const BidButton = styled(BaseButton)`

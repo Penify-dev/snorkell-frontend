@@ -238,7 +238,8 @@
     "google": "Google",
     "github": "Github",
     "intellij": "Intellij",
-    "connect-your-account": "Verbinden Sie Ihr Konto"
+    "connect-your-account": "Verbinden Sie Ihr Konto",
+    "connect": "Verbinden"
   },
   "dataDisplay": {
     "avatars": {

@@ -5,27 +5,27 @@ import { TrendingActivity } from '@app/api/activity.api';
 import { CurrencyTypeEnum } from '@app/interfaces/interfaces';
 import { BaseAvatar } from '@app/components/common/BaseAvatar/BaseAvatar';
 import * as S from './TrendingCollection.styles';
+import { ConfigConnector } from 'constants/config/connectors';
 
-export const TrendingCollection: React.FC<TrendingActivity> = ({ title, owner, usd_value, image, avatar }) => {
+export const TrendingCollection: React.FC<ConfigConnector> = ({ title, image, name, Icon }) => {
   const { t } = useTranslation();
-
+  const CustomCollectionSvg = <Icon />;
   return (
     <S.Card padding={0} $img={image}>
-      <S.CollectionImage src={image} alt="nft" />
-      <S.BidButton type="ghost">{t('nft.bid')}</S.BidButton>
+      <S.CollectionImage src={image} alt="suman" />
+      <S.BidButton type="ghost">{t('snorkell-dashboard.connect')}</S.BidButton>
       <S.SnorkellCollectionInfo>
         <S.AuthorAvatarWrapper>
-          <BaseAvatar shape="circle" size={64} src={avatar} alt={owner} />
+          <BaseAvatar shape="circle" size={64} src={CustomCollectionSvg} alt={name} />
         </S.AuthorAvatarWrapper>
         <S.InfoRow>
-          <S.Title level={5}>{title}</S.Title>
+          <S.Title level={5}>{t(title)}</S.Title>
         </S.InfoRow>
-        <S.InfoRow>
+        {/* <S.InfoRow>
           <S.OwnerText>
-            {t('nft.by')} {owner}
+            {t('nft.by')} {name}
           </S.OwnerText>
-          <S.USDText>{getCurrencyPrice(formatNumberWithCommas(usd_value), CurrencyTypeEnum.USD)}</S.USDText>
-        </S.InfoRow>
+        </S.InfoRow> */}
       </S.SnorkellCollectionInfo>
     </S.Card>
   );
