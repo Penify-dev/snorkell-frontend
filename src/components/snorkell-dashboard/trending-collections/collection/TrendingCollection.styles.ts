@@ -100,7 +100,7 @@ export const ConnectButton = styled(BaseButton)`
   background-color: var(--secondary-background-selected-color);
   color: var(--complete-dark-color);
 
-  border-color: var(--text-secondary-color);
+  border-color: var(--complete-dark-color);
 
   font-size: ${FONT_SIZE.md};
 `;
