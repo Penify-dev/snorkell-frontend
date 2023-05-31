@@ -5,7 +5,7 @@ import { FacebookOutlined, GithubOutlined, LinkedinOutlined, TwitterOutlined } f
 export const References: React.FC = () => {
   return (
     <S.ReferencesWrapper>
-      <S.Text>Property of SingularityX Research Private limited. All rights reserved. © 2023</S.Text>
+      <S.Text>Property of SingularityX Research Pvt Ltd. All rights reserved. © 2023</S.Text>
       <S.Icons>
         <a href="https://github.com/altence/lightence-admin" target="_blank" rel="noreferrer">
           <GithubOutlined />

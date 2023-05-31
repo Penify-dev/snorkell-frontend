@@ -22,7 +22,7 @@ const SnorkellDashboardPage: React.FC = () => {
             </BaseRow>
           </BaseCol>
         </BaseRow>
-        <References />
+        {/* <References /> */}
       </S.LeftSideCol>
     </BaseRow>
   );
