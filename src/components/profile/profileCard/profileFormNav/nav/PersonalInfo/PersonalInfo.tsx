@@ -163,7 +163,7 @@ export const PersonalInfo: React.FC = () => {
           </BaseCol>
 
           <BaseCol xs={24} md={12}>
-            <PhoneItem verified={user?.phone.verified} />
+            <PhoneItem verified={user?.phone?.verified} />
           </BaseCol>
 
           <BaseCol xs={24} md={12}>
