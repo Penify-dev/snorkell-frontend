@@ -13,7 +13,7 @@ export const TrendingCollection: React.FC<TrendingActivity> = ({ title, owner, u
     <S.Card padding={0} $img={image}>
       <S.CollectionImage src={image} alt="nft" />
       <S.BidButton type="ghost">{t('nft.bid')}</S.BidButton>
-      <S.NftCollectionInfo>
+      <S.SnorkellCollectionInfo>
         <S.AuthorAvatarWrapper>
           <BaseAvatar shape="circle" size={64} src={avatar} alt={owner} />
         </S.AuthorAvatarWrapper>
@@ -26,7 +26,7 @@ export const TrendingCollection: React.FC<TrendingActivity> = ({ title, owner, u
           </S.OwnerText>
           <S.USDText>{getCurrencyPrice(formatNumberWithCommas(usd_value), CurrencyTypeEnum.USD)}</S.USDText>
         </S.InfoRow>
-      </S.NftCollectionInfo>
+      </S.SnorkellCollectionInfo>
     </S.Card>
   );
 };

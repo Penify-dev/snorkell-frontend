@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
-import { NFTCard } from '@app/components/nft-dashboard/common/NFTCard/NFTCard';
+import { SnorkellCard } from '@app/components/snorkell-dashboard/common/SnorkellCard/SnorkellCard';
 import { FONT_SIZE, FONT_WEIGHT, FONT_FAMILY, media, BORDER_RADIUS } from '@app/styles/themes/constants';
 import { BaseTypography } from '@app/components/common/BaseTypography/BaseTypography';
 interface CardInternalProps {
@@ -16,7 +16,7 @@ export const CollectionImage = styled.img`
   border-top-right-radius: ${BORDER_RADIUS};
 `;
 
-export const NftCollectionInfo = styled.div`
+export const SnorkellCollectionInfo = styled.div`
   position: relative;
   padding: 2rem 1.25rem 1.5rem;
 `;
@@ -96,7 +96,7 @@ export const BidButton = styled(BaseButton)`
   font-size: ${FONT_SIZE.md};
 `;
 
-export const Card = styled(NFTCard)<CardInternalProps>`
+export const Card = styled(SnorkellCard)<CardInternalProps>`
   overflow: hidden;
 
   &:hover {

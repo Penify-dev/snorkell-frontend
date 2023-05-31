@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { NFTCardHeader } from '@app/components/nft-dashboard/common/NFTCardHeader/NFTCardHeader';
+import { SnorkellCardHeader } from '@app/components/snorkell-dashboard/common/SnorkellCardHeader/SnorkellCardHeader';
 import { TrendingCollection } from '@app/components/snorkell-dashboard/trending-collections/collection/TrendingCollection';
 import { useResponsive } from '@app/hooks/useResponsive';
 import { getTrendingActivities, TrendingActivity } from '@app/api/activity.api';
@@ -36,7 +36,7 @@ export const TrendingCollections: React.FC = () => {
 
   return (
     <>
-      <NFTCardHeader title={t('snorkell-dashboard.connect-your-account')}></NFTCardHeader>
+      <SnorkellCardHeader title={t('snorkell-dashboard.connect-your-account')}></SnorkellCardHeader>
 
       <S.SectionWrapper>
         {mobileOnly && trendingList.mobile}
