@@ -61,6 +61,10 @@ export const MobileBurger = styled(BurgerIcon)`
     `};
 `;
 
+export const PageTitleHeader = styled.h1`
+  font-size: 1.5rem;
+`;
+
 export const SearchColumn = styled(BaseCol)`
   padding: ${LAYOUT.desktop.paddingVertical} ${LAYOUT.desktop.paddingHorizontal};
 `;

@@ -10,9 +10,8 @@ import { ConnectorsCards } from '@app/components/snorkell-dashboard/connectorCar
 
 const SnorkellDashboardPage: React.FC = () => {
   const { isDesktop } = useResponsive();
-
+  const pageId = 'common.snorkell-dashboard';
   const { t } = useTranslation();
-
   const desktopLayout = (
     <BaseRow>
       <S.LeftSideCol xl={24} xxl={24}>
@@ -36,7 +35,7 @@ const SnorkellDashboardPage: React.FC = () => {
 
   return (
     <>
-      <PageTitle>{t('common.snorkell-dashboard')}</PageTitle>
+      <PageTitle>{t(pageId)}</PageTitle>
       {isDesktop ? desktopLayout : mobileAndTabletLayout}
     </>
   );

@@ -23,7 +23,7 @@ export const TwoFactorAuth: React.FC = () => {
   const user = useAppSelector((state) => state.user.user);
 
   const isNeedToShowVerifyBtn = useMemo(
-    () => (user?.email.name && !user?.email.verified) || (user?.phone.number && !user?.phone.verified),
+    () => (user?.email?.name && !user?.email?.verified) || (user?.phone?.number && !user?.phone?.verified),
     [user],
   );
 
@@ -63,8 +63,8 @@ export const TwoFactorAuth: React.FC = () => {
         isFieldsChanged={isFieldsChanged}
         onFieldsChange={() => setFieldsChanged(true)}
         initialValues={{
-          email: user?.email.name,
-          phone: user?.phone.number,
+          email: user?.email?.name,
+          phone: user?.phone?.number,
         }}
         footer={
           (isEnabled && (

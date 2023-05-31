@@ -31,10 +31,10 @@ export const TwoFactorOptions: React.FC<TwoFactorOptionsProps> = ({ selectedOpti
   );
 
   useEffect(() => {
-    if (user?.email.verified && user?.phone.verified) {
+    if (user?.email?.verified && user?.phone?.verified) {
       setSelectedOption(null);
     }
-  }, [setSelectedOption, user?.email.verified, user?.phone.verified]);
+  }, [setSelectedOption, user?.email?.verified, user?.phone?.verified]);
 
   return (
     <>

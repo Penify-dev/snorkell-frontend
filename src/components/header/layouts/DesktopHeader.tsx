@@ -7,17 +7,20 @@ import { SettingsDropdown } from '../components/settingsDropdown/SettingsDropdow
 import * as S from '../Header.styles';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
-
+import { useAppSelector } from '@app/hooks/reduxHooks';
 interface DesktopHeaderProps {
   isTwoColumnsLayout: boolean;
 }
 
 export const DesktopHeader: React.FC<DesktopHeaderProps> = ({ isTwoColumnsLayout }) => {
+  const { pageId } = useAppSelector((state) => state.pageState);
   const leftSide = isTwoColumnsLayout ? (
     <S.SearchColumn xl={16} xxl={17}>
       <BaseRow justify="space-between">
         <BaseCol xl={15} xxl={12}>
           {/* <HeaderSearch /> */}
+          <S.PageTitleHeader>{pageId}</S.PageTitleHeader>
+          {/* <References /> */}
         </BaseCol>
         {/* <BaseCol>
           <S.GHButton />
@@ -28,6 +31,7 @@ export const DesktopHeader: React.FC<DesktopHeaderProps> = ({ isTwoColumnsLayout
     <>
       <BaseCol lg={10} xxl={8}>
         {/* <HeaderSearch /> */}
+        <S.PageTitleHeader>{pageId}</S.PageTitleHeader>
       </BaseCol>
       {/* <BaseCol>
         <S.GHButton />
