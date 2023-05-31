@@ -55,6 +55,7 @@ const getThemeVariables = (theme: ThemeType) => css`
   --text-sider-primary-color: ${themeObject[theme].textSiderPrimary};
   --text-sider-secondary-color: ${themeObject[theme].textSiderSecondary};
   --subtext-color: ${themeObject[theme].subText};
+  --complete-dark-color: ${themeObject[theme].completeDark};
 
   --dashboard-map-background-color: ${themeObject[theme].dashboardMapBackground};
   --dashboard-map-circle-color: ${themeObject[theme].dashboardMapCircleColor};

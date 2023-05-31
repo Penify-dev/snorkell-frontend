@@ -13,7 +13,7 @@ export const TrendingCollection: React.FC<ConfigConnector> = ({ title, image, na
   return (
     <S.Card padding={0} $img={image}>
       <S.CollectionImage src={image} alt="suman" />
-      <S.BidButton type="ghost">{t('snorkell-dashboard.connect')}</S.BidButton>
+      <S.ConnectButton type="ghost">{t('snorkell-dashboard.connect')}</S.ConnectButton>
       <S.SnorkellCollectionInfo>
         <S.AuthorAvatarWrapper>
           <BaseAvatar shape="circle" size={64} src={CustomCollectionSvg} alt={name} />

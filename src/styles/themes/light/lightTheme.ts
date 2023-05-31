@@ -76,6 +76,7 @@ export const lightColorsTheme: ITheme = {
   textSiderPrimary: '#FFB765',
   textSiderSecondary: '#ffffff',
   subText: 'rgba(0, 0, 0, 0.45)',
+  completeDark: '#000000',
   shadow: 'rgba(0, 0, 0, 0.07)',
   boxShadow: '0 2px 8px 0 rgba(0, 0, 0, 0.07)',
   boxShadowHover: '0 4px 16px 0 rgba(0, 0, 0, 0.2)',

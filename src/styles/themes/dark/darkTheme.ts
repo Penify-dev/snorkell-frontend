@@ -76,6 +76,7 @@ export const darkColorsTheme: ITheme = {
   textSiderPrimary: '#339CFD',
   textSiderSecondary: '#797C9A',
   subText: '#a9a9a9',
+  completeDark: '#000000',
   shadow: 'rgba(0, 0, 0, 0.07)',
   boxShadow: 'none',
   boxShadowHover: 'none',

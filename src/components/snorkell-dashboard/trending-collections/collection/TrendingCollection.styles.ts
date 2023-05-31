@@ -91,14 +91,14 @@ export const AuthorAvatarWrapper = styled.div`
   border: 2px solid var(--text-primary-color);
 `;
 
-export const BidButton = styled(BaseButton)`
+export const ConnectButton = styled(BaseButton)`
   transition: all 0.5s ease;
   position: absolute;
   top: 20px;
   right: 20px;
   padding: 10px 14px;
-
-  color: var(--text-secondary-color);
+  background-color: var(--secondary-background-selected-color);
+  color: var(--complete-dark-color);
 
   border-color: var(--text-secondary-color);
 
@@ -130,11 +130,12 @@ export const Card = styled(SnorkellCard)<CardInternalProps>`
       transform: translateY(-70px) scale(1.1);
     }
 
-    ${BidButton} {
+    ${ConnectButton} {
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%) scale(1.1);
       position: absolute;
+      background-color: var(--secondary-background-selected-color);
     }
   }
 

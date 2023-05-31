@@ -20,11 +20,6 @@ const SnorkellDashboardPage: React.FC = () => {
           <BaseCol span={24}>
             <TrendingCollections />
           </BaseCol>
-          <BaseCol span={24}>
-            <BaseRow gutter={[30, 30]}>
-              <ConnectorsCards />
-            </BaseRow>
-          </BaseCol>
         </BaseRow>
         {/* <References /> */}
       </S.LeftSideCol>
@@ -34,7 +29,6 @@ const SnorkellDashboardPage: React.FC = () => {
   const mobileAndTabletLayout = (
     <BaseRow gutter={[20, 20]}>
       <TrendingCollections />
-      <ConnectorsCards />
     </BaseRow>
   );
 

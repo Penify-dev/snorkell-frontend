@@ -27,6 +27,7 @@ export interface ITheme {
   textSiderPrimary: string;
   textSiderSecondary: string;
   subText: string;
+  completeDark: string;
   shadow: string;
   boxShadow: string;
   boxShadowHover: string;
