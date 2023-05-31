@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import { ReactComponent as IntellijIcon } from '@app/assets/icons/intellij.svg';
 import { ReactComponent as GoogleColoredIcon } from '@app/assets/icons/googlecolored.svg';
-import { GithubIcon } from '@app/components/header/components/GithubButton/GitHubButton';
+import { GithubOutlined } from '@ant-design/icons';
 
 export type ConnectorColor = 'primary' | 'error' | 'secondary' | 'success';
 
@@ -26,7 +26,7 @@ export const connectors: ConfigConnector[] = [
     name: 'github',
     title: 'snorkell-dashboard.github',
     color: 'success',
-    Icon: GithubIcon,
+    Icon: GithubOutlined,
   },
   {
     id: 3,
