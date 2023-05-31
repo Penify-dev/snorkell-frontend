@@ -10,9 +10,6 @@ import { connectors as configConnectors, ConfigConnector, getConnectors } from '
 
 export const TrendingCollections: React.FC = () => {
   const [connectors, setConnectors] = useState<ConfigConnector[]>([]);
-
-  const { isTablet } = useResponsive();
-
   useEffect(() => {
     getConnectors().then((res) => setConnectors(res));
   }, []);
@@ -34,7 +31,7 @@ export const TrendingCollections: React.FC = () => {
         </>
       )),
     };
-  }, [connectors]);
+  }, []);
 
   return (
     <>

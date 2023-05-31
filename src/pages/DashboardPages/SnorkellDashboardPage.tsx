@@ -6,7 +6,6 @@ import * as S from './DashboardPage.styles';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
 import { useResponsive } from '@app/hooks/useResponsive';
-import { ConnectorsCards } from '@app/components/snorkell-dashboard/connectorCards/ConnectorsCards';
 import { TrendingCollections } from '@app/components/snorkell-dashboard/trending-collections/TrendingCollections';
 
 const SnorkellDashboardPage: React.FC = () => {

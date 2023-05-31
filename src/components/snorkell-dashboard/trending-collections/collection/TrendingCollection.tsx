@@ -1,8 +1,5 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { formatNumberWithCommas, getCurrencyPrice } from '@app/utils/utils';
-import { TrendingActivity } from '@app/api/activity.api';
-import { CurrencyTypeEnum } from '@app/interfaces/interfaces';
 import { BaseAvatar } from '@app/components/common/BaseAvatar/BaseAvatar';
 import * as S from './TrendingCollection.styles';
 import { ConfigConnector } from 'constants/config/connectors';
