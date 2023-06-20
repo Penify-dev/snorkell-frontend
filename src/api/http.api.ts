@@ -3,8 +3,12 @@ import { AxiosError } from 'axios';
 import { ApiError } from '@app/api/ApiError';
 import { readToken } from '@app/services/localStorage.service';
 
+// console.log(process.env.REACT_APP_BASE_URL);
+
+const baseURL = location.origin + '/api';
+console.log(baseURL);
 export const httpApi = axios.create({
-  baseURL: process.env.REACT_APP_BASE_URL,
+  baseURL: baseURL,
 });
 
 httpApi.interceptors.request.use((config) => {
