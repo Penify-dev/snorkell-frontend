@@ -10,7 +10,7 @@ export const TrendingCollection: React.FC<ConfigConnector> = ({ title, image, na
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
   const CustomCollectionSvg = <Icon />;
-  const [isLoading, setLoading] = useState(false);
+  const [, setLoading] = useState(false);
 
   const handleSubmit = () => {
     setLoading(true);
