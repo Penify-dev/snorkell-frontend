@@ -23,11 +23,8 @@
     "country-list": "^2.2.0",
     "credit-card-type": "^9.1.0",
     "dayjs": "^1.11.0",
-    "echarts": "^5.1.2",
-    "echarts-for-react": "^3.0.1",
     "elt-react-credit-cards": "^0.0.1",
     "i18next": "^20.4.0",
-    "leaflet": "^1.7.1",
     "pigeon-maps": "^0.19.7",
     "react": "^18.2.0",
     "react-country-flag": "^3.0.2",
@@ -37,7 +34,6 @@
     "react-icons": "^4.8.0",
     "react-infinite-scroll-component": "^6.1.0",
     "react-insta-stories": "^2.3.0",
-    "react-leaflet": "next",
     "react-phone-number-input": "^3.2.17",
     "react-redux": "^7.2.6",
     "react-responsive": "^9.0.2",
@@ -49,6 +45,7 @@
     "react-verification-input": "^2.0.3",
     "round-slider": "altence/round-slider#refactor/slider",
     "slick-carousel": "^1.8.1",
+    "source-map-explorer": "^2.5.3",
     "styled-components": "^5.3.0",
     "typeface-lato": "^1.1.13",
     "typeface-montserrat": "^1.1.13",
@@ -76,7 +73,8 @@
     "lint": "eslint \"*/**/*.{js,ts,tsx}\" --fix",
     "lint:styles": "stylelint '*/**/*.{js,ts,tsx}'",
     "prepare": "husky install",
-    "buildThemes": "lessc --js --clean-css=\"--s1 --advanced\" src/styles/themes/main.less public/themes/main.css"
+    "buildThemes": "lessc --js --clean-css=\"--s1 --advanced\" src/styles/themes/main.less public/themes/main.css",
+    "analyze": "source-map-explorer 'build/static/js/*.js'"
   },
   "browserslist": [
     ">0.2%",
