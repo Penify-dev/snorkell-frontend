@@ -62,6 +62,14 @@ export const login = (loginPayload: LoginRequest): Promise<LoginResponse> => {
     .then(({ data }) => data);
 };
 
+export const loginGoogle = (loginPayload: LoginRequest): Promise<LoginResponse> => {
+  console.log(loginPayload, 'loginPayload');
+  return httpApi.get<LoginResponse>('/google/login').then(({ data }) => {
+    console.log(data, 'data');
+    return data;
+  });
+};
+
 export const signUp = async (signUpData: SignUpRequest): Promise<SignUpResponse> => {
   const transformSignUpRequest = transformSignUpRequestForBackend(signUpData);
   return await httpApi

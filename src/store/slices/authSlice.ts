@@ -10,6 +10,7 @@ import {
   SecurityCodePayload,
   NewPasswordData,
   setNewPassword,
+  loginGoogle,
 } from '@app/api/auth.api';
 import { setUser } from '@app/store/slices/userSlice';
 import { deleteToken, deleteUser, persistToken, readToken } from '@app/services/localStorage.service';
@@ -24,6 +25,15 @@ const initialState: AuthSlice = {
 
 export const doLogin = createAsyncThunk('auth/doLogin', async (loginPayload: LoginRequest, { dispatch }) =>
   login(loginPayload).then((res) => {
+    dispatch(setUser(res.user));
+    persistToken(res.token);
+
+    return res.token;
+  }),
+);
+
+export const doGoogleLogin = createAsyncThunk('auth/doGoogleLogin', async (loginPayload: LoginRequest, { dispatch }) =>
+  loginGoogle(loginPayload).then((res) => {
     dispatch(setUser(res.user));
     persistToken(res.token);
 
