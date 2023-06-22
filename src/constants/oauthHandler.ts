@@ -1,11 +1,13 @@
-export const handleOauthSubmit = (oauthType: string, isDesktop = true) => {
+export const handleOauthSubmit = (provider: string, isDesktop = true) => {
+  const callbackUrl = `${window.location.origin}/oauth/${provider}`;
   const loginMechanism: Record<string, string> = {
-    google: '/api/google/login',
-    github: 'api/github/login',
+    google: `/api/google/login?next=${callbackUrl}`,
+    github: `api/github/login?next=${callbackUrl}`,
   };
 
   const CLIENT_ORIGIN = window.location.origin + '/';
-  const loginUrl: string = CLIENT_ORIGIN + loginMechanism[oauthType];
+  const loginUrl: string = CLIENT_ORIGIN + loginMechanism[provider];
+  console.log('loginUrl', loginUrl);
   if (!isDesktop) {
     window.location.href = loginUrl;
     return;
