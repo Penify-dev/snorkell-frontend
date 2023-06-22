@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { BaseAvatar } from '@app/components/common/BaseAvatar/BaseAvatar';
 import * as S from './TrendingCollection.styles';
