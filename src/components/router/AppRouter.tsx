@@ -15,6 +15,8 @@ import ProfileLayout from '@app/components/profile/ProfileLayout';
 import RequireAuth from '@app/components/router/RequireAuth';
 import { withLoading } from '@app/hocs/withLoading.hoc';
 import SnorkellDashboardPage from '@app/pages/DashboardPages/SnorkellDashboardPage';
+import GoogleOauth from '@app/pages/oauth/GoogleOauth';
+import GithubOauth from '@app/pages/oauth/GithubOauth';
 
 const ServerErrorPage = React.lazy(() => import('@app/pages/ServerErrorPage'));
 const Error404Page = React.lazy(() => import('@app/pages/Error404Page'));
@@ -42,6 +44,8 @@ const Payments = withLoading(PaymentsPage);
 
 const AuthLayoutFallback = withLoading(AuthLayout);
 const LogoutFallback = withLoading(Logout);
+const GoogleOauthPage = withLoading(GoogleOauth);
+const GithubOauthPage = withLoading(GithubOauth);
 
 export const AppRouter: React.FC = () => {
   const protectedLayout = (
@@ -82,6 +86,10 @@ export const AppRouter: React.FC = () => {
           <Route path="forgot-password" element={<ForgotPasswordPage />} />
           <Route path="security-code" element={<SecurityCodePage />} />
           <Route path="new-password" element={<NewPasswordPage />} />
+        </Route>
+        <Route path="/oauth" element={<AuthLayoutFallback />}>
+          <Route path="google" element={<GoogleOauthPage />} />
+          <Route path="github" element={<GithubOauthPage />} />
         </Route>
         <Route path="/logout" element={<LogoutFallback />} />
       </Routes>

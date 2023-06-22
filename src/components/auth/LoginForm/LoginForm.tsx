@@ -17,7 +17,7 @@ interface LoginFormData {
 
 export const initValues: LoginFormData = {
   email: 'sumansaurabh@gmail.com',
-  password: '123456',
+  password: 'goldenrover@1a',
 };
 
 export const LoginForm: React.FC = () => {

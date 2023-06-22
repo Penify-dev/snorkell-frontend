@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { AxiosError } from 'axios';
 import { ApiError } from '@app/api/ApiError';
-import { readToken } from '@app/services/localStorage.service';
+import { deleteToken, deleteUser, readToken } from '@app/services/localStorage.service';
 
 // console.log(process.env.REACT_APP_BASE_URL);
 
@@ -18,6 +18,11 @@ httpApi.interceptors.request.use((config) => {
 });
 
 httpApi.interceptors.response.use(undefined, (error: AxiosError) => {
+  if (error.response?.status === 511) {
+    deleteToken();
+    deleteUser();
+    window.location.href = '/';
+  }
   throw new ApiError<ApiErrorData>(error.response?.data.message || error.message, error.response?.data);
 });
 
