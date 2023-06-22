@@ -119,7 +119,11 @@ export const SignUpForm: React.FC = () => {
           </Auth.SocialButton>
         </BaseForm.Item>
         <BaseForm.Item noStyle>
-          <Auth.SocialButton type="default" htmlType="submit">
+          <Auth.SocialButton
+            type="default"
+            htmlType="button"
+            onClick={() => (window.location.href = '/api/github/login')}
+          >
             <Auth.SocialIconWrapper>
               <FaGithub />
             </Auth.SocialIconWrapper>
