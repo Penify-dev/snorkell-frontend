@@ -70,6 +70,12 @@ export const loginGoogle = (loginPayload: LoginRequest): Promise<LoginResponse> 
   });
 };
 
+export const loginGithub = (code: string): Promise<LoginResponse> => {
+  return httpApi.get<LoginResponse>(`/github/callback?code=${code}`).then(({ data }) => {
+    return data;
+  });
+};
+
 export const signUp = async (signUpData: SignUpRequest): Promise<SignUpResponse> => {
   const transformSignUpRequest = transformSignUpRequestForBackend(signUpData);
   return await httpApi

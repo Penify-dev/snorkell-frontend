@@ -21,6 +21,9 @@ export interface UserModel {
   address2?: string;
   zipcode: number;
   website?: string;
+  githubLoginId?: string;
+  googleLoginId?: string;
+  intellijLoginId?: string;
   socials?: {
     twitter?: string;
     facebook?: string;
