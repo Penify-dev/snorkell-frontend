@@ -21,13 +21,13 @@ const GithubOauth: React.FC = () => {
           navigate('/');
         })
         .catch((err) => {
-          navigate('/auth/login');
           notificationController.error({ message: err.message });
+          setTimeout(() => {
+            navigate('/auth/login');
+          }, 1000);
         });
     }
   });
-  const loadingColor = BASE_COLORS.green;
-
   return (
     <>
       <h1 color={BASE_COLORS.green}>Loading....</h1>

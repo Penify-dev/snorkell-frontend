@@ -23,7 +23,10 @@ httpApi.interceptors.response.use(undefined, (error: AxiosError) => {
     deleteUser();
     window.location.href = '/';
   }
-  throw new ApiError<ApiErrorData>(error.response?.data.message || error.message, error.response?.data);
+  throw new ApiError<ApiErrorData>(
+    error.response?.data?.message || error.response?.data?.detail || error.message,
+    error.response?.data,
+  );
 });
 
 export interface ApiErrorData {

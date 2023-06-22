@@ -1,14 +1,16 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BaseForm } from '@app/components/common/forms/BaseForm/BaseForm';
-import { useAppDispatch } from '@app/hooks/reduxHooks';
+import { useAppDispatch, useAppSelector } from '@app/hooks/reduxHooks';
 import { doLogin } from '@app/store/slices/authSlice';
 import { notificationController } from '@app/controllers/notificationController';
 import { FaGithub } from 'react-icons/fa';
 import { ReactComponent as GoogleIcon } from '@app/assets/icons/google.svg';
 import * as S from './LoginForm.styles';
 import * as Auth from '@app/components/layouts/AuthLayout/AuthLayout.styles';
+import { handleOauthSubmit } from '@app/constants/oauthHandler';
+import { useResponsive } from '@app/hooks/useResponsive';
 
 interface LoginFormData {
   email: string;
@@ -24,6 +26,13 @@ export const LoginForm: React.FC = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { t } = useTranslation();
+  const user = useAppSelector((state) => state.user.user);
+  const { isDesktop } = useResponsive();
+  useEffect(() => {
+    if (user) {
+      navigate('/');
+    }
+  });
 
   const [isLoading, setLoading] = useState(false);
 
@@ -87,11 +96,7 @@ export const LoginForm: React.FC = () => {
           </Auth.SocialButton>
         </BaseForm.Item>
         <BaseForm.Item noStyle>
-          <Auth.SocialButton
-            type="default"
-            htmlType="button"
-            onClick={() => (window.location.href = '/api/github/login')}
-          >
+          <Auth.SocialButton type="default" htmlType="button" onClick={() => handleOauthSubmit('github', isDesktop)}>
             <Auth.SocialIconWrapper>
               <FaGithub />
             </Auth.SocialIconWrapper>

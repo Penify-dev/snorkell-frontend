@@ -10,6 +10,8 @@ import { ReactComponent as GoogleIcon } from '@app/assets/icons/google.svg';
 import { FaGithub } from 'react-icons/fa';
 import * as Auth from '@app/components/layouts/AuthLayout/AuthLayout.styles';
 import * as S from './SignUpForm.styles';
+import { handleOauthSubmit } from '@app/constants/oauthHandler';
+import { useResponsive } from '@app/hooks/useResponsive';
 
 interface SignUpFormData {
   firstName: string;
@@ -33,7 +35,7 @@ export const SignUpForm: React.FC = () => {
   const [isLoading, setLoading] = useState(false);
 
   const { t } = useTranslation();
-
+  const { isDesktop } = useResponsive();
   const handleSubmit = (values: SignUpFormData) => {
     setLoading(true);
     dispatch(doSignUp(values))
@@ -119,11 +121,7 @@ export const SignUpForm: React.FC = () => {
           </Auth.SocialButton>
         </BaseForm.Item>
         <BaseForm.Item noStyle>
-          <Auth.SocialButton
-            type="default"
-            htmlType="button"
-            onClick={() => (window.location.href = '/api/github/login')}
-          >
+          <Auth.SocialButton type="default" htmlType="button" onClick={() => handleOauthSubmit('github', isDesktop)}>
             <Auth.SocialIconWrapper>
               <FaGithub />
             </Auth.SocialIconWrapper>

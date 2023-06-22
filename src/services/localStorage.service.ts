@@ -14,8 +14,11 @@ export const persistUser = (user: UserModel): void => {
 
 export const readUser = (): UserModel | null => {
   const userStr = localStorage.getItem('user');
-
-  return userStr ? JSON.parse(userStr) : null;
+  try {
+    return userStr ? JSON.parse(userStr) : null;
+  } catch (e) {
+    return null;
+  }
 };
 
 export const deleteToken = (): void => localStorage.removeItem('accessToken');
