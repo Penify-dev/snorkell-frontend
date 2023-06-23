@@ -29,10 +29,9 @@ export const LoginForm: React.FC = () => {
   const user = useAppSelector((state) => state.user.user);
   const { isDesktop } = useResponsive();
   const [searchParams] = useSearchParams();
-  const referer = searchParams.get('referer');
-  const nextUri = searchParams.get('next_uri');
+  const pageState = searchParams.get('state');
   useEffect(() => {
-    if (!referer && !nextUri && user) {
+    if (!pageState && user) {
       navigate('/');
     }
   });
@@ -43,9 +42,8 @@ export const LoginForm: React.FC = () => {
     dispatch(doLogin(values))
       .unwrap()
       .then((token: string) => {
-        if (referer && nextUri) {
-          const vscodeUrl = `${nextUri}?access_token=${token}`;
-          window.location.href = vscodeUrl;
+        if (pageState) {
+          window.location.href = `${pageState}?token=${token}`;
           navigate('/');
         } else {
           navigate('/');
@@ -109,7 +107,7 @@ export const LoginForm: React.FC = () => {
           <Auth.SocialButton
             type="default"
             htmlType="button"
-            onClick={() => handleOauthSubmit({}, GITHUB_OAUTH_URL, isDesktop)}
+            onClick={() => handleOauthSubmit({}, GITHUB_OAUTH_URL, pageState ? false : isDesktop)}
           >
             <Auth.SocialIconWrapper>
               <FaGithub />
