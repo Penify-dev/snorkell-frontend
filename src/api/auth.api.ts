@@ -70,8 +70,16 @@ export const loginGoogle = (loginPayload: LoginRequest): Promise<LoginResponse> 
   });
 };
 
-export const loginGithub = (code: string): Promise<LoginResponse> => {
-  return httpApi.get<LoginResponse>(`/github/callback?code=${code}`).then(({ data }) => {
+export const loginGithub = (urlParam: URLSearchParams): Promise<LoginResponse> => {
+  const url = `/github/callback?${urlParam}`;
+  return httpApi.get<LoginResponse>(url).then(({ data }) => {
+    return data;
+  });
+};
+
+export const refreshToken = (): Promise<LoginResponse> => {
+  const url = '/refreshToken';
+  return httpApi.get<LoginResponse>(url).then(({ data }) => {
     return data;
   });
 };

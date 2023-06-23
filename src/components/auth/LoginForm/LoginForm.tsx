@@ -9,7 +9,7 @@ import { FaGithub } from 'react-icons/fa';
 import { ReactComponent as GoogleIcon } from '@app/assets/icons/google.svg';
 import * as S from './LoginForm.styles';
 import * as Auth from '@app/components/layouts/AuthLayout/AuthLayout.styles';
-import { handleOauthSubmit } from '@app/constants/oauthHandler';
+import { GITHUB_OAUTH_URL, handleOauthSubmit } from '@app/constants/oauthHandler';
 import { useResponsive } from '@app/hooks/useResponsive';
 
 interface LoginFormData {
@@ -30,22 +30,21 @@ export const LoginForm: React.FC = () => {
   const { isDesktop } = useResponsive();
   const [searchParams] = useSearchParams();
   const referer = searchParams.get('referer');
-  const redirect_uri = searchParams.get('redirect_uri');
+  const nextUri = searchParams.get('next_uri');
   useEffect(() => {
-    if (!referer && !redirect_uri && user) {
+    if (!referer && !nextUri && user) {
       navigate('/');
     }
   });
 
   const [isLoading, setLoading] = useState(false);
-
   const handleSubmit = (values: LoginFormData) => {
     setLoading(true);
     dispatch(doLogin(values))
       .unwrap()
       .then((token: string) => {
-        if (referer && redirect_uri) {
-          const vscodeUrl = `${redirect_uri}?access_token=${token}`;
+        if (referer && nextUri) {
+          const vscodeUrl = `${nextUri}?access_token=${token}`;
           window.location.href = vscodeUrl;
           navigate('/');
         } else {
@@ -107,7 +106,11 @@ export const LoginForm: React.FC = () => {
           </Auth.SocialButton>
         </BaseForm.Item>
         <BaseForm.Item noStyle>
-          <Auth.SocialButton type="default" htmlType="button" onClick={() => handleOauthSubmit('github', isDesktop)}>
+          <Auth.SocialButton
+            type="default"
+            htmlType="button"
+            onClick={() => handleOauthSubmit({}, GITHUB_OAUTH_URL, isDesktop)}
+          >
             <Auth.SocialIconWrapper>
               <FaGithub />
             </Auth.SocialIconWrapper>

@@ -17,6 +17,7 @@ import { withLoading } from '@app/hocs/withLoading.hoc';
 import SnorkellDashboardPage from '@app/pages/DashboardPages/SnorkellDashboardPage';
 import GoogleOauth from '@app/pages/oauth/GoogleOauth';
 import GithubOauth from '@app/pages/oauth/GithubOauth';
+import RapidLogin from '@app/pages/RapidLogin';
 
 const ServerErrorPage = React.lazy(() => import('@app/pages/ServerErrorPage'));
 const Error404Page = React.lazy(() => import('@app/pages/Error404Page'));
@@ -46,6 +47,7 @@ const AuthLayoutFallback = withLoading(AuthLayout);
 const LogoutFallback = withLoading(Logout);
 const GoogleOauthPage = withLoading(GoogleOauth);
 const GithubOauthPage = withLoading(GithubOauth);
+const RapidLoginPage = withLoading(RapidLogin);
 
 export const AppRouter: React.FC = () => {
   const protectedLayout = (
@@ -74,6 +76,7 @@ export const AppRouter: React.FC = () => {
         </Route>
         <Route path="/auth" element={<AuthLayoutFallback />}>
           <Route path="login" element={<LoginPage />} />
+          <Route path="rapid/login" element={<RapidLoginPage />} />
           <Route path="sign-up" element={<SignUpPage />} />
           <Route
             path="lock"

@@ -1,12 +1,16 @@
-export const handleOauthSubmit = (provider: string, isDesktop = true) => {
-  const callbackUrl = `${window.location.origin}/oauth/${provider}`;
-  const loginMechanism: Record<string, string> = {
-    google: `/api/google/login?next=${callbackUrl}`,
-    github: `api/github/login?next=${callbackUrl}`,
-  };
+export const handleOauthSubmit = (params: Record<string, string>, providerLoginUrl: string, isDesktop = true) => {
+  const searchParams = new URLSearchParams(window.location.search);
+  const queryParams = new URLSearchParams(params);
+  const CLIENT_ORIGIN = window.location.origin;
+  let loginUrl = `${CLIENT_ORIGIN}${providerLoginUrl}`;
+  if (searchParams) {
+    loginUrl = `${loginUrl}?${searchParams}`;
+  }
 
-  const CLIENT_ORIGIN = window.location.origin + '/';
-  const loginUrl: string = CLIENT_ORIGIN + loginMechanism[provider];
+  if (queryParams) {
+    loginUrl = `${loginUrl}&${queryParams}`;
+  }
+
   console.log('loginUrl', loginUrl);
   if (!isDesktop) {
     window.location.href = loginUrl;
@@ -28,11 +32,16 @@ export const handleOauthSubmit = (provider: string, isDesktop = true) => {
   }
   const checkPopup = setInterval(() => {
     console.log('synan ', popup?.window.location.href, CLIENT_ORIGIN);
-    if (popup?.window.location.href === CLIENT_ORIGIN) {
+    if (popup?.window.location.href === CLIENT_ORIGIN + '/') {
       popup.close();
-      window.location.reload();
+      window.location.href = '/';
     }
     if (!popup || !popup.closed) return;
     clearInterval(checkPopup);
   }, 500);
 };
+
+export const GITHUB_OAUTH_URL = '/api/oauth/github/login';
+export const GITHUB_CONNECTOR_URL = '/api/oauth/github/connect';
+export const GOOGLE_CONNECTOR_URL = '/api/oauth/google/connect';
+export const GOOGLE_OAUTH_URL = '/api/oauth/google/login';

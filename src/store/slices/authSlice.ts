@@ -12,6 +12,7 @@ import {
   setNewPassword,
   loginGoogle,
   loginGithub,
+  refreshToken,
 } from '@app/api/auth.api';
 import { setUser } from '@app/store/slices/userSlice';
 import { deleteToken, deleteUser, persistToken, readToken } from '@app/services/localStorage.service';
@@ -42,8 +43,16 @@ export const doGoogleLogin = createAsyncThunk('auth/doGoogleLogin', async (login
   }),
 );
 
-export const doGithubLogin = createAsyncThunk('auth/doGithubLogin', async (code: string, { dispatch }) =>
+export const doGithubLogin = createAsyncThunk('auth/doGithubLogin', async (code: URLSearchParams, { dispatch }) =>
   loginGithub(code).then((res) => {
+    dispatch(setUser(res.user));
+    persistToken(res.token);
+    return res.token;
+  }),
+);
+
+export const doRefreshToken = createAsyncThunk('auth/doRefreshToken', async (_, { dispatch }) =>
+  refreshToken().then((res) => {
     dispatch(setUser(res.user));
     persistToken(res.token);
     return res.token;

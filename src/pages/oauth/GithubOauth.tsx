@@ -15,7 +15,7 @@ const GithubOauth: React.FC = () => {
     if (!code) {
       navigate('/');
     } else {
-      dispatch(doGithubLogin(code?.toString() as string))
+      dispatch(doGithubLogin(urlParams))
         .unwrap()
         .then(() => {
           navigate('/');
