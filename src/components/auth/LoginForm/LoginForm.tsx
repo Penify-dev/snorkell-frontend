@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BaseForm } from '@app/components/common/forms/BaseForm/BaseForm';
 import { useAppDispatch, useAppSelector } from '@app/hooks/reduxHooks';
@@ -28,8 +28,11 @@ export const LoginForm: React.FC = () => {
   const { t } = useTranslation();
   const user = useAppSelector((state) => state.user.user);
   const { isDesktop } = useResponsive();
+  const [searchParams] = useSearchParams();
+  const referer = searchParams.get('referer');
+  const redirect_uri = searchParams.get('redirect_uri');
   useEffect(() => {
-    if (user) {
+    if (!referer && !redirect_uri && user) {
       navigate('/');
     }
   });
@@ -40,7 +43,15 @@ export const LoginForm: React.FC = () => {
     setLoading(true);
     dispatch(doLogin(values))
       .unwrap()
-      .then(() => navigate('/'))
+      .then((token: string) => {
+        if (referer && redirect_uri) {
+          const vscodeUrl = `${redirect_uri}?access_token=${token}`;
+          window.location.href = vscodeUrl;
+          navigate('/');
+        } else {
+          navigate('/');
+        }
+      })
       .catch((err) => {
         notificationController.error({ message: err.message });
         setLoading(false);
