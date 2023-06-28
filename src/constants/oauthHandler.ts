@@ -31,13 +31,10 @@ export const handleOauthSubmit = (params: Record<string, string>, providerLoginU
     window.location.href = loginUrl;
   }
   const checkPopup = setInterval(() => {
-    console.log('synan ', popup?.window.location.href, CLIENT_ORIGIN);
-    if (popup?.window.location.href === CLIENT_ORIGIN + '/') {
-      popup.close();
+    if (!popup || popup.closed || typeof popup.closed == 'undefined') {
+      clearInterval(checkPopup);
       window.location.href = '/';
     }
-    if (!popup || !popup.closed) return;
-    clearInterval(checkPopup);
   }, 500);
 };
 

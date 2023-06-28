@@ -113,7 +113,11 @@ export const SignUpForm: React.FC = () => {
           </Auth.SubmitButton>
         </BaseForm.Item>
         <BaseForm.Item noStyle>
-          <Auth.SocialButton type="default" htmlType="submit">
+          <Auth.SocialButton
+            type="default"
+            htmlType="button"
+            onClick={() => handleOauthSubmit({}, GITHUB_OAUTH_URL, isDesktop)}
+          >
             <Auth.SocialIconWrapper>
               <GoogleIcon />
             </Auth.SocialIconWrapper>

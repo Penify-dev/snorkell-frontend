@@ -9,7 +9,7 @@ import { FaGithub } from 'react-icons/fa';
 import { ReactComponent as GoogleIcon } from '@app/assets/icons/google.svg';
 import * as S from './LoginForm.styles';
 import * as Auth from '@app/components/layouts/AuthLayout/AuthLayout.styles';
-import { GITHUB_OAUTH_URL, handleOauthSubmit } from '@app/constants/oauthHandler';
+import { GITHUB_OAUTH_URL, GOOGLE_OAUTH_URL, handleOauthSubmit } from '@app/constants/oauthHandler';
 import { useResponsive } from '@app/hooks/useResponsive';
 
 interface LoginFormData {
@@ -96,7 +96,11 @@ export const LoginForm: React.FC = () => {
           </Auth.SubmitButton>
         </BaseForm.Item>
         <BaseForm.Item noStyle>
-          <Auth.SocialButton type="default" htmlType="submit">
+          <Auth.SocialButton
+            type="default"
+            htmlType="button"
+            onClick={() => handleOauthSubmit({}, GOOGLE_OAUTH_URL, pageState ? false : isDesktop)}
+          >
             <Auth.SocialIconWrapper>
               <GoogleIcon />
             </Auth.SocialIconWrapper>
