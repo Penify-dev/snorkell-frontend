@@ -24,7 +24,7 @@ const RapidLogin: React.FC = () => {
       dispatch(doRefreshToken())
         .unwrap()
         .then(() => {
-          navigate('/');
+          window.close();
           setLoading(false);
         })
         .catch((err) => {
