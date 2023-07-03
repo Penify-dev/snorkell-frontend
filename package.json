@@ -1,14 +1,14 @@
 {
-  "name": "Snorkell - Admin Dashboard",
+  "name": "lightence-admin",
   "version": "1.0.0",
   "license": "MIT",
-  "description": "Snorkell admin dashboard",
+  "description": "Free and easy-to-use admin template based on React 17+",
   "repository": {
     "type": "git",
-    "url": "git@github.com:SingularityX-ai/snorkell-frontend.git"
+    "url": "git+github.com:altence/lightence-admin.git"
   },
   "bugs": {
-    "url": "https://github.com/SingularityX-ai/snorkell-frontend/issues"
+    "url": "https://github.com/altence/lightence-admin/issues"
   },
   "dependencies": {
     "@ant-design/icons": "^4.6.2",
@@ -67,7 +67,7 @@
   },
   "scripts": {
     "start": "yarn buildThemes && craco start",
-    "build": "export NODE_ENV=production && yarn buildThemes && craco build",
+    "build": "yarn buildThemes && craco build",
     "test": "craco test",
     "eject": "craco eject",
     "lint": "eslint \"*/**/*.{js,ts,tsx}\" --fix",
@@ -128,8 +128,10 @@
   },
   "packageManager": "yarn@3.1.1",
   "keywords": [
-    "snorkell",
+    "lightence",
     "admin",
-    "admin-dashboard"
+    "admin-dashboard",
+    "ant-design",
+    "react"
   ]
 }
