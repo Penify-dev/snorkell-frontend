@@ -67,7 +67,7 @@
   },
   "scripts": {
     "start": "yarn buildThemes && craco start",
-    "build": "export NODE_ENV=production && yarn buildThemes && craco build",
+    "build": "NODE_ENV=production && yarn buildThemes && craco build",
     "test": "craco test",
     "eject": "craco eject",
     "lint": "eslint \"*/**/*.{js,ts,tsx}\" --fix",
@@ -98,6 +98,7 @@
     "@types/uuid": "^8.3.4",
     "@typescript-eslint/eslint-plugin": "^5.10.0",
     "@typescript-eslint/parser": "^5.8.0",
+    "commitlint": "^17.6.6",
     "craco-alias": "^3.0.1",
     "eslint": "^8.41.0",
     "eslint-config-prettier": "^8.8.0",
