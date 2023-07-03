@@ -5,10 +5,10 @@ import { deleteToken, deleteUser, readToken } from '@app/services/localStorage.s
 
 // console.log(process.env.REACT_APP_BASE_URL);
 
-const baseURL = location.origin + '/api';
-console.log(baseURL);
+// const baseURL = location.origin + '/api';
+// console.log(baseURL);
 export const httpApi = axios.create({
-  baseURL: baseURL,
+  baseURL: process.env.REACT_APP_BASE_URL,
 });
 
 httpApi.interceptors.request.use((config) => {

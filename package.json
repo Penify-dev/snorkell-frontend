@@ -67,7 +67,7 @@
   },
   "scripts": {
     "start": "yarn buildThemes && craco start",
-    "build": "yarn buildThemes && craco build",
+    "build": "NODE_ENV=production && yarn buildThemes && craco build",
     "test": "craco test",
     "eject": "craco eject",
     "lint": "eslint \"*/**/*.{js,ts,tsx}\" --fix",
