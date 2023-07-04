@@ -10,7 +10,7 @@ import { ReactComponent as GoogleIcon } from '@app/assets/icons/google.svg';
 import { FaGithub } from 'react-icons/fa';
 import * as Auth from '@app/components/layouts/AuthLayout/AuthLayout.styles';
 import * as S from './SignUpForm.styles';
-import { GITHUB_OAUTH_URL, handleOauthSubmit } from '@app/constants/oauthHandler';
+import { GITHUB_OAUTH_URL, GOOGLE_OAUTH_URL, handleOauthSubmit } from '@app/constants/oauthHandler';
 import { useResponsive } from '@app/hooks/useResponsive';
 
 interface SignUpFormData {
@@ -116,7 +116,7 @@ export const SignUpForm: React.FC = () => {
           <Auth.SocialButton
             type="default"
             htmlType="button"
-            onClick={() => handleOauthSubmit({}, GITHUB_OAUTH_URL, isDesktop)}
+            onClick={() => handleOauthSubmit({}, GOOGLE_OAUTH_URL, isDesktop)}
           >
             <Auth.SocialIconWrapper>
               <GoogleIcon />
