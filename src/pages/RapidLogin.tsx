@@ -10,7 +10,9 @@ import { notificationController } from '@app/controllers/notificationController'
 const RapidLogin: React.FC = () => {
   const urlParams = new URLSearchParams(window.location.search);
   const token = urlParams.get('token');
-  console.log(token);
+  const message = urlParams.get('message');
+  const shouldNotClose = urlParams.get('shouldNotClose') === 'true';
+
   const [, setLoading] = useState(true);
 
   const navigate = useNavigate();
@@ -24,7 +26,13 @@ const RapidLogin: React.FC = () => {
       dispatch(doRefreshToken())
         .unwrap()
         .then(() => {
-          window.close();
+          if (!shouldNotClose) {
+            window.close();
+          }
+          if (message) {
+            notificationController.success({ message });
+          }
+          navigate('/');
           setLoading(false);
         })
         .catch((err) => {
