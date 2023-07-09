@@ -41,6 +41,6 @@ export const handleOauthSubmit = (params: Record<string, string>, providerLoginU
 };
 
 export const GITHUB_OAUTH_URL = '/oauth/github/login';
-export const GITHUB_CONNECTOR_URL = '/oauth/github/connect';
-export const GOOGLE_CONNECTOR_URL = '/oauth/google/connect';
 export const GOOGLE_OAUTH_URL = '/oauth/google/login';
+export const GITHUB_CONNECTOR_URL = '/api/oauth/github/connect'; // this will go as header redirect
+export const GOOGLE_CONNECTOR_URL = '/api/oauth/google/connect'; // this will go as header redirect
