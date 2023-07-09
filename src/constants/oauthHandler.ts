@@ -39,7 +39,7 @@ export const handleOauthSubmit = (params: Record<string, string>, providerLoginU
   }, 500);
 };
 
-export const GITHUB_OAUTH_URL = '/api/oauth/github/login';
-export const GITHUB_CONNECTOR_URL = '/api/oauth/github/connect';
-export const GOOGLE_CONNECTOR_URL = '/api/oauth/google/connect';
-export const GOOGLE_OAUTH_URL = '/api/oauth/google/login';
+export const GITHUB_OAUTH_URL = '/oauth/github/login';
+export const GITHUB_CONNECTOR_URL = '/oauth/github/connect';
+export const GOOGLE_CONNECTOR_URL = '/oauth/google/connect';
+export const GOOGLE_OAUTH_URL = '/oauth/google/login';
