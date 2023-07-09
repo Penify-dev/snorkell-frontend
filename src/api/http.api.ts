@@ -3,7 +3,7 @@ import { AxiosError } from 'axios';
 import { ApiError } from '@app/api/ApiError';
 import { deleteToken, deleteUser, readToken } from '@app/services/localStorage.service';
 
-// console.log(process.env.REACT_APP_BASE_URL);
+console.log(process.env.REACT_APP_BASE_URL);
 
 // const baseURL = location.origin + '/api';
 // console.log(baseURL);

@@ -3,6 +3,7 @@ export const handleOauthSubmit = (params: Record<string, string>, providerLoginU
   const queryParams = new URLSearchParams(params);
   const CLIENT_ORIGIN = process.env.REACT_APP_BASE_URL;
 
+  console.log('CLIENT_ORIGIN', CLIENT_ORIGIN);
   let loginUrl = `${CLIENT_ORIGIN}${providerLoginUrl}`;
   if (searchParams) {
     loginUrl = `${loginUrl}?${searchParams}`;
