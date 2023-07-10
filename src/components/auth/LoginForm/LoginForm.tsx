@@ -27,13 +27,19 @@ export const LoginForm: React.FC = () => {
   const dispatch = useAppDispatch();
   const { t } = useTranslation();
   const user = useAppSelector((state) => state.user.user);
+  const token = useAppSelector((state) => state.auth.token);
   const { isDesktop } = useResponsive();
   const [searchParams] = useSearchParams();
   const pageState = searchParams.get('state');
   useEffect(() => {
+    console.log('1');
     if (!pageState && user) {
       navigate('/');
+    } else if (pageState && user) {
+      console.log('2');
+      window.location.href = `${pageState}?token=${token}`;
     }
+    console.log('3');
   });
 
   const [isLoading, setLoading] = useState(false);
