@@ -32,14 +32,12 @@ export const LoginForm: React.FC = () => {
   const [searchParams] = useSearchParams();
   const pageState = searchParams.get('state');
   useEffect(() => {
-    console.log('1');
     if (!pageState && user) {
       navigate('/');
     } else if (pageState && user) {
-      console.log('2');
       window.location.href = `${pageState}?token=${token}`;
+      navigate('/');
     }
-    console.log('3');
   });
 
   const [isLoading, setLoading] = useState(false);
