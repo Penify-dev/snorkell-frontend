@@ -15,7 +15,7 @@ export const PageTitle: React.FC<WithChildrenProps> = ({ children }) => {
 
   return (
     <Helmet>
-      <title>{children} | SingularityX</title>
+      <title>{children} | Snorkell</title>
     </Helmet>
   );
 };
