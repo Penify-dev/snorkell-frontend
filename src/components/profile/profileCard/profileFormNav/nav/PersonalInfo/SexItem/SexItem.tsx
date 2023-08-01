@@ -9,7 +9,7 @@ export const SexItem: React.FC = () => {
   const { t } = useTranslation();
 
   return (
-    <BaseButtonsForm.Item name="sex" label={t('profile.nav.personalInfo.sex')}>
+    <BaseButtonsForm.Item name="gender" label={t('profile.nav.personalInfo.sex')}>
       <BaseSelect>
         <Option value="male">
           <BaseSpace align="center">
