@@ -1,6 +1,7 @@
-import { createAction, createSlice, PrepareAction } from '@reduxjs/toolkit';
+import { createAction, createAsyncThunk, createSlice, PrepareAction } from '@reduxjs/toolkit';
 import { UserModel } from '@app/domain/UserModel';
 import { persistUser, readUser } from '@app/services/localStorage.service';
+import { updateUserProfile } from '@app/api/user.api';
 
 export interface UserState {
   user: UserModel | null;
@@ -17,6 +18,14 @@ export const setUser = createAction<PrepareAction<UserModel>>('user/setUser', (n
     payload: newUser,
   };
 });
+
+export const doUpdateUserProfile = createAsyncThunk(
+  'user/updateUserProfile',
+  async (updateUserPayload: UserModel, { dispatch }) =>
+    updateUserProfile(updateUserPayload).then((res) => {
+      dispatch(setUser(res));
+    }),
+);
 
 export const userSlice = createSlice({
   name: 'user',

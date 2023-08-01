@@ -8,25 +8,19 @@ export interface UserModel {
     name: string;
     verified: boolean;
   };
-  phone: {
-    number: string;
-    verified: boolean;
-  };
-  sex: 'male' | 'female' | 'other';
+  // phone: {
+  //   number: string;
+  //   verified: boolean;
+  // };
+  gender: 'male' | 'female' | 'other';
   birthday: string;
   lang: 'en' | 'de';
   country: string;
   city: string;
-  address1: string;
-  address2?: string;
+  address: string;
   zipcode: number;
-  website?: string;
   githubLoginId?: string;
   googleLoginId?: string;
-  intellijLoginId?: string;
-  socials?: {
-    twitter?: string;
-    facebook?: string;
-    linkedin?: string;
-  };
+  userRole: string;
+  planType: string;
 }

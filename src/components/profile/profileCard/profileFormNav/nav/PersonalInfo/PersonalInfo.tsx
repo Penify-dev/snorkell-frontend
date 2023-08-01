@@ -16,29 +16,26 @@ import { ZipcodeItem } from '@app/components/profile/profileCard/profileFormNav/
 import { AddressItem } from '@app/components/profile/profileCard/profileFormNav/nav/PersonalInfo/AddressItem/AddressItem';
 import { WebsiteItem } from '@app/components/profile/profileCard/profileFormNav/nav/PersonalInfo/WebsiteItem/WebsiteItem';
 import { SocialLinksItem } from '@app/components/profile/profileCard/profileFormNav/nav/PersonalInfo/SocialLinksItem/SocialLinksItem';
-import { useAppSelector } from '@app/hooks/reduxHooks';
+import { useAppDispatch, useAppSelector } from '@app/hooks/reduxHooks';
 import { Dates } from '@app/constants/Dates';
 import { notificationController } from '@app/controllers/notificationController';
 import { PaymentCard } from '@app/interfaces/interfaces';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
+import { UserModel } from '@app/domain/UserModel';
+import { doUpdateUserProfile } from '@app/store/slices/userSlice';
+import { Dayjs } from 'dayjs';
 
 interface PersonalInfoFormValues {
   birthday?: string;
   lastName: string;
   country?: string;
-  website: string;
   city?: string;
-  address2: string;
-  nickName: string;
-  address1: string;
-  sex?: string;
-  facebook: string;
-  language?: string;
-  linkedin: string;
+  address: string;
+  gender?: string;
+  lang?: string;
   zipcode: string;
   firstName: string;
-  twitter: string;
   phone: string;
   email: string;
 }
@@ -46,21 +43,15 @@ interface PersonalInfoFormValues {
 const initialPersonalInfoValues: PersonalInfoFormValues = {
   firstName: '',
   lastName: '',
-  nickName: '',
-  sex: undefined,
+  gender: undefined,
   birthday: undefined,
-  language: undefined,
+  lang: undefined,
   phone: '',
   email: '',
   country: undefined,
   city: undefined,
-  address1: '',
-  address2: '',
+  address: '',
   zipcode: '',
-  website: '',
-  twitter: '',
-  linkedin: '',
-  facebook: '',
 };
 
 export const PersonalInfo: React.FC = () => {
@@ -73,42 +64,39 @@ export const PersonalInfo: React.FC = () => {
     () =>
       user
         ? {
+            id: user.id,
             firstName: user.firstName,
             lastName: user.lastName,
             email: user.email.name,
-            phone: user?.phone?.number || '',
-            nickname: user.userName,
-            sex: user.sex,
+            gender: user.gender,
             birthday: Dates.getDate(user.birthday),
-            language: user.lang,
+            lang: user.lang,
             country: user.country,
             city: user.city,
-            address1: user?.address1,
-            address2: user?.address2,
+            address: user?.address,
             zipcode: user?.zipcode,
-            website: user?.website,
-            twitter: user?.socials?.twitter,
-            linkedin: user?.socials?.linkedin,
-            facebook: user?.socials?.facebook,
           }
         : initialPersonalInfoValues,
     [user],
   );
+  // console.log(userFormValues, 'userFormValues');
 
   const [form] = BaseButtonsForm.useForm();
-
+  const dispatch = useAppDispatch();
   const { t } = useTranslation();
 
   const onFinish = useCallback(
-    (values: PaymentCard) => {
+    (values: UserModel) => {
       // todo dispatch an action here
       setLoading(true);
-      setTimeout(() => {
+      const userId = user?.id || -1;
+      const birthday: string = Dates.getDate(values.birthday).format('YYYY-MM-DD').toString();
+      const data = { ...values, birthday, id: userId };
+      dispatch(doUpdateUserProfile(data)).then(() => {
         setLoading(false);
         setFieldsChanged(false);
-        notificationController.success({ message: t('common.success') });
-        console.log(values);
-      }, 1000);
+        notificationController.success({ message: 'Successfully updated' });
+      });
     },
     [t],
   );
@@ -141,10 +129,6 @@ export const PersonalInfo: React.FC = () => {
           </BaseCol>
 
           <BaseCol xs={24} md={12}>
-            <NicknameItem />
-          </BaseCol>
-
-          <BaseCol xs={24} md={12}>
             <SexItem />
           </BaseCol>
 
@@ -160,10 +144,6 @@ export const PersonalInfo: React.FC = () => {
             <BaseButtonsForm.Item>
               <BaseButtonsForm.Title>{t('profile.nav.personalInfo.contactInfo')}</BaseButtonsForm.Title>
             </BaseButtonsForm.Item>
-          </BaseCol>
-
-          <BaseCol xs={24} md={12}>
-            <PhoneItem verified={user?.phone?.verified} />
           </BaseCol>
 
           <BaseCol xs={24} md={12}>
@@ -200,14 +180,6 @@ export const PersonalInfo: React.FC = () => {
             <BaseButtonsForm.Item>
               <BaseButtonsForm.Title>{t('profile.nav.personalInfo.otherInfo')}</BaseButtonsForm.Title>
             </BaseButtonsForm.Item>
-          </BaseCol>
-
-          <BaseCol xs={24} md={12}>
-            <WebsiteItem />
-          </BaseCol>
-
-          <BaseCol span={24}>
-            <SocialLinksItem />
           </BaseCol>
         </BaseRow>
       </BaseButtonsForm>

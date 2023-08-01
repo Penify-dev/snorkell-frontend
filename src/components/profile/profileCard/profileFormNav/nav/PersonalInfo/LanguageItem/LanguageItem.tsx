@@ -19,7 +19,7 @@ export const LanguageItem: React.FC = () => {
   const { t } = useTranslation();
 
   return (
-    <BaseButtonsForm.Item name="language" label={t('profile.nav.personalInfo.language')}>
+    <BaseButtonsForm.Item name="lang" label={t('profile.nav.personalInfo.language')}>
       <BaseSelect>{languageOptions}</BaseSelect>
     </BaseButtonsForm.Item>
   );
