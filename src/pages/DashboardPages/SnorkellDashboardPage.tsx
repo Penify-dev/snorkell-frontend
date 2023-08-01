@@ -7,6 +7,7 @@ import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
 import { useResponsive } from '@app/hooks/useResponsive';
 import { TrendingCollections } from '@app/components/snorkell-dashboard/trending-collections/TrendingCollections';
+import { BarAnimationDelayChart } from '@app/components/charts/BarAnimationDelayChart/BarAnimationDelayChart';
 
 const SnorkellDashboardPage: React.FC = () => {
   const { isDesktop } = useResponsive();
@@ -18,6 +19,9 @@ const SnorkellDashboardPage: React.FC = () => {
         <BaseRow gutter={[30, 30]}>
           <BaseCol span={24}>
             <TrendingCollections />
+          </BaseCol>
+          <BaseCol id="bar-animation-delay" xs={24}>
+            <BarAnimationDelayChart />
           </BaseCol>
         </BaseRow>
         {/* <References /> */}
