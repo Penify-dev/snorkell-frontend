@@ -23,6 +23,10 @@ export const BarAnimationDelayChart: React.FC = () => {
       const data = await getUsage();
       const xAxisData = Object.keys(data);
       const data1 = Object.values(data);
+      if (xAxisData.length == 0) {
+        xAxisData.push('Nothing consumed yet');
+        data1.push(10);
+      }
       setData({ data2, data1, xAxisData });
     }, 200);
   }, []);
@@ -51,7 +55,7 @@ export const BarAnimationDelayChart: React.FC = () => {
       },
     },
     yAxis: {
-      name: t('charts.count'),
+      // name: t('charts.count'),
       nameTextStyle: {
         padding: [0, -24],
         align: 'left',
