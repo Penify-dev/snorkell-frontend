@@ -10,7 +10,7 @@ interface CardInternalProps {
 export const CollectionImage = styled.img`
   animation: imgOut 0.5s;
   width: 100%;
-  height: 126px;
+  height: 115px;
   object-fit: cover;
   border-top-left-radius: ${BORDER_RADIUS};
   border-top-right-radius: ${BORDER_RADIUS};
@@ -19,7 +19,7 @@ export const CollectionImage = styled.img`
 export const StyledSvgImage = styled.div`
   animation: imgOut 0.5s;
   width: 100%;
-  height: 126px;
+  height: 110px;
   object-fit: cover;
   border-top-left-radius: ${BORDER_RADIUS};
   border-top-right-radius: ${BORDER_RADIUS};

@@ -588,6 +588,7 @@
       "personalInfo": {
         "birthday": "Birthday",
         "contactInfo": "Contact Info",
+        "connectAccount": "Connect your account",
         "female": "Female",
         "language": "Language",
         "male": "Male",

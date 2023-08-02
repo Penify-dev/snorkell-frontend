@@ -17,9 +17,9 @@ const SnorkellDashboardPage: React.FC = () => {
     <BaseRow>
       <S.LeftSideCol xl={24} xxl={24}>
         <BaseRow gutter={[30, 30]}>
-          <BaseCol span={24}>
+          {/* <BaseCol span={24}>
             <TrendingCollections />
-          </BaseCol>
+          </BaseCol> */}
           <BaseCol id="bar-animation-delay" xs={24}>
             <BarAnimationDelayChart />
           </BaseCol>
@@ -31,7 +31,10 @@ const SnorkellDashboardPage: React.FC = () => {
 
   const mobileAndTabletLayout = (
     <BaseRow gutter={[20, 20]}>
-      <TrendingCollections />
+      {/* <TrendingCollections /> */}
+      <BaseCol id="bar-animation-delay" xs={24}>
+        <BarAnimationDelayChart />
+      </BaseCol>
     </BaseRow>
   );
 

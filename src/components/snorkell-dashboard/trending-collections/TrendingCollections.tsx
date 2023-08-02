@@ -22,7 +22,7 @@ export const TrendingCollections: React.FC = () => {
     return {
       mobile: configConnectors.map((item, index) => <TrendingCollection key={index} {...item} />).slice(0, 3),
       tablet: configConnectors.slice(0, 3).map((item, index) => (
-        <BaseCol span={8} key={index}>
+        <BaseCol span={12} key={index}>
           <S.CardWrapper>
             <TrendingCollection {...item} />
           </S.CardWrapper>
@@ -33,12 +33,13 @@ export const TrendingCollections: React.FC = () => {
 
   return (
     <>
-      <SnorkellCardHeader title={t('snorkell-dashboard.connect-your-account')}></SnorkellCardHeader>
+      {/* <SnorkellCardHeader title={t('snorkell-dashboard.connect-your-account')}></SnorkellCardHeader> */}
 
       <S.SectionWrapper>
         {mobileOnly && trendingList.mobile}
         <BaseRow gutter={[30, 30]}>{isTabletOrHigher && connectors.length > 0 && trendingList.tablet}</BaseRow>
       </S.SectionWrapper>
+      <br></br>
     </>
   );
 };
