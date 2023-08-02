@@ -8,10 +8,10 @@ export interface UserModel {
     name: string;
     verified: boolean;
   };
-  // phone: {
-  //   number: string;
-  //   verified: boolean;
-  // };
+  phone: {
+    number: string;
+    verified: boolean;
+  };
   gender: 'male' | 'female' | 'other';
   birthday: string;
   lang: 'en' | 'de';

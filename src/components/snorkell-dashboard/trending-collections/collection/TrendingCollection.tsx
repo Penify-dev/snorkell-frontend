@@ -27,14 +27,12 @@ export const TrendingCollection: React.FC<ConfigConnector> = ({ title, image, na
           GOOGLE_OAUTH_URL,
           { redirect_uri: GOOGLE_CONNECTOR_URL, state: currenToken },
         ];
-      case 'github':
+      default:
         return [
           user?.githubLoginId !== null,
           GITHUB_OAUTH_URL,
           { redirect_uri: GITHUB_CONNECTOR_URL, state: currenToken },
         ];
-      default:
-        return [user?.intellijLoginId !== null, '', { redirect_uri: '', state: currenToken }];
     }
   })(name);
   return (

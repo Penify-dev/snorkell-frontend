@@ -41,7 +41,7 @@ const RapidLogin: React.FC = () => {
           navigate('/auth/login');
         });
     }
-  }, [token, navigate, dispatch]);
+  }, [token, navigate, dispatch, message, shouldNotClose]);
   return (
     <>
       <h1 color={BASE_COLORS.green}>Loading....</h1>

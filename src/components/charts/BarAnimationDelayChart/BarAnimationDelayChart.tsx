@@ -17,19 +17,12 @@ export const BarAnimationDelayChart: React.FC = () => {
   });
 
   useEffect(() => {
-    const xAxisData: string[] = [];
     const data2: number[] = [];
 
     setTimeout(async () => {
-      // for (let i = 0; i < 100; i++) {
-      //   xAxisData.push(`A${i}`);
-      //   data1.push((Math.sin(i / 5) * (i / 5 - 10) + i / 6) * 5);
-      //   // data2.push((Math.cos(i / 5) * (i / 5 - 10) + i / 6) * 5);
-      // }
       const data = await getUsage();
       const xAxisData = Object.keys(data);
-      const data1 = Object.values(data).map((item) => parseInt(item));
-
+      const data1 = Object.values(data);
       setData({ data2, data1, xAxisData });
     }, 200);
   }, []);

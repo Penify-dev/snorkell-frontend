@@ -1,10 +1,8 @@
 import { FC } from 'react';
-import { ReactComponent as IntellijIcon } from '@app/assets/icons/intellij.svg';
 import { ReactComponent as GoogleColoredIcon } from '@app/assets/icons/googlecolored.svg';
 import { ReactComponent as GithubOutlined } from '@app/assets/icons/customgithub.svg';
 import googleBackground from '@app/assets/images/google-background.jpg';
 import githubBackground from '@app/assets/images/github-background.png';
-import intellijBackground from '@app/assets/images/intellij-background.png';
 
 export type ConnectorColor = 'primary' | 'error' | 'secondary' | 'success';
 
@@ -33,14 +31,6 @@ export const connectors: ConfigConnector[] = [
     color: 'success',
     Icon: GithubOutlined,
     image: githubBackground,
-  },
-  {
-    id: 3,
-    name: 'intellij',
-    title: 'snorkell-dashboard.intellij',
-    color: 'success',
-    Icon: IntellijIcon,
-    image: intellijBackground,
   },
 ];
 
