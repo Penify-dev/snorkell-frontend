@@ -60,8 +60,22 @@ export const AppRouter: React.FC = () => {
     <BrowserRouter>
       <Routes>
         <Route path={SNORKELL_DASHBOARD_PATH} element={protectedLayout}>
-          <Route index element={<SnorkellDashboard />} />
-          <Route path={SNORKELL_DASHBOARD} element={<SnorkellDashboard />} />
+          <Route
+            index
+            element={
+              <RequireAuth>
+                <SnorkellDashboard />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path={SNORKELL_DASHBOARD}
+            element={
+              <RequireAuth>
+                <SnorkellDashboard />
+              </RequireAuth>
+            }
+          />
           <Route path="forms">
             <Route path="advanced-forms" element={<AdvancedForm />} />
           </Route>

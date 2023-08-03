@@ -8,11 +8,14 @@ import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
 import { useResponsive } from '@app/hooks/useResponsive';
 import { TrendingCollections } from '@app/components/snorkell-dashboard/trending-collections/TrendingCollections';
 import { BarAnimationDelayChart } from '@app/components/charts/BarAnimationDelayChart/BarAnimationDelayChart';
+import { useAppSelector } from '@app/hooks/reduxHooks';
 
 const SnorkellDashboardPage: React.FC = () => {
   const { isDesktop } = useResponsive();
   const pageId = 'common.snorkell-dashboard';
   const { t } = useTranslation();
+  const user = useAppSelector((state) => state.user.user);
+  if (!user) return null; // exit if user is not defined
   const desktopLayout = (
     <BaseRow>
       <S.LeftSideCol xl={24} xxl={24}>
