@@ -189,6 +189,11 @@ export default createGlobalStyle`
       color: var(--error-color);
     }
   }
+
+  .text-align-center {
+    text-align: center;
+  }
+  
   
   .ant-menu-inline, .ant-menu-vertical {
     border-right: 0;

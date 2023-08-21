@@ -54,6 +54,7 @@ export const PersonalInfo: React.FC = () => {
 
   const [isFieldsChanged, setFieldsChanged] = useState(false);
   const [isLoading, setLoading] = useState(false);
+  const privacyPolicyUrl = process.env.REACT_APP_BASE_URL + '/privacy-policy';
 
   const userFormValues = useMemo(
     () =>
@@ -182,9 +183,13 @@ export const PersonalInfo: React.FC = () => {
           </BaseCol>
 
           <BaseCol span={24}>
-            <BaseButtonsForm.Item>
-              <BaseButtonsForm.Title>{t('profile.nav.personalInfo.otherInfo')}</BaseButtonsForm.Title>
-            </BaseButtonsForm.Item>
+            <div className="text-align-center">
+              {/* <BaseButtonsForm.Title>{t('profile.nav.personalInfo.otherInfo')}</BaseButtonsForm.Title> */}
+              &copy; {new Date().getFullYear()} Property of Snorkell.ai |
+              <a href={privacyPolicyUrl} target="_blank" rel="noreferrer">
+                Terms and Conditions
+              </a>
+            </div>
           </BaseCol>
         </BaseRow>
       </BaseButtonsForm>
