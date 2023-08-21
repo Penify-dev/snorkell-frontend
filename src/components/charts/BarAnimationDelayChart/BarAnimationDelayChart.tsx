@@ -76,8 +76,63 @@ export const BarAnimationDelayChart: React.FC = () => {
     animationEasing: 'elasticOut',
   };
   return (
-    <BaseCard padding="0 0 1.875rem" title={t('charts.barLabel')}>
-      <BaseChart option={option} />
-    </BaseCard>
+    <>
+      {data.xAxisData.length > 0 ? (
+        <BaseCard padding="0 0 1.875rem" title={t('charts.barLabel')}>
+          <BaseChart option={option} />
+        </BaseCard>
+      ) : (
+        <div>
+          <h1 id="snorkell-ai-the-ultimate-ai-powered-coding-assistant">
+            <a
+              target="_blank"
+              href="https://marketplace.visualstudio.com/items?itemName=Snorkell.snorkell"
+              rel="noreferrer"
+            >
+              Snorkell.ai: The Ultimate AI-Powered Coding Assistant
+            </a>
+          </h1>
+          <p>
+            Transforming complex code into plain English explanations. Enhance productivity, reduce debugging time, and
+            improve collaboration. Effortlessly grasp code workflows and smoothly onboard new team members.
+          </p>
+          <h2 id="what-s-snorkell-ai-">What&#39;s Snorkell.ai?</h2>
+          <p>
+            Step into the future of coding with Snorkell.ai, your free AI-backed coding companion. Designed with
+            state-of-the-art AI, Snorkell.ai offers real-time code explanation across 70+ languages, ensuring
+            unparalleled efficiency and unmatched quality in your suggestions.
+          </p>
+          <p>
+            Today&#39;s coding processes involve reading lot of complex code with overly tedious steps that takes hours
+            to understand debug and endlessly browsing through StackOverflow, it can be draining. Thanks to the leaps in
+            AI technology, Snorkell.ai is here to erase those pain points, bridging the gap between your vision and the
+            actual code. With smooth integration into Visual Studio Code and a swift setup time of under 30 seconds,
+            Snorkell.ai ensures you’re spending time innovating, not just coding.
+          </p>
+          <h2 id="snorkell-ai-s-offerings">Snorkell.ai&#39;s Offerings</h2>
+          <ol>
+            <li>
+              Comprehensive language support: From Javascript, Python, and Typescript to C, C++, Ruby, and beyond.
+            </li>
+            <li>Lifetime access to endless single and multi-line code understanding.</li>
+            <li>Continuous assistance.</li>
+          </ol>
+          <p>
+            Be a part of the growing community of developers who have unlocked the potential of Snorkell.ai to
+            streamline their coding process, uplift their code quality, reduce back-and-forths in code reviews, speed up
+            new developer transitions, and maintain an uninterrupted coding rhythm. Keen on diving deeper? Navigate to
+            our{' '}
+            <a
+              target="_blank"
+              href="https://marketplace.visualstudio.com/items?itemName=Snorkell.snorkell"
+              rel="noreferrer"
+            >
+              Vscode Extension
+            </a>{' '}
+            for more insights.
+          </p>
+        </div>
+      )}
+    </>
   );
 };
