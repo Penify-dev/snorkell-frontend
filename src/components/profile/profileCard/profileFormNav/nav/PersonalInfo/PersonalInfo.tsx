@@ -181,18 +181,15 @@ export const PersonalInfo: React.FC = () => {
           <BaseCol xs={24} md={12}>
             <ZipcodeItem />
           </BaseCol>
-
-          <BaseCol span={24}>
-            <div className="text-align-center">
-              {/* <BaseButtonsForm.Title>{t('profile.nav.personalInfo.otherInfo')}</BaseButtonsForm.Title> */}
-              &copy; {new Date().getFullYear()} Property of Snorkell.ai |
-              <a href={privacyPolicyUrl} target="_blank" rel="noreferrer">
-                Terms and Conditions
-              </a>
-            </div>
-          </BaseCol>
         </BaseRow>
       </BaseButtonsForm>
+      <div className="text-align-center">
+        {/* <BaseButtonsForm.Title>{t('profile.nav.personalInfo.otherInfo')}</BaseButtonsForm.Title> */}
+        &copy; {new Date().getFullYear()} Property of Snorkell.ai |{' '}
+        <a href={privacyPolicyUrl} target="_blank" rel="noreferrer">
+          Terms and Conditions
+        </a>
+      </div>
     </BaseCard>
   );
 };
