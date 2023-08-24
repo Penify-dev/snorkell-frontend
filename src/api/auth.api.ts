@@ -86,9 +86,7 @@ export const refreshToken = (): Promise<LoginResponse> => {
 
 export const signUp = async (signUpData: SignUpRequest): Promise<SignUpResponse> => {
   const transformSignUpRequest = transformSignUpRequestForBackend(signUpData);
-  return await httpApi
-    .post<SignUpResponse>('/signup', qs.stringify({ ...transformSignUpRequest }))
-    .then(({ data }) => data);
+  return await httpApi.post<SignUpResponse>('/signup', { ...transformSignUpRequest }).then(({ data }) => data);
 };
 
 export const resetPassword = (resetPasswordPayload: ResetPasswordRequest): Promise<undefined> =>
