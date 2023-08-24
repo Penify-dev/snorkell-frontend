@@ -32,10 +32,13 @@ export interface ResetPasswordRequest {
 
 export interface SecurityCodePayload {
   code: string;
+  email: string;
 }
 
 export interface NewPasswordData {
   newPassword: string;
+  email: string;
+  code: string;
 }
 
 export interface LoginRequest {

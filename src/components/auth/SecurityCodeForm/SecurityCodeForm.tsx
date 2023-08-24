@@ -23,17 +23,20 @@ export const SecurityCodeForm: React.FC<SecurityCodeFormProps> = ({ onBack, onFi
   const dispatch = useAppDispatch();
 
   const navigateBack = useCallback(() => navigate(-1), [navigate]);
-  const navigateForward = useCallback(() => navigate('/auth/new-password'), [navigate]);
+  const navigateForward = useCallback(() => navigate(`/auth/new-password`), [navigate]);
 
   const [securityCode, setSecurityCode] = useState('');
   const [isLoading, setLoading] = useState(false);
-
   useEffect(() => {
-    if (securityCode.length === 6) {
+    // get email for verification from query params
+    const urlParams = new URLSearchParams(window.location.search);
+    const email = urlParams.get('email');
+    // const navigateNew = navigate(`/auth/new-password?email=${email}&code=${securityCode}`);
+    if (securityCode.length === 6 && email) {
       setLoading(true);
-      dispatch(doVerifySecurityCode({ code: securityCode }))
+      dispatch(doVerifySecurityCode({ code: securityCode, email }))
         .unwrap()
-        .then(onFinish || navigateForward)
+        .then(onFinish || (() => navigate(`/auth/new-password?email=${email}&code=${securityCode}`)))
         .catch((err) => {
           notificationController.error({ message: err.message });
           setLoading(false);

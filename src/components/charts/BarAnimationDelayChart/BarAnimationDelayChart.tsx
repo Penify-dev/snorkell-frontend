@@ -5,6 +5,7 @@ import { BaseChart } from '@app/components/common/charts/BaseChart';
 import { useAppSelector } from '@app/hooks/reduxHooks';
 import { themeObject } from '@app/styles/themes/themeVariables';
 import { getUsage } from '@app/api/anayltics.api';
+import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 
 export const BarAnimationDelayChart: React.FC = () => {
   const { t } = useTranslation();
@@ -17,18 +18,16 @@ export const BarAnimationDelayChart: React.FC = () => {
   });
 
   useEffect(() => {
-    const data2: number[] = [];
-
-    setTimeout(async () => {
+    const fetchData = async () => {
+      const data2: number[] = [];
       const data = await getUsage();
       const xAxisData = Object.keys(data);
       const data1 = Object.values(data);
-      if (xAxisData.length == 0) {
-        xAxisData.push('Nothing consumed yet');
-        data1.push(10);
-      }
+
       setData({ data2, data1, xAxisData });
-    }, 200);
+    };
+
+    fetchData();
   }, []);
 
   const option = {
@@ -90,11 +89,20 @@ export const BarAnimationDelayChart: React.FC = () => {
               rel="noreferrer"
             >
               Snorkell.ai: The Ultimate AI-Powered Coding Assistant
-            </a>
+            </a>{' '}
+            <BaseButton
+              type="primary"
+              size="small"
+              href="vscode:extension/snorkell.snorkell"
+              style={{ display: 'inline-block' }}
+            >
+              Install
+            </BaseButton>
           </h1>
           <p>
-            Transforming complex code into plain English explanations. Enhance productivity, reduce debugging time, and
-            improve collaboration. Effortlessly grasp code workflows and smoothly onboard new team members.
+            A VS Code extension that helps transforming complex code into plain English explanations. Enhance
+            productivity, reduce debugging time, and improve collaboration. Effortlessly grasp code workflows and
+            smoothly onboard new team members.
           </p>
           <h2 id="what-s-snorkell-ai-">What&#39;s Snorkell.ai?</h2>
           <p>

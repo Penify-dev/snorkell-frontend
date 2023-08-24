@@ -13,7 +13,7 @@ interface ForgotPasswordFormData {
 }
 
 const initValues = {
-  email: 'chris.johnson@altence.com',
+  email: '',
 };
 
 export const ForgotPasswordForm: React.FC = () => {
@@ -27,7 +27,7 @@ export const ForgotPasswordForm: React.FC = () => {
     dispatch(doResetPassword(values))
       .unwrap()
       .then(() => {
-        navigate('/auth/security-code');
+        navigate(`/auth/security-code?email=${values.email}`);
       })
       .catch((err) => {
         notificationController.error({ message: err.message });

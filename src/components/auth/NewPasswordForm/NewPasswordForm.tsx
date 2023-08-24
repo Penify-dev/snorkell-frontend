@@ -14,8 +14,8 @@ interface NewPasswordFormData {
 }
 
 const initStates = {
-  password: 'new-password',
-  confirmPassword: 'new-password',
+  password: '',
+  confirmPassword: '',
 };
 
 export const NewPasswordForm: React.FC = () => {
@@ -26,7 +26,16 @@ export const NewPasswordForm: React.FC = () => {
 
   const handleSubmit = (values: NewPasswordFormData) => {
     setLoading(true);
-    dispatch(doSetNewPassword({ newPassword: values.password }))
+    const urlParams = new URLSearchParams(window.location.search);
+    const email = urlParams.get('email');
+    const code = urlParams.get('code');
+    if (!email || !code) {
+      return notificationController.error({
+        message: t('Email or Security Code not found. Please go back and fill them again'),
+      });
+    }
+
+    dispatch(doSetNewPassword({ newPassword: values.password, email, code }))
       .unwrap()
       .then(() => {
         navigate('/auth/login');
