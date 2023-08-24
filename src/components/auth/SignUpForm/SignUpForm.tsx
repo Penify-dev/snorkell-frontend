@@ -18,6 +18,7 @@ interface SignUpFormData {
   lastName: string;
   email: string;
   password: string;
+  termOfUse: boolean;
 }
 
 const initValues = {
@@ -38,6 +39,11 @@ export const SignUpForm: React.FC = () => {
   const { isDesktop } = useResponsive();
   const handleSubmit = (values: SignUpFormData) => {
     setLoading(true);
+    if (!values.termOfUse) {
+      notificationController.error({ message: t('signup.tocPop') });
+      setLoading(false);
+      return;
+    }
     dispatch(doSignUp(values))
       .unwrap()
       .then(() => {
@@ -52,7 +58,8 @@ export const SignUpForm: React.FC = () => {
         setLoading(false);
       });
   };
-
+  const privacyPolicyUrl = process.env.REACT_APP_BASE_URL + '/privacy-policy';
+  const tocUrl = process.env.REACT_APP_BASE_URL + '/toc';
   return (
     <Auth.FormWrapper>
       <BaseForm layout="vertical" onFinish={handleSubmit} requiredMark="optional" initialValues={initValues}>
@@ -96,11 +103,11 @@ export const SignUpForm: React.FC = () => {
             <Auth.FormCheckbox>
               <Auth.Text>
                 {t('signup.agree')}{' '}
-                <Link to="/" target={'_blank'}>
+                <Link to={tocUrl} target={'_blank'}>
                   <Auth.LinkText>{t('signup.termOfUse')}</Auth.LinkText>
                 </Link>{' '}
                 and{' '}
-                <Link to="/" target={'_blank'}>
+                <Link to={privacyPolicyUrl} target={'_blank'}>
                   <Auth.LinkText>{t('signup.privacyOPolicy')}</Auth.LinkText>
                 </Link>
               </Auth.Text>

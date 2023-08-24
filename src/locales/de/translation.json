@@ -689,7 +689,8 @@
     "googleLink": "Mit Google anmelden",
     "githubLink": "Mit GitHub anmelden",
     "privacyOPolicy": "Datenschutz-Bestimmungen",
-    "termOfUse": "Nutzungsbedingungen"
+    "termOfUse": "Nutzungsbedingungen",
+    "tocPop": "Nutzungsbedingungen und Datenschutzbestimmungen akzeptieren"
   },
   "skeletons": {
     "active": "Aktives Skelett",

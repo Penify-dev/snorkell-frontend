@@ -691,7 +691,8 @@
     "githubLink": "Sign up with GitHub",
     "loginLink": "here",
     "privacyOPolicy": "Privacy Policy",
-    "termOfUse": "Terms of Use"
+    "termOfUse": "Terms of Use",
+    "tocPop": "Please read and agree to the Terms of Use and Privacy Policy"
   },
   "skeletons": {
     "active": "Active skeleton",
