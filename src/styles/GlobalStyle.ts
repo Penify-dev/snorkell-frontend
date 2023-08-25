@@ -192,6 +192,7 @@ export default createGlobalStyle`
 
   .text-align-center {
     text-align: center;
+    font-size: 0.5rem;
   }
   
   
