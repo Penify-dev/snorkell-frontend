@@ -8,20 +8,41 @@ import { notificationController } from '@app/controllers/notificationController'
 import * as S from './PasswordForm.styles';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
+import { useAppDispatch, useAppSelector } from '@app/hooks/reduxHooks';
+import { doSetNewPasswordFromOldPassword } from '@app/store/slices/authSlice';
+
+interface NewPasswordFormData {
+  password: string;
+  confirmPassword: string;
+  newPassword: string;
+}
 
 export const PasswordForm: React.FC = () => {
   const [isFieldsChanged, setFieldsChanged] = useState(false);
   const [isLoading, setLoading] = useState(false);
   const { t } = useTranslation();
+  const dispatch = useAppDispatch();
+  const user = useAppSelector((state) => state.user.user);
 
-  const onFinish = (values: []) => {
+  const onFinish = (values: NewPasswordFormData) => {
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setFieldsChanged(false);
-      notificationController.success({ message: t('common.success') });
-      console.log(values);
-    }, 1000);
+    const email = user?.email.name.toString();
+    if (!email) {
+      notificationController.error({ message: 'UserId not found the current user' });
+      return;
+    }
+
+    dispatch(doSetNewPasswordFromOldPassword({ ...values, email }))
+      .unwrap()
+      .then(() => {
+        setLoading(false);
+        setFieldsChanged(false);
+        notificationController.success({ message: t('common.success') });
+      })
+      .catch((err) => {
+        notificationController.error({ message: err.message });
+        setLoading(false);
+      });
   };
 
   return (

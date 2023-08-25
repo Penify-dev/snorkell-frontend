@@ -41,6 +41,12 @@ export interface NewPasswordData {
   code: string;
 }
 
+export interface NewPasswordDataWithOldPassword {
+  newPassword: string;
+  password: string;
+  email: string;
+}
+
 export interface LoginRequest {
   email: string;
   password: string;
@@ -100,3 +106,6 @@ export const verifySecurityCode = (securityCodePayload: SecurityCodePayload): Pr
 
 export const setNewPassword = (newPasswordData: NewPasswordData): Promise<undefined> =>
   httpApi.post<undefined>('setNewPassword', { ...newPasswordData }).then(({ data }) => data);
+
+export const setNewPasswordFromOldPassword = (newPasswordData: NewPasswordDataWithOldPassword): Promise<undefined> =>
+  httpApi.post<undefined>('setNewPasswordFromOldPassword', { ...newPasswordData }).then(({ data }) => data);
