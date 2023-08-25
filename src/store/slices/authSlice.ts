@@ -13,6 +13,8 @@ import {
   loginGoogle,
   loginGithub,
   refreshToken,
+  NewPasswordDataWithOldPassword,
+  setNewPasswordFromOldPassword,
 } from '@app/api/auth.api';
 import { setUser } from '@app/store/slices/userSlice';
 import { deleteToken, deleteUser, persistToken, readToken } from '@app/services/localStorage.service';
@@ -75,6 +77,11 @@ export const doVerifySecurityCode = createAsyncThunk(
 
 export const doSetNewPassword = createAsyncThunk('auth/doSetNewPassword', async (newPasswordData: NewPasswordData) =>
   setNewPassword(newPasswordData),
+);
+
+export const doSetNewPasswordFromOldPassword = createAsyncThunk(
+  'auth/doSetNewPasswordFromOldPassword',
+  async (newPasswordData: NewPasswordDataWithOldPassword) => setNewPasswordFromOldPassword(newPasswordData),
 );
 
 export const doLogout = createAsyncThunk('auth/doLogout', (payload, { dispatch }) => {
