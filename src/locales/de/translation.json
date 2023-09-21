@@ -141,7 +141,7 @@
     "copied": "In die Zwischenablage kopiert",
     "copy": "Kopieren",
     "country": "Land",
-    "nft-dashboard": "NFT Dashboard",
+    "snorkell-api-keys": "Api Keys",
     "snorkell-dashboard": "Snorkell Dashboard",
     "dataDisplay": "Datenanzeige",
     "dataTables": "Datentabellen",
@@ -754,6 +754,8 @@
     "delete": "Löschen",
     "editableTable": "Bearbeitbare Tabelle",
     "invite": "Einladen",
+    "create": "Erstellen",
+    "deactivate": "Deaktivieren",
     "inviteMessage": "{{name}} hat erfolgreich eingeladen ",
     "treeTable": "Baumtisch"
   },

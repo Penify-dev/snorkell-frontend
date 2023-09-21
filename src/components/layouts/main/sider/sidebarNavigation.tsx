@@ -2,6 +2,7 @@ import React from 'react';
 import {
   //   CompassOutlined,
   DashboardOutlined,
+  KeyOutlined,
   //   FormOutlined,
   //   HomeOutlined,
   //   LayoutOutlined,
@@ -33,6 +34,12 @@ export const sidebarNavigation: SidebarNavigationItem[] = [
     key: 'snorkell-dashboard',
     url: '/snorkell-dashboard',
     icon: <DashboardOutlined />,
+  },
+  {
+    title: 'common.snorkell-api-keys',
+    key: 'snorkell-api-keys',
+    url: '/snorkell-api-keys',
+    icon: <KeyOutlined />,
   },
   // {
   //   title: 'common.apps',
