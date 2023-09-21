@@ -12,6 +12,7 @@ import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
 import { BaseSpace } from '@app/components/common/BaseSpace/BaseSpace';
 import { createApiToken, deleteApiToken, toggleApiToken } from '@app/api/auth.api';
+import { CopyToClipboard } from 'react-copy-to-clipboard';
 
 const initialPagination: Pagination = {
   current: 1,
@@ -24,6 +25,7 @@ export const BasicTable: React.FC = () => {
     pagination: initialPagination,
     loading: false,
   });
+  const [copyState, setcopyState] = useState(false);
   const { t } = useTranslation();
   const { isMounted } = useMounted();
 
@@ -105,7 +107,13 @@ export const BasicTable: React.FC = () => {
     {
       title: 'Key',
       dataIndex: 'key',
-      render: (text: string) => <span>{text}</span>,
+      render: (text: string) => (
+        <>
+          <CopyToClipboard text={text} onCopy={() => setcopyState(true)}>
+            <span>{text}</span>
+          </CopyToClipboard>
+        </>
+      ),
       filterMode: 'tree',
       filterSearch: true,
     },
