@@ -4,6 +4,7 @@ import { UserModel } from '@app/domain/UserModel';
 // import axios from 'axios';
 // import { AxiosRequestConfig } from 'axios';
 import * as qs from 'qs';
+import { BasicTableRow } from './table.api';
 
 export interface AuthData {
   email: string;
@@ -109,3 +110,15 @@ export const setNewPassword = (newPasswordData: NewPasswordData): Promise<undefi
 
 export const setNewPasswordFromOldPassword = (newPasswordData: NewPasswordDataWithOldPassword): Promise<undefined> =>
   httpApi.post<undefined>('setNewPasswordFromOldPassword', { ...newPasswordData }).then(({ data }) => data);
+
+export const getAllApiToken = (): Promise<BasicTableRow[]> =>
+  httpApi.get<BasicTableRow[]>('/v1/apiToken/get/all').then(({ data }) => data);
+
+export const createApiToken = (): Promise<BasicTableRow> =>
+  httpApi.get<BasicTableRow>('/v1/apiToken/create').then(({ data }) => data);
+
+export const deleteApiToken = (id: number): Promise<Record<string, string>> =>
+  httpApi.get<Record<string, string>>(`/v1/apiToken/${id}/delete`).then(({ data }) => data);
+
+export const toggleApiToken = (id: number): Promise<Record<string, string>> =>
+  httpApi.get<Record<string, string>>(`/v1/apiToken/${id}/toggle`).then(({ data }) => data);

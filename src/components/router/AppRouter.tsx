@@ -15,6 +15,7 @@ import ProfileLayout from '@app/components/profile/ProfileLayout';
 import RequireAuth from '@app/components/router/RequireAuth';
 import { withLoading } from '@app/hocs/withLoading.hoc';
 import SnorkellDashboardPage from '@app/pages/DashboardPages/SnorkellDashboardPage';
+import ApiKeysPage from '@app/pages/ApiKeys/ApiKeysPage';
 import GoogleOauth from '@app/pages/oauth/GoogleOauth';
 import GithubOauth from '@app/pages/oauth/GithubOauth';
 import RapidLogin from '@app/pages/RapidLogin';
@@ -30,8 +31,10 @@ const Logout = React.lazy(() => import('./Logout'));
 
 export const SNORKELL_DASHBOARD_PATH = '/';
 export const SNORKELL_DASHBOARD = '/snorkell-dashboard';
+export const API_KEYS_DASHBOARD = '/snorkell-api-keys';
 
 const SnorkellDashboard = withLoading(SnorkellDashboardPage);
+const ApiKeysDashboard = withLoading(ApiKeysPage);
 const AdvancedForm = withLoading(AdvancedFormsPage);
 
 const ServerError = withLoading(ServerErrorPage);
@@ -73,6 +76,14 @@ export const AppRouter: React.FC = () => {
             element={
               <RequireAuth>
                 <SnorkellDashboard />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path={API_KEYS_DASHBOARD}
+            element={
+              <RequireAuth>
+                <ApiKeysDashboard />
               </RequireAuth>
             }
           />

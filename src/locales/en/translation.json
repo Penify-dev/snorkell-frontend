@@ -142,7 +142,7 @@
     "copied": "Copied to clipboard",
     "copy": "Copy",
     "country": "Country",
-    "nft-dashboard": "NFT Dashboard",
+    "snorkell-api-keys": "Api Keys",
     "snorkell-dashboard": "Snorkell Dashboard",
     "dataDisplay": "Data display",
     "dataTables": "Data Tables",
@@ -756,7 +756,12 @@
     "delete": "Delete",
     "editableTable": "Editable Table",
     "invite": "Invite",
-    "inviteMessage": "{{name}} invited successfully",
+    "create": "Create",
+    "deactivate": "Deactivate",
+    "activate": "Activate",
+    "createMessage": "{{key}} created successfully",
+    "deleteMessage": "{{key}} deleted successfully",
+    "updatedMessage": "{{key}} updated successfully",
     "treeTable": "Tree Table"
   },
   "tabs": {
