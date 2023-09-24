@@ -11,6 +11,7 @@ const RapidLogin: React.FC = () => {
   const urlParams = new URLSearchParams(window.location.search);
   const token = urlParams.get('token');
   const message = urlParams.get('message');
+  const state = urlParams.get('state');
   const shouldNotClose = urlParams.get('shouldNotClose') === 'true';
 
   const [, setLoading] = useState(true);
@@ -31,6 +32,9 @@ const RapidLogin: React.FC = () => {
           }
           if (message) {
             notificationController.success({ message });
+          }
+          if (state) {
+            window.location.href = `${state}?token=${token}`;
           }
           navigate('/');
           setLoading(false);
