@@ -73,6 +73,7 @@ export const login = (loginPayload: LoginRequest): Promise<LoginResponse> => {
 };
 
 export const loginGoogle = (loginPayload: LoginRequest): Promise<LoginResponse> => {
+  
   console.log(loginPayload, 'loginPayload');
   return httpApi.get<LoginResponse>('/google/login').then(({ data }) => {
     console.log(data, 'data');
