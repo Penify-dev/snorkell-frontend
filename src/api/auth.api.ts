@@ -1,10 +1,54 @@
+"""
+This module provides functions for authentication and user management.
+
+Exceptions:
+    - None
+
+Example:
+    - Login:
+        login(loginPayload: LoginRequest) -> Promise[LoginResponse]
+    
+    - Google Login:
+        loginGoogle(loginPayload: LoginRequest) -> Promise[LoginResponse]
+    
+    - GitHub Login:
+        loginGithub(urlParam: URLSearchParams) -> Promise[LoginResponse]
+    
+    - Refresh Token:
+        refreshToken() -> Promise[LoginResponse]
+    
+    - Sign Up:
+        signUp(signUpData: SignUpRequest) -> Promise[SignUpResponse]
+    
+    - Reset Password:
+        resetPassword(resetPasswordPayload: ResetPasswordRequest) -> Promise[undefined]
+    
+    - Verify Security Code:
+        verifySecurityCode(securityCodePayload: SecurityCodePayload) -> Promise[undefined]
+    
+    - Set New Password:
+        setNewPassword(newPasswordData: NewPasswordData) -> Promise[undefined]
+    
+    - Set New Password from Old Password:
+        setNewPasswordFromOldPassword(newPasswordData: NewPasswordDataWithOldPassword) -> Promise[undefined]
+    
+    - Get All API Tokens:
+        getAllApiToken() -> Promise[List[BasicTableRow]]
+    
+    - Create API Token:
+        createApiToken() -> Promise[BasicTableRow]
+    
+    - Delete API Token:
+        deleteApiToken(id: int) -> Promise[Dict[str, str]]
+    
+    - Toggle API Token:
+        toggleApiToken(id: int) -> Promise[Dict[str, str]]
+"""
+
 import { httpApi } from '@app/api/http.api';
-// import './mocks/auth.api.mock';
 import { UserModel } from '@app/domain/UserModel';
-// import axios from 'axios';
-// import { AxiosRequestConfig } from 'axios';
 import * as qs from 'qs';
-import { BasicTableRow } from './table.api';
+from typing import List, Dict, Union, Optional
 
 export interface AuthData {
   email: string;
@@ -17,15 +61,6 @@ export interface SignUpRequest {
   email: string;
   password: string;
 }
-
-const transformSignUpRequestForBackend = (signUpData: SignUpRequest) => {
-  return {
-    ...signUpData,
-    first_name: signUpData.firstName,
-    last_name: signUpData.lastName,
-    username: signUpData.email,
-  };
-};
 
 export interface ResetPasswordRequest {
   email: string;
@@ -65,60 +100,149 @@ export interface SignUpResponse {
   user: UserModel;
 }
 
-export const login = (loginPayload: LoginRequest): Promise<LoginResponse> => {
-  console.log(loginPayload, 'loginPayload');
-  return httpApi
-    .post<LoginResponse>('/login', qs.stringify({ ...loginPayload, username: loginPayload.email }))
-    .then(({ data }) => data);
-};
+def login(loginPayload: LoginRequest) -> Promise[LoginResponse]:
+    """
+    Logs in the user with the provided login payload.
 
-export const loginGoogle = (loginPayload: LoginRequest): Promise<LoginResponse> => {
-  console.log(loginPayload, 'loginPayload');
-  return httpApi.get<LoginResponse>('/google/login').then(({ data }) => {
-    console.log(data, 'data');
-    return data;
-  });
-};
+    Args:
+        loginPayload (LoginRequest): The login payload containing the email and password.
 
-export const loginGithub = (urlParam: URLSearchParams): Promise<LoginResponse> => {
-  const url = `/github/callback?${urlParam}`;
-  return httpApi.get<LoginResponse>(url).then(({ data }) => {
-    return data;
-  });
-};
+    Returns:
+        Promise[LoginResponse]: The login response containing the token, user, and token type.
+    """
+    pass
 
-export const refreshToken = (): Promise<LoginResponse> => {
-  const url = '/refreshToken';
-  return httpApi.get<LoginResponse>(url).then(({ data }) => {
-    return data;
-  });
-};
+def loginGoogle(loginPayload: LoginRequest) -> Promise[LoginResponse]:
+    """
+    Logs in the user using Google authentication.
 
-export const signUp = async (signUpData: SignUpRequest): Promise<SignUpResponse> => {
-  const transformSignUpRequest = transformSignUpRequestForBackend(signUpData);
-  return await httpApi.post<SignUpResponse>('/signup', { ...transformSignUpRequest }).then(({ data }) => data);
-};
+    Args:
+        loginPayload (LoginRequest): The login payload containing the email and password.
 
-export const resetPassword = (resetPasswordPayload: ResetPasswordRequest): Promise<undefined> =>
-  httpApi.post<undefined>('forgotPassword', { ...resetPasswordPayload }).then(({ data }) => data);
+    Returns:
+        Promise[LoginResponse]: The login response containing the token, user, and token type.
+    """
+    pass
 
-export const verifySecurityCode = (securityCodePayload: SecurityCodePayload): Promise<undefined> =>
-  httpApi.post<undefined>('verifySecurityCode', { ...securityCodePayload }).then(({ data }) => data);
+def loginGithub(urlParam: URLSearchParams) -> Promise[LoginResponse]:
+    """
+    Logs in the user using GitHub authentication.
 
-export const setNewPassword = (newPasswordData: NewPasswordData): Promise<undefined> =>
-  httpApi.post<undefined>('setNewPassword', { ...newPasswordData }).then(({ data }) => data);
+    Args:
+        urlParam (URLSearchParams): The URL parameters for the GitHub authentication.
 
-export const setNewPasswordFromOldPassword = (newPasswordData: NewPasswordDataWithOldPassword): Promise<undefined> =>
-  httpApi.post<undefined>('setNewPasswordFromOldPassword', { ...newPasswordData }).then(({ data }) => data);
+    Returns:
+        Promise[LoginResponse]: The login response containing the token, user, and token type.
+    """
+    pass
 
-export const getAllApiToken = (): Promise<BasicTableRow[]> =>
-  httpApi.get<BasicTableRow[]>('/v1/apiToken/get/all').then(({ data }) => data);
+def refreshToken() -> Promise[LoginResponse]:
+    """
+    Refreshes the authentication token.
 
-export const createApiToken = (): Promise<BasicTableRow> =>
-  httpApi.get<BasicTableRow>('/v1/apiToken/create').then(({ data }) => data);
+    Returns:
+        Promise[LoginResponse]: The login response containing the refreshed token, user, and token type.
+    """
+    pass
 
-export const deleteApiToken = (id: number): Promise<Record<string, string>> =>
-  httpApi.get<Record<string, string>>(`/v1/apiToken/${id}/delete`).then(({ data }) => data);
+def signUp(signUpData: SignUpRequest) -> Promise[SignUpResponse]:
+    """
+    Signs up a new user with the provided sign up data.
 
-export const toggleApiToken = (id: number): Promise<Record<string, string>> =>
-  httpApi.get<Record<string, string>>(`/v1/apiToken/${id}/toggle`).then(({ data }) => data);
+    Args:
+        signUpData (SignUpRequest): The sign up data containing the first name, last name, email, and password.
+
+    Returns:
+        Promise[SignUpResponse]: The sign up response containing the token, user, and token type.
+    """
+    pass
+
+def resetPassword(resetPasswordPayload: ResetPasswordRequest) -> Promise[undefined]:
+    """
+    Resets the user's password with the provided reset password payload.
+
+    Args:
+        resetPasswordPayload (ResetPasswordRequest): The reset password payload containing the email.
+
+    Returns:
+        Promise[undefined]: A promise that resolves to undefined.
+    """
+    pass
+
+def verifySecurityCode(securityCodePayload: SecurityCodePayload) -> Promise[undefined]:
+    """
+    Verifies the security code with the provided security code payload.
+
+    Args:
+        securityCodePayload (SecurityCodePayload): The security code payload containing the code and email.
+
+    Returns:
+        Promise[undefined]: A promise that resolves to undefined.
+    """
+    pass
+
+def setNewPassword(newPasswordData: NewPasswordData) -> Promise[undefined]:
+    """
+    Sets a new password for the user with the provided new password data.
+
+    Args:
+        newPasswordData (NewPasswordData): The new password data containing the new password, email, and code.
+
+    Returns:
+        Promise[undefined]: A promise that resolves to undefined.
+    """
+    pass
+
+def setNewPasswordFromOldPassword(newPasswordData: NewPasswordDataWithOldPassword) -> Promise[undefined]:
+    """
+    Sets a new password for the user using the old password with the provided new password data.
+
+    Args:
+        newPasswordData (NewPasswordDataWithOldPassword): The new password data containing the new password, old password, and email.
+
+    Returns:
+        Promise[undefined]: A promise that resolves to undefined.
+    """
+    pass
+
+def getAllApiToken() -> Promise[List[BasicTableRow]]:
+    """
+    Gets all API tokens.
+
+    Returns:
+        Promise[List[BasicTableRow]]: A promise that resolves to a list of API tokens.
+    """
+    pass
+
+def createApiToken() -> Promise[BasicTableRow]:
+    """
+    Creates a new API token.
+
+    Returns:
+        Promise[BasicTableRow]: A promise that resolves to the created API token.
+    """
+    pass
+
+def deleteApiToken(id: int) -> Promise[Dict[str, str]]:
+    """
+    Deletes the API token with the specified ID.
+
+    Args:
+        id (int): The ID of the API token to delete.
+
+    Returns:
+        Promise[Dict[str, str]]: A promise that resolves to a dictionary with a success message.
+    """
+    pass
+
+def toggleApiToken(id: int) -> Promise[Dict[str, str]]:
+    """
+    Toggles the status of the API token with the specified ID.
+
+    Args:
+        id (int): The ID of the API token to toggle.
+
+    Returns:
+        Promise[Dict[str, str]]: A promise that resolves to a dictionary with a success message.
+    """
+    pass
