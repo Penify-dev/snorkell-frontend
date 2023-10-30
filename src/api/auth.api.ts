@@ -72,6 +72,23 @@ export const login = (loginPayload: LoginRequest): Promise<LoginResponse> => {
     .then(({ data }) => data);
 };
 
+/**
+ * Logs in using Google authentication.
+ *
+ * @param loginPayload - The login request payload.
+ * @returns A promise that resolves to the login response.
+ * @throws {Error} If there is an error during the login process.
+ *
+ * @example
+ * const loginPayload: LoginRequest = { ... };
+ * loginGoogle(loginPayload)
+ *   .then((response: LoginResponse) => {
+ *     console.log(response);
+ *   })
+ *   .catch((error: Error) => {
+ *     console.error(error);
+ *   });
+ */
 export const loginGoogle = (loginPayload: LoginRequest): Promise<LoginResponse> => {
   console.log(loginPayload, 'loginPayload');
   return httpApi.get<LoginResponse>('/google/login').then(({ data }) => {
