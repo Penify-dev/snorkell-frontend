@@ -65,6 +65,7 @@ export interface SignUpResponse {
   user: UserModel;
 }
 
+
 export const login = (loginPayload: LoginRequest): Promise<LoginResponse> => {
   console.log(loginPayload, 'loginPayload');
   return httpApi
