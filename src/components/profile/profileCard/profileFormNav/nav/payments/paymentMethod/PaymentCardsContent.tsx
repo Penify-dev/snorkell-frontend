@@ -18,15 +18,19 @@ type PaymentContentProps = {
     price_id_monthly: string;
     price_id_yearly: string;
   };
+  switchState: boolean;
 };
 
 export const PaymentCardsContent: FC<PaymentContentProps> = ({
   className,
   planName,
   planAmountPerMonth,
+  planAmountPerYear,
+
   privateFeature,
   publicFeature,
   price_ids,
+  switchState,
 }: PaymentContentProps) => {
   const paymentBtnRef = useRef<HTMLButtonElement>(null);
 
@@ -71,8 +75,8 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
           <Title level={5}>{planName}</Title>
           <div className="flex-center">
             <div>
-              <Title level={2}>{planAmountPerMonth}</Title>
-              <p>pay per month</p>
+              <Title level={2}>{switchState ? planAmountPerYear : planAmountPerMonth}</Title>
+              <p>pay per {switchState ? 'year' : 'month'}</p>
             </div>
 
             <BaseButton
