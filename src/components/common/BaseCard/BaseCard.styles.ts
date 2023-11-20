@@ -40,6 +40,10 @@ export const Card = styled(AntCard)<CardInternalProps>`
     flex-grow: 1;
 
     padding: ${(props) => props.$padding && normalizeProp(props.$padding)};
+
+    @media (min-width: 1280px) {
+      padding: 48px;
+    }
   }
 
   .ant-card-bordered {

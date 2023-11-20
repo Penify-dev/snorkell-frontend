@@ -1,0 +1,134 @@
+.payment {
+  .ant-card-body {
+    background: #111827;
+    padding: 28px !important;
+    border-radius: 8px;
+  }
+
+  h5.ant-typography {
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: capitalize;
+    margin: 0 0 12px;
+  }
+
+  .flex-center {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 8px;
+    row-gap: 24px;
+    flex-wrap: wrap;
+
+    h2.ant-typography {
+      font-size: 40px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    p {
+      display: inline;
+      background: #252848;
+      padding: 4px 10px;
+      font-size: 14px;
+      color: #919191;
+      text-transform: capitalize;
+      border-radius: 999px;
+      margin: 0;
+    }
+
+    button.ant-btn {
+      border: 1px solid white !important;
+      background: transparent;
+      border-radius: 999px;
+      padding: 8px 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: white;
+      height: auto;
+    }
+  }
+
+  hr {
+    margin: 28px 0;
+    border-color: #232f47;
+  }
+
+  h3 {
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  ul {
+    color: white;
+    list-style: none;
+    font-size: 14px;
+    font-weight: 400;
+
+    li {
+      display: flex;
+      align-items: center;
+      column-gap: 12px;
+    }
+  }
+
+  .freemium-plan {
+    h5.ant-typography {
+      color: #1aefd5;
+    }
+
+    .flex-center {
+      button.ant-btn {
+        &:hover,
+        &.active-plan {
+          border-color: #1aefd5 !important;
+          color: #1aefd5;
+        }
+      }
+    }
+  }
+
+  .basic-plan {
+    h5.ant-typography {
+      color: #fbbc04;
+    }
+
+    .flex-center {
+      button.ant-btn {
+        &:hover,
+        &.active-plan {
+          border-color: #fbbc04 !important;
+          color: #fbbc04;
+        }
+      }
+    }
+  }
+
+  .pro-plan {
+    h5.ant-typography {
+      color: #fd2ac2;
+    }
+
+    .flex-center {
+      button.ant-btn {
+        &:hover,
+        &.active-plan {
+          border-color: #fd2ac2 !important;
+          color: #fd2ac2;
+        }
+      }
+    }
+  }
+
+  .enterprise-plan {
+    h5.ant-typography {
+      color: #4569e7;
+    }
+
+    p {
+      color: #fff;
+    }
+  }
+}
