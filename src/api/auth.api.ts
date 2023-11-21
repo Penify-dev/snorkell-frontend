@@ -83,7 +83,7 @@ export const login = (loginPayload: LoginRequest): Promise<LoginResponse> => {
  * const payload = {
  *   // login request payload properties
  * };
- * 
+ *
  * try {
  *   const response = await loginGoogle(payload);
  *   console.log(response);
