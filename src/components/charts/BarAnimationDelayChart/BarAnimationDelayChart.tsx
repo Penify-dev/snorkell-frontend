@@ -88,57 +88,23 @@ export const BarAnimationDelayChart: React.FC = () => {
               href="https://marketplace.visualstudio.com/items?itemName=Snorkell.snorkell"
               rel="noreferrer"
             >
-              Snorkell.ai: The Ultimate AI-Powered Coding Assistant
+              Snorkell.ai: Automatic Documentation Generator
             </a>{' '}
-            <BaseButton
-              type="primary"
-              size="small"
-              href="vscode:extension/snorkell.snorkell"
-              style={{ display: 'inline-block' }}
-            >
-              Install
-            </BaseButton>
           </h1>
+          <p>Thank you for installing Snorkell.ai! We are excited to have you on board.</p>
+          <h2 id="what-s-snorkell-ai-">What are the next steps?</h2>
           <p>
-            A VS Code extension that helps transforming complex code into plain English explanations. Enhance
-            productivity, reduce debugging time, and improve collaboration. Effortlessly grasp code workflows and
-            smoothly onboard new team members.
+            a. In your Project Repository, you will find a pull request titled “[Snorkell.ai]: Setting up Automated
+            AI-Driven Documentation for GitHub! ”.
           </p>
-          <h2 id="what-s-snorkell-ai-">What&#39;s Snorkell.ai?</h2>
+          <p>b. This pull request contains necessary changes to your repository to enable Snorkell.ai.</p>
+          <p>c. Merge that Pull Request.</p>
           <p>
-            Step into the future of coding with Snorkell.ai, your free AI-backed coding companion. Designed with
-            state-of-the-art AI, Snorkell.ai offers real-time code explanation across 70+ languages, ensuring
-            unparalleled efficiency and unmatched quality in your suggestions.
-          </p>
-          <p>
-            Today&#39;s coding processes involve reading lot of complex code with overly tedious steps that takes hours
-            to understand debug and endlessly browsing through StackOverflow, it can be draining. Thanks to the leaps in
-            AI technology, Snorkell.ai is here to erase those pain points, bridging the gap between your vision and the
-            actual code. With smooth integration into Visual Studio Code and a swift setup time of under 30 seconds,
-            Snorkell.ai ensures you’re spending time innovating, not just coding.
+            d. Next time your code changes are merged to &quot;main/master&quot; branch, Snorkell will generate
+            Documentation for your changes.
           </p>
           <h2 id="snorkell-ai-s-offerings">Snorkell.ai&#39;s Offerings</h2>
-          <ol>
-            <li>
-              Comprehensive language support: From Javascript, Python, and Typescript to C, C++, Ruby, and beyond.
-            </li>
-            <li>Lifetime access to endless single and multi-line code understanding.</li>
-            <li>Continuous assistance.</li>
-          </ol>
-          <p>
-            Be a part of the growing community of developers who have unlocked the potential of Snorkell.ai to
-            streamline their coding process, uplift their code quality, reduce back-and-forths in code reviews, speed up
-            new developer transitions, and maintain an uninterrupted coding rhythm. Keen on diving deeper? Navigate to
-            our{' '}
-            <a
-              target="_blank"
-              href="https://marketplace.visualstudio.com/items?itemName=Snorkell.snorkell"
-              rel="noreferrer"
-            >
-              Vscode Extension
-            </a>{' '}
-            for more insights.
-          </p>
+          <p>Comprehensive language support: From Javascript, Python, Typescript, Java and Kotlin.</p>
         </div>
       )}
     </>
