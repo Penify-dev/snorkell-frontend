@@ -6,30 +6,34 @@ import { readToken } from '@app/services/localStorage.service';
 import Title from 'antd/lib/typography/Title';
 import { FC, useEffect, useRef, useState } from 'react';
 
+type ProductPaymentPerMonth = {
+  planAmountPerMonth: string;
+  price_id_monthly: string;
+};
+
+type ProductPaymentPerYear = {
+  planAmountPerYear: string;
+  planDiscountedAmountPerYear: string;
+  price_id_yearly: string;
+};
+
 type PaymentContentProps = {
   className: string;
   planName: string;
-  planAmountPerMonth: string;
-  planAmountPerYear: string;
-  planTotalAmountPerYear: string;
   privateFeature: string[];
   publicFeature: string[];
-  price_ids: {
-    price_id_monthly: string;
-    price_id_yearly: string;
-  };
+  productPaymentPerMonth: ProductPaymentPerMonth;
+  productPaymentPerYear: ProductPaymentPerYear;
   switchState: boolean;
 };
 
 export const PaymentCardsContent: FC<PaymentContentProps> = ({
   className,
   planName,
-  planAmountPerMonth,
-  planAmountPerYear,
-
   privateFeature,
   publicFeature,
-  price_ids,
+  productPaymentPerMonth,
+  productPaymentPerYear,
   switchState,
 }: PaymentContentProps) => {
   const paymentBtnRef = useRef<HTMLButtonElement>(null);
@@ -46,7 +50,6 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
     };
 
     updateMargin();
-
     window.addEventListener('resize', updateMargin);
 
     return () => window.removeEventListener('resize', updateMargin);
@@ -58,10 +61,16 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
     }
   }, [id]);
 
-  const selectPlanBtnAction = (priceID: string) => {
-    if (readToken()) {
+  const priceAmount = switchState
+    ? productPaymentPerYear.planDiscountedAmountPerYear
+    : productPaymentPerMonth.planAmountPerMonth;
+
+  const handleSelectPlanClick = () => {
+    const priceID = switchState ? productPaymentPerYear.price_id_yearly : productPaymentPerMonth.price_id_monthly;
+
+    if (priceID && readToken) {
       window.open(
-        ` ${process.env.REACT_APP_BASE_URL}/create-checkout-session?product_price_id=${priceID}&auth=${readToken()}`,
+        `${process.env.REACT_APP_BASE_URL}/create-checkout-session?product_price_id=${priceID}&auth=${readToken()}`,
         '_blank',
         'noopener,noreferrer',
       );
@@ -75,7 +84,7 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
           <Title level={5}>{planName}</Title>
           <div className="flex-center">
             <div>
-              <Title level={2}>{switchState ? planAmountPerYear : planAmountPerMonth}</Title>
+              <Title level={2}>{priceAmount}</Title>
               <p>pay per {switchState ? 'year' : 'month'}</p>
             </div>
 
@@ -83,7 +92,7 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
               ref={paymentBtnRef}
               style={{ margin: `0px ${btnMargin}` }}
               className={subscribedPlan === className ? 'active-plan' : ''}
-              onClick={() => price_ids.price_id_monthly && selectPlanBtnAction(price_ids.price_id_monthly)}
+              onClick={handleSelectPlanClick}
             >
               {subscribedPlan === className ? 'Active Plan' : 'Select Plan'}
             </BaseButton>

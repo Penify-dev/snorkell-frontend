@@ -2,39 +2,45 @@
   {
     "className": "freemium-plan",
     "planName": "Freemium",
-    "planAmountPerMonth": "$0",
-    "planTotalAmountPerYear": "$0",
-    "planAmountPerYear": "$0",
     "privateFeature": ["20 commits per account"],
     "publicFeature": ["unlimited commits"],
-    "price_ids": {
-      "price_id_monthly": "",
+    "productPaymentPerMonth": {
+      "planAmountPerMonth": "$0",
+      "price_id_monthly": ""
+    },
+    "productPaymentPerYear": {
+      "planAmountPerYear": "$0",
+      "planDiscountedAmountPerYear": "$0",
       "price_id_yearly": ""
     }
   },
   {
     "className": "basic-plan",
     "planName": "Basic",
-    "planAmountPerMonth": "$30",
-    "planTotalAmountPerYear": "$360",
-    "planAmountPerYear": "$306",
     "privateFeature": ["unlimited commits per repository", "unlimited questions in vscode/day"],
     "publicFeature": ["unlimited commits"],
-    "price_ids": {
-      "price_id_monthly": "price_1OAEccSIC8vla0A6D6ni1AkM",
+    "productPaymentPerMonth": {
+      "planAmountPerMonth": "$30",
+      "price_id_monthly": "price_1OAEccSIC8vla0A6D6ni1AkM"
+    },
+    "productPaymentPerYear": {
+      "planAmountPerYear": "$360",
+      "planDiscountedAmountPerYear": "$306",
       "price_id_yearly": "price_1OAEccSIC8vla0A6D6ni1AkM"
     }
   },
   {
     "className": "pro-plan",
     "planName": "PRO",
-    "planAmountPerMonth": "$125",
-    "planTotalAmountPerYear": "$1500",
-    "planAmountPerYear": "$1275",
     "privateFeature": ["unlimited commits per 5 repositories", "unlimited questions in vscode/day"],
     "publicFeature": ["unlimited commits"],
-    "price_ids": {
-      "price_id_monthly": "price_1OAEccSIC8vla0A6D6ni1AkM",
+    "productPaymentPerMonth": {
+      "planAmountPerMonth": "$125",
+      "price_id_monthly": "price_1OAEccSIC8vla0A6D6ni1AkM"
+    },
+    "productPaymentPerYear": {
+      "planAmountPerYear": "$1500",
+      "planDiscountedAmountPerYear": "$1275",
       "price_id_yearly": "price_1OAEccSIC8vla0A6D6ni1AkM"
     }
   }
