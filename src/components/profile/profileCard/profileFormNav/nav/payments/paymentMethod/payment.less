@@ -1,3 +1,33 @@
+.payment-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 1.5rem;
+  flex: 0 0 100%;
+
+  span {
+    font-size: 16px;
+    font-weight: 600;
+    transition: color ease-in 250ms;
+
+    &.active-switch {
+      color: var(--ant-primary-color);
+    }
+  }
+
+  .ant-switch[aria-checked='false'] {
+    background-image: none !important;
+  }
+
+  .ant-switch {
+    background-color: var(--ant-primary-color);
+
+    &:focus {
+      box-shadow: none;
+    }
+  }
+}
+
 .payment {
   .ant-card-body {
     background: #111827;
