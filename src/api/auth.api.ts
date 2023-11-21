@@ -72,6 +72,25 @@ export const login = (loginPayload: LoginRequest): Promise<LoginResponse> => {
     .then(({ data }) => data);
 };
 
+/**
+ * Makes a request to the '/google/login' endpoint to log in using Google.
+ *
+ * @param loginPayload The login request payload.
+ * @returns A promise that resolves to the login response.
+ * @throws {Error} If there is an error making the request.
+ *
+ * @example
+ * const payload = {
+ *   // login request payload properties
+ * };
+ * 
+ * try {
+ *   const response = await loginGoogle(payload);
+ *   console.log(response);
+ * } catch (error) {
+ *   console.error(error);
+ * }
+ */
 export const loginGoogle = (loginPayload: LoginRequest): Promise<LoginResponse> => {
   console.log(loginPayload, 'loginPayload');
   return httpApi.get<LoginResponse>('/google/login').then(({ data }) => {
