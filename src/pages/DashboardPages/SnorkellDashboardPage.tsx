@@ -10,7 +10,11 @@ import { TrendingCollections } from '@app/components/snorkell-dashboard/trending
 import { BarAnimationDelayChart } from '@app/components/charts/BarAnimationDelayChart/BarAnimationDelayChart';
 import { useAppSelector } from '@app/hooks/reduxHooks';
 
-const SnorkellDashboardPage: React.FC = () => {
+type SnorkellDashboardPageProps = {
+  priority: string;
+};
+
+const SnorkellDashboardPage: React.FC<SnorkellDashboardPageProps> = ({ priority }) => {
   const { isDesktop } = useResponsive();
   const pageId = 'common.snorkell-dashboard';
   const { t } = useTranslation();
@@ -24,7 +28,7 @@ const SnorkellDashboardPage: React.FC = () => {
             <TrendingCollections />
           </BaseCol> */}
           <BaseCol id="bar-animation-delay" xs={24}>
-            <BarAnimationDelayChart />
+            <BarAnimationDelayChart priority={priority} />
           </BaseCol>
         </BaseRow>
         {/* <References /> */}
@@ -36,7 +40,7 @@ const SnorkellDashboardPage: React.FC = () => {
     <BaseRow gutter={[20, 20]}>
       {/* <TrendingCollections /> */}
       <BaseCol id="bar-animation-delay" xs={24}>
-        <BarAnimationDelayChart />
+        <BarAnimationDelayChart priority={priority} />
       </BaseCol>
     </BaseRow>
   );

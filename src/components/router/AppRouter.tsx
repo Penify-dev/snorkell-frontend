@@ -1,5 +1,5 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom';
 
 // no lazy loading for auth pages to avoid flickering
 const AuthLayout = React.lazy(() => import('@app/components/layouts/AuthLayout/AuthLayout'));
@@ -31,6 +31,8 @@ const Logout = React.lazy(() => import('./Logout'));
 
 export const SNORKELL_DASHBOARD_PATH = '/';
 export const SNORKELL_DASHBOARD = '/snorkell-dashboard';
+export const DOC_GEN_DASHBOARD = '/documentation-generator-dashboard';
+export const CODING_ASSIST_DASHBOARD = '/coding-assistant-dashboard';
 export const API_KEYS_DASHBOARD = '/snorkell-api-keys';
 
 const SnorkellDashboard = withLoading(SnorkellDashboardPage);
@@ -52,6 +54,15 @@ const GoogleOauthPage = withLoading(GoogleOauth);
 const GithubOauthPage = withLoading(GithubOauth);
 const RapidLoginPage = withLoading(RapidLogin);
 
+const Redirector: React.FC<{ to: string }> = ({ to }) => {
+  const navigate = useNavigate();
+  useEffect(() => {
+    navigate(to);
+  }, [navigate, to]);
+
+  return null;
+};
+
 export const AppRouter: React.FC = () => {
   const protectedLayout = (
     <RequireAuth>
@@ -63,19 +74,20 @@ export const AppRouter: React.FC = () => {
     <BrowserRouter>
       <Routes>
         <Route path={SNORKELL_DASHBOARD_PATH} element={protectedLayout}>
+          <Route index element={<Redirector to="/documentation-generator-dashboard" />} />
           <Route
-            index
+            path={DOC_GEN_DASHBOARD}
             element={
               <RequireAuth>
-                <SnorkellDashboard />
+                <SnorkellDashboard priority="doc-gen-dashboard" />
               </RequireAuth>
             }
           />
           <Route
-            path={SNORKELL_DASHBOARD}
+            path={CODING_ASSIST_DASHBOARD}
             element={
               <RequireAuth>
-                <SnorkellDashboard />
+                <SnorkellDashboard priority="coding-assist-dashboard" />
               </RequireAuth>
             }
           />
