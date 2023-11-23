@@ -6,8 +6,14 @@ import { useAppSelector } from '@app/hooks/reduxHooks';
 import { themeObject } from '@app/styles/themes/themeVariables';
 import { getUsage } from '@app/api/anayltics.api';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
+import { DashboardInfo01 } from '@app/components/dashboard-info/dashboard-info-01';
+import { DashboardInfo02 } from '@app/components/dashboard-info/dashboard-info-02';
 
-export const BarAnimationDelayChart: React.FC = () => {
+type BarAnimationDelayChartProps = {
+  priority: string;
+};
+
+export const BarAnimationDelayChart: React.FC<BarAnimationDelayChartProps> = ({ priority }) => {
   const { t } = useTranslation();
   const theme = useAppSelector((state) => state.theme.theme);
 
@@ -80,32 +86,10 @@ export const BarAnimationDelayChart: React.FC = () => {
         <BaseCard padding="0 0 1.875rem" title={t('charts.barLabel')}>
           <BaseChart option={option} />
         </BaseCard>
+      ) : priority === 'doc-gen-dashboard' ? (
+        <DashboardInfo01 />
       ) : (
-        <div>
-          <h1 id="snorkell-ai-the-ultimate-ai-powered-coding-assistant">
-            <a
-              target="_blank"
-              href="https://marketplace.visualstudio.com/items?itemName=Snorkell.snorkell"
-              rel="noreferrer"
-            >
-              Snorkell.ai: Automatic Documentation Generator
-            </a>{' '}
-          </h1>
-          <p>Thank you for installing Snorkell.ai! We are excited to have you on board.</p>
-          <h2 id="what-s-snorkell-ai-">What are the next steps?</h2>
-          <p>
-            a. In your Project Repository, you will find a pull request titled “[Snorkell.ai]: Setting up Automated
-            AI-Driven Documentation for GitHub! ”.
-          </p>
-          <p>b. This pull request contains necessary changes to your repository to enable Snorkell.ai.</p>
-          <p>c. Merge that Pull Request.</p>
-          <p>
-            d. Next time your code changes are merged to &quot;main/master&quot; branch, Snorkell will generate
-            Documentation for your changes.
-          </p>
-          <h2 id="snorkell-ai-s-offerings">Snorkell.ai&#39;s Offerings</h2>
-          <p>Comprehensive language support: From Javascript, Python, Typescript, Java and Kotlin.</p>
-        </div>
+        <DashboardInfo02 />
       )}
     </>
   );
