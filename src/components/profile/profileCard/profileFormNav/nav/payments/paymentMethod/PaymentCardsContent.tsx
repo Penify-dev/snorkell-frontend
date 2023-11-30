@@ -69,8 +69,9 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
     const priceID = switchState ? productPaymentPerYear.price_id_yearly : productPaymentPerMonth.price_id_monthly;
 
     if (priceID && readToken) {
+      const payment_API_URL = `${process.env.REACT_APP_BASE_URL}/stripe/create-checkout-session`;
       window.open(
-        `${process.env.REACT_APP_BASE_URL}/create-checkout-session?product_price_id=${priceID}&auth=${readToken()}`,
+        `${payment_API_URL}?product_price_id=${priceID}&token=${readToken()}`,
         '_blank',
         'noopener,noreferrer',
       );
