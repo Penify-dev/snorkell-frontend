@@ -80,17 +80,17 @@ export const BarAnimationDelayChart: React.FC<BarAnimationDelayChartProps> = ({ 
     ],
     animationEasing: 'elasticOut',
   };
-  return (
-    <>
-      {data.xAxisData.length > 0 ? (
-        <BaseCard padding="0 0 1.875rem" title={t('charts.barLabel')}>
-          <BaseChart option={option} />
-        </BaseCard>
-      ) : priority === 'doc-gen-dashboard' ? (
-        <DashboardInfo01 />
-      ) : (
-        <DashboardInfo02 />
-      )}
-    </>
-  );
+
+  if (priority === 'doc-gen-dashboard') {
+    /* add usage analytics for github doc generator! */
+    return <DashboardInfo01 />;
+  } else {
+    return data.xAxisData.length > 0 ? (
+      <BaseCard padding="0 0 1.875rem" title={t('charts.barLabel')}>
+        <BaseChart option={option} />
+      </BaseCard>
+    ) : (
+      <DashboardInfo02 />
+    );
+  }
 };
