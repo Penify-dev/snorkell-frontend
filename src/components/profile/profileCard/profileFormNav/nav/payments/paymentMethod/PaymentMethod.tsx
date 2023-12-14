@@ -1,10 +1,8 @@
-import { getPaymentCards } from '@app/api/paymentCards.api';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
 import { BaseForm } from '@app/components/common/forms/BaseForm/BaseForm';
-import { useAppSelector } from '@app/hooks/reduxHooks';
 import { useResponsive } from '@app/hooks/useResponsive';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BaseSpin } from '@app/components/common/BaseSpin/BaseSpin';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
@@ -15,18 +13,9 @@ import { BaseSwitch } from '@app/components/common/BaseSwitch/BaseSwitch';
 
 export const PaymentMethod = () => {
   const { t } = useTranslation();
-  const id = useAppSelector((state) => state.user?.user?.id);
   const { isTablet } = useResponsive();
 
-  const [loading, setLoading] = useState(false);
   const [switchState, setSwithState] = useState(true);
-
-  useEffect(() => {
-    if (id) {
-      setLoading(true);
-      getPaymentCards(id).finally(() => setLoading(false));
-    }
-  }, [id, switchState]);
 
   const content = (
     <BaseRow gutter={[32, 32]}>
@@ -41,7 +30,7 @@ export const PaymentMethod = () => {
       </div>
 
       <BaseCol span={24}>
-        <BaseSpin spinning={loading}>
+        <BaseSpin spinning={false}>
           <BaseRow gutter={[24, 24]} className="payment">
             {paymentData.map((data) => (
               <PaymentCardsContent {...data} key={data.planName} switchState={switchState} />
