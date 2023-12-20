@@ -5,6 +5,7 @@ import { useResponsive } from '@app/hooks/useResponsive';
 import { useMemo } from 'react';
 import { PageTitle } from '@app/components/common/PageTitle/PageTitle';
 import { useAppSelector } from '@app/hooks/reduxHooks';
+import { CouponTable } from './couponTable/CouponTable';
 
 const CouponsPage: React.FC = () => {
   const { isTablet } = useResponsive();
@@ -13,7 +14,7 @@ const CouponsPage: React.FC = () => {
     () => (
       <BaseRow gutter={[0, 20]}>
         <BaseCol span={24}>
-          <h1>Coupon Contents</h1>
+          <CouponTable />
         </BaseCol>
       </BaseRow>
     ),
