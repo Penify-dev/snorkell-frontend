@@ -16,6 +16,7 @@ import RequireAuth from '@app/components/router/RequireAuth';
 import { withLoading } from '@app/hocs/withLoading.hoc';
 import SnorkellDashboardPage from '@app/pages/DashboardPages/SnorkellDashboardPage';
 import ApiKeysPage from '@app/pages/ApiKeys/ApiKeysPage';
+import CouponsPage from '@app/pages/coupons/CouponsPage';
 import GoogleOauth from '@app/pages/oauth/GoogleOauth';
 import GithubOauth from '@app/pages/oauth/GithubOauth';
 import RapidLogin from '@app/pages/RapidLogin';
@@ -34,10 +35,12 @@ export const SNORKELL_DASHBOARD = '/snorkell-dashboard';
 export const DOC_GEN_DASHBOARD = '/documentation-generator-dashboard';
 export const CODING_ASSIST_DASHBOARD = '/coding-assistant-dashboard';
 export const API_KEYS_DASHBOARD = '/snorkell-api-keys';
+export const COUPONS_DASHBOARD = '/redeem-coupons';
 
 const SnorkellDashboard = withLoading(SnorkellDashboardPage);
 const ApiKeysDashboard = withLoading(ApiKeysPage);
 const AdvancedForm = withLoading(AdvancedFormsPage);
+const CouponsDashboard = withLoading(CouponsPage);
 
 const ServerError = withLoading(ServerErrorPage);
 const Error404 = withLoading(Error404Page);
@@ -96,6 +99,14 @@ export const AppRouter: React.FC = () => {
             element={
               <RequireAuth>
                 <ApiKeysDashboard />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path={COUPONS_DASHBOARD}
+            element={
+              <RequireAuth>
+                <CouponsDashboard />
               </RequireAuth>
             }
           />
