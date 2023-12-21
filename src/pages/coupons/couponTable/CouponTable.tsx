@@ -1,10 +1,14 @@
+import { DownOutlined } from '@ant-design/icons';
 import { fetchAllCoupon } from '@app/api/coupon.api';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
+import { BaseDropdown } from '@app/components/common/BaseDropdown/Dropdown';
 import { BaseSpace } from '@app/components/common/BaseSpace/BaseSpace';
 import { BaseTable } from '@app/components/common/BaseTable/BaseTable';
 import { useMounted } from '@app/hooks/useMounted';
+import { MenuProps } from 'antd';
 import { ColumnsType } from 'antd/lib/table';
 import { useCallback, useEffect, useState } from 'react';
+import { CouponModal } from '../couponModal/CouponModal';
 
 interface CouponProps {
   id: number;
@@ -28,6 +32,10 @@ export const CouponTable: React.FC = () => {
   const [coupon, setCoupon] = useState<CouponProps[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [pagination, setPagination] = useState<Pagination>({ current: 1, pageSize: 5, total: 0 });
+  const [modalTypeOpen, setModalTypeOpen] = useState({
+    isOpen: false,
+    isType: '',
+  });
 
   const { isMounted } = useMounted();
 
@@ -55,8 +63,19 @@ export const CouponTable: React.FC = () => {
     fetchCoupons();
   }, [fetchCoupons]);
 
-  const handleRedeem = () => {
-    // implement redeem logic here
+  const dropdownItems: MenuProps['items'] = [
+    {
+      key: 'upi_payment',
+      label: 'UPI Payment',
+    },
+    {
+      key: 'amazon_pay',
+      label: 'Amazon Pay',
+    },
+  ];
+
+  const handleRedeem: MenuProps['onClick'] = ({ key }) => {
+    setModalTypeOpen({ isOpen: true, isType: key });
   };
 
   const columns: ColumnsType<CouponProps> = [
@@ -105,24 +124,30 @@ export const CouponTable: React.FC = () => {
   ];
 
   return (
-    <BaseSpace direction="vertical" style={{ width: '100%' }}>
-      <BaseButton
-        type="primary"
-        onClick={handleRedeem}
-        size="middle"
-        style={{ marginLeft: 'auto', marginBottom: '12px' }}
-      >
-        Redeem Coupon
-      </BaseButton>
+    <>
+      <BaseSpace direction="vertical" style={{ width: '100%' }}>
+        <BaseDropdown menu={{ items: dropdownItems, onClick: handleRedeem }} trigger={['click']}>
+          <BaseButton
+            type="primary"
+            onClick={(e) => e.preventDefault()}
+            size="middle"
+            style={{ marginLeft: 'auto', marginBottom: '12px' }}
+          >
+            Redeem Coupon <DownOutlined />
+          </BaseButton>
+        </BaseDropdown>
 
-      <BaseTable
-        columns={columns}
-        dataSource={coupon}
-        loading={loading}
-        pagination={pagination}
-        scroll={{ x: 800 }}
-        bordered
-      />
-    </BaseSpace>
+        <BaseTable
+          columns={columns}
+          dataSource={coupon}
+          loading={loading}
+          pagination={pagination}
+          scroll={{ x: 800 }}
+          bordered
+        />
+      </BaseSpace>
+
+      <CouponModal modalTypeOpen={modalTypeOpen} setModalTypeOpen={setModalTypeOpen} />
+    </>
   );
 };

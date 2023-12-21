@@ -12,3 +12,19 @@ export const fetchAllCoupon = () => {
     redirect: 'follow',
   });
 };
+
+couponHeaders.append('Content-Type', 'application/json');
+
+export const redeemCoupon = () => {
+  const redeem_API_URL = `${process.env.REACT_APP_BASE_URL}/v1/coupon/redeem`;
+
+  return fetch(redeem_API_URL, {
+    method: 'POST',
+    headers: couponHeaders,
+    body: JSON.stringify({
+      redeem_type: 'hello',
+      redeem_id: 'world',
+    }),
+    redirect: 'follow',
+  });
+};
