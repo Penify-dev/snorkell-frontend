@@ -7,6 +7,7 @@ import { BGCheckList } from './BGCheckList';
 import { UPIForm } from '../couponForm/UPIForm';
 import { AmazonPayForm } from '../couponForm/AmazonPayForm';
 import { redeemAllCoupon } from '@app/api/auth.api';
+import { BaseNotification } from '@app/components/common/BaseNotification/BaseNotification';
 
 type ModalTypeOpenProps = {
   isOpen: boolean;
@@ -112,6 +113,12 @@ export const CouponModal = ({ modalTypeOpen, setModalTypeOpen }: CouponModalProp
         <UPIForm setSubmitTrigger={setSubmitTrigger} />
       ) : (
         <AmazonPayForm setSubmitTrigger={setSubmitTrigger} />
+      )}
+      {!isVerified.success && (
+        <BaseNotification
+          type="info"
+          title="The coupons redeemed will be sent to your connected email address on the profile page."
+        />
       )}
       {submitTrigger && !isVerified.success && <BGCheckList bgChecks={bgChecks} />}
     </BaseModal>

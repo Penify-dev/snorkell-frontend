@@ -19,6 +19,11 @@ export const CouponTable: React.FC = () => {
     isType: '',
   });
 
+  const [couponAmount, setCouponAmount] = useState({
+    totalAmount: 0,
+    currency: '',
+  });
+
   const { isMounted } = useMounted();
 
   const handleFetchCoupons = useCallback(
@@ -26,10 +31,14 @@ export const CouponTable: React.FC = () => {
       setLoading(true);
       try {
         const response: CouponResponse = await fetchAllCoupon(pagination);
-        console.log(response);
+
         if (isMounted.current) {
           setCoupon(response.data);
           setPagination(response.pagination);
+          setCouponAmount(() => ({
+            totalAmount: response.data.reduce((acc, item) => (item.is_used ? acc : acc + item.amount), 0),
+            currency: response.data[0].currency,
+          }));
         }
       } catch (err) {
         console.error('Failed to fetch coupons: ', err);
@@ -94,8 +103,11 @@ export const CouponTable: React.FC = () => {
       dataIndex: 'coupon_state',
       key: 'coupon_state',
       render: (_, record: CouponProps) => {
-        if (record.coupon_state === 'PAYMENT_ACTIVE') {
-          return <span>Active</span>;
+        switch (record.coupon_state) {
+          case 'PAYMENT_ACTIVE':
+            return <span>Active</span>;
+          case 'PAYMENT_COMPLETE':
+            return <span>Completed</span>;
         }
       },
     },
@@ -114,16 +126,30 @@ export const CouponTable: React.FC = () => {
   return (
     <>
       <BaseSpace direction="vertical" style={{ width: '100%' }}>
-        <BaseDropdown menu={{ items: dropdownItems, onClick: handleRedeem }} trigger={['click']}>
-          <BaseButton
-            type="primary"
-            onClick={(e) => e.preventDefault()}
-            size="middle"
-            style={{ marginLeft: 'auto', marginBottom: '12px' }}
-          >
-            Redeem Coupon <DownOutlined />
+        <BaseSpace direction="horizontal" style={{ width: '100%', justifyContent: 'space-between', flexWrap: 'wrap' }}>
+          <BaseButton type="text" size="small" loading={loading} style={{ cursor: 'text' }}>
+            Total Amount:
+            {loading ? (
+              ' Calculating'
+            ) : (
+              <>
+                <span>{couponAmount.totalAmount + ' '}</span>
+                <span>{couponAmount.currency}</span>
+              </>
+            )}
           </BaseButton>
-        </BaseDropdown>
+
+          <BaseDropdown menu={{ items: dropdownItems, onClick: handleRedeem }} trigger={['click']}>
+            <BaseButton
+              type="primary"
+              onClick={(e) => e.preventDefault()}
+              size="middle"
+              style={{ marginLeft: 'auto', marginBottom: '12px' }}
+            >
+              Redeem Coupon <DownOutlined />
+            </BaseButton>
+          </BaseDropdown>
+        </BaseSpace>
 
         <BaseTable
           columns={columns}

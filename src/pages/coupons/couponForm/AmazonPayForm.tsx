@@ -27,7 +27,7 @@ export const AmazonPayForm = ({ setSubmitTrigger }: AmazonPayFormProps) => {
         rules={[
           {
             message: 'Not a valid Amazon ID',
-            pattern: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+            pattern: /^[a-zA-Z0-9._%+-]+@apl$/,
           },
         ]}
       >

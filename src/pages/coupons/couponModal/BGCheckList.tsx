@@ -3,7 +3,7 @@ import { BaseAvatar } from '@app/components/common/BaseAvatar/BaseAvatar';
 import { BaseList } from '@app/components/common/BaseList/BaseList';
 import { Priority } from '@app/constants/enums/priorities';
 import { defineColorByPriority } from '@app/utils/utils';
-import { Tooltip } from 'antd';
+import { Empty, Tooltip } from 'antd';
 
 type BGProps = {
   status: string;
@@ -16,9 +16,21 @@ type BGCheckListProps = {
 };
 
 export const BGCheckList = ({ bgChecks }: BGCheckListProps) => {
+  const customizedEmpty = (
+    <Empty
+      image={Empty.PRESENTED_IMAGE_SIMPLE}
+      description={<span style={{ color: '#ccc', fontSize: '14px' }}>Background check in progress.</span>}
+    />
+  );
+
+  const customLocale = {
+    emptyText: customizedEmpty,
+  };
+
   return (
     <BaseList
       itemLayout="horizontal"
+      locale={customLocale}
       dataSource={bgChecks}
       renderItem={(item) => (
         <BaseList.Item style={{ borderBottom: '0px', padding: '4px 0' }}>
