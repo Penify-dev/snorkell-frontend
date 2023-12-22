@@ -5,6 +5,7 @@ import { UserModel } from '@app/domain/UserModel';
 // import { AxiosRequestConfig } from 'axios';
 import * as qs from 'qs';
 import { BasicTableRow } from './table.api';
+import { CouponProps } from './coupon.api';
 
 export interface AuthData {
   email: string;
@@ -141,3 +142,19 @@ export const deleteApiToken = (id: number): Promise<Record<string, string>> =>
 
 export const toggleApiToken = (id: number): Promise<Record<string, string>> =>
   httpApi.get<Record<string, string>>(`/v1/apiToken/${id}/toggle`).then(({ data }) => data);
+
+export const getAllCoupon = (): Promise<CouponProps[]> =>
+  httpApi.get<CouponProps[]>('/v1/coupon/get/all').then(({ data }) => data);
+
+export const redeemAllCoupon = async () => {
+  const config = JSON.stringify({
+    redeem_type: 'hello',
+    redeem_id: 'world',
+  });
+
+  const { data } = await httpApi.post('/v1/coupon/redeem', config, {
+    headers: { 'Content-Type': 'application/json' },
+  });
+
+  return data;
+};
