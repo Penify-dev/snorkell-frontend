@@ -1,4 +1,4 @@
-import { readToken } from '@app/services/localStorage.service';
+import { getAllCoupon } from './auth.api';
 
 export interface CouponProps {
   id: number;
@@ -23,43 +23,17 @@ export interface CouponResponse {
   pagination: Pagination;
 }
 
-const couponHeaders = new Headers();
-couponHeaders.append('Authorization', `Bearer ${readToken()}`);
-
-export const fetchAllCoupon = async (pagination: Pagination): Promise<CouponResponse> => {
-  const coupon_API_URL = `${process.env.REACT_APP_BASE_URL}/v1/coupon/get/all`;
-
-  try {
-    const response = await fetch(coupon_API_URL, {
-      method: 'GET',
-      headers: couponHeaders,
-      redirect: 'follow',
-    });
-
-    const data = await response.json();
-
-    return {
-      data,
-      pagination: { ...pagination, total: data.length },
-    };
-  } catch (err) {
-    console.error('Error fetching coupons: ', err);
-    throw err;
-  }
-};
-
-couponHeaders.append('Content-Type', 'application/json');
-
-export const redeemCoupon = () => {
-  const redeem_API_URL = `${process.env.REACT_APP_BASE_URL}/v1/coupon/redeem`;
-
-  return fetch(redeem_API_URL, {
-    method: 'POST',
-    headers: couponHeaders,
-    body: JSON.stringify({
-      redeem_type: 'hello',
-      redeem_id: 'world',
-    }),
-    redirect: 'follow',
+export const fetchAllCoupon = (pagination: Pagination): Promise<CouponResponse> => {
+  return new Promise(async (resolve) => {
+    try {
+      const data = await getAllCoupon();
+      resolve({
+        data,
+        pagination: { ...pagination, total: data.length },
+      });
+    } catch (err) {
+      console.error('Error fetching coupons: ', err);
+      throw err;
+    }
   });
 };

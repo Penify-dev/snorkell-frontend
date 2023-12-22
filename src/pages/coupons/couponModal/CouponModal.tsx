@@ -1,4 +1,3 @@
-import { redeemCoupon } from '@app/api/coupon.api';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseModal } from '@app/components/common/BaseModal/BaseModal';
 import { useMounted } from '@app/hooks/useMounted';
@@ -7,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { BGCheckList } from './BGCheckList';
 import { UPIForm } from '../couponForm/UPIForm';
 import { AmazonPayForm } from '../couponForm/AmazonPayForm';
+import { redeemAllCoupon } from '@app/api/auth.api';
 
 type ModalTypeOpenProps = {
   isOpen: boolean;
@@ -39,8 +39,7 @@ export const CouponModal = ({ modalTypeOpen, setModalTypeOpen }: CouponModalProp
         setBgChecks([]);
 
         try {
-          const response = await redeemCoupon();
-          const data = await response.json();
+          const data = await redeemAllCoupon();
 
           const checks = [
             {
