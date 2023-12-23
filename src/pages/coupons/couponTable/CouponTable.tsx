@@ -37,7 +37,7 @@ export const CouponTable: React.FC = () => {
           setPagination(response.pagination);
           setCouponAmount(() => ({
             totalAmount: response.data.reduce((acc, item) => (item.is_used ? acc : acc + item.amount), 0),
-            currency: response.data[0].currency,
+            currency: (response?.data && response?.data.length > 0 && response?.data[0].currency) || 'USD',
           }));
         }
       } catch (err) {
