@@ -101,7 +101,9 @@ export const CouponModal = ({ modalTypeOpen, setModalTypeOpen }: CouponModalProp
           extra={
             <BaseButton
               type="primary"
-              onClick={() => setModalTypeOpen((prev) => ({ ...prev, isOpen: false }))}
+              onClick={() => {
+                window.location.reload();
+              }}
               style={{ margin: 'auto' }}
             >
               Okay
