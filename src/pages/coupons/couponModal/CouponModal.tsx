@@ -114,12 +114,6 @@ export const CouponModal = ({ modalTypeOpen, setModalTypeOpen }: CouponModalProp
       ) : (
         <AmazonPayForm setSubmitTrigger={setSubmitTrigger} />
       )}
-      {/* {!isVerified.success && (
-        <BaseNotification
-          type="info"
-          title="The coupons redeemed will be sent to your connected email address on the profile page."
-        />
-      )} */}
       {submitTrigger && !isVerified.success && <BGCheckList bgChecks={bgChecks} />}
     </BaseModal>
   );
