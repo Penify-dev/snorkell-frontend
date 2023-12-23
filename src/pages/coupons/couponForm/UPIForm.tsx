@@ -1,4 +1,5 @@
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
+import { BaseNotification } from '@app/components/common/BaseNotification/BaseNotification';
 import { BaseForm } from '@app/components/common/forms/BaseForm/BaseForm';
 import { BaseInput } from '@app/components/common/inputs/BaseInput/BaseInput';
 import { ChangeEvent, useState } from 'react';
@@ -8,7 +9,8 @@ type UPIFormProps = {
 };
 
 export const UPIForm = ({ setSubmitTrigger }: UPIFormProps) => {
-  const [upiID, setUpiID] = useState<string>('');
+  const storedUpiID = localStorage.getItem('save-upi-id') || '';
+  const [upiID, setUpiID] = useState<string>(storedUpiID);
 
   const handleUpiIDChange = (event: ChangeEvent<HTMLInputElement>) => {
     setUpiID(event.target.value);
@@ -22,7 +24,7 @@ export const UPIForm = ({ setSubmitTrigger }: UPIFormProps) => {
   return (
     <BaseForm name="couponPaymentForm" onFinish={handleFormSubmit}>
       <BaseForm.Item
-        label="Enter UPI ID"
+        label="Enter UPI Id(For Indian Users)"
         name="fieldName"
         rules={[
           {
@@ -31,14 +33,14 @@ export const UPIForm = ({ setSubmitTrigger }: UPIFormProps) => {
           },
         ]}
       >
-        <BaseInput value={upiID} onChange={handleUpiIDChange} />
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <BaseInput value={upiID} onChange={handleUpiIDChange} style={{ flex: 1, marginRight: '8px' }} />
+          <BaseButton type="primary" htmlType="submit">
+            Submit
+          </BaseButton>
+        </div>
       </BaseForm.Item>
-
-      <BaseForm.Item>
-        <BaseButton type="primary" htmlType="submit">
-          Send
-        </BaseButton>
-      </BaseForm.Item>
+      <BaseNotification type="info" title="The redeemed amount will be sent to this UPI Id." />
     </BaseForm>
   );
 };

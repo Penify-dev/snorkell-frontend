@@ -43,11 +43,11 @@ export const CouponModal = ({ modalTypeOpen, setModalTypeOpen }: CouponModalProp
           const data = await redeemAllCoupon();
 
           const checks = [
-            {
-              status: data.status.includes('GITHUB_NOT_CONNECTED') ? 'error' : 'success',
-              message: 'Connect your GitHub account.',
-              fixError: `Need a quick fix? Just head to your profile page and link your GitHub account. After that, you'll be all set to redeem your coupon!`,
-            },
+            // {
+            //   status: data.status.includes('GITHUB_NOT_CONNECTED') ? 'error' : 'success',
+            //   message: 'Connect your GitHub account.',
+            //   fixError: `Need a quick fix? Just head to your profile page and link your GitHub account. After that, you'll be all set to redeem your coupon!`,
+            // },
 
             {
               status: data.status.includes('GITHUB_APP_NOT_INSTALLED') ? 'error' : 'success',
@@ -63,11 +63,11 @@ export const CouponModal = ({ modalTypeOpen, setModalTypeOpen }: CouponModalProp
               ),
             },
 
-            {
-              status: data.status.includes('INVALID_EMAIL') ? 'error' : 'success',
-              message: 'Update your email account on the profile page.',
-              fixError: `Looks like your email needs a quick update. Just visit your profile page, update your email details, and you'll be all set to continue!`,
-            },
+            // {
+            //   status: data.status.includes('INVALID_EMAIL') ? 'error' : 'success',
+            //   message: 'Update your email account on the profile page.',
+            //   fixError: `Looks like your email needs a quick update. Just visit your profile page, update your email details, and you'll be all set to continue!`,
+            // },
           ];
 
           setBgChecks(checks);
@@ -113,12 +113,6 @@ export const CouponModal = ({ modalTypeOpen, setModalTypeOpen }: CouponModalProp
         <UPIForm setSubmitTrigger={setSubmitTrigger} />
       ) : (
         <AmazonPayForm setSubmitTrigger={setSubmitTrigger} />
-      )}
-      {!isVerified.success && (
-        <BaseNotification
-          type="info"
-          title="The coupons redeemed will be sent to your connected email address on the profile page."
-        />
       )}
       {submitTrigger && !isVerified.success && <BGCheckList bgChecks={bgChecks} />}
     </BaseModal>
