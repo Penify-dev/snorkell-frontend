@@ -146,10 +146,10 @@ export const toggleApiToken = (id: number): Promise<Record<string, string>> =>
 export const getAllCoupon = (): Promise<CouponProps[]> =>
   httpApi.get<CouponProps[]>('/v1/coupon/get/all').then(({ data }) => data);
 
-export const redeemAllCoupon = async () => {
+export const redeemAllCoupon = async (id: string, couponType: string) => {
   const config = JSON.stringify({
-    redeem_type: 'hello',
-    redeem_id: 'world',
+    redeem_type: couponType,
+    redeem_id: id,
   });
 
   const { data } = await httpApi.post('/v1/coupon/redeem', config, {

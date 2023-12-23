@@ -1,11 +1,10 @@
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
-import { BaseNotification } from '@app/components/common/BaseNotification/BaseNotification';
 import { BaseForm } from '@app/components/common/forms/BaseForm/BaseForm';
 import { BaseInput } from '@app/components/common/inputs/BaseInput/BaseInput';
 import { ChangeEvent, useState } from 'react';
 
 type AmazonPayFormProps = {
-  setSubmitTrigger: (prev: boolean) => void;
+  setSubmitTrigger: (id: string, couponType: string) => void;
 };
 
 export const AmazonPayForm = ({ setSubmitTrigger }: AmazonPayFormProps) => {
@@ -17,34 +16,29 @@ export const AmazonPayForm = ({ setSubmitTrigger }: AmazonPayFormProps) => {
 
   const handleFormSubmit = () => {
     localStorage.setItem('save-amazon-id', amazonID);
-    setSubmitTrigger(true);
+    setSubmitTrigger(amazonID, 'AMAZON');
   };
 
   return (
     <BaseForm name="couponPaymentForm" onFinish={handleFormSubmit}>
       <BaseForm.Item
-        label="Enter Email for Amazon Coupon"
+        label="Enter amazon pay ID"
         name="fieldName"
         rules={[
           {
-            message: 'Not a valid Email',
-            pattern: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9._%+-]+$/,
+            message: 'Not a valid Amazon ID',
+            pattern: /^[a-zA-Z0-9._%+-]+@apl$/,
           },
         ]}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <BaseInput
-            value={amazonID}
-            onChange={handleAmazonIDChange}
-            style={{ flex: 1, marginRight: '8px' }}
-            placeholder="info@snorkell.ai"
-          />
-          <BaseButton type="primary" htmlType="submit">
-            Submit
-          </BaseButton>
-        </div>
+        <BaseInput value={amazonID} onChange={handleAmazonIDChange} />
       </BaseForm.Item>
-      <BaseNotification type="info" title="The redeemed amount will be sent to the above email." />
+
+      <BaseForm.Item>
+        <BaseButton type="primary" htmlType="submit">
+          Send
+        </BaseButton>
+      </BaseForm.Item>
     </BaseForm>
   );
 };

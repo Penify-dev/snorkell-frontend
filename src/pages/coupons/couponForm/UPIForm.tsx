@@ -5,7 +5,7 @@ import { BaseInput } from '@app/components/common/inputs/BaseInput/BaseInput';
 import { ChangeEvent, useState } from 'react';
 
 type UPIFormProps = {
-  setSubmitTrigger: (prev: boolean) => void;
+  setSubmitTrigger: (id: string, couponType: string) => void;
 };
 
 export const UPIForm = ({ setSubmitTrigger }: UPIFormProps) => {
@@ -18,7 +18,7 @@ export const UPIForm = ({ setSubmitTrigger }: UPIFormProps) => {
 
   const handleFormSubmit = () => {
     localStorage.setItem('save-upi-id', upiID);
-    setSubmitTrigger(true);
+    setSubmitTrigger(upiID, 'UPI');
   };
 
   return (

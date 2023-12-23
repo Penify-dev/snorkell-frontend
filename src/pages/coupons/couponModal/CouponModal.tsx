@@ -33,59 +33,58 @@ export const CouponModal = ({ modalTypeOpen, setModalTypeOpen }: CouponModalProp
     message: '',
   });
   const { isMounted } = useMounted();
+  const fetchRedeemCoupon = async (id: string, couponType: string) => {
+    setBgChecks([]);
 
-  useEffect(() => {
-    if (submitTrigger && isMounted.current) {
-      const fetchRedeemCoupon = async () => {
-        setBgChecks([]);
+    try {
+      const data = await redeemAllCoupon(id, couponType);
 
-        try {
-          const data = await redeemAllCoupon();
+      const checks = [
+        // {
+        //   status: data.status.includes('GITHUB_NOT_CONNECTED') ? 'error' : 'success',
+        //   message: 'Connect your GitHub account.',
+        //   fixError: `Need a quick fix? Just head to your profile page and link your GitHub account. After that, you'll be all set to redeem your coupon!`,
+        // },
 
-          const checks = [
-            // {
-            //   status: data.status.includes('GITHUB_NOT_CONNECTED') ? 'error' : 'success',
-            //   message: 'Connect your GitHub account.',
-            //   fixError: `Need a quick fix? Just head to your profile page and link your GitHub account. After that, you'll be all set to redeem your coupon!`,
-            // },
+        {
+          status: data.status.includes('GITHUB_APP_NOT_INSTALLED') ? 'error' : 'success',
+          message: 'Install the Snorkell App on GitHub.',
+          fixError: (
+            <span>
+              You&apos;re just one step away! Install the Snorkell App on GitHub to get full access. Click{' '}
+              <a href="https://github.com/apps/snorkell-ai" target="_blank" rel="noopener noreferrer">
+                here
+              </a>{' '}
+              for a quick installation, and you&apos;ll be good to go!`
+            </span>
+          ),
+        },
 
-            {
-              status: data.status.includes('GITHUB_APP_NOT_INSTALLED') ? 'error' : 'success',
-              message: 'Install the Snorkell App on GitHub.',
-              fixError: (
-                <span>
-                  You&apos;re just one step away! Install the Snorkell App on GitHub to get full access. Click{' '}
-                  <a href="https://github.com/apps/snorkell-ai" target="_blank" rel="noopener noreferrer">
-                    here
-                  </a>{' '}
-                  for a quick installation, and you&apos;ll be good to go!`
-                </span>
-              ),
-            },
+        // {
+        //   status: data.status.includes('INVALID_EMAIL') ? 'error' : 'success',
+        //   message: 'Update your email account on the profile page.',
+        //   fixError: `Looks like your email needs a quick update. Just visit your profile page, update your email details, and you'll be all set to continue!`,
+        // },
+      ];
 
-            // {
-            //   status: data.status.includes('INVALID_EMAIL') ? 'error' : 'success',
-            //   message: 'Update your email account on the profile page.',
-            //   fixError: `Looks like your email needs a quick update. Just visit your profile page, update your email details, and you'll be all set to continue!`,
-            // },
-          ];
+      setBgChecks(checks);
 
-          setBgChecks(checks);
-
-          if (data.status.includes('SUCCESS')) {
-            setIsVerified({
-              success: true,
-              message: "Hooray! We've redeemed your coupon and sent it right to your email inbox.",
-            });
-          }
-        } catch (error) {
-          console.error(error);
-        }
-      };
-
-      fetchRedeemCoupon();
+      if (data.status.includes('SUCCESS')) {
+        setIsVerified({
+          success: true,
+          message: "Hooray! You've redeemed your coupon and it will be sent it right to your email inbox in few hours.",
+        });
+      }
+    } catch (error) {
+      console.error(error);
     }
-  }, [submitTrigger, isMounted]);
+  };
+
+  const handleSubmit = (id: string, couponType: string) => {
+    if (isMounted.current) {
+      fetchRedeemCoupon(id, couponType);
+    }
+  };
 
   return (
     <BaseModal
@@ -110,9 +109,9 @@ export const CouponModal = ({ modalTypeOpen, setModalTypeOpen }: CouponModalProp
           }
         />
       ) : modalTypeOpen.isType === 'upi_payment' ? (
-        <UPIForm setSubmitTrigger={setSubmitTrigger} />
+        <UPIForm setSubmitTrigger={handleSubmit} />
       ) : (
-        <AmazonPayForm setSubmitTrigger={setSubmitTrigger} />
+        <AmazonPayForm setSubmitTrigger={handleSubmit} />
       )}
       {submitTrigger && !isVerified.success && <BGCheckList bgChecks={bgChecks} />}
     </BaseModal>

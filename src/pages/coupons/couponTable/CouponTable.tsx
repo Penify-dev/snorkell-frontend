@@ -106,6 +106,8 @@ export const CouponTable: React.FC = () => {
         switch (record.coupon_state) {
           case 'PAYMENT_ACTIVE':
             return <span>Active</span>;
+          case 'PAYMENT_PENDING':
+            return <span>Pending</span>;
           case 'PAYMENT_COMPLETE':
             return <span>Completed</span>;
         }
