@@ -23,10 +23,10 @@ const CouponsPage: React.FC = () => {
 
   const user = useAppSelector((state) => state.user.user);
   if (!user) return null; // exit if user is not defined
-
   return (
     <>
       <PageTitle>Coupons</PageTitle>
+
       {isTablet ? <BaseCard>{content}</BaseCard> : content}
     </>
   );
