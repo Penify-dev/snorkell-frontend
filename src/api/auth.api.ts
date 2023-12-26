@@ -158,3 +158,15 @@ export const redeemAllCoupon = async (id: string, couponType: string) => {
 
   return data;
 };
+
+export const updateEmail = async (email: string) => {
+  const config = JSON.stringify({
+    email,
+  });
+
+  const data = await httpApi.post('/v1/user/email/update/request', config, {
+    headers: { 'Content-Type': 'application/json' },
+  });
+
+  return data;
+};
