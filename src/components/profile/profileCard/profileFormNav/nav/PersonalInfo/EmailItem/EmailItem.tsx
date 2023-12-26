@@ -53,6 +53,10 @@ export const EmailItem: React.FC<EmailItemProps> = ({ usrData }) => {
       .catch((err) => console.error(err));
   }, [emailUpdate.email]);
 
+  const handleVerificationSuccess = useCallback(() => {
+    setEmailUpdate((prev) => ({ ...prev, editMode: false }));
+  }, []);
+
   return (
     <>
       <BaseButtonsForm.Item
@@ -83,7 +87,11 @@ export const EmailItem: React.FC<EmailItemProps> = ({ usrData }) => {
         closable={false}
         onCancel={() => setVerifyModalOpen(false)}
       >
-        <SecurityCodeForm onBack={() => setVerifyModalOpen(false)} />
+        <SecurityCodeForm
+          onBack={() => setVerifyModalOpen(false)}
+          onVerificationSuccess={handleVerificationSuccess}
+          emailToVerify={emailUpdate.editMode ? emailUpdate.email : usrData?.name}
+        />
       </BaseModal>
     </>
   );

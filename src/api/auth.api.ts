@@ -170,3 +170,16 @@ export const updateEmail = async (email: string) => {
 
   return data;
 };
+
+export const verifyEmail = async (email: string, securityCode: string) => {
+  const config = JSON.stringify({
+    email: email,
+    code: securityCode,
+  });
+
+  const data = await httpApi.post('/v1/user/email/update/verify', config, {
+    headers: { 'Content-Type': 'application/json' },
+  });
+
+  return data;
+};

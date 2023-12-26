@@ -1,65 +1,86 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BaseForm } from '@app/components/common/forms/BaseForm/BaseForm';
 import { VerificationCodeInput } from '@app/components/common/inputs/VerificationCodeInput/VerificationCodeInput';
-import { useAppDispatch } from '@app/hooks/reduxHooks';
-import { doVerifySecurityCode } from '@app/store/slices/authSlice';
 import { notificationController } from '@app/controllers/notificationController';
 import VerifyEmailImage from '@app/assets/images/verify-email.webp';
 import * as Auth from '@app/components/layouts/AuthLayout/AuthLayout.styles';
 import * as S from './SecurityCodeForm.styles';
 import { BaseImage } from '@app/components/common/BaseImage/BaseImage';
 import { BaseSpin } from '@app/components/common/BaseSpin/BaseSpin';
+import { verifyEmail } from '@app/api/auth.api';
 
 interface SecurityCodeFormProps {
   onBack?: () => void;
   onFinish?: () => void;
+  onVerificationSuccess?: () => void;
+  emailToVerify?: string;
 }
 
-export const SecurityCodeForm: React.FC<SecurityCodeFormProps> = ({ onBack, onFinish }) => {
+export const SecurityCodeForm: React.FC<SecurityCodeFormProps> = ({
+  onBack,
+  onFinish,
+  onVerificationSuccess,
+  emailToVerify,
+}) => {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const dispatch = useAppDispatch();
-
-  const navigateBack = useCallback(() => navigate(-1), [navigate]);
-  const navigateForward = useCallback(() => navigate(`/auth/new-password`), [navigate]);
 
   const [securityCode, setSecurityCode] = useState('');
   const [isLoading, setLoading] = useState(false);
-  useEffect(() => {
-    // get email for verification from query params
-    const urlParams = new URLSearchParams(window.location.search);
-    const email = urlParams.get('email');
-    // const navigateNew = navigate(`/auth/new-password?email=${email}&code=${securityCode}`);
-    if (securityCode.length === 6 && email) {
-      setLoading(true);
-      dispatch(doVerifySecurityCode({ code: securityCode, email }))
-        .unwrap()
-        .then(onFinish || (() => navigate(`/auth/new-password?email=${email}&code=${securityCode}`)))
-        .catch((err) => {
-          notificationController.error({ message: err.message });
-          setLoading(false);
-        });
+
+  const handleVerifyCode = async () => {
+    if (securityCode.length === 6 && emailToVerify) {
+      try {
+        setLoading(true);
+        const response = await verifyEmail(emailToVerify, securityCode);
+        const { success, token, message } = response.data;
+
+        console.log(response.data);
+
+        if (success === 'true') {
+          onVerificationSuccess?.();
+          onFinish?.();
+          navigate(`/auth/rapid/login?token=${token}`);
+          notificationController.success({ message });
+        }
+      } catch (err: any) {
+        notificationController.error({ message: err.message });
+      } finally {
+        setLoading(false);
+      }
     }
-  }, [securityCode, navigateForward, onFinish, dispatch]);
+  };
+
+  useEffect(() => {
+    handleVerifyCode();
+  }, [securityCode, emailToVerify]);
+
+  const handleBackClick = () => {
+    onBack ? onBack() : navigate(-1);
+  };
 
   return (
     <Auth.FormWrapper>
       <BaseForm layout="vertical" requiredMark="optional">
-        <Auth.BackWrapper onClick={onBack || navigateBack}>
+        <Auth.BackWrapper onClick={handleBackClick}>
           <Auth.BackIcon />
           {t('common.back')}
         </Auth.BackWrapper>
+
         <S.ContentWrapper>
           <S.ImageWrapper>
             <BaseImage src={VerifyEmailImage} alt="Not found" preview={false} />
           </S.ImageWrapper>
+
           <Auth.FormTitle>{t('securityCodeForm.title')}</Auth.FormTitle>
           <S.VerifyEmailDescription>{t('common.verifCodeSent')}</S.VerifyEmailDescription>
+
           {isLoading ? <BaseSpin /> : <VerificationCodeInput autoFocus onChange={setSecurityCode} />}
+
           <Link to="/" target="_blank">
-            <S.NoCodeText>{t('securityCodeForm.noCode')}</S.NoCodeText>
+            <S.NoCodeText>Didn&apos;t get a verification code?</S.NoCodeText>
           </Link>
         </S.ContentWrapper>
       </BaseForm>
