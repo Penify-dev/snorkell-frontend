@@ -10,11 +10,13 @@ import * as S from './SecurityCodeForm.styles';
 import { BaseImage } from '@app/components/common/BaseImage/BaseImage';
 import { BaseSpin } from '@app/components/common/BaseSpin/BaseSpin';
 import { verifyEmail } from '@app/api/auth.api';
+import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 
 interface SecurityCodeFormProps {
   onBack?: () => void;
   onFinish?: () => void;
   onVerificationSuccess?: () => void;
+  onResendCode?: () => void;
   emailToVerify?: string;
 }
 
@@ -22,6 +24,7 @@ export const SecurityCodeForm: React.FC<SecurityCodeFormProps> = ({
   onBack,
   onFinish,
   onVerificationSuccess,
+  onResendCode,
   emailToVerify,
 }) => {
   const navigate = useNavigate();
@@ -45,8 +48,9 @@ export const SecurityCodeForm: React.FC<SecurityCodeFormProps> = ({
           navigate(`/auth/rapid/login?token=${token}`);
           notificationController.success({ message });
         }
-      } catch (err: any) {
-        notificationController.error({ message: err.message });
+      } catch (err) {
+        console.error(err);
+        notificationController.error({ message: 'The entered code is incorrect. Please check and try again.' });
       } finally {
         setLoading(false);
       }
@@ -79,9 +83,9 @@ export const SecurityCodeForm: React.FC<SecurityCodeFormProps> = ({
 
           {isLoading ? <BaseSpin /> : <VerificationCodeInput autoFocus onChange={setSecurityCode} />}
 
-          <Link to="/" target="_blank">
+          <BaseButton type="link" onClick={() => onResendCode?.()}>
             <S.NoCodeText>Didn&apos;t get a verification code?</S.NoCodeText>
-          </Link>
+          </BaseButton>
         </S.ContentWrapper>
       </BaseForm>
     </Auth.FormWrapper>

@@ -1,11 +1,12 @@
 import { updateEmail } from '@app/api/auth.api';
 import { SecurityCodeForm } from '@app/components/auth/SecurityCodeForm/SecurityCodeForm';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
-import { BaseModal } from '@app/components/common/BaseModal/BaseModal';
 import { BaseButtonsForm } from '@app/components/common/forms/BaseButtonsForm/BaseButtonsForm';
 import { BaseInput } from '@app/components/common/inputs/BaseInput/BaseInput';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { EmailAuthModal } from './EmailItem.styles';
+import { notificationController } from '@app/controllers/notificationController';
 
 interface UserData {
   name: string;
@@ -39,18 +40,37 @@ export const EmailItem: React.FC<EmailItemProps> = ({ usrData }) => {
   const handleVerifyClick = useCallback(() => {
     updateEmail(emailUpdate.email)
       .then((resp) => {
-        console.log(resp);
-
         const { detail, success } = resp.data;
         if (detail === 'Email already in use') {
           setEmailUpdate((prev) => ({ ...prev, error: detail }));
         }
 
         if (success === 'true') {
+          notificationController.success({ message: 'Your verification code has been sent to your email.' });
           setVerifyModalOpen(true);
         }
       })
-      .catch((err) => console.error(err));
+      .catch((err) => {
+        console.error(err);
+        notificationController.error({
+          message: 'Unable to send verification code.',
+        });
+      });
+  }, [emailUpdate.email]);
+
+  const resendVerificationCode = useCallback(() => {
+    updateEmail(emailUpdate.email)
+      .then(() => {
+        notificationController.success({
+          message: 'A new verification code has been emailed to you.',
+        });
+      })
+      .catch((err) => {
+        console.error(err);
+        notificationController.error({
+          message: 'Unable to send verification code.',
+        });
+      });
   }, [emailUpdate.email]);
 
   const handleVerificationSuccess = useCallback(() => {
@@ -68,19 +88,21 @@ export const EmailItem: React.FC<EmailItemProps> = ({ usrData }) => {
           { required: true, message: t('common.requiredField') },
           { type: 'email', message: t('common.notValidEmail') },
         ]}
+        help={emailUpdate.error}
+        validateStatus={emailUpdate.error ? 'error' : ''}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <BaseInput
             disabled={usrData?.verified && !emailUpdate.editMode}
             value={emailUpdate.email}
-            onChange={(e) => setEmailUpdate((prev) => ({ ...prev, email: e.target.value }))}
+            onChange={(e) => setEmailUpdate((prev) => ({ ...prev, email: e.target.value, error: '' }))}
           />
           {!emailUpdate.editMode && <BaseButton onClick={handleUpdateClick}>Update</BaseButton>}
           {emailUpdate.editMode && <BaseButton onClick={handleVerifyClick}>Verify</BaseButton>}
         </div>
       </BaseButtonsForm.Item>
 
-      <BaseModal
+      <EmailAuthModal
         destroyOnClose
         open={isVerifyModalOpen}
         footer={false}
@@ -90,9 +112,10 @@ export const EmailItem: React.FC<EmailItemProps> = ({ usrData }) => {
         <SecurityCodeForm
           onBack={() => setVerifyModalOpen(false)}
           onVerificationSuccess={handleVerificationSuccess}
+          onResendCode={resendVerificationCode}
           emailToVerify={emailUpdate.editMode ? emailUpdate.email : usrData?.name}
         />
-      </BaseModal>
+      </EmailAuthModal>
     </>
   );
 };
