@@ -32,7 +32,6 @@ interface PersonalInfoFormValues {
   zipcode: string;
   firstName: string;
   phone: string;
-  email: string;
 }
 
 const initialPersonalInfoValues: PersonalInfoFormValues = {
@@ -42,7 +41,6 @@ const initialPersonalInfoValues: PersonalInfoFormValues = {
   birthday: undefined,
   lang: undefined,
   phone: '',
-  email: '',
   country: undefined,
   city: undefined,
   address: '',
@@ -64,7 +62,7 @@ export const PersonalInfo: React.FC = () => {
             id: user.id,
             firstName: user.firstName,
             lastName: user.lastName,
-            email: user.email.name,
+
             gender: user.gender,
             birthday: Dates.getDate(user.birthday),
             lang: user.lang,
@@ -153,8 +151,8 @@ export const PersonalInfo: React.FC = () => {
             </BaseButtonsForm.Item>
           </BaseCol>
 
-          <BaseCol xs={24} md={12}>
-            <EmailItem verified={user?.email.verified} />
+          <BaseCol span={24}>
+            <EmailItem usrData={user?.email} />
           </BaseCol>
 
           <BaseCol span={24}>
