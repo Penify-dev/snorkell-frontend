@@ -21,7 +21,7 @@
   },
   "auth": {
     "signUpSuccessDescription": "Please use your new credentials to log in",
-    "signUpSuccessMessage": "New user was created"
+    "signUpSuccessMessage": "Welcome to Snorkell.ai"
   },
   "autoCompletes": {
     "antDesign": "AntDesign",
