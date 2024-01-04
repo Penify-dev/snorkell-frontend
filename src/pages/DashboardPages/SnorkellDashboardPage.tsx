@@ -9,6 +9,7 @@ import { useResponsive } from '@app/hooks/useResponsive';
 import { TrendingCollections } from '@app/components/snorkell-dashboard/trending-collections/TrendingCollections';
 import { BarAnimationDelayChart } from '@app/components/charts/BarAnimationDelayChart/BarAnimationDelayChart';
 import { useAppSelector } from '@app/hooks/reduxHooks';
+import { EmailUpdatePopUp } from './EmailUpdatePopUp';
 
 type SnorkellDashboardPageProps = {
   priority: string;
@@ -49,6 +50,7 @@ const SnorkellDashboardPage: React.FC<SnorkellDashboardPageProps> = ({ priority 
     <>
       <PageTitle>{t(pageId)}</PageTitle>
       {isDesktop ? desktopLayout : mobileAndTabletLayout}
+      <EmailUpdatePopUp />
     </>
   );
 };
