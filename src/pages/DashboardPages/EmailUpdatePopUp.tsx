@@ -15,7 +15,7 @@ type EmailUpdateState = {
   email: string;
   error: string;
 };
-export const EmailUpdatePopUp = () => {
+export const EmailUpdatePopUp = ({ message }: { message: string }) => {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [isVerifyModalOpen, setVerifyModalOpen] = useState(false);
 
@@ -54,7 +54,7 @@ export const EmailUpdatePopUp = () => {
         });
         setVerifyModalOpen(true);
       })
-      .catch((error: { toJSON?: any; message?: string | undefined; }) => {
+      .catch((error: { toJSON?: any; message?: string | undefined }) => {
         console.log(error.toJSON());
         notificationController.error({
           message:
@@ -121,7 +121,7 @@ export const EmailUpdatePopUp = () => {
             <BaseButton onClick={handleEmailSubmit}>Update</BaseButton>
           </div>
         </BaseButtonsForm.Item>
-        <BaseNotification type="warning" title="Register your Email for Password Resets or Account Recovery" />
+        <BaseNotification type="warning" title={message} />
       </BaseButtonsForm>
 
       <EmailAuthModal

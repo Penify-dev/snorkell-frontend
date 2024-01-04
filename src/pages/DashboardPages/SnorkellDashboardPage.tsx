@@ -6,7 +6,6 @@ import * as S from './DashboardPage.styles';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
 import { useResponsive } from '@app/hooks/useResponsive';
-import { TrendingCollections } from '@app/components/snorkell-dashboard/trending-collections/TrendingCollections';
 import { BarAnimationDelayChart } from '@app/components/charts/BarAnimationDelayChart/BarAnimationDelayChart';
 import { useAppSelector } from '@app/hooks/reduxHooks';
 import { EmailUpdatePopUp } from './EmailUpdatePopUp';
@@ -45,12 +44,12 @@ const SnorkellDashboardPage: React.FC<SnorkellDashboardPageProps> = ({ priority 
       </BaseCol>
     </BaseRow>
   );
-
+  const message = 'Register your Email for Password Resets or Account Recovery';
   return (
     <>
       <PageTitle>{t(pageId)}</PageTitle>
       {isDesktop ? desktopLayout : mobileAndTabletLayout}
-      <EmailUpdatePopUp />
+      <EmailUpdatePopUp message={message} />
     </>
   );
 };
