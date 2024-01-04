@@ -23,4 +23,5 @@ export interface UserModel {
   googleLoginId?: string;
   userRole: string;
   planType: string;
+  referredBy: number | null;
 }

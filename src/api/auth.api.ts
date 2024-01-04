@@ -183,3 +183,6 @@ export const verifyEmail = async (email: string, securityCode: string) => {
 
   return data;
 };
+
+export const getReferalID = async (id?: number) =>
+  httpApi.get(`/v1/user/referred?user_id=${id}`).then(({ data }) => data);

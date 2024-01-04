@@ -20,6 +20,8 @@ import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
 import { UserModel } from '@app/domain/UserModel';
 import { doUpdateUserProfile } from '@app/store/slices/userSlice';
 import { TrendingCollections } from '@app/components/snorkell-dashboard/trending-collections/TrendingCollections';
+import { UserIDItem } from './UserIDItem/UserIDItem';
+import { ReferralItem } from './ReferralItem/ReferralItem';
 
 interface PersonalInfoFormValues {
   birthday?: string;
@@ -32,6 +34,7 @@ interface PersonalInfoFormValues {
   zipcode: string;
   firstName: string;
   phone: string;
+  referredBy: number | null;
 }
 
 const initialPersonalInfoValues: PersonalInfoFormValues = {
@@ -45,6 +48,7 @@ const initialPersonalInfoValues: PersonalInfoFormValues = {
   city: undefined,
   address: '',
   zipcode: '',
+  referredBy: null,
 };
 
 export const PersonalInfo: React.FC = () => {
@@ -54,6 +58,12 @@ export const PersonalInfo: React.FC = () => {
   const [isLoading, setLoading] = useState(false);
   const privacyPolicyUrl = process.env.REACT_APP_BASE_URL + '/privacy-policy';
   const tocUrl = process.env.REACT_APP_BASE_URL + '/toc';
+
+  const [isReferredColSm, setIsReferredColSm] = useState(user?.referredBy != null);
+
+  const handleReferredCol = () => {
+    setIsReferredColSm(true);
+  };
 
   const userFormValues = useMemo(
     () =>
@@ -70,6 +80,7 @@ export const PersonalInfo: React.FC = () => {
             city: user.city,
             address: user?.address,
             zipcode: user?.zipcode,
+            referredBy: user?.referredBy,
           }
         : initialPersonalInfoValues,
     [user],
@@ -135,6 +146,10 @@ export const PersonalInfo: React.FC = () => {
             <LanguageItem />
           </BaseCol>
 
+          <BaseCol xs={24} md={12}>
+            <UserIDItem />
+          </BaseCol>
+
           <BaseCol span={24}>
             <BaseButtonsForm.Item>
               <BaseButtonsForm.Title>{t('profile.nav.personalInfo.connectAccount')}</BaseButtonsForm.Title>
@@ -180,8 +195,23 @@ export const PersonalInfo: React.FC = () => {
           <BaseCol xs={24} md={12}>
             <ZipcodeItem />
           </BaseCol>
+
+          <BaseCol span={24}>
+            <BaseButtonsForm.Item>
+              <BaseButtonsForm.Title>Referral</BaseButtonsForm.Title>
+            </BaseButtonsForm.Item>
+          </BaseCol>
+
+          <BaseCol xs={24} md={isReferredColSm ? 12 : 16}>
+            <ReferralItem
+              referralID={user?.referredBy}
+              handleReferredCol={handleReferredCol}
+              setFieldsChanged={setFieldsChanged}
+            />
+          </BaseCol>
         </BaseRow>
       </BaseButtonsForm>
+
       <div className="text-align-center">
         &copy; {new Date().getFullYear()} Property of Snorkell Associates and Co |{' '}
         <a href={tocUrl} target="_blank" rel="noreferrer">
