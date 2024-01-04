@@ -1,5 +1,6 @@
 import Paragraph from 'antd/lib/typography/Paragraph';
 import Title from 'antd/lib/typography/Title';
+import { Link } from 'react-router-dom';
 
 export const DashboardInfo01 = () => {
   return (
@@ -39,32 +40,37 @@ export const DashboardInfo01 = () => {
 
         <ol style={{ listStyle: 'none' }}>
           <li>
-            🔍 <strong>Find our PR </strong>
-            <p>
-              Spot our pull request titled
-              <span style={{ color: '#7568f6' }}>
-                {' '}
-                &ldquo;[Snorkell.ai]: Setting up Automated AI-Driven Documentation for GitHub&rdquo;
-              </span>{' '}
-              in your Project Repository.
-            </p>
+            ✨ <strong>Raise Pull Request: </strong>
+            <span>
+              Raise a pull request to your <span style={{ color: '#7568f6' }}> &quot;main/master&quot; </span> branch in
+              your repository.
+            </span>
           </li>
-
           <li>
-            🤖 <strong>Enable Snorkell.ai </strong>
-            <p>
-              This PR contains the necessary changes needed to enable Snorkell.ai in your repository. Review and then
-              merge it.
-            </p>
+            ✨ <strong>Merge Pull Request: </strong>
+            <span>
+              Once merged, a PR with an human-readable <span style={{ color: '#7568f6' }}>Docstrings</span> for your
+              changes will be raised.
+            </span>
           </li>
+        </ol>
+      </div>
+      <br />
+      <div>
+        <Title level={4}>Signup & Referral Coupons! </Title>
 
+        <ol style={{ listStyle: 'none' }}>
           <li>
-            ✨ <strong>Automatic Documentation </strong>
-            <p>
-              Once merged, any changes made to your
-              <span style={{ color: '#7568f6' }}> &quot;main/master&quot; </span> branch will automatically trigger
-              Snorkell.ai to update your documentation.
-            </p>
+            <span>
+              ➼ We have a referral program where you can earn <span style={{ color: '#7568f6' }}>1$</span> for every
+              user you refer to Snorkell.ai. You can find the referral link in the dashboard.
+            </span>
+          </li>
+          <li>
+            <span>
+              ➼ You can redeem your referral coupons by going to the <Link to="/redeem-coupons">Coupons</Link> tab in
+              the dashboard.
+            </span>
           </li>
         </ol>
       </div>
