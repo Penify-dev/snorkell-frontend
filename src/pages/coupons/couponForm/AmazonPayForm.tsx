@@ -22,12 +22,12 @@ export const AmazonPayForm = ({ setSubmitTrigger }: AmazonPayFormProps) => {
   return (
     <BaseForm name="couponPaymentForm" onFinish={handleFormSubmit}>
       <BaseForm.Item
-        label="Enter amazon pay ID"
+        label="Enter Email to send Amazon Coupon"
         name="fieldName"
         rules={[
           {
-            message: 'Not a valid Amazon ID',
-            pattern: /^[a-zA-Z0-9._%+-]+@apl$/,
+            message: 'Not a valid Email Id',
+            pattern: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
           },
         ]}
       >
