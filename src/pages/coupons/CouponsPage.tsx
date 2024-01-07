@@ -18,7 +18,7 @@ const CouponsPage: React.FC = () => {
   const { isTablet } = useResponsive();
   const user = useAppSelector((state) => state.user.user);
 
-  const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
   const content = useMemo(
     () => (

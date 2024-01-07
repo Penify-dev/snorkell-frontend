@@ -26,7 +26,7 @@ export const EmailUpdatePopUp = ({ message }: { message: string }) => {
     error: '',
   });
 
-  const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
   useEffect(() => {
     if (user?.email && emailRegex.test(user?.email.name)) {
