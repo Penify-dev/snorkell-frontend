@@ -127,6 +127,13 @@ export const PersonalInfo: React.FC = () => {
           </BaseCol>
 
           <BaseCol xs={24} md={12}>
+            <UserIDItem />
+          </BaseCol>
+          <BaseCol span={12}>
+            <EmailItem usrData={user?.email} />
+          </BaseCol>
+
+          <BaseCol xs={24} md={12}>
             <FirstNameItem />
           </BaseCol>
 
@@ -146,10 +153,6 @@ export const PersonalInfo: React.FC = () => {
             <LanguageItem />
           </BaseCol>
 
-          <BaseCol xs={24} md={12}>
-            <UserIDItem />
-          </BaseCol>
-
           <BaseCol span={24}>
             <BaseButtonsForm.Item>
               <BaseButtonsForm.Title>{t('profile.nav.personalInfo.connectAccount')}</BaseButtonsForm.Title>
@@ -158,16 +161,6 @@ export const PersonalInfo: React.FC = () => {
 
           <BaseCol xs={24} md={24}>
             <TrendingCollections />
-          </BaseCol>
-
-          <BaseCol span={24}>
-            <BaseButtonsForm.Item>
-              <BaseButtonsForm.Title>{t('profile.nav.personalInfo.contactInfo')}</BaseButtonsForm.Title>
-            </BaseButtonsForm.Item>
-          </BaseCol>
-
-          <BaseCol span={24}>
-            <EmailItem usrData={user?.email} />
           </BaseCol>
 
           <BaseCol span={24}>
