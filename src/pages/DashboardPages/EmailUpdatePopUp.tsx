@@ -8,6 +8,7 @@ import { BaseInput } from '@app/components/common/inputs/BaseInput/BaseInput';
 import { EmailAuthModal } from '@app/components/profile/profileCard/profileFormNav/nav/PersonalInfo/EmailItem/EmailItem.styles';
 import { notificationController } from '@app/controllers/notificationController';
 import { useAppSelector } from '@app/hooks/reduxHooks';
+import { emailRegex, isEmailValid } from '@app/utils/utils';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -26,10 +27,8 @@ export const EmailUpdatePopUp = ({ message }: { message: string }) => {
     error: '',
   });
 
-  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-
   useEffect(() => {
-    if (user?.email && emailRegex.test(user?.email.name)) {
+    if (user?.email && isEmailValid(user?.email.name)) {
       setIsModalVisible(false);
     } else {
       const timer = setTimeout(() => {
@@ -41,7 +40,7 @@ export const EmailUpdatePopUp = ({ message }: { message: string }) => {
   }, [user]);
 
   const handleEmailSubmit = useCallback(async () => {
-    if (!emailRegex.test(emailUpdate.email)) {
+    if (!isEmailValid(emailUpdate.email)) {
       notificationController.error({ message: 'Please input a valid email address!' });
       return;
     }
@@ -65,7 +64,7 @@ export const EmailUpdatePopUp = ({ message }: { message: string }) => {
   }, [emailUpdate.email]);
 
   const resendVerificationCode = useCallback(async () => {
-    if (!emailRegex.test(emailUpdate.email)) {
+    if (!isEmailValid(emailUpdate.email)) {
       notificationController.error({ message: 'Please input a valid email address!' });
       return;
     }

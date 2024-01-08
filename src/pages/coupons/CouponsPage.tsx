@@ -8,6 +8,7 @@ import { useAppSelector } from '@app/hooks/reduxHooks';
 import { CouponTable } from './couponTable/CouponTable';
 import styled from 'styled-components';
 import { EmailUpdatePopUp } from '../DashboardPages/EmailUpdatePopUp';
+import { isEmailValid } from '@app/utils/utils';
 
 const WarningMessage = styled.span`
   color: orange;
@@ -18,14 +19,12 @@ const CouponsPage: React.FC = () => {
   const { isTablet } = useResponsive();
   const user = useAppSelector((state) => state.user.user);
 
-  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-
   const content = useMemo(
     () => (
       <BaseRow gutter={[0, 20]}>
         <BaseCol span={24}>
           <>
-            {!(user?.email && emailRegex.test(user?.email.name)) ? (
+            {!(user?.email && isEmailValid(user?.email.name)) ? (
               <WarningMessage>
                 * <a onClick={() => (window.location.href = '/redeem-coupons')}>Click here</a> to add your Email and
                 redeem coupons.

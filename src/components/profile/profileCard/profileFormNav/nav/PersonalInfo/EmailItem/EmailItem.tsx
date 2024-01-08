@@ -7,6 +7,7 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { EmailAuthModal } from './EmailItem.styles';
 import { notificationController } from '@app/controllers/notificationController';
+import { isEmailValid } from '@app/utils/utils';
 
 interface UserData {
   name: string;
@@ -21,6 +22,7 @@ interface EmailUpdateState {
   email: string;
   editMode: boolean;
   error: string;
+  validEmail: boolean;
 }
 
 export const EmailItem: React.FC<EmailItemProps> = ({ usrData }) => {
@@ -29,6 +31,7 @@ export const EmailItem: React.FC<EmailItemProps> = ({ usrData }) => {
     email: usrData?.name || '',
     editMode: false,
     error: '',
+    validEmail: isEmailValid(usrData?.name || ''),
   });
 
   const [isVerifyModalOpen, setVerifyModalOpen] = useState(false);
@@ -97,7 +100,9 @@ export const EmailItem: React.FC<EmailItemProps> = ({ usrData }) => {
             value={emailUpdate.email}
             onChange={(e) => setEmailUpdate((prev) => ({ ...prev, email: e.target.value, error: '' }))}
           />
-          {!emailUpdate.editMode && <BaseButton onClick={handleUpdateClick}>Update</BaseButton>}
+          {!emailUpdate.validEmail && !emailUpdate.editMode && (
+            <BaseButton onClick={handleUpdateClick}>Update</BaseButton>
+          )}
           {emailUpdate.editMode && <BaseButton onClick={handleVerifyClick}>Verify</BaseButton>}
         </div>
       </BaseButtonsForm.Item>

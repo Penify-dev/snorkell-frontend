@@ -7,6 +7,8 @@ import { CurrencyTypeEnum, Severity } from '@app/interfaces/interfaces';
 import { BaseBadgeProps } from '@app/components/common/BaseBadge/BaseBadge';
 import { currencies } from '@app/constants/config/currencies';
 
+export const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
 export const camelize = (string: string): string => {
   return string
     .split(' ')
@@ -22,6 +24,10 @@ export const getCurrencyPrice = (price: number | string, currency: CurrencyTypeE
 
 type MarkArea = {
   xAxis: number;
+};
+
+export const isEmailValid = (email: string): boolean => {
+  return emailRegex.test(email);
 };
 
 export const getMarkAreaData = (data: string[] | number[]): MarkArea[][] =>
