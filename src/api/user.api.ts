@@ -11,3 +11,5 @@ export const updateUserProfile = (userPayload: UserModel): Promise<UserModel> =>
   // console.log
   return response;
 };
+
+export const reloadUserProfile = (): Promise<UserModel> => httpApi.get<UserModel>('v1/user').then(({ data }) => data);

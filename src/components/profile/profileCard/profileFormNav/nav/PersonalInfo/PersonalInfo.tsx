@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BaseButtonsForm } from '@app/components/common/forms/BaseButtonsForm/BaseButtonsForm';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
@@ -18,10 +18,11 @@ import { notificationController } from '@app/controllers/notificationController'
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
 import { UserModel } from '@app/domain/UserModel';
-import { doUpdateUserProfile } from '@app/store/slices/userSlice';
+import { doUpdateUserProfile, setUser } from '@app/store/slices/userSlice';
 import { TrendingCollections } from '@app/components/snorkell-dashboard/trending-collections/TrendingCollections';
 import { UserIDItem } from './UserIDItem/UserIDItem';
 import { ReferralItem } from './ReferralItem/ReferralItem';
+import { reloadUserProfile } from '@app/api/user.api';
 
 interface PersonalInfoFormValues {
   birthday?: string;
@@ -106,6 +107,16 @@ export const PersonalInfo: React.FC = () => {
     },
     [t],
   );
+
+  useEffect(() => {
+    if (!user) return;
+
+    reloadUserProfile()
+      .then((data) => {
+        dispatch(setUser(data));
+      })
+      .catch((err) => console.error(err));
+  }, []);
 
   return (
     <BaseCard>
