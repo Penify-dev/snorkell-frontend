@@ -9,7 +9,7 @@ import { useResponsive } from '@app/hooks/useResponsive';
 import { useAppSelector } from '@app/hooks/reduxHooks';
 import { EmailUpdatePopUp } from './EmailUpdatePopUp';
 import { CodeAssistantUsageChart } from '@app/components/panel/dashboard-chart/codeAssistantUsageChart';
-import { ListRepositories } from '@app/components/panel/dashboard-pane/listRepository';
+import { ListRepositories } from '@app/components/panel/dashboard-panel/listRepository';
 import { GithubAppUsageChart } from '@app/components/panel/dashboard-chart/githubAppUsageChart';
 
 type SnorkellDashboardPageProps = {

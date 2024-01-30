@@ -87,6 +87,16 @@ export const AppRouter: React.FC = () => {
             }
           />
           <Route
+            path="/documentation-generator-dashboard/github/:repo_name"
+            element={
+              <RequireAuth>
+                <RequireAuth>
+                  <SnorkellDashboard priority="doc-gen-chart" />
+                </RequireAuth>
+              </RequireAuth>
+            }
+          />
+          <Route
             path={CODING_ASSIST_DASHBOARD}
             element={
               <RequireAuth>
