@@ -6,9 +6,11 @@ import * as S from './DashboardPage.styles';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
 import { useResponsive } from '@app/hooks/useResponsive';
-import { BarAnimationDelayChart } from '@app/components/charts/BarAnimationDelayChart/BarAnimationDelayChart';
 import { useAppSelector } from '@app/hooks/reduxHooks';
 import { EmailUpdatePopUp } from './EmailUpdatePopUp';
+import { CodeAssistantUsageChart } from '@app/components/panel/dashboard-chart/codeAssistantUsageChart';
+import { ListRepositories } from '@app/components/panel/dashboard-panel/listRepository';
+import { GithubAppUsageChart } from '@app/components/panel/dashboard-chart/githubAppUsageChart';
 
 type SnorkellDashboardPageProps = {
   priority: string;
@@ -28,7 +30,9 @@ const SnorkellDashboardPage: React.FC<SnorkellDashboardPageProps> = ({ priority 
             <TrendingCollections />
           </BaseCol> */}
           <BaseCol id="bar-animation-delay" xs={24}>
-            <BarAnimationDelayChart priority={priority} />
+            {priority === 'doc-gen-dashboard' && <ListRepositories />}
+            {priority === 'doc-gen-chart' && <GithubAppUsageChart />}
+            {priority === 'coding-assist-dashboard' && <CodeAssistantUsageChart />}
           </BaseCol>
         </BaseRow>
         {/* <References /> */}
@@ -40,7 +44,9 @@ const SnorkellDashboardPage: React.FC<SnorkellDashboardPageProps> = ({ priority 
     <BaseRow gutter={[20, 20]}>
       {/* <TrendingCollections /> */}
       <BaseCol id="bar-animation-delay" xs={24}>
-        <BarAnimationDelayChart priority={priority} />
+        {priority === 'doc-gen-dashboard' && <ListRepositories />}
+        {priority === 'doc-gen-chart' && <GithubAppUsageChart />}
+        {priority === 'coding-assist-dashboard' && <CodeAssistantUsageChart />}
       </BaseCol>
     </BaseRow>
   );
