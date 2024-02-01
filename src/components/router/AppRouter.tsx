@@ -87,7 +87,7 @@ export const AppRouter: React.FC = () => {
             }
           />
           <Route
-            path="/documentation-generator-dashboard/github/:repo_name"
+            path="/documentation-generator-dashboard/github/:orgName/:repoName/"
             element={
               <RequireAuth>
                 <RequireAuth>

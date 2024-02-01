@@ -4,8 +4,8 @@ import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 import { BaseChart } from '@app/components/common/charts/BaseChart';
 import { useAppSelector } from '@app/hooks/reduxHooks';
 import { themeObject } from '@app/styles/themes/themeVariables';
-import { getGitAppUsage } from '@app/api/anayltics.api';
-import { useParams } from 'react-router-dom';
+import { getGitAppUsageForRepository } from '@app/api/anayltics.api';
+import { useLocation, useParams } from 'react-router-dom';
 
 type ChartDataType = {
   data1: number[];
@@ -16,9 +16,12 @@ type ChartDataType = {
 export const GithubAppUsageChart: React.FC = () => {
   const { t } = useTranslation();
   const theme = useAppSelector((state) => state.theme.theme);
-  const { repo_name } = useParams();
+  const { repoName, orgName } = useParams();
+  const location = useLocation();
+  const queryParams = new URLSearchParams(location.search);
+  const id: number = parseInt(queryParams.get('id') as string);
 
-  const currentRepo = repo_name?.replace(':', '');
+  const currentRepo = repoName?.replace(':', '');
 
   const [data, setData] = useState<ChartDataType>({
     data1: [],
@@ -30,19 +33,18 @@ export const GithubAppUsageChart: React.FC = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      const responseData = await getGitAppUsage();
-
-      const repoData = responseData.find((repo) => repo.repo_name === currentRepo);
-
-      if (repoData) {
-        const data2: number[] = [];
-        const data = repoData.usage_count;
-        const xAxisData = Object.keys(data);
-        const data1 = Object.values(data);
-
-        setData({ data2, data1, xAxisData });
-        setIsLoading(false);
+      let repoData = await getGitAppUsageForRepository(id, orgName || '', repoName || '');
+      if (!repoData) {
+        repoData = {
+          NO_DATA: 1,
+        };
       }
+
+      const data2: number[] = [];
+      const xAxisData = Object.keys(repoData);
+      const data1 = Object.values(repoData);
+      setData({ data2, data1, xAxisData });
+      setIsLoading(false);
     };
 
     fetchData();
