@@ -31,11 +31,11 @@ export const profileNavData: ProfileNavItem[] = [
   //   color: 'error',
   //   href: 'notifications',
   // },
-  // {
-  //   id: 4,
-  //   name: 'profile.nav.payments.title',
-  //   icon: <DollarOutlined />,
-  //   color: 'warning',
-  //   href: 'payments',
-  // },
+  {
+    id: 3,
+    name: 'profile.nav.payments.title',
+    icon: <DollarOutlined />,
+    color: 'warning',
+    href: 'payments',
+  },
 ];

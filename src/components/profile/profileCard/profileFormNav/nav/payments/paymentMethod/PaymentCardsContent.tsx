@@ -119,12 +119,6 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
             <li key={index}>✔ {data}</li>
           ))}
         </ul>
-
-        <hr />
-
-        <ul>
-          <li>✔ 20 questions in vscode plugin/day</li>
-        </ul>
       </BaseCard>
     </BaseCol>
   );

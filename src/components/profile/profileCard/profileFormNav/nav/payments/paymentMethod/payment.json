@@ -2,8 +2,8 @@
   {
     "className": "freemium-plan",
     "planName": "Freemium",
-    "privateFeature": ["20 commits per account"],
-    "publicFeature": ["unlimited commits"],
+    "privateFeature": ["20 Commits per Account"],
+    "publicFeature": ["Unlimited Public Commits"],
     "productPaymentPerMonth": {
       "planAmountPerMonth": "$0",
       "price_id_monthly": ""
@@ -17,8 +17,8 @@
   {
     "className": "basic-plan",
     "planName": "Basic",
-    "privateFeature": ["unlimited commits per repository", "unlimited questions in vscode/day"],
-    "publicFeature": ["unlimited commits"],
+    "privateFeature": ["Unlimited Commits for 1 Repository"],
+    "publicFeature": ["Unlimited Public Commits"],
     "productPaymentPerMonth": {
       "planAmountPerMonth": "$30",
       "price_id_monthly": "price_1OAEccSIC8vla0A6D6ni1AkM"
@@ -32,8 +32,8 @@
   {
     "className": "pro-plan",
     "planName": "PRO",
-    "privateFeature": ["unlimited commits per 5 repositories", "unlimited questions in vscode/day"],
-    "publicFeature": ["unlimited commits"],
+    "privateFeature": ["Unlimited Commits per 5 repositories"],
+    "publicFeature": ["Unlimited Public Commits"],
     "productPaymentPerMonth": {
       "planAmountPerMonth": "$125",
       "price_id_monthly": "price_1OAEccSIC8vla0A6D6ni1AkM"
