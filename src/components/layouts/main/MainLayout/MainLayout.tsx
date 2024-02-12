@@ -7,6 +7,7 @@ import * as S from './MainLayout.styles';
 import { Outlet, useLocation } from 'react-router-dom';
 import { SNORKELL_DASHBOARD } from '@app/components/router/AppRouter';
 import { useResponsive } from '@app/hooks/useResponsive';
+import { MainNavs } from '../MainNavs/MainNavs';
 // import { References } from '@app/components/common/References/References';
 
 const MainLayout: React.FC = () => {
@@ -28,7 +29,9 @@ const MainLayout: React.FC = () => {
         <MainHeader isTwoColumnsLayout={isTwoColumnsLayout}>
           <Header toggleSider={toggleSider} isSiderOpened={!siderCollapsed} isTwoColumnsLayout={isTwoColumnsLayout} />
         </MainHeader>
+
         <MainContent id="main-content" $isTwoColumnsLayout={isTwoColumnsLayout}>
+          <MainNavs />
           <div>
             <Outlet />
           </div>
