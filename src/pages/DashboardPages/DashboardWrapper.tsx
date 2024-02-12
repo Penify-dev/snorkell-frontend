@@ -23,12 +23,8 @@ const DashboardWrapper: React.FC<DashboardWrapperTypes> = ({ children, defaultPa
   const pageId = 'common.snorkell-dashboard';
 
   const desktopLayout = (
-    <BaseRow>
-      <S.LeftSideCol xl={24} xxl={24}>
-        <BaseRow gutter={[30, 30]}>
-          <BaseCol xs={24}>{children}</BaseCol>
-        </BaseRow>
-      </S.LeftSideCol>
+    <BaseRow gutter={[30, 30]}>
+      <BaseCol xs={24}>{children}</BaseCol>
     </BaseRow>
   );
 
