@@ -14,12 +14,14 @@ import MainLayout from '@app/components/layouts/main/MainLayout/MainLayout';
 import ProfileLayout from '@app/components/profile/ProfileLayout';
 import RequireAuth from '@app/components/router/RequireAuth';
 import { withLoading } from '@app/hocs/withLoading.hoc';
-import SnorkellDashboardPage from '@app/pages/DashboardPages/SnorkellDashboardPage';
 import ApiKeysPage from '@app/pages/ApiKeys/ApiKeysPage';
 import CouponsPage from '@app/pages/coupons/CouponsPage';
 import GoogleOauth from '@app/pages/oauth/GoogleOauth';
 import GithubOauth from '@app/pages/oauth/GithubOauth';
 import RapidLogin from '@app/pages/RapidLogin';
+import DocGenDashboardPage from '@app/pages/DashboardPages/SnorkellDashboardPages/DocGenDashboardPage';
+import DocGenChartPage from '@app/pages/DashboardPages/SnorkellDashboardPages/DocGenChartPage';
+import CodingAssistantDashboardPage from '@app/pages/DashboardPages/SnorkellDashboardPages/CodingAssistantDashboardPage';
 
 const ServerErrorPage = React.lazy(() => import('@app/pages/ServerErrorPage'));
 const Error404Page = React.lazy(() => import('@app/pages/Error404Page'));
@@ -37,7 +39,9 @@ export const CODING_ASSIST_DASHBOARD = '/coding-assistant-dashboard';
 export const API_KEYS_DASHBOARD = '/snorkell-api-keys';
 export const COUPONS_DASHBOARD = '/redeem-coupons';
 
-const SnorkellDashboard = withLoading(SnorkellDashboardPage);
+const DocGenDashboard = withLoading(DocGenDashboardPage);
+const DocGenChart = withLoading(DocGenChartPage);
+const CodingAssistantDashboard = withLoading(CodingAssistantDashboardPage);
 const ApiKeysDashboard = withLoading(ApiKeysPage);
 const AdvancedForm = withLoading(AdvancedFormsPage);
 const CouponsDashboard = withLoading(CouponsPage);
@@ -82,7 +86,7 @@ export const AppRouter: React.FC = () => {
             path={DOC_GEN_DASHBOARD}
             element={
               <RequireAuth>
-                <SnorkellDashboard priority="doc-gen-dashboard" />
+                <DocGenDashboard />
               </RequireAuth>
             }
           />
@@ -91,7 +95,7 @@ export const AppRouter: React.FC = () => {
             element={
               <RequireAuth>
                 <RequireAuth>
-                  <SnorkellDashboard priority="doc-gen-chart" />
+                  <DocGenChart />
                 </RequireAuth>
               </RequireAuth>
             }
@@ -100,7 +104,7 @@ export const AppRouter: React.FC = () => {
             path={CODING_ASSIST_DASHBOARD}
             element={
               <RequireAuth>
-                <SnorkellDashboard priority="coding-assist-dashboard" />
+                <CodingAssistantDashboard />
               </RequireAuth>
             }
           />
