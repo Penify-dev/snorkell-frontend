@@ -1,13 +1,10 @@
 import { httpApi } from '@app/api/http.api';
 
-type UsageCountType = {
-  [key: string]: number;
-};
-
 export type GitAppUsageType = {
   repo_name: string;
   organization_name: string;
   installation_id: number;
+  id?: number;
 };
 
 export const getAssistantUsage = (): Promise<Record<string, number>> =>
