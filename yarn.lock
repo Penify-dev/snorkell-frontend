@@ -9759,6 +9759,7 @@ __metadata:
     react-scripts: 5.0.1
     react-simple-maps: ^2.3.0
     react-slick: ^0.28.1
+    react-terminal-ui: ^1.2.0
     react-verification-input: ^2.0.3
     round-slider: "altence/round-slider#refactor/slider"
     slick-carousel: ^1.8.1
@@ -13192,6 +13193,16 @@ __metadata:
     react: ^0.14.0 || ^15.0.1 || ^16.0.0 || ^17.0.0
     react-dom: ^0.14.0 || ^15.0.1 || ^16.0.0 || ^17.0.0
   checksum: 399ad43b9e10dfd66a000dd00faf1f476428ff8b9e70705d253056d279a9297b441d08fe7255b5ffea6f6e05ce63fb6c36f86fddcdffd453ee8f47ca9d958f72
+  languageName: node
+  linkType: hard
+
+"react-terminal-ui@npm:^1.2.0":
+  version: 1.2.0
+  resolution: "react-terminal-ui@npm:1.2.0"
+  peerDependencies:
+    react: ">16.13.0"
+    react-dom: ">16.13.0"
+  checksum: 07d68088d9a583d96325c06e560da74fd2797d189e7385848cd884f536635a0a01fe04c696e7547a5c230da574853e4dbb933e3a95b08edeb79fb0d195f1ee41
   languageName: node
   linkType: hard
 
