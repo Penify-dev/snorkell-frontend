@@ -15,7 +15,7 @@ export const PaymentMethod = () => {
   const { t } = useTranslation();
   const { isTablet } = useResponsive();
 
-  const [switchState, setSwithState] = useState(true);
+  const [switchState, setSwithState] = useState(false);
 
   const content = (
     <BaseRow gutter={[32, 32]}>
@@ -35,13 +35,6 @@ export const PaymentMethod = () => {
             {paymentData.map((data) => (
               <PaymentCardsContent {...data} key={data.planName} switchState={switchState} />
             ))}
-
-            <BaseCol span={24} md={12} xxl={8}>
-              <BaseCard className="enterprise-plan">
-                <Title level={5}>Enterprise</Title>
-                <p>Contact us for details</p>
-              </BaseCard>
-            </BaseCol>
           </BaseRow>
         </BaseSpin>
       </BaseCol>
