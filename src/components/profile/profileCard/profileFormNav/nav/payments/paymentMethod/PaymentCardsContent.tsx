@@ -22,9 +22,11 @@ type PaymentContentProps = {
   planName: string;
   privateFeature: string[];
   publicFeature: string[];
+  additionalFeature: string[];
   productPaymentPerMonth: ProductPaymentPerMonth;
   productPaymentPerYear: ProductPaymentPerYear;
   switchState: boolean;
+  priceType: string;
 };
 
 export const PaymentCardsContent: FC<PaymentContentProps> = ({
@@ -32,9 +34,11 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
   planName,
   privateFeature,
   publicFeature,
+  additionalFeature,
   productPaymentPerMonth,
   productPaymentPerYear,
   switchState,
+  priceType
 }: PaymentContentProps) => {
   const paymentBtnRef = useRef<HTMLButtonElement>(null);
 
@@ -86,23 +90,26 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
           <div className="flex-center">
             <div>
               <Title level={2}>{priceAmount}</Title>
-              <p>pay per {switchState ? 'year' : 'month'}</p>
+              {priceType == 'USD' ? <p>pay per {switchState ? 'year' : 'month'}</p> : null}
             </div>
 
-            <BaseButton
-              ref={paymentBtnRef}
-              style={{ margin: `0px ${btnMargin}` }}
-              className={subscribedPlan === className ? 'active-plan' : ''}
-              onClick={handleSelectPlanClick}
-            >
-              {subscribedPlan === className ? 'Active Plan' : 'Select Plan'}
-            </BaseButton>
+            {priceType == 'USD' ? (
+              <div>
+                <BaseButton
+                  ref={paymentBtnRef}
+                  style={{ margin: `0px ${btnMargin}` }}
+                  className={subscribedPlan === className ? 'active-plan' : ''}
+                  onClick={handleSelectPlanClick}
+                >
+                  {subscribedPlan === className ? 'Active Plan' : 'Select Plan'}
+                </BaseButton>
+              </div>
+            ) : null}
           </div>
         </div>
 
         <hr />
-
-        <Title level={3}>Private Repository</Title>
+        {privateFeature.length > 0 ? <Title level={3}>Private Repository</Title> : null}
 
         <ul>
           {privateFeature.map((data: string, index: number) => (
@@ -110,12 +117,18 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
           ))}
         </ul>
 
-        <hr />
+        {privateFeature.length > 0 ? <hr /> : null}
 
-        <Title level={3}>Public Repository</Title>
+        {privateFeature.length > 0 ? <Title level={3}>Public Repository</Title> : null}
 
         <ul>
           {publicFeature.map((data: string, index: number) => (
+            <li key={index}>✔ {data}</li>
+          ))}
+        </ul>
+        {publicFeature.length > 0 ? <hr /> : null}
+        <ul>
+          {additionalFeature.map((data: string, index: number) => (
             <li key={index}>✔ {data}</li>
           ))}
         </ul>
