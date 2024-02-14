@@ -1671,6 +1671,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@cashfreepayments/cashfree-js@npm:^1.0.4":
+  version: 1.0.4
+  resolution: "@cashfreepayments/cashfree-js@npm:1.0.4"
+  checksum: 9827e51762cf67ec94931284167357d70c74d78f03dbef7e12de47376d8008bcbb16f782f06769acf770cabbafc7c19e0e7e0bed71f5f5cd9177a01f20f69460
+  languageName: node
+  linkType: hard
+
 "@craco/craco@npm:^6.1.2":
   version: 6.4.5
   resolution: "@craco/craco@npm:6.4.5"
@@ -9699,6 +9706,7 @@ __metadata:
   resolution: "lightence-admin@workspace:."
   dependencies:
     "@ant-design/icons": ^4.6.2
+    "@cashfreepayments/cashfree-js": ^1.0.4
     "@craco/craco": ^6.1.2
     "@lit-labs/react": ^1.0.2
     "@react-google-maps/api": ^2.18.1

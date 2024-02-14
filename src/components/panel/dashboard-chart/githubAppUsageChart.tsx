@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { PoweroffOutlined, SearchOutlined } from '@ant-design/icons';
+import { PoweroffOutlined } from '@ant-design/icons';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 import { BaseChart } from '@app/components/common/charts/BaseChart';
 import { useAppSelector } from '@app/hooks/reduxHooks';
@@ -22,7 +22,7 @@ type ChartDataType = {
 export const GithubAppUsageChart: React.FC = () => {
   const { t } = useTranslation();
   const theme = useAppSelector((state) => state.theme.theme);
-  const [loadings, setLoadings] = useState<boolean[]>([]);
+  const [loadings] = useState<boolean[]>([]);
   const { repoName, orgName } = useParams();
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
@@ -56,7 +56,7 @@ export const GithubAppUsageChart: React.FC = () => {
     };
 
     fetchData();
-  }, [currentRepo]);
+  }, [currentRepo, id, orgName, repoName]);
 
   const option = {
     legend: {
@@ -102,28 +102,12 @@ export const GithubAppUsageChart: React.FC = () => {
     ],
     animationEasing: 'elasticOut',
   };
-  let timeout: ReturnType<typeof setTimeout> | null = null;
-
-  const enterLoading = (index: number) => {
-    setLoadings((loadings) => {
-      const newLoadings = [...loadings];
-      newLoadings[index] = true;
-      return newLoadings;
-    });
-    timeout = setInterval(() => {
-      setLoadings((loadings) => {
-        const newLoadings = [...loadings];
-        newLoadings[index] = false;
-        return newLoadings;
-      });
-    }, 6000);
-  };
 
   const triggerDocstringGeneration = async () => {
-    await triggerDocStringForEntireRepository(id, orgName || '', repoName || '');
+    await triggerDocStringForEntireRepository(id);
   };
 
-  const [terminalLineData, setTerminalLineData] = useState(['Welcome to Snorkell!']);
+  const [terminalLineData] = useState(['Welcome to Snorkell!']);
 
   return (
     <>

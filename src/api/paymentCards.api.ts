@@ -1,6 +1,19 @@
 import { cardThemes } from '@app/constants/cardThemes';
 import { PaymentCard } from '@app/interfaces/interfaces';
+import { httpApi } from './http.api';
+import { load } from '@cashfreepayments/cashfree-js';
 
+let cashfree;
+const initializeSDK = async function () {
+  cashfree = await load({
+    mode: 'sandbox',
+  });
+};
+initializeSDK();
+
+export interface CashFreeCheckoutResponse {
+  cashfree_session_id: string;
+}
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const getPaymentCards = (id: number): Promise<PaymentCard[]> =>
   new Promise((res) =>
@@ -47,3 +60,18 @@ export const getPaymentCards = (id: number): Promise<PaymentCard[]> =>
       1500,
     ),
   );
+
+export const cashFreeCheckout = (productId: string): Promise<CashFreeCheckoutResponse> => {
+  const url = `/cashfree/checkout?product_id=${productId}`;
+  return httpApi.get<CashFreeCheckoutResponse>(url).then(({ data }) => data);
+};
+
+export const cashfreeDoPayment = async (productId: string) => {
+  const cashfreeCheckout: CashFreeCheckoutResponse = await cashFreeCheckout(productId);
+
+  const checkoutOptions = {
+    paymentSessionId: cashfreeCheckout.cashfree_session_id,
+    redirectTarget: '_self',
+  };
+  cashfree.checkout(checkoutOptions);
+};
