@@ -1,8 +1,8 @@
+import { cashfreeDoPayment } from '@app/api/paymentCards.api';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
 import { useAppSelector } from '@app/hooks/reduxHooks';
-import { readToken } from '@app/services/localStorage.service';
 import Title from 'antd/lib/typography/Title';
 import { FC, useEffect, useRef, useState } from 'react';
 
@@ -69,16 +69,18 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
     ? productPaymentPerYear.planDiscountedAmountPerYear
     : productPaymentPerMonth.planAmountPerMonth;
 
-  const handleSelectPlanClick = () => {
+  const handleSelectPlanClick = async () => {
     const priceID = switchState ? productPaymentPerYear.price_id_yearly : productPaymentPerMonth.price_id_monthly;
 
-    if (priceID && readToken) {
-      const payment_API_URL = `${process.env.REACT_APP_BASE_URL}/stripe/create-checkout-session`;
-      window.open(
-        `${payment_API_URL}?product_price_id=${priceID}&token=${readToken()}`,
-        '_blank',
-        'noopener,noreferrer',
-      );
+    if (priceID) {
+      try {
+        // eslint-disable-next-line no-console
+        console.log('Selected Plan:', priceID);
+        await cashfreeDoPayment(priceID);
+      } catch (error) {
+        // eslint-disable-next-line no-console
+        console.error('Error:', error);
+      }
     }
   };
 

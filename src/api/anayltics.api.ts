@@ -22,11 +22,7 @@ export const getGitAppUsageForRepository = (
   return httpApi.get<Record<string, number> | null>(url).then(({ data }) => data);
 };
 
-export const triggerDocStringForEntireRepository = (
-  id: number,
-  orgName: string,
-  repoName: string,
-): Promise<Record<string, number> | null> => {
+export const triggerDocStringForEntireRepository = (id: number): Promise<Record<string, number> | null> => {
   const url = `/v1/analytics/usage/githubApp?installationId=${id}`;
   return httpApi.get<Record<string, number> | null>(url).then(({ data }) => data);
 };
