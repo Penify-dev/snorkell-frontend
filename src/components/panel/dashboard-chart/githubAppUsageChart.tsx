@@ -35,7 +35,6 @@ export const GithubAppUsageChart: React.FC = () => {
     const fetchData = async () => {
       let repoData = await getGitAppUsageForRepository(id, orgName || '', repoName || '');
       if (!repoData) {
-        return;
         repoData = {
           NO_DATA: 1,
         };

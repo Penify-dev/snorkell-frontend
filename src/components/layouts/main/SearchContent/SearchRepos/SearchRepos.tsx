@@ -3,10 +3,10 @@ import { useEffect, useState } from 'react';
 import { SearchDropdown } from '../SearchDropdown/SearchDropdown';
 
 export type Repo = {
-  id: number;
+  id?: number;
   repo_name: string;
   organization_name?: string;
-  installation_id?: string;
+  installation_id?: number;
 };
 
 export const SearchRepo: React.FC = () => {
@@ -14,6 +14,7 @@ export const SearchRepo: React.FC = () => {
   const [filteredRepo, setFilteredRepo] = useState<Repo[]>([]);
 
   const [isOverlayOpen, setIsOverlayOpen] = useState<boolean>(false);
+  const [responseDataLength, setResponseDataLength] = useState<number>(0);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -29,15 +30,26 @@ export const SearchRepo: React.FC = () => {
     }
   }, [query]);
 
+  useEffect(() => {
+    const fetchData = async () => {
+      const responseData = await getGitAppUsage();
+      setResponseDataLength(responseData.length);
+    };
+
+    fetchData();
+  }, []);
+
   return (
     <>
-      <SearchDropdown
-        query={query}
-        setQuery={setQuery}
-        data={filteredRepo}
-        isOverlayOpen={isOverlayOpen}
-        setOverlayOpen={setIsOverlayOpen}
-      />
+      {responseDataLength === 0 ? null : (
+        <SearchDropdown
+          query={query}
+          setQuery={setQuery}
+          data={filteredRepo}
+          isOverlayOpen={isOverlayOpen}
+          setOverlayOpen={setIsOverlayOpen}
+        />
+      )}
     </>
   );
 };

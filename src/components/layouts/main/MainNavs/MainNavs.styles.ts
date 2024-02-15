@@ -5,5 +5,4 @@ export const ModifiedBreadcrumbs = styled(BaseBreadcrumb)`
   padding: 12px 14px;
   background: var(--background-color);
   border-radius: 8px;
-  margin-bottom: 24px;
 `;

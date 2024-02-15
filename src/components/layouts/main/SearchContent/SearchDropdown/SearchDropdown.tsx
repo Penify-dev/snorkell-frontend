@@ -25,19 +25,19 @@ export const SearchDropdown: React.FC<SearchOverlayProps> = ({
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (data) {
-      setOverlayOpen(!!query && data?.length > 0);
-    }
-  }, [query, data, setOverlayOpen]);
+    setOverlayOpen(query.trim().length > 0);
+  }, [query, setOverlayOpen]);
 
   return (
     <SearchDiv ref={ref}>
       <BasePopover
-        content={data && data.length > 0 ? <SearchResults results={data} /> : <NotFound />}
+        content={data && data.length > 0 ? <SearchResults results={data} /> : query.length === 0 ? null : <NotFound />}
         overlayClassName="search-overlay"
         open={isOverlayOpen}
         onOpenChange={setOverlayOpen}
         getPopupContainer={() => ref.current || document.body}
+        placement="bottom"
+        trigger="focus"
       >
         <HeaderActionWrapper>
           <InputSearch
