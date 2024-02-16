@@ -11,6 +11,7 @@ import {
   UserOutlined,
   //   BlockOutlined,
   GiftOutlined,
+  DollarOutlined,
 } from '@ant-design/icons';
 // import { ReactComponent as NftIcon } from '@app/assets/icons/nft-icon.svg';
 
@@ -186,6 +187,12 @@ export const sidebarNavigation: SidebarNavigationItem[] = [
     key: 'coupon',
     url: '/redeem-coupons',
     icon: <GiftOutlined />,
+  },
+  {
+    title: 'Payments',
+    key: 'payment',
+    url: '/profile/payments',
+    icon: <DollarOutlined />,
   },
   // {
   //   title: 'common.ui',
