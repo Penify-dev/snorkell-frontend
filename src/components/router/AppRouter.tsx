@@ -22,6 +22,7 @@ import RapidLogin from '@app/pages/RapidLogin';
 import DocGenDashboardPage from '@app/pages/DashboardPages/SnorkellDashboardPages/DocGenDashboardPage';
 import DocGenChartPage from '@app/pages/DashboardPages/SnorkellDashboardPages/DocGenChartPage';
 import CodingAssistantDashboardPage from '@app/pages/DashboardPages/SnorkellDashboardPages/CodingAssistantDashboardPage';
+import DocGenRepoDashboardPage from '@app/pages/DashboardPages/SnorkellDashboardPages/DocGenRepoDashboardPage';
 
 const ServerErrorPage = React.lazy(() => import('@app/pages/ServerErrorPage'));
 const Error404Page = React.lazy(() => import('@app/pages/Error404Page'));
@@ -40,6 +41,7 @@ export const API_KEYS_DASHBOARD = '/snorkell-api-keys';
 export const COUPONS_DASHBOARD = '/redeem-coupons';
 
 const DocGenDashboard = withLoading(DocGenDashboardPage);
+const DocGenRepoDashboard = withLoading(DocGenRepoDashboardPage);
 const DocGenChart = withLoading(DocGenChartPage);
 const CodingAssistantDashboard = withLoading(CodingAssistantDashboardPage);
 const ApiKeysDashboard = withLoading(ApiKeysPage);
@@ -91,11 +93,25 @@ export const AppRouter: React.FC = () => {
             }
           />
           <Route
+            path="/documentation-generator-dashboard/github"
+            element={<Redirector to="/documentation-generator-dashboard" />}
+          />
+          <Route
             path="/documentation-generator-dashboard/github/:orgName/:repoName/"
             element={
               <RequireAuth>
                 <RequireAuth>
                   <DocGenChart />
+                </RequireAuth>
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/documentation-generator-dashboard/github/:orgName"
+            element={
+              <RequireAuth>
+                <RequireAuth>
+                  <DocGenRepoDashboard />
                 </RequireAuth>
               </RequireAuth>
             }

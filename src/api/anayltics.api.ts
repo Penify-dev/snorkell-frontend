@@ -10,8 +10,10 @@ export type GitAppUsageType = {
 export const getAssistantUsage = (): Promise<Record<string, number>> =>
   httpApi.get<Record<string, number>>(`/v1/analytics/usage`).then(({ data }) => data);
 
-export const getGitAppUsage = (): Promise<GitAppUsageType[]> =>
-  httpApi.get<GitAppUsageType[]>('/app/github/list').then(({ data }) => data);
+export const getGitAppUsage = (orgName?: string): Promise<GitAppUsageType[]> => {
+  const url = orgName ? `/app/github/list?orgName=${orgName}` : '/app/github/list';
+  return httpApi.get<GitAppUsageType[]>(url).then(({ data }) => data);
+};
 
 export const getGitAppUsageForRepository = (
   id: number,
