@@ -28,3 +28,8 @@ export const triggerDocStringForEntireRepository = (id: number): Promise<Record<
   const url = `/v1/analytics/usage/githubApp?installationId=${id}`;
   return httpApi.get<Record<string, number> | null>(url).then(({ data }) => data);
 };
+
+export const exchangeRateApi = (): Promise<number> => {
+  const url = `/v1/analytics/conversionRates`;
+  return httpApi.get<number>(url).then(({ data }) => data);
+};

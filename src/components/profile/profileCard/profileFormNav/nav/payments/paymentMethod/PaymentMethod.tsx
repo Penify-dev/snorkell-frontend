@@ -6,16 +6,42 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BaseSpin } from '@app/components/common/BaseSpin/BaseSpin';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
-import Title from 'antd/lib/typography/Title';
 import paymentData from './payment.json';
 import { PaymentCardsContent } from './PaymentCardsContent';
 import { BaseSwitch } from '@app/components/common/BaseSwitch/BaseSwitch';
+import { BaseDropdown } from '@app/components/common/BaseDropdown/Dropdown';
+import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
+import DownOutlined from '@ant-design/icons/lib/icons/DownOutlined';
+import { exchangeRateApi } from '@app/api/anayltics.api';
 
 export const PaymentMethod = () => {
   const { t } = useTranslation();
   const { isTablet } = useResponsive();
+  const [currency, setCurrency] = useState('INR'); // Default currency
 
   const [switchState, setSwithState] = useState(false);
+  const positionItems = [
+    {
+      key: 'USD',
+      label: 'USD',
+      onClick: () => setCurrency('USD'),
+    },
+    {
+      key: 'INR',
+      label: 'INR',
+      onClick: () => setCurrency('INR'),
+    },
+  ];
+  let exchangeRateUSDToINR = 83;
+  exchangeRateApi()
+    .then((data) => {
+      exchangeRateUSDToINR = data;
+    })
+    .catch((error) => {
+      // eslint-disable-next-line no-console
+      console.error('Error:', error);
+      exchangeRateUSDToINR = 83;
+    });
 
   const content = (
     <BaseRow gutter={[32, 32]}>
@@ -25,15 +51,30 @@ export const PaymentMethod = () => {
 
       <div className="payment-switcher">
         <span className={!switchState ? 'active-switch' : ''}>Monthly</span>
-        <BaseSwitch defaultChecked onChange={() => setSwithState(!switchState)} />
+        <BaseSwitch defaultChecked={false} onChange={() => setSwithState(!switchState)} />
         <span className={switchState ? 'active-switch' : ''}>Annually</span>
+        <BaseDropdown menu={{ items: positionItems }} trigger={['click']}>
+          <BaseButton
+            onClick={(e) => {
+              e.preventDefault();
+            }}
+          >
+            Currency - {currency} <DownOutlined />
+          </BaseButton>
+        </BaseDropdown>
       </div>
 
       <BaseCol span={24}>
         <BaseSpin spinning={false}>
           <BaseRow gutter={[24, 24]} className="payment">
             {paymentData.map((data) => (
-              <PaymentCardsContent {...data} key={data.planName} switchState={switchState} />
+              <PaymentCardsContent
+                {...data}
+                key={data.planName}
+                switchState={switchState}
+                currency={currency}
+                exchangeRateUSDToINR={exchangeRateUSDToINR}
+              />
             ))}
           </BaseRow>
         </BaseSpin>
