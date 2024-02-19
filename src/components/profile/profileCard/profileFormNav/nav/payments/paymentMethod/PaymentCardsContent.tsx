@@ -2,9 +2,11 @@ import { cashfreeDoPayment } from '@app/api/paymentCards.api';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
+import { BaseModal } from '@app/components/common/BaseModal/BaseModal';
 import { useAppSelector } from '@app/hooks/reduxHooks';
 import Title from 'antd/lib/typography/Title';
 import { FC, useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 type ProductPaymentPerMonth = {
   planAmountPerMonth: string;
@@ -44,7 +46,9 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
   currency,
   exchangeRateUSDToINR,
 }: PaymentContentProps) => {
+  const { t } = useTranslation();
   const paymentBtnRef = useRef<HTMLButtonElement>(null);
+  const [isCheckoutModelOpen, setIsCheckoutModalOpen] = useState<boolean>(false);
 
   const [btnMargin, setBtnMargin] = useState('auto');
   const [subscribedPlan, setSubscribedPlan] = useState('');
@@ -53,10 +57,10 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
     return currency === 'USD' ? '$' : '₹';
   };
 
-  const convertPrices = (priceInUSDStr: string) => {
+  const convertPrices = (priceInUSDStr: string): number => {
     const priceInUSD = parseInt(priceInUSDStr);
     const value = currency === 'USD' ? priceInUSD : priceInUSD * exchangeRateUSDToINR;
-    return value.toFixed(0);
+    return parseInt(value.toFixed(0));
   };
 
   useEffect(() => {
@@ -83,6 +87,23 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
     : productPaymentPerMonth.planAmountPerMonth;
 
   const handleSelectPlanClick = async () => {
+    setIsCheckoutModalOpen(true);
+    // const priceID = switchState ? productPaymentPerYear.price_id_yearly : productPaymentPerMonth.price_id_monthly;
+
+    // if (priceID) {
+    //   try {
+    //     // eslint-disable-next-line no-console
+    //     console.log('Selected Plan:', priceID);
+    //     await cashfreeDoPayment(priceID);
+    //   } catch (error) {
+    //     // eslint-disable-next-line no-console
+    //     console.error('Error:', error);
+    //   }
+    // }
+  };
+
+  const confirmPurchase = async () => {
+    setIsCheckoutModalOpen(false);
     const priceID = switchState ? productPaymentPerYear.price_id_yearly : productPaymentPerMonth.price_id_monthly;
 
     if (priceID) {
@@ -99,6 +120,70 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
 
   return (
     <BaseCol span={24} md={12} xxl={8}>
+      {/* <BaseButton type="primary" onClick={() => setIsCheckoutModalOpen(true)}>
+        {t('modals.open')}
+      </BaseButton> */}
+      <BaseModal
+        title="Checkout"
+        open={isCheckoutModelOpen}
+        onOk={() => setIsCheckoutModalOpen(false)}
+        onCancel={() => setIsCheckoutModalOpen(false)}
+        okText="Confirm Purchase"
+      >
+        <div>
+          <Title level={4}>Order Summary</Title>
+          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+            <tbody>
+              <tr>
+                <td style={{ border: '1px solid #ddd', padding: '8px' }}>Plan Name</td>
+                <td style={{ border: '1px solid #ddd', padding: '8px' }}>{planName}</td>
+              </tr>
+              <tr>
+                <td style={{ border: '1px solid #ddd', padding: '8px' }}>Price</td>
+                <td style={{ border: '1px solid #ddd', padding: '8px' }}>
+                  {getCurrencySumbol()}
+                  {convertPrices(priceAmount)} {currency}
+                </td>
+              </tr>
+              <tr>
+                <td style={{ border: '1px solid #ddd', padding: '8px' }}>Billing Cycle</td>
+                <td style={{ border: '1px solid #ddd', padding: '8px' }}>{switchState ? 'Yearly' : 'Monthly'}</td>
+              </tr>
+              <tr>
+                <td style={{ border: '1px solid #ddd', padding: '8px' }}>Tax (0%)</td>
+                <td style={{ border: '1px solid #ddd', padding: '8px' }}>
+                  {getCurrencySumbol()}
+                  {(convertPrices(priceAmount) * 0.0).toFixed(0)} {currency}
+                </td>
+              </tr>
+              <tr>
+                <td style={{ border: '1px solid #ddd', padding: '8px' }}>
+                  <strong>Total</strong>
+                </td>
+                <td style={{ border: '1px solid #ddd', padding: '8px' }}>
+                  <strong>
+                    {getCurrencySumbol()}
+                    {(convertPrices(priceAmount) * 1).toFixed(0)} {currency}
+                  </strong>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p style={{ marginTop: '20px' }}>
+            By proceeding, you agree to our{' '}
+            <a href="https://production-gateway.snorkell.ai/api/toc" target="_blank" rel="noreferrer">
+              {' '}
+              Terms of Service
+            </a>{' '}
+            and acknowledge our{' '}
+            <a href="https://production-gateway.snorkell.ai/api/privacy-policy" target="_blank" rel="noreferrer">
+              {' '}
+              Privacy Policy
+            </a>
+            .
+          </p>
+        </div>
+      </BaseModal>
       <BaseCard className={className}>
         <div>
           <Title level={5}>{planName}</Title>
