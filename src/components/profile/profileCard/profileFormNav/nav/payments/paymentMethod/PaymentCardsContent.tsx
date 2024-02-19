@@ -27,6 +27,8 @@ type PaymentContentProps = {
   productPaymentPerYear: ProductPaymentPerYear;
   switchState: boolean;
   priceType: string;
+  currency: string;
+  exchangeRateUSDToINR: number;
 };
 
 export const PaymentCardsContent: FC<PaymentContentProps> = ({
@@ -39,12 +41,23 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
   productPaymentPerYear,
   switchState,
   priceType,
+  currency,
+  exchangeRateUSDToINR,
 }: PaymentContentProps) => {
   const paymentBtnRef = useRef<HTMLButtonElement>(null);
 
   const [btnMargin, setBtnMargin] = useState('auto');
   const [subscribedPlan, setSubscribedPlan] = useState('');
   const id = useAppSelector((state) => state.user?.user?.id);
+  const getCurrencySumbol = () => {
+    return currency === 'USD' ? '$' : '₹';
+  };
+
+  const convertPrices = (priceInUSDStr: string) => {
+    const priceInUSD = parseInt(priceInUSDStr);
+    const value = currency === 'USD' ? priceInUSD : priceInUSD * exchangeRateUSDToINR;
+    return value.toFixed(0);
+  };
 
   useEffect(() => {
     const updateMargin = () => {
@@ -90,12 +103,20 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
         <div>
           <Title level={5}>{planName}</Title>
           <div className="flex-center">
-            <div>
-              <Title level={2}>{priceAmount}</Title>
-              {priceType == 'USD' ? <p>pay per {switchState ? 'year' : 'month'}</p> : null}
-            </div>
+            {planName != 'Elite' ? (
+              <div>
+                <Title level={2}>
+                  {getCurrencySumbol()}
+                  {convertPrices(priceAmount)}
+                </Title>
+                <p>pay per {switchState ? 'year' : 'month'}</p>
+                {/* {planName != 'Elite' ? <p>pay per {switchState ? 'year' : 'month'}</p> : null} */}
+              </div>
+            ) : (
+              <div className="elite-payment">{priceAmount}</div>
+            )}
 
-            {priceType == 'USD' ? (
+            {planName != 'ELite' ? (
               <div>
                 <BaseButton
                   ref={paymentBtnRef}
