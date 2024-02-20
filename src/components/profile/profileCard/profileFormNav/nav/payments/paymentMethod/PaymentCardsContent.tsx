@@ -87,6 +87,11 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
     : productPaymentPerMonth.planAmountPerMonth;
 
   const handleSelectPlanClick = async () => {
+    const nonPayments = new Set(['Freemium', 'Elite']);
+    if (nonPayments.has(planName)) {
+      setIsCheckoutModalOpen(false);
+      return;
+    }
     setIsCheckoutModalOpen(true);
     // const priceID = switchState ? productPaymentPerYear.price_id_yearly : productPaymentPerMonth.price_id_monthly;
 
@@ -103,6 +108,7 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
   };
 
   const confirmPurchase = async () => {
+    setIsCheckoutModalOpen(false);
     const priceID = switchState ? productPaymentPerYear.price_id_yearly : productPaymentPerMonth.price_id_monthly;
 
     if (priceID) {
@@ -206,6 +212,7 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
                   ref={paymentBtnRef}
                   style={{ margin: `0px ${btnMargin}` }}
                   className={subscribedPlan === className ? 'active-plan' : ''}
+                  onClick={handleSelectPlanClick}
                 >
                   {subscribedPlan === className ? 'Active Plan' : 'Select Plan'}
                 </BaseButton>
