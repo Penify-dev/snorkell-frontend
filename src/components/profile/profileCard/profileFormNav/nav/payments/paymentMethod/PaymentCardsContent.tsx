@@ -174,11 +174,21 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
               </tr>
             </tbody>
           </table>
-          <p style={{ marginTop: '20px' }}>
+          <p style={{ marginTop: '20px', fontSize: '10px' }}>
             By proceeding, you agree to our{' '}
             <a href="https://production-gateway.snorkell.ai/api/toc" target="_blank" rel="noreferrer">
               {' '}
               Terms of Service
+            </a>
+            {','}
+            <a href="https://production-gateway.snorkell.ai/api/toc#fees-and-pricing" target="_blank" rel="noreferrer">
+              {' '}
+              Pricing Policy
+            </a>
+            {','}
+            <a href="https://production-gateway.snorkell.ai/api/refund-policy" target="_blank" rel="noreferrer">
+              {' '}
+              Refunds Policy
             </a>{' '}
             and acknowledge our{' '}
             <a href="https://production-gateway.snorkell.ai/api/privacy-policy" target="_blank" rel="noreferrer">
