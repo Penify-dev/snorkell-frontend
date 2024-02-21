@@ -224,7 +224,7 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
                   className={subscribedPlan === className ? 'active-plan' : ''}
                   onClick={handleSelectPlanClick}
                 >
-                  {subscribedPlan === className ? 'Active Plan' : 'Select Plan'}
+                  {subscribedPlan === className ? 'Active Plan' : 'Checkout'}
                 </BaseButton>
               </div>
             ) : null}
