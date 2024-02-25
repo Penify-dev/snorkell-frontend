@@ -27,21 +27,29 @@ export const DashboardTerminal: React.FC = () => {
   });
 
   const triggerDocStringGen = useCallback(async () => {
-    const response = await triggerDocStringForEntireRepository(
-      orgName || '',
-      installation_id,
-      repoName || '',
-      github_login_id || '',
-    );
-
-    setIsStarted({ message: response.message, inProgress: response.inProgress });
+    try {
+      const response = await triggerDocStringForEntireRepository(
+        orgName || '',
+        installation_id,
+        repoName || '',
+        github_login_id || '',
+      );
+      setIsStarted({ message: response.message, inProgress: response.inProgress });
+    } catch (e) {
+      console.error(e);
+      return;
+    }
   }, [github_login_id, installation_id, orgName, repoName]);
 
   // initial check for doc gen status
   useEffect(() => {
     const checkStatus = async () => {
-      const resp = await getDocStringForEntireRepositoryStatus(orgName || '', installation_id, repoName || '');
-      setIsStarted((prev) => ({ ...prev, inProgress: resp !== 'COMPLETE' }));
+      try {
+        const resp = await getDocStringForEntireRepositoryStatus(orgName || '', installation_id, repoName || '');
+        setIsStarted((prev) => ({ ...prev, inProgress: resp !== 'COMPLETE' }));
+      } catch (e) {
+        console.error(e);
+      }
     };
     checkStatus();
   }, []);
