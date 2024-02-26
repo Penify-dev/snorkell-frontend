@@ -28,6 +28,7 @@ export const DashboardTerminal: React.FC = () => {
   });
 
   const triggerDocStringGen = useCallback(async () => {
+    setIsStarted({ message: '', inProgress: true });
     triggerDocStringForEntireRepository(orgName || '', installation_id, repoName || '', github_login_id || '')
       .then((response) => {
         notification.success({ message: response.message });
@@ -38,6 +39,7 @@ export const DashboardTerminal: React.FC = () => {
         console.error(e);
         const messageJson = e.toJSON();
         notification.error({ message: `Failed:  ${messageJson.message}` });
+        setIsStarted({ message: '', inProgress: false });
         return;
       });
   }, [github_login_id, installation_id, orgName, repoName]);
