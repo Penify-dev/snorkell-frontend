@@ -2,6 +2,7 @@ import { LoadingOutlined, PoweroffOutlined } from '@ant-design/icons';
 import { getDocStringForEntireRepositoryStatus, triggerDocStringForEntireRepository } from '@app/api/anayltics.api';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { useAppSelector } from '@app/hooks/reduxHooks';
+import { notification } from 'antd';
 import Title from 'antd/lib/typography/Title';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
@@ -27,18 +28,18 @@ export const DashboardTerminal: React.FC = () => {
   });
 
   const triggerDocStringGen = useCallback(async () => {
-    try {
-      const response = await triggerDocStringForEntireRepository(
-        orgName || '',
-        installation_id,
-        repoName || '',
-        github_login_id || '',
-      );
-      setIsStarted({ message: response.message, inProgress: response.inProgress });
-    } catch (e) {
-      console.error(e);
-      return;
-    }
+    triggerDocStringForEntireRepository(orgName || '', installation_id, repoName || '', github_login_id || '')
+      .then((response) => {
+        notification.success({ message: response.message });
+        setIsStarted({ message: response.message, inProgress: response.in_progress });
+        setTerminalLineData([<TerminalOutput key="welcome">Documentation Generation Started....</TerminalOutput>]);
+      })
+      .catch((e) => {
+        console.error(e);
+        const messageJson = e.toJSON();
+        notification.error({ message: `Failed:  ${messageJson.message}` });
+        return;
+      });
   }, [github_login_id, installation_id, orgName, repoName]);
 
   // initial check for doc gen status
@@ -54,26 +55,34 @@ export const DashboardTerminal: React.FC = () => {
     checkStatus();
   }, []);
 
-  useEffect(() => {
-    const statusId = setInterval(async () => {
-      if (isStarted.inProgress) {
-        const resp = await getDocStringForEntireRepositoryStatus(orgName || '', installation_id, repoName || '');
-        setIsStarted((prev) => ({ ...prev, message: resp }));
+  let statusId: NodeJS.Timer;
 
-        if (resp === 'COMPLETE') {
-          setIsStarted((prev) => ({ ...prev, inProgress: false }));
+  const statusCheckOnDoc = function (status: 'COMPLETE' | 'IN_PROGRESS') {
+    if (status === 'COMPLETE' && statusId) {
+      return () => clearInterval(statusId);
+    } else if (status === 'IN_PROGRESS') {
+      statusId = setInterval(async () => {
+        if (isStarted.inProgress) {
+          const resp = await getDocStringForEntireRepositoryStatus(orgName || '', installation_id, repoName || '');
+          if (resp === 'COMPLETE') {
+            setIsStarted((prev) => ({ ...prev, inProgress: false }));
+            clearInterval(statusId);
+          }
+          setIsStarted((prev) => ({ ...prev, message: resp }));
+
+          msgCounterKeyRef.current += 1;
+
+          setTerminalLineData((prev) => [
+            ...prev,
+            <TerminalOutput key={`msg:${msgCounterKeyRef.current}`}>{`$ ${resp}`}</TerminalOutput>,
+          ]);
         }
+      }, 3000);
+    }
+  };
 
-        msgCounterKeyRef.current += 1;
-
-        setTerminalLineData((prev) => [
-          ...prev,
-          <TerminalOutput key={`msg:${msgCounterKeyRef.current}`}>{`$ ${resp}`}</TerminalOutput>,
-        ]);
-      }
-    }, 3000);
-
-    return () => clearInterval(statusId);
+  useEffect(() => {
+    statusCheckOnDoc('IN_PROGRESS');
   }, [installation_id, isStarted.inProgress, orgName, repoName]);
 
   return (
