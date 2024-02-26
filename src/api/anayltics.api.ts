@@ -29,9 +29,9 @@ export const triggerDocStringForEntireRepository = (
   installation_id: number,
   repo_name: string,
   github_login_id: string,
-): Promise<{ message: string; inProgress: boolean }> => {
+): Promise<{ message: string; in_progress: boolean }> => {
   const url = `/app/github/start/repo/documentation?org_name=${org_name}&installation_id=${installation_id}&repo_name=${repo_name}&user_github_login_id=${github_login_id}`;
-  return httpApi.get<{ message: string; inProgress: boolean }>(url).then(({ data }) => data);
+  return httpApi.get<{ message: string; in_progress: boolean }>(url).then(({ data }) => data);
 };
 
 export const getDocStringForEntireRepositoryStatus = (
