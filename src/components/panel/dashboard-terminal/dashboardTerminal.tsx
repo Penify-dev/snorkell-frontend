@@ -28,21 +28,18 @@ export const DashboardTerminal: React.FC = () => {
   });
 
   const triggerDocStringGen = useCallback(async () => {
-    try {
-      const response = await triggerDocStringForEntireRepository(
-        orgName || '',
-        installation_id,
-        repoName || '',
-        github_login_id || '',
-      );
-      notification.success({ message: response.message });
-      setIsStarted({ message: response.message, inProgress: response.in_progress });
-      setTerminalLineData([<TerminalOutput key="welcome">Documentation Generation Started....</TerminalOutput>]);
-    } catch (e) {
-      console.error(e);
-      notification.error({ message: 'Failed to trigger documentation generation' });
-      return;
-    }
+    triggerDocStringForEntireRepository(orgName || '', installation_id, repoName || '', github_login_id || '')
+      .then((response) => {
+        notification.success({ message: response.message });
+        setIsStarted({ message: response.message, inProgress: response.in_progress });
+        setTerminalLineData([<TerminalOutput key="welcome">Documentation Generation Started....</TerminalOutput>]);
+      })
+      .catch((e) => {
+        console.error(e);
+        const messageJson = e.toJSON();
+        notification.error({ message: `Failed:  ${messageJson.message}` });
+        return;
+      });
   }, [github_login_id, installation_id, orgName, repoName]);
 
   // initial check for doc gen status
