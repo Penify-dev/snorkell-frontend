@@ -46,7 +46,7 @@ export const ListRepositories: React.FC = () => {
 
   const handleViewUsage = (repoDetails: GitAppUsageType) => {
     navigate(
-      `/documentation-generator-dashboard/github/${repoDetails.organization_name}/${repoDetails.repo_name}?id=${repoDetails.installation_id}`,
+      `/documentation-generator-dashboard/${repoDetails.organization_name}/${repoDetails.repo_name}?id=${repoDetails.installation_id}`,
     );
   };
 

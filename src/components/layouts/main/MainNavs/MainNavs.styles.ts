@@ -6,8 +6,7 @@ export const ModifiedBreadcrumbs = styled(BaseBreadcrumb)`
   background: var(--background-color);
   border-radius: 8px;
 
-  li:nth-of-type(2),
-  li:nth-of-type(3) {
+  li:nth-of-type(2) {
     text-transform: capitalize;
   }
 `;
