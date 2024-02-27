@@ -65,19 +65,24 @@ export const DashboardTerminal: React.FC = () => {
     } else if (status === 'IN_PROGRESS') {
       statusId = setInterval(async () => {
         if (isStarted.inProgress) {
-          const resp = await getDocStringForEntireRepositoryStatus(orgName || '', installation_id, repoName || '');
-          if (resp === 'COMPLETE') {
-            setIsStarted((prev) => ({ ...prev, inProgress: false }));
-            clearInterval(statusId);
+          try {
+            const resp = await getDocStringForEntireRepositoryStatus(orgName || '', installation_id, repoName || '');
+            if (resp === 'COMPLETE') {
+              setIsStarted((prev) => ({ ...prev, inProgress: false }));
+              clearInterval(statusId);
+            }
+            setIsStarted((prev) => ({ ...prev, message: resp }));
+
+            msgCounterKeyRef.current += 1;
+
+            setTerminalLineData((prev) => [
+              ...prev,
+              <TerminalOutput key={`msg:${msgCounterKeyRef.current}`}>{`$ ${resp}`}</TerminalOutput>,
+            ]);
+          } catch (e) {
+            console.error(e);
+            return () => clearInterval(statusId);
           }
-          setIsStarted((prev) => ({ ...prev, message: resp }));
-
-          msgCounterKeyRef.current += 1;
-
-          setTerminalLineData((prev) => [
-            ...prev,
-            <TerminalOutput key={`msg:${msgCounterKeyRef.current}`}>{`$ ${resp}`}</TerminalOutput>,
-          ]);
         }
       }, 3000);
     }
