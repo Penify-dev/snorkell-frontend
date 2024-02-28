@@ -41,11 +41,6 @@ export const sidebarNavigation: SidebarNavigationItem[] = [
         key: 'snorkell-dashboard-01',
         url: '/documentation-generator-dashboard',
       },
-      {
-        title: 'Coding Assistant',
-        key: 'snorkell-dashboard-02',
-        url: '/coding-assistant-dashboard',
-      },
     ],
   },
   {
