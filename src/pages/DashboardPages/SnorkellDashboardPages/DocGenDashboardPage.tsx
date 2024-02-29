@@ -1,4 +1,4 @@
-import { ListRepositories } from '@app/components/panel/dashboard-panel/listRepository';
+import { ListRepositories } from '@app/components/panel/dashboard-panel/ListRepo/listRepository';
 import DashboardWrapper from '../DashboardWrapper';
 
 const DocGenDashboardPage: React.FC = () => {
