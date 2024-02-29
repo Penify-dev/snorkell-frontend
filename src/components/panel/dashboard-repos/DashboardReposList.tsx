@@ -1,11 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { InnerBaseCard, OuterBaseCard, TransparentCard } from '../dashboard-panel/listRepository.styles';
+import { OuterBaseCard } from '../dashboard-panel/ListRepo/listRepository.styles';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
-import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
-import { GithubIcon } from '@app/components/header/components/GithubButton/GitHubButton';
-import { EyeOutlined } from '@ant-design/icons';
 import { GitAppUsageType, getGitAppUsage } from '@app/api/anayltics.api';
+import VendorDropdown from '../dashboard-panel/VendorDropdown/VendorDropdown';
+import RepositoryCard from '../dashboard-panel/RepoCard/ReposCard';
 
 export const DashboardReposList: React.FC = () => {
   const navigate = useNavigate();
@@ -14,41 +13,53 @@ export const DashboardReposList: React.FC = () => {
   const [repoList, setRepoList] = useState<GitAppUsageType[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
+  const [selectedVendor, setSelectedVendor] = useState('all');
+  const [vendors, setVendors] = useState<string[]>([]);
+
   useEffect(() => {
     const fetchData = async () => {
-      const responseData = await getGitAppUsage(orgName || '');
-      setRepoList(responseData);
-      setIsLoading(false);
+      try {
+        const responseData = await getGitAppUsage(orgName || '');
+        setRepoList(responseData);
+
+        const uniqueVendors = Array.from(new Set(responseData.map((item) => item.vendor)));
+        setVendors(['All', ...uniqueVendors]);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setIsLoading(false);
+      }
     };
 
     fetchData();
   }, [orgName]);
 
+  const filteredRepoList = useMemo(() => {
+    if (selectedVendor === 'all') {
+      return repoList;
+    }
+
+    return repoList.filter((repo) => repo.vendor.toLowerCase().includes(selectedVendor));
+  }, [repoList, selectedVendor]);
+
   const handleViewUsage = (repoDetails: GitAppUsageType) => {
     navigate(
-      `/documentation-generator-dashboard/github/${orgName}/${repoDetails.repo_name}?id=${repoDetails.installation_id}`,
+      `/documentation-generator-dashboard/${orgName}/${repoDetails.repo_name}?id=${repoDetails.installation_id}`,
     );
   };
 
+  // if (isLoading) return <BaseSpin size="large" />;
+
   return (
-    <OuterBaseCard title={orgName} loading={isLoading}>
-      <BaseRow gutter={[16, 16]}>
-        {repoList.map((repo) => (
-          <BaseCol span={24} sm={12} md={8} xl={6} xxl={4} key={repo.repo_name}>
-            <InnerBaseCard type="inner" bordered={true} onClick={() => handleViewUsage(repo)}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <GithubIcon />
-                <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                  {repo.repo_name}
-                </span>
-              </div>
-              <TransparentCard>
-                <EyeOutlined style={{ fontSize: '28px', color: '#fff' }} />
-              </TransparentCard>
-            </InnerBaseCard>
-          </BaseCol>
-        ))}
-      </BaseRow>
-    </OuterBaseCard>
+    <>
+      <VendorDropdown setSelectedVendor={setSelectedVendor} vendors={vendors} />
+      <OuterBaseCard title={orgName} loading={isLoading} style={{ marginTop: '1rem' }}>
+        <BaseRow gutter={[16, 16]}>
+          {filteredRepoList.map((repo) => (
+            <RepositoryCard key={repo.id} repo={repo} handleViewUsage={handleViewUsage} />
+          ))}
+        </BaseRow>
+      </OuterBaseCard>
+    </>
   );
 };
