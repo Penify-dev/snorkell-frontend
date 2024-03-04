@@ -51,3 +51,17 @@ export const InnerBaseCard = styled(BaseCard)`
     }
   }
 `;
+
+export const FlexRow = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+`;
+
+export const FlexCol = styled.div`
+  &:first-child {
+    flex: auto;
+  }
+`;

@@ -8,7 +8,6 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { SNORKELL_DASHBOARD } from '@app/components/router/AppRouter';
 import { useResponsive } from '@app/hooks/useResponsive';
 import { MainNavs } from '../MainNavs/MainNavs';
-import { SearchRepo } from '../SearchContent/SearchRepos/SearchRepos';
 // import { References } from '@app/components/common/References/References';
 
 const MainLayout: React.FC = () => {
@@ -33,7 +32,6 @@ const MainLayout: React.FC = () => {
 
         <S.LayoutContent>
           <MainNavs />
-          {location.pathname.includes('/documentation-generator-dashboard') && <SearchRepo />}
         </S.LayoutContent>
 
         <MainContent id="main-content" $isTwoColumnsLayout={isTwoColumnsLayout}>

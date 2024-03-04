@@ -24,13 +24,11 @@ const VendorDropdown: React.FC<VendorDropdownProps> = ({ setSelectedVendor, vend
   }));
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
-      <BaseDropdown menu={{ items }} trigger={['click']} arrow>
-        <BaseButton>
-          Select Vendor <DownOutlined />
-        </BaseButton>
-      </BaseDropdown>
-    </div>
+    <BaseDropdown menu={{ items }} trigger={['click']} arrow>
+      <BaseButton>
+        Select Vendor <DownOutlined />
+      </BaseButton>
+    </BaseDropdown>
   );
 };
 
