@@ -79,7 +79,7 @@ export const ListRepositories: React.FC = () => {
     <>
       <FlexRow>
         <FlexCol>
-          <SearchRepo />
+          <SearchRepo repoList={repoList} />
         </FlexCol>
         <FlexCol>
           <VendorDropdown setSelectedVendor={setSelectedVendor} vendors={vendors} />

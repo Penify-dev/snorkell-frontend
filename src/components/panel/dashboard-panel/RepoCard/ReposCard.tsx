@@ -9,14 +9,14 @@ type RepositoryCardProps = {
   handleViewUsage: (repoDetails: GitAppUsageType) => void;
 };
 
-const vendorIcon = {
+export const vendorIcon = {
   github: <GithubOutlined style={{ fontSize: '1.5rem', verticalAlign: 'middle' }} />,
   gitlab: <GitlabOutlined style={{ fontSize: '1.5rem', verticalAlign: 'middle' }} />,
   bitbucket: <BitBucketOutlined style={{ fontSize: '1.5rem', verticalAlign: 'middle' }} />,
   azuredevops: <AzureOutlined style={{ fontSize: '1.5rem', verticalAlign: 'middle' }} />,
 };
 
-type VendorIconKey = keyof typeof vendorIcon;
+export type VendorIconKey = keyof typeof vendorIcon;
 
 const RepositoryCard: React.FC<RepositoryCardProps> = ({ repo, handleViewUsage }) => (
   <BaseCol span={24} sm={12} md={8} xl={6} xxl={4} key={repo.id}>
