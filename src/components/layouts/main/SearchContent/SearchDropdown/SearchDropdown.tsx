@@ -37,7 +37,6 @@ export const SearchDropdown: React.FC<SearchOverlayProps> = ({
         onOpenChange={setOverlayOpen}
         getPopupContainer={() => ref.current || document.body}
         placement="bottom"
-        trigger="focus"
       >
         <HeaderActionWrapper>
           <InputSearch
