@@ -1,12 +1,11 @@
-import { Repo } from '../SearchRepos/SearchRepos';
 import { BaseList } from '@app/components/common/BaseList/BaseList';
-import { HashLink } from 'react-router-hash-link';
 import { Link } from 'react-router-dom';
 import { SearchResultsWrapper, Text } from './SearchResults.styles';
-import { GithubOutlined } from '@ant-design/icons';
+import { GitAppUsageType } from '@app/api/anayltics.api';
+import { VendorIconKey, vendorIcon } from '@app/components/panel/dashboard-panel/RepoCard/ReposCard';
 
 type SearchResultsProps = {
-  results: Repo[];
+  results: GitAppUsageType[];
 };
 
 export const SearchResults: React.FC<SearchResultsProps> = ({ results }) => {
@@ -14,13 +13,13 @@ export const SearchResults: React.FC<SearchResultsProps> = ({ results }) => {
     <SearchResultsWrapper>
       <BaseList
         dataSource={results}
-        renderItem={(item: Repo) => (
+        renderItem={(item: GitAppUsageType) => (
           <BaseList.Item key={item.id}>
             <Link
               to={`/documentation-generator-dashboard/${item.organization_name}/${item.repo_name}?id=${item.installation_id}`}
             >
-              <GithubOutlined style={{ marginRight: '4px' }} />
-              <Text>
+              {vendorIcon[item.vendor.toLowerCase() as VendorIconKey]}
+              <Text style={{ marginLeft: '4px' }}>
                 {item.organization_name} / {item.repo_name}
               </Text>
             </Link>

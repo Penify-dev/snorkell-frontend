@@ -1,16 +1,16 @@
 import { useEffect, useRef } from 'react';
-import { Repo } from '../SearchRepos/SearchRepos';
 import { BasePopover } from '@app/components/common/BasePopover/BasePopover';
 import { HeaderActionWrapper } from '@app/components/header/Header.styles';
 import { InputSearch } from '../SearchRepos/SearchRepo.styles';
 import { NotFound } from '@app/components/common/NotFound/NotFound';
 import { SearchResults } from '../SearchResults/SearchResults';
 import { SearchDiv } from './SearchDropdown.styles';
+import { GitAppUsageType } from '@app/api/anayltics.api';
 
 type SearchOverlayProps = {
   query: string;
   setQuery: (query: string) => void;
-  data?: Repo[] | null;
+  data?: GitAppUsageType[] | null;
   isOverlayOpen: boolean;
   setOverlayOpen: (state: boolean) => void;
 };
@@ -37,7 +37,6 @@ export const SearchDropdown: React.FC<SearchOverlayProps> = ({
         onOpenChange={setOverlayOpen}
         getPopupContainer={() => ref.current || document.body}
         placement="bottom"
-        trigger="focus"
       >
         <HeaderActionWrapper>
           <InputSearch

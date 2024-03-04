@@ -3,9 +3,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { DashboardInfo01 } from '../../dashboard-about/dashboard-info-01';
 import { useNavigate } from 'react-router-dom';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
-import { OuterBaseCard } from './listRepository.styles';
+import { FlexCol, FlexRow, OuterBaseCard } from './listRepository.styles';
 import VendorDropdown from '../VendorDropdown/VendorDropdown';
 import RepositoryCard from '../RepoCard/ReposCard';
+import { SearchRepo } from '@app/components/layouts/main/SearchContent/SearchRepos/SearchRepos';
 
 type GroupedReposType = {
   [key: string]: GitAppUsageType[];
@@ -76,7 +77,15 @@ export const ListRepositories: React.FC = () => {
 
   return (
     <>
-      <VendorDropdown setSelectedVendor={setSelectedVendor} vendors={vendors} />
+      <FlexRow>
+        <FlexCol>
+          <SearchRepo repoList={repoList} />
+        </FlexCol>
+        <FlexCol>
+          <VendorDropdown setSelectedVendor={setSelectedVendor} vendors={vendors} />
+        </FlexCol>
+      </FlexRow>
+
       {Object.entries(groupByOrg)
         .sort(([orgName01], [orgName02]) => orgName01.localeCompare(orgName02)) // Sorting organizations alphabetically
         .map(([organization, repos]) => (

@@ -19,7 +19,17 @@ export const SearchResultsWrapper = styled.div`
 
     & .ant-list-items {
       padding-left: 0.5rem;
+
+      span:first-child {
+        font-size: 1rem !important;
+      }
     }
+  }
+
+  li.ant-list-item a {
+    display: flex;
+    align-items: center;
+    gap: 4px;
   }
 `;
 

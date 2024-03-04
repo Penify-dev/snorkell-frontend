@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { OuterBaseCard } from '../dashboard-panel/ListRepo/listRepository.styles';
+import { FlexCol, FlexRow, OuterBaseCard } from '../dashboard-panel/ListRepo/listRepository.styles';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { GitAppUsageType, getGitAppUsage } from '@app/api/anayltics.api';
 import VendorDropdown from '../dashboard-panel/VendorDropdown/VendorDropdown';
 import RepositoryCard from '../dashboard-panel/RepoCard/ReposCard';
+import { SearchRepo } from '@app/components/layouts/main/SearchContent/SearchRepos/SearchRepos';
 
 export const DashboardReposList: React.FC = () => {
   const navigate = useNavigate();
@@ -52,7 +53,15 @@ export const DashboardReposList: React.FC = () => {
 
   return (
     <>
-      <VendorDropdown setSelectedVendor={setSelectedVendor} vendors={vendors} />
+      <FlexRow>
+        <FlexCol>
+          <SearchRepo repoList={repoList} />
+        </FlexCol>
+        <FlexCol>
+          <VendorDropdown setSelectedVendor={setSelectedVendor} vendors={vendors} />
+        </FlexCol>
+      </FlexRow>
+
       <OuterBaseCard title={orgName} loading={isLoading} style={{ marginTop: '1rem' }}>
         <BaseRow gutter={[16, 16]}>
           {filteredRepoList.map((repo) => (
