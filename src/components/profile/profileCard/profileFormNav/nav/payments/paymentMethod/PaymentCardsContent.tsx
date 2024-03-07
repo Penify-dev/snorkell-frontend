@@ -7,6 +7,8 @@ import { useAppSelector } from '@app/hooks/reduxHooks';
 import Title from 'antd/lib/typography/Title';
 import { FC, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { PaymentRepoDropdown } from './PaymentRepoDropdown';
+import { GitAppUsageType, getGitAppUsage } from '@app/api/anayltics.api';
 
 type ProductPaymentPerMonth = {
   planAmountPerMonth: string;
@@ -50,6 +52,9 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
   const paymentBtnRef = useRef<HTMLButtonElement>(null);
   const [isCheckoutModelOpen, setIsCheckoutModalOpen] = useState<boolean>(false);
 
+  const [checkedItems, setCheckedItems] = useState<string[]>([]);
+  const [repoList, setRepoList] = useState<GitAppUsageType[]>([]);
+
   const [btnMargin, setBtnMargin] = useState('auto');
   const [subscribedPlan, setSubscribedPlan] = useState('');
   const id = useAppSelector((state) => state.user?.user?.id);
@@ -81,6 +86,19 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
       setSubscribedPlan('freemium-plan');
     }
   }, [id]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const responseData = await getGitAppUsage();
+        setRepoList(responseData);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
 
   const priceAmount = switchState
     ? productPaymentPerYear.planDiscountedAmountPerYear
@@ -115,7 +133,7 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
       try {
         // eslint-disable-next-line no-console
         console.log('Selected Plan:', priceID);
-        await cashfreeDoPayment(priceID);
+        await cashfreeDoPayment(priceID, checkedItems.join(','));
       } catch (error) {
         // eslint-disable-next-line no-console
         console.error('Error:', error);
@@ -134,6 +152,7 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
         onOk={() => confirmPurchase()}
         onCancel={() => setIsCheckoutModalOpen(false)}
         okText="Confirm Purchase"
+        okButtonProps={{ disabled: checkedItems.length <= 0 }}
       >
         <div>
           <Title level={4}>Order Summary</Title>
@@ -148,6 +167,17 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
                 <td style={{ border: '1px solid #ddd', padding: '8px' }}>
                   {getCurrencySumbol()}
                   {convertPrices(priceAmount)} {currency}
+                  {checkedItems.length > 1 ? ` x ${checkedItems.length} ` : ''}
+                </td>
+              </tr>
+              <tr>
+                <td style={{ border: '1px solid #ddd', padding: '8px' }}>Select repositories</td>
+                <td style={{ border: '1px solid #ddd', padding: '8px' }}>
+                  <PaymentRepoDropdown
+                    checkedItems={checkedItems}
+                    repoList={repoList}
+                    setCheckedItems={setCheckedItems}
+                  />
                 </td>
               </tr>
               <tr>
@@ -168,7 +198,8 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
                 <td style={{ border: '1px solid #ddd', padding: '8px' }}>
                   <strong>
                     {getCurrencySumbol()}
-                    {(convertPrices(priceAmount) * 1).toFixed(0)} {currency}
+                    {(convertPrices(priceAmount) * (checkedItems.length > 1 ? checkedItems.length : 1)).toFixed(0)}{' '}
+                    {currency}
                   </strong>
                 </td>
               </tr>
