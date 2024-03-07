@@ -6,7 +6,7 @@ import { load } from '@cashfreepayments/cashfree-js';
 let cashfree;
 const initializeSDK = async function () {
   cashfree = await load({
-    mode: 'sandbox',
+    mode: 'production',
   });
 };
 initializeSDK();
