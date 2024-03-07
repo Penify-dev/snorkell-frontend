@@ -34,23 +34,6 @@
     "priceType": "USD"
   },
   {
-    "className": "pro-plan",
-    "planName": "PRO",
-    "privateFeature": ["Unlimited Commits per 5 Repo"],
-    "publicFeature": ["Unlimited Public Commits"],
-    "additionalFeature": ["18 Full Repo Documentation"],
-    "productPaymentPerMonth": {
-      "planAmountPerMonth": "45",
-      "price_id_monthly": "price_pro_monthly_14_feb_2023"
-    },
-    "productPaymentPerYear": {
-      "planAmountPerYear": "540",
-      "planDiscountedAmountPerYear": "500",
-      "price_id_yearly": "price_pro_yearly_14_feb_2023"
-    },
-    "priceType": "USD"
-  },
-  {
     "className": "elite-plan",
     "planName": "Elite",
     "privateFeature": [],

@@ -61,13 +61,13 @@ export const getPaymentCards = (id: number): Promise<PaymentCard[]> =>
     ),
   );
 
-export const cashFreeCheckout = (productId: string): Promise<CashFreeCheckoutResponse> => {
-  const url = `/cashfree/checkout?product_id=${productId}`;
+export const cashFreeCheckout = (productId: string, repo_ids: string): Promise<CashFreeCheckoutResponse> => {
+  const url = `/cashfree/checkout?product_id=${productId}&repo_ids=${repo_ids}`;
   return httpApi.get<CashFreeCheckoutResponse>(url).then(({ data }) => data);
 };
 
-export const cashfreeDoPayment = async (productId: string) => {
-  const cashfreeCheckout: CashFreeCheckoutResponse = await cashFreeCheckout(productId);
+export const cashfreeDoPayment = async (productId: string, repo_ids: string) => {
+  const cashfreeCheckout: CashFreeCheckoutResponse = await cashFreeCheckout(productId, repo_ids);
 
   const checkoutOptions = {
     paymentSessionId: cashfreeCheckout.cashfree_session_id,
