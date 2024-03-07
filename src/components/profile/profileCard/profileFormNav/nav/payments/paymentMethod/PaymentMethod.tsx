@@ -13,11 +13,15 @@ import { BaseDropdown } from '@app/components/common/BaseDropdown/Dropdown';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import DownOutlined from '@ant-design/icons/lib/icons/DownOutlined';
 import { exchangeRateApi } from '@app/api/anayltics.api';
+import { useLocation } from 'react-router-dom';
 
 export const PaymentMethod = () => {
+  const location = useLocation();
+  const searchParams = new URLSearchParams(location.search);
+
   const { t } = useTranslation();
   const { isTablet } = useResponsive();
-  const [currency, setCurrency] = useState('INR'); // Default currency
+  const [currency, setCurrency] = useState(searchParams.get('currency') || 'INR'); // Default currency
 
   const [switchState, setSwithState] = useState(false);
   const positionItems = [
