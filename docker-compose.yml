@@ -11,6 +11,8 @@ services:
     environment:
       - NODE_ENV=development
     ports:
-      - '4000:3000'
+      - '3000:3000'
 
-
+networks:
+  snorkell_network:
+    external: true

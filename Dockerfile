@@ -1,5 +1,5 @@
 # Use an official Node runtime as a parent image
-FROM node:20.5.1
+FROM node:16.16.0
 
 # Set the working directory in the container to /app
 WORKDIR /app
