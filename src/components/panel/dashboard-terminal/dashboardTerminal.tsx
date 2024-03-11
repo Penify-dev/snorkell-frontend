@@ -9,9 +9,7 @@ import { useParams, useSearchParams } from 'react-router-dom';
 import Terminal, { ColorMode, TerminalOutput } from 'react-terminal-ui';
 
 export const DashboardTerminal: React.FC = () => {
-  const [terminalLineData, setTerminalLineData] = useState<React.ReactNode[]>([
-    <TerminalOutput key="welcome">Welcome to Snorkell.ai</TerminalOutput>,
-  ]);
+  const [terminalLineData, setTerminalLineData] = useState<string[]>([]);
 
   const msgCounterKeyRef = useRef(0);
 
@@ -27,13 +25,18 @@ export const DashboardTerminal: React.FC = () => {
     inProgress: false,
   });
 
+  useEffect(() => {
+    const storedLogs = localStorage.getItem('terminalLogs') || '[]';
+    setTerminalLineData(storedLogs ? JSON.parse(storedLogs) : 'Welcome to Snorkell.ai');
+  }, []);
+
   const triggerDocStringGen = useCallback(async () => {
     setIsStarted({ message: '', inProgress: true });
     triggerDocStringForEntireRepository(orgName || '', installation_id, repoName || '', github_login_id || '')
       .then((response) => {
         notification.success({ message: response.message });
         setIsStarted({ message: response.message, inProgress: response.in_progress });
-        setTerminalLineData([<TerminalOutput key="welcome">Documentation Generation Started....</TerminalOutput>]);
+        updateTerminalData(['Documentation Generation Started....']);
       })
       .catch((e) => {
         console.error(e);
@@ -75,10 +78,7 @@ export const DashboardTerminal: React.FC = () => {
 
             msgCounterKeyRef.current += 1;
 
-            setTerminalLineData((prev) => [
-              ...prev,
-              <TerminalOutput key={`msg:${msgCounterKeyRef.current}`}>{`$ ${resp}`}</TerminalOutput>,
-            ]);
+            updateTerminalData([`$ ${resp}`]);
           } catch (e) {
             console.error(e);
             return () => clearInterval(statusId);
@@ -91,6 +91,14 @@ export const DashboardTerminal: React.FC = () => {
   useEffect(() => {
     statusCheckOnDoc('IN_PROGRESS');
   }, [installation_id, isStarted.inProgress, orgName, repoName]);
+
+  const updateTerminalData = (newMessages: string[]) => {
+    setTerminalLineData((prev) => {
+      const updatedLogs = [...prev, ...newMessages];
+      localStorage.setItem('terminalLogs', JSON.stringify(updatedLogs));
+      return updatedLogs;
+    });
+  };
 
   return (
     <div className="container">
@@ -111,7 +119,9 @@ export const DashboardTerminal: React.FC = () => {
       </BaseButton>
 
       <Terminal name="Doc Generating Logs..." colorMode={ColorMode.Dark} height="400px">
-        {terminalLineData}
+        {terminalLineData?.map((line, index) => (
+          <TerminalOutput key={`line-${index}`}>{line}</TerminalOutput>
+        ))}
       </Terminal>
     </div>
   );
