@@ -6,6 +6,7 @@ export type GitAppUsageType = {
   installation_id: number;
   id?: number;
   vendor: string;
+  plan_type?: string;
 };
 
 export const getAssistantUsage = (): Promise<Record<string, number>> =>
