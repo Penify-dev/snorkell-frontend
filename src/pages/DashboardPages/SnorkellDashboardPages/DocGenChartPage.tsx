@@ -11,19 +11,19 @@ const DocGenChartPage: React.FC = () => {
       items={[
         {
           key: '1',
-          label: 'Usage Chart',
+          label: 'Doc Generator',
           children: (
             <DashboardWrapper>
-              <GithubAppUsageChart />
+              <DashboardTerminal />
             </DashboardWrapper>
           ),
         },
         {
           key: '2',
-          label: 'Doc Generator',
+          label: 'Usage Chart',
           children: (
             <DashboardWrapper>
-              <DashboardTerminal />
+              <GithubAppUsageChart />
             </DashboardWrapper>
           ),
         },
