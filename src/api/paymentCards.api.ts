@@ -14,6 +14,11 @@ initializeSDK();
 export interface CashFreeCheckoutResponse {
   cashfree_session_id: string;
 }
+
+export interface CashFreeSubscriptionResponse {
+  message: string;
+  redirect_link: string;
+}
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const getPaymentCards = (id: number): Promise<PaymentCard[]> =>
   new Promise((res) =>
@@ -66,9 +71,12 @@ export const cashFreeCheckout = (productId: string, repo_ids: string): Promise<C
   return httpApi.get<CashFreeCheckoutResponse>(url).then(({ data }) => data);
 };
 
-export const cashfreeSubscription = async (productId: string, repo_ids: string): Promise<string> => {
+export const cashfreeSubscription = async (
+  productId: string,
+  repo_ids: string,
+): Promise<CashFreeSubscriptionResponse> => {
   const url = `/cashfree/subscription?product_id=${productId}&repo_ids=${repo_ids}`;
-  return httpApi.get<string>(url).then(({ data }) => data);
+  return httpApi.get<CashFreeSubscriptionResponse>(url).then(({ data }) => data);
 };
 
 export const cashfreeDoPayment = async (productId: string, repo_ids: string) => {
@@ -78,5 +86,6 @@ export const cashfreeDoPayment = async (productId: string, repo_ids: string) => 
   //   redirectTarget: '_self',
   // };
   // cashfree.checkout(checkoutOptions);
-  return await cashfreeSubscription(productId, repo_ids);
+  const response: CashFreeSubscriptionResponse = await cashfreeSubscription(productId, repo_ids);
+  return response.redirect_link;
 };
