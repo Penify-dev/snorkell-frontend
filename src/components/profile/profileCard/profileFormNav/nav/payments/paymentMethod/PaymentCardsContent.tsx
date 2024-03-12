@@ -133,7 +133,9 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
       try {
         // eslint-disable-next-line no-console
         console.log('Selected Plan:', priceID);
-        await cashfreeDoPayment(priceID, checkedItems.join(','));
+        const redirectUrlForPayment = await cashfreeDoPayment(priceID, checkedItems.join(','));
+        console.log('redirectUrlForPayment', redirectUrlForPayment);
+        window.location.href = redirectUrlForPayment;
       } catch (error) {
         // eslint-disable-next-line no-console
         console.error('Error:', error);

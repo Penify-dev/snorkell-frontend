@@ -66,12 +66,17 @@ export const cashFreeCheckout = (productId: string, repo_ids: string): Promise<C
   return httpApi.get<CashFreeCheckoutResponse>(url).then(({ data }) => data);
 };
 
-export const cashfreeDoPayment = async (productId: string, repo_ids: string) => {
-  const cashfreeCheckout: CashFreeCheckoutResponse = await cashFreeCheckout(productId, repo_ids);
+export const cashfreeSubscription = async (productId: string, repo_ids: string): Promise<string> => {
+  const url = `/cashfree/subscription?product_id=${productId}&repo_ids=${repo_ids}`;
+  return httpApi.get<string>(url).then(({ data }) => data);
+};
 
-  const checkoutOptions = {
-    paymentSessionId: cashfreeCheckout.cashfree_session_id,
-    redirectTarget: '_self',
-  };
-  cashfree.checkout(checkoutOptions);
+export const cashfreeDoPayment = async (productId: string, repo_ids: string) => {
+  // const cashfreeCheckout: CashFreeCheckoutResponse = await cashFreeCheckout(productId, repo_ids);
+  // const checkoutOptions = {
+  //   paymentSessionId: cashfreeCheckout.cashfree_session_id,
+  //   redirectTarget: '_self',
+  // };
+  // cashfree.checkout(checkoutOptions);
+  return await cashfreeSubscription(productId, repo_ids);
 };
