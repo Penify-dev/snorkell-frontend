@@ -20,7 +20,12 @@ export type VendorIconKey = keyof typeof vendorIcon;
 
 const RepositoryCard: React.FC<RepositoryCardProps> = ({ repo, handleViewUsage }) => (
   <BaseCol span={24} sm={12} md={8} xl={6} xxl={4} key={repo.id}>
-    <InnerBaseCard type="inner" bordered={true} onClick={() => handleViewUsage(repo)}>
+    <InnerBaseCard
+      type="inner"
+      bordered={true}
+      onClick={() => handleViewUsage(repo)}
+      className={repo.plan_type === 'FREE' ? '' : 'premium-card'}
+    >
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
         {vendorIcon[repo.vendor.toLowerCase() as VendorIconKey]}
         <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{repo.repo_name}</span>

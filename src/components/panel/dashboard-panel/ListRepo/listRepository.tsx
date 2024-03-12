@@ -92,9 +92,19 @@ export const ListRepositories: React.FC = () => {
           <div key={organization} style={{ marginTop: '1rem' }}>
             <OuterBaseCard title={organization}>
               <BaseRow gutter={[16, 16]}>
-                {repos.map((repo) => (
-                  <RepositoryCard key={repo.id} repo={repo} handleViewUsage={handleViewUsage} />
-                ))}
+                {repos
+                  .sort((repo01, repo02) => {
+                    if (repo01.plan_type === 'PREMIUM' && repo02.plan_type !== 'PREMIUM') {
+                      return -1;
+                    }
+                    if (repo01.plan_type !== 'PREMIUM' && repo02.plan_type === 'PREMIUM') {
+                      return 1;
+                    }
+                    return repo01.repo_name.localeCompare(repo02.repo_name);
+                  })
+                  .map((repo) => (
+                    <RepositoryCard key={repo.id} repo={repo} handleViewUsage={handleViewUsage} />
+                  ))}
               </BaseRow>
             </OuterBaseCard>
           </div>
