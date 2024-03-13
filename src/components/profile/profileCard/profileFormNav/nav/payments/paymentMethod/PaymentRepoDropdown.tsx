@@ -51,7 +51,7 @@ export const PaymentRepoDropdown: React.FC<PaymentRepoDropdownProps> = ({
         type="default"
         style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
       >
-        Please select <DownOutlined />
+        {checkedItems.length > 0 ? `${checkedItems.length} items selected` : 'Please Select'} <DownOutlined />
       </BaseButton>
     </BaseDropdown>
   );

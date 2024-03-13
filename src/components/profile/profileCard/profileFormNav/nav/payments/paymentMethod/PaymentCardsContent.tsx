@@ -1,4 +1,4 @@
-import { cashfreeDoPayment } from '@app/api/paymentCards.api';
+import { cashfreeDoPayment, cashfreeDoSubscription } from '@app/api/paymentCards.api';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
@@ -9,6 +9,9 @@ import { FC, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PaymentRepoDropdown } from './PaymentRepoDropdown';
 import { GitAppUsageType, getGitAppUsage } from '@app/api/anayltics.api';
+import { Checkbox } from 'antd';
+import { notification } from 'antd';
+import { ApiErrorData } from '@app/api/http.api';
 
 type ProductPaymentPerMonth = {
   planAmountPerMonth: string;
@@ -51,6 +54,7 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
   const { t } = useTranslation();
   const paymentBtnRef = useRef<HTMLButtonElement>(null);
   const [isCheckoutModelOpen, setIsCheckoutModalOpen] = useState<boolean>(false);
+  const [isSubscriptionEnabled, setIsSubscriptionEnabled] = useState<boolean>(false);
 
   const [checkedItems, setCheckedItems] = useState<string[]>([]);
   const [repoList, setRepoList] = useState<GitAppUsageType[]>([]);
@@ -129,18 +133,27 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
     setIsCheckoutModalOpen(false);
     const priceID = switchState ? productPaymentPerYear.price_id_yearly : productPaymentPerMonth.price_id_monthly;
 
-    if (priceID) {
-      try {
-        // eslint-disable-next-line no-console
-        console.log('Selected Plan:', priceID);
-        const redirectUrlForPayment = await cashfreeDoPayment(priceID, checkedItems.join(','));
-        console.log('redirectUrlForPayment', redirectUrlForPayment);
-        window.location.href = redirectUrlForPayment;
-      } catch (error) {
+    if (!priceID) {
+      notification.error({ message: `Invalid Subscription` });
+      return;
+    }
+    if (!isSubscriptionEnabled) {
+      cashfreeDoPayment(priceID, checkedItems.join(',')).catch((error: ApiErrorData) => {
         // eslint-disable-next-line no-console
         console.error('Error:', error);
-      }
+        notification.error({ message: `Failed:  ${error.message}` });
+      });
+      return;
     }
+    cashfreeDoSubscription(priceID, checkedItems.join(','))
+      .then((redirectUrlForPayment) => {
+        window.location.href = redirectUrlForPayment;
+      })
+      .catch((error: ApiErrorData) => {
+        // eslint-disable-next-line no-console
+        console.error('Error:', error);
+        notification.error({ message: `Failed:  ${error.message}` });
+      });
   };
 
   return (
@@ -170,6 +183,18 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
                   {getCurrencySumbol()}
                   {convertPrices(priceAmount)} {currency}
                   {checkedItems.length > 1 ? ` x ${checkedItems.length} ` : ''}
+                </td>
+              </tr>
+              <tr>
+                <td style={{ border: '1px solid #ddd', padding: '8px' }}>Monthly Payment</td>
+                <td style={{ border: '1px solid #ddd', padding: '8px' }}>
+                  <Checkbox
+                    checked={isSubscriptionEnabled}
+                    onChange={(e) => setIsSubscriptionEnabled(e.target.checked)}
+                  >
+                    {' '}
+                    {isSubscriptionEnabled ? 'Enabled' : 'Disabled'}
+                  </Checkbox>
                 </td>
               </tr>
               <tr>
