@@ -80,6 +80,15 @@ export const cashfreeSubscription = async (
 };
 
 export const cashfreeDoPayment = async (productId: string, repo_ids: string) => {
+  const cashfreeCheckout: CashFreeCheckoutResponse = await cashFreeCheckout(productId, repo_ids);
+  const checkoutOptions = {
+    paymentSessionId: cashfreeCheckout.cashfree_session_id,
+    redirectTarget: '_self',
+  };
+  cashfree.checkout(checkoutOptions);
+};
+
+export const cashfreeDoSubscription = async (productId: string, repo_ids: string) => {
   // const cashfreeCheckout: CashFreeCheckoutResponse = await cashFreeCheckout(productId, repo_ids);
   // const checkoutOptions = {
   //   paymentSessionId: cashfreeCheckout.cashfree_session_id,
