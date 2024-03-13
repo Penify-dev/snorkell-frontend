@@ -55,7 +55,7 @@ export const ReferralItem: React.FC<ReferralItemProps> = ({ referralID, handleRe
   return (
     <BaseButtonsForm.Item
       name="referredBy"
-      label="Refer ID"
+      label="Who Referred You? Please add your referrer's ID(User ID) here."
       rules={[
         {
           validator: (_, value) => {

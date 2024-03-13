@@ -22,6 +22,8 @@ export const CouponTable: React.FC = () => {
   const [couponAmount, setCouponAmount] = useState({
     totalAmount: 0,
     currency: '',
+    totalPending: 0,
+    earned: 0,
   });
 
   const { isMounted } = useMounted();
@@ -31,12 +33,18 @@ export const CouponTable: React.FC = () => {
       setLoading(true);
       try {
         const response: CouponResponse = await fetchAllCoupon(pagination);
+        console.log(response);
 
         if (isMounted.current) {
           setCoupon(response.data);
           setPagination(response.pagination);
           setCouponAmount(() => ({
             totalAmount: response.data.reduce((acc, item) => (item.is_used ? acc : acc + item.amount), 0),
+            totalPending: response.data.reduce((acc, item) => (!item.is_used ? acc : acc + item.amount), 0),
+            earned: response.data.reduce(
+              (acc, item) => (item.coupon_state == 'PAYMENT_COMPLETE' ? acc + item.amount : acc),
+              0,
+            ),
             currency: (response?.data && response?.data.length > 0 && response?.data[0].currency) || 'USD',
           }));
         }
@@ -130,12 +138,30 @@ export const CouponTable: React.FC = () => {
       <BaseSpace direction="vertical" style={{ width: '100%' }}>
         <BaseSpace direction="horizontal" style={{ width: '100%', justifyContent: 'space-between', flexWrap: 'wrap' }}>
           <BaseButton type="text" size="small" loading={loading} style={{ cursor: 'text' }}>
-            Total Amount:
+            To Redeem:
             {loading ? (
               ' Calculating'
             ) : (
               <>
                 <span>{couponAmount.totalAmount + ' '}</span>
+                <span>{couponAmount.currency}</span>
+              </>
+            )}
+            || Pending Amount:
+            {loading ? (
+              ' Calculating'
+            ) : (
+              <>
+                <span>{couponAmount.totalPending + ' '}</span>
+                <span>{couponAmount.currency}</span>
+              </>
+            )}
+            || Earned:
+            {loading ? (
+              ' Calculating'
+            ) : (
+              <>
+                <span>{couponAmount.earned + ' '}</span>
                 <span>{couponAmount.currency}</span>
               </>
             )}
