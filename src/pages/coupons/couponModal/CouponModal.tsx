@@ -21,7 +21,7 @@ type CouponModalProps = {
 
 type BGProps = {
   status: string;
-  message: string;
+  message: string | React.ReactNode;
   fixError?: string | React.ReactNode;
 };
 
@@ -38,6 +38,8 @@ export const CouponModal = ({ modalTypeOpen, setModalTypeOpen }: CouponModalProp
 
     try {
       const data = await redeemAllCoupon(id, couponType);
+      console.log(data);
+      setSubmitTrigger(true);
 
       const checks = [
         // {
@@ -48,16 +50,16 @@ export const CouponModal = ({ modalTypeOpen, setModalTypeOpen }: CouponModalProp
 
         {
           status: data.status.includes('GITHUB_APP_NOT_INSTALLED') ? 'error' : 'success',
-          message: 'Install the Snorkell App on GitHub.',
-          fixError: (
+          message: (
             <span>
-              You&apos;re just one step away! Install the Snorkell App on GitHub to get full access. Click{' '}
+              Install the{' '}
               <a href="https://github.com/apps/snorkell-ai" target="_blank" rel="noopener noreferrer">
-                here
+                Snorkell App
               </a>{' '}
-              for a quick installation, and you&apos;ll be good to go!`
+              on GitHub to redeem.
             </span>
           ),
+          fixError: '',
         },
 
         // {
