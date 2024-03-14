@@ -23,6 +23,8 @@ export const PaymentMethod = () => {
   const { isTablet } = useResponsive();
   const [currency, setCurrency] = useState(searchParams.get('currency') || 'INR'); // Default currency
 
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
   const [switchState, setSwithState] = useState(false);
   const positionItems = [
     {
@@ -78,11 +80,28 @@ export const PaymentMethod = () => {
                 switchState={switchState}
                 currency={currency}
                 exchangeRateUSDToINR={exchangeRateUSDToINR}
+                setIsLoading={setIsLoading}
               />
             ))}
           </BaseRow>
         </BaseSpin>
       </BaseCol>
+
+      {isLoading && (
+        <div style={{ position: 'fixed', inset: '0', backdropFilter: 'blur(2px)' }}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              margin: '28px 0',
+              height: '100%',
+            }}
+          >
+            <BaseSpin size="large" />
+          </div>
+        </div>
+      )}
     </BaseRow>
   );
 

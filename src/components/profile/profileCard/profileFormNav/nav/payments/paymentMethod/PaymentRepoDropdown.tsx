@@ -2,10 +2,10 @@ import { DownOutlined } from '@ant-design/icons';
 import { GitAppUsageType } from '@app/api/anayltics.api';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseCheckbox } from '@app/components/common/BaseCheckbox/BaseCheckbox';
-import { BaseDropdown } from '@app/components/common/BaseDropdown/Dropdown';
 import { MenuProps } from 'antd';
 import { CheckboxChangeEvent } from 'antd/lib/checkbox';
 import { useState } from 'react';
+import { PaymentBaseDropdown } from './PaymentRepoDropdownStyles';
 
 type PaymentRepoDropdownProps = {
   checkedItems: string[];
@@ -40,11 +40,12 @@ export const PaymentRepoDropdown: React.FC<PaymentRepoDropdownProps> = ({
   }));
 
   return (
-    <BaseDropdown
+    <PaymentBaseDropdown
       menu={{ items: menuItems }}
       trigger={['click']}
       onOpenChange={(flag) => setDropdownVisible(flag)}
       open={dropdownVisible}
+      placement="topLeft"
     >
       <BaseButton
         size="middle"
@@ -53,6 +54,6 @@ export const PaymentRepoDropdown: React.FC<PaymentRepoDropdownProps> = ({
       >
         {checkedItems.length > 0 ? `${checkedItems.length} items selected` : 'Please Select'} <DownOutlined />
       </BaseButton>
-    </BaseDropdown>
+    </PaymentBaseDropdown>
   );
 };

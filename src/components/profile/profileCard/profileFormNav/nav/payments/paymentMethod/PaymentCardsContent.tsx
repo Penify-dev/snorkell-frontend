@@ -12,6 +12,7 @@ import { GitAppUsageType, getGitAppUsage } from '@app/api/anayltics.api';
 import { Checkbox } from 'antd';
 import { notification } from 'antd';
 import { ApiErrorData } from '@app/api/http.api';
+import { BaseSpin } from '@app/components/common/BaseSpin/BaseSpin';
 
 type ProductPaymentPerMonth = {
   planAmountPerMonth: string;
@@ -36,6 +37,7 @@ type PaymentContentProps = {
   priceType: string;
   currency: string;
   exchangeRateUSDToINR: number;
+  setIsLoading: (prev: boolean) => void;
 };
 
 export const PaymentCardsContent: FC<PaymentContentProps> = ({
@@ -50,6 +52,7 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
   priceType,
   currency,
   exchangeRateUSDToINR,
+  setIsLoading,
 }: PaymentContentProps) => {
   const { t } = useTranslation();
   const paymentBtnRef = useRef<HTMLButtonElement>(null);
@@ -95,7 +98,7 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
     const fetchData = async () => {
       try {
         const responseData = await getGitAppUsage();
-        setRepoList(responseData);
+        setRepoList(responseData.filter((resp) => resp.plan_type === 'FREE'));
       } catch (error) {
         console.error(error);
       }
@@ -130,11 +133,13 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
   };
 
   const confirmPurchase = async () => {
+    setIsLoading(true);
     setIsCheckoutModalOpen(false);
     const priceID = switchState ? productPaymentPerYear.price_id_yearly : productPaymentPerMonth.price_id_monthly;
 
     if (!priceID) {
       notification.error({ message: `Invalid Subscription` });
+      setIsLoading(false);
       return;
     }
     if (!isSubscriptionEnabled) {
@@ -142,6 +147,7 @@ export const PaymentCardsContent: FC<PaymentContentProps> = ({
         // eslint-disable-next-line no-console
         console.error('Error:', error);
         notification.error({ message: `Failed:  ${error.message}` });
+        setIsLoading(false);
       });
       return;
     }

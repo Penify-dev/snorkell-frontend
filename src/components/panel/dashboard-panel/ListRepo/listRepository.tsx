@@ -7,6 +7,7 @@ import { FlexCol, FlexRow, OuterBaseCard } from './listRepository.styles';
 import VendorDropdown from '../VendorDropdown/VendorDropdown';
 import RepositoryCard from '../RepoCard/ReposCard';
 import { SearchRepo } from '@app/components/layouts/main/SearchContent/SearchRepos/SearchRepos';
+import { BaseSpin } from '@app/components/common/BaseSpin/BaseSpin';
 
 type GroupedReposType = {
   [key: string]: GitAppUsageType[];
@@ -69,7 +70,13 @@ export const ListRepositories: React.FC = () => {
     );
   };
 
-  // if (isLoading) return <BaseSpin size="large" />;
+  if (isLoading) {
+    return (
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '28px 0' }}>
+        <BaseSpin size="large" />
+      </div>
+    );
+  }
 
   if (!isLoading && repoList.length === 0) {
     return <DashboardInfo01 />;
