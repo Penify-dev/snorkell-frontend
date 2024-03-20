@@ -45,7 +45,9 @@ export const DashboardReposList: React.FC = () => {
 
   const handleViewUsage = (repoDetails: GitAppUsageType) => {
     navigate(
-      `/documentation-generator-dashboard/${orgName}/${repoDetails.repo_name}?id=${repoDetails.installation_id}`,
+      `/documentation-generator-dashboard/${orgName}/${repoDetails.repo_name}?id=${repoDetails.installation_id}${
+        repoDetails.plan_type === 'PREMIUM' ? '&premium' : ''
+      }`,
     );
   };
 

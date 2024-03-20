@@ -1,14 +1,17 @@
 import { LoadingOutlined, PoweroffOutlined } from '@ant-design/icons';
 import { getDocStringForEntireRepositoryStatus, triggerDocStringForEntireRepository } from '@app/api/anayltics.api';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
+import { BaseTooltip } from '@app/components/common/BaseTooltip/BaseTooltip';
 import { useAppSelector } from '@app/hooks/reduxHooks';
 import { notification } from 'antd';
 import Title from 'antd/lib/typography/Title';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useParams, useSearchParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import Terminal, { ColorMode, TerminalOutput } from 'react-terminal-ui';
 
 export const DashboardTerminal: React.FC = () => {
+  const navigate = useNavigate();
+
   const [terminalLineData, setTerminalLineData] = useState<string[]>([]);
 
   const msgCounterKeyRef = useRef(0);
@@ -17,6 +20,7 @@ export const DashboardTerminal: React.FC = () => {
 
   const [params] = useSearchParams();
   const installation_id = Number(params.get('id'));
+  const premium_type = params.has('premium');
 
   const github_login_id = useAppSelector((state) => state.user.user?.githubLoginId);
 
@@ -100,6 +104,10 @@ export const DashboardTerminal: React.FC = () => {
     });
   };
 
+  const handleRouteChange = () => {
+    navigate(`/profile/payments?accept_payment=${orgName}/${repoName}`);
+  };
+
   return (
     <div className="container">
       <Title level={5}>
@@ -108,16 +116,34 @@ export const DashboardTerminal: React.FC = () => {
           {orgName}/{repoName}
         </a>
       </Title>
-      <BaseButton
-        type="primary"
-        icon={isStarted.inProgress ? <LoadingOutlined /> : <PoweroffOutlined />}
-        onClick={() => triggerDocStringGen()}
-        disabled={isStarted.inProgress}
-        style={{ marginBottom: '16px' }}
-      >
-        {isStarted.inProgress ? 'Generating Documentation' : 'Generate for entire repository'}
-      </BaseButton>
 
+      <div
+        style={{
+          marginBottom: '16px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '1rem',
+        }}
+      >
+        <BaseButton
+          type="primary"
+          icon={isStarted.inProgress ? <LoadingOutlined /> : <PoweroffOutlined />}
+          onClick={() => triggerDocStringGen()}
+          disabled={isStarted.inProgress}
+        >
+          {isStarted.inProgress ? 'Generating Documentation' : 'Generate for entire repository'}
+        </BaseButton>
+
+        {!premium_type && (
+          <BaseTooltip placement="topRight" title="Upgrade this repository for premium features" color="blue">
+            <BaseButton type="ghost" onClick={handleRouteChange}>
+              Upgrade to Premium
+            </BaseButton>
+          </BaseTooltip>
+        )}
+      </div>
       <Terminal name="Doc Generating Logs..." colorMode={ColorMode.Dark} height="400px">
         {terminalLineData?.map((line, index) => (
           <TerminalOutput key={`line-${index}`}>{line}</TerminalOutput>
