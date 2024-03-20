@@ -4,8 +4,9 @@ import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseCheckbox } from '@app/components/common/BaseCheckbox/BaseCheckbox';
 import { MenuProps } from 'antd';
 import { CheckboxChangeEvent } from 'antd/lib/checkbox';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { PaymentBaseDropdown } from './PaymentRepoDropdownStyles';
+import { useSearchParams } from 'react-router-dom';
 
 type PaymentRepoDropdownProps = {
   checkedItems: string[];
@@ -20,6 +21,22 @@ export const PaymentRepoDropdown: React.FC<PaymentRepoDropdownProps> = ({
 }) => {
   const [dropdownVisible, setDropdownVisible] = useState<boolean>(false);
 
+  const [params] = useSearchParams();
+  const selectedRepo = params.get('accept_payment');
+
+  useEffect(() => {
+    if (selectedRepo) {
+      const matchedItems = repoList.filter(
+        (option) => `${option.organization_name}/${option.repo_name}` === selectedRepo,
+      );
+
+      if (matchedItems.length > 0) {
+        const newCheckedItems = matchedItems.map((item) => item.id?.toString() || '');
+        setCheckedItems(newCheckedItems);
+      }
+    }
+  }, [repoList, selectedRepo, setCheckedItems]);
+
   const onCheckboxChange = (event: CheckboxChangeEvent, label: string) => {
     if (event.target.checked) {
       setCheckedItems([...checkedItems, label]);
@@ -33,7 +50,10 @@ export const PaymentRepoDropdown: React.FC<PaymentRepoDropdownProps> = ({
   const menuItems: MenuProps['items'] = repoList.map((option) => ({
     key: option.repo_name,
     label: (
-      <BaseCheckbox onChange={(e) => onCheckboxChange(e, option.id?.toString() || '')}>
+      <BaseCheckbox
+        onChange={(e) => onCheckboxChange(e, option.id?.toString() || '')}
+        checked={checkedItems.includes(option.id?.toString() || '')}
+      >
         {option.organization_name}/{option.repo_name}
       </BaseCheckbox>
     ),
