@@ -10,6 +10,11 @@ import {
   SecurityCodePayload,
   NewPasswordData,
   setNewPassword,
+  loginGoogle,
+  NewPasswordDataWithOldPassword,
+  setNewPasswordFromOldPassword,
+  refreshToken,
+  loginGithub,
 } from '@app/api/auth.api';
 import { setUser } from '@app/store/slices/userSlice';
 import { deleteToken, deleteUser, persistToken, readToken } from '@app/services/localStorage.service';
@@ -24,6 +29,33 @@ const initialState: AuthSlice = {
 
 export const doLogin = createAsyncThunk('auth/doLogin', async (loginPayload: LoginRequest, { dispatch }) =>
   login(loginPayload).then((res) => {
+    dispatch(setUser(res.user));
+    persistToken(res.token);
+
+    return res.token;
+  }),
+);
+
+export const doGoogleLogin = createAsyncThunk('auth/doGoogleLogin', async (loginPayload: LoginRequest, { dispatch }) =>
+  loginGoogle(loginPayload).then((res) => {
+    dispatch(setUser(res.user));
+    persistToken(res.token);
+
+    return res.token;
+  }),
+);
+
+export const doGithubLogin = createAsyncThunk('auth/doGithubLogin', async (code: URLSearchParams, { dispatch }) =>
+  loginGithub(code).then((res) => {
+    dispatch(setUser(res.user));
+    persistToken(res.token);
+
+    return res.token;
+  }),
+);
+
+export const doRefreshToken = createAsyncThunk('auth/doRefreshToken', async (_, { dispatch }) =>
+  refreshToken().then((res) => {
     dispatch(setUser(res.user));
     persistToken(res.token);
 
@@ -47,6 +79,11 @@ export const doVerifySecurityCode = createAsyncThunk(
 
 export const doSetNewPassword = createAsyncThunk('auth/doSetNewPassword', async (newPasswordData: NewPasswordData) =>
   setNewPassword(newPasswordData),
+);
+
+export const doSetNewPasswordFromOldPassword = createAsyncThunk(
+  'auth/doSetNewPasswordFromOldPassword',
+  async (newPasswordData: NewPasswordDataWithOldPassword) => setNewPasswordFromOldPassword(newPasswordData),
 );
 
 export const doLogout = createAsyncThunk('auth/doLogout', (payload, { dispatch }) => {

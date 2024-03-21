@@ -8,11 +8,11 @@ import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
 export const SecuritySettings: React.FC = () => (
   <BaseCard>
     <BaseRow gutter={[30, 0]}>
-      <BaseCol xs={24} xl={10}>
+      <BaseCol span={24}>
         <PasswordForm />
       </BaseCol>
 
-      <BaseCol xs={24} xl={14}>
+      <BaseCol span={24}>
         <TwoFactorAuth />
       </BaseCol>
     </BaseRow>

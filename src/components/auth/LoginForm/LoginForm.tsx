@@ -1,14 +1,16 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BaseForm } from '@app/components/common/forms/BaseForm/BaseForm';
-import { useAppDispatch } from '@app/hooks/reduxHooks';
+import { useAppDispatch, useAppSelector } from '@app/hooks/reduxHooks';
 import { doLogin } from '@app/store/slices/authSlice';
 import { useFeedback } from '@app/hooks/useFeedback';
-import FacebookIcon from '@app/assets/icons/facebook.svg';
 import GoogleIcon from '@app/assets/icons/google.svg';
 import * as S from './LoginForm.styles';
 import * as Auth from '@app/components/layouts/AuthLayout/AuthLayout.styles';
+import { useResponsive } from '@app/hooks/useResponsive';
+import { GITHUB_OAUTH_URL, GOOGLE_OAUTH_URL, handleOauthSubmit } from '@app/constants/oauthHandler';
+import { GithubOutlined } from '@ant-design/icons';
 
 interface LoginFormData {
   email: string;
@@ -16,8 +18,8 @@ interface LoginFormData {
 }
 
 export const initValues: LoginFormData = {
-  email: 'hello@altence.com',
-  password: 'some-test-pass',
+  email: '',
+  password: '',
 };
 
 export const LoginForm: React.FC = () => {
@@ -26,13 +28,37 @@ export const LoginForm: React.FC = () => {
   const { t } = useTranslation();
   const { notification } = useFeedback();
 
+  const user = useAppSelector((state) => state.user.user);
+  const token = useAppSelector((state) => state.auth.token);
+
+  const { isDesktop } = useResponsive();
+
+  const [searchParams] = useSearchParams();
+  const pageState = searchParams.get('state');
+
   const [isLoading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (!pageState && user) {
+      navigate('/');
+    } else if (pageState && user) {
+      window.location.href = `${pageState}?token=${token}`;
+      navigate('/');
+    }
+  });
 
   const handleSubmit = (values: LoginFormData) => {
     setLoading(true);
     dispatch(doLogin(values))
       .unwrap()
-      .then(() => navigate('/'))
+      .then((token: string) => {
+        if (pageState) {
+          window.location.href = `${pageState}?token=${token}`;
+          navigate('/');
+        } else {
+          navigate('/');
+        }
+      })
       .catch((err) => {
         notification.error({ message: err.message });
         setLoading(false);
@@ -42,64 +68,72 @@ export const LoginForm: React.FC = () => {
   return (
     <Auth.FormWrapper>
       <BaseForm layout="vertical" onFinish={handleSubmit} requiredMark="optional" initialValues={initValues}>
-        <Auth.FormTitle>{t('common.login')}</Auth.FormTitle>
-        <S.LoginDescription>{t('login.loginInfo')}</S.LoginDescription>
+        <Auth.FormTitle>{t('auth.common.login')}</Auth.FormTitle>
+        <S.LoginDescription>{t('auth.login.loginInfo')}</S.LoginDescription>
         <Auth.FormItem
           name="email"
-          label={t('common.email')}
+          label={t('auth.common.email')}
           rules={[
-            { required: true, message: t('common.requiredField') },
+            { required: true, message: t('auth.common.requiredField') },
             {
               type: 'email',
-              message: t('common.notValidEmail'),
+              message: t('auth.common.notValidEmail'),
             },
           ]}
         >
-          <Auth.FormInput placeholder={t('common.email')} />
+          <Auth.FormInput placeholder={t('auth.common.email')} />
         </Auth.FormItem>
         <Auth.FormItem
-          label={t('common.password')}
+          label={t('auth.common.password')}
           name="password"
-          rules={[{ required: true, message: t('common.requiredField') }]}
+          rules={[{ required: true, message: t('auth.common.requiredField') }]}
         >
-          <Auth.FormInputPassword placeholder={t('common.password')} />
+          <Auth.FormInputPassword placeholder={t('auth.common.password')} />
         </Auth.FormItem>
         <Auth.ActionsWrapper>
           <BaseForm.Item name="rememberMe" valuePropName="checked" noStyle>
             <Auth.FormCheckbox>
-              <S.RememberMeText>{t('login.rememberMe')}</S.RememberMeText>
+              <S.RememberMeText>{t('auth.login.rememberMe')}</S.RememberMeText>
             </Auth.FormCheckbox>
           </BaseForm.Item>
           <Link to="/auth/forgot-password">
-            <S.ForgotPasswordText>{t('common.forgotPass')}</S.ForgotPasswordText>
+            <S.ForgotPasswordText>{t('auth.common.forgotPass')}</S.ForgotPasswordText>
           </Link>
         </Auth.ActionsWrapper>
         <BaseForm.Item noStyle>
           <Auth.SubmitButton type="primary" htmlType="submit" loading={isLoading}>
-            {t('common.login')}
+            {t('auth.common.login')}
           </Auth.SubmitButton>
         </BaseForm.Item>
         <BaseForm.Item noStyle>
-          <Auth.SocialButton type="default" htmlType="submit">
+          <Auth.SocialButton
+            type="default"
+            htmlType="button"
+            onClick={() => handleOauthSubmit({}, GOOGLE_OAUTH_URL, pageState ? false : isDesktop)}
+          >
             <Auth.SocialIconWrapper>
               <GoogleIcon />
             </Auth.SocialIconWrapper>
-            {t('login.googleLink')}
+            {t('auth.login.googleLink')}
           </Auth.SocialButton>
         </BaseForm.Item>
         <BaseForm.Item noStyle>
-          <Auth.SocialButton type="default" htmlType="submit">
+          <Auth.SocialButton
+            type="default"
+            htmlType="button"
+            onClick={() => handleOauthSubmit({}, GITHUB_OAUTH_URL, pageState ? false : isDesktop)}
+          >
             <Auth.SocialIconWrapper>
-              <FacebookIcon />
+              <GithubOutlined />
             </Auth.SocialIconWrapper>
-            {t('login.facebookLink')}
+            {t('auth.login.githubLink')}
           </Auth.SocialButton>
         </BaseForm.Item>
         <Auth.FooterWrapper>
           <Auth.Text>
-            {t('login.noAccount')}{' '}
+            {t('auth.login.noAccount')}{' '}
             <Link to="/auth/sign-up">
-              <Auth.LinkText>{t('common.here')}</Auth.LinkText>
+              <Auth.LinkText>{t('auth.common.here')}</Auth.LinkText>
             </Link>
           </Auth.Text>
         </Auth.FooterWrapper>

@@ -10,7 +10,7 @@ const Error404Page: React.FC = () => {
   return (
     <>
       <PageTitle>{t('common.clientError')}</PageTitle>
-      <Error img={error404} msg={t('error404.notFound')} />
+      <Error img={error404} msg={t('common.notFound')} />
     </>
   );
 };

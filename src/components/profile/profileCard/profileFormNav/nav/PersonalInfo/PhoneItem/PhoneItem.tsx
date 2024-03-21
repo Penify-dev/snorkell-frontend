@@ -17,26 +17,22 @@ export const PhoneItem: React.FC<PhoneItemsProps> = ({ required, onClick, verifi
     <BaseButtonsForm.Item
       name="phone"
       $isSuccess={isValid}
-      $successText={t('profile.nav.personalInfo.verified')}
+      $successText={t('profilePage.heading.verified')}
       label={t('common.phone')}
       rules={[
-        { required, message: t('common.requiredField') },
+        { required, message: t('auth.common.requiredField') },
         () => ({
           validator(_, value) {
             setIsValid(value.valid());
             if (!value || !value.valid()) {
-              return Promise.reject(new Error(t('profile.nav.personalInfo.wrongNumber')));
+              return Promise.reject(new Error(t('auth.common.wrongNumber')));
             }
             return Promise.resolve();
           },
         }),
       ]}
     >
-      <PhoneNumberInput
-        disabled={verified}
-        className="ant-input"
-        onClick={onClick}
-      />
+      <PhoneNumberInput disabled={verified} className="ant-input" onClick={onClick} />
     </BaseButtonsForm.Item>
   );
 };

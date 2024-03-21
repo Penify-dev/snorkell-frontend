@@ -8,6 +8,14 @@ import { useFeedback } from '@app/hooks/useFeedback';
 import * as S from './PasswordForm.styles';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
+import { useAppDispatch, useAppSelector } from '@app/hooks/reduxHooks';
+import { doSetNewPasswordFromOldPassword } from '@app/store/slices/authSlice';
+
+interface NewPasswordFormData {
+  password: string;
+  confirmPassword: string;
+  newPassword: string;
+}
 
 export const PasswordForm: React.FC = () => {
   const [isFieldsChanged, setFieldsChanged] = useState(false);
@@ -15,14 +23,28 @@ export const PasswordForm: React.FC = () => {
   const { t } = useTranslation();
   const { notification } = useFeedback();
 
-  const onFinish = (values: []) => {
+  const dispatch = useAppDispatch();
+  const user = useAppSelector((state) => state.user.user);
+
+  const onFinish = (values: NewPasswordFormData) => {
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setFieldsChanged(false);
-      notification.success({ message: t('common.success') });
-      console.log(values);
-    }, 1000);
+    const email = user?.email.name.toString();
+    if (!email) {
+      notification.error({ message: 'UserId not found the current user' });
+      return;
+    }
+
+    dispatch(doSetNewPasswordFromOldPassword({ ...values, email }))
+      .unwrap()
+      .then(() => {
+        setLoading(false);
+        setFieldsChanged(false);
+        notification.success({ message: t('common.success') });
+      })
+      .catch((err) => {
+        notification.error({ message: err.message });
+        setLoading(false);
+      });
   };
 
   return (
@@ -33,7 +55,7 @@ export const PasswordForm: React.FC = () => {
       onFieldsChange={() => setFieldsChanged(true)}
       footer={
         <S.Btn loading={isLoading} type="primary" htmlType="submit">
-          {t('common.confirm')}
+          {t('forms.stepFormLabels.confirm')}
         </S.Btn>
       }
       onFinish={onFinish}
@@ -41,7 +63,7 @@ export const PasswordForm: React.FC = () => {
       <BaseRow gutter={{ md: 15, xl: 30 }}>
         <BaseCol span={24}>
           <BaseButtonsForm.Item>
-            <BaseButtonsForm.Title>{t('profile.nav.securitySettings.changePassword')}</BaseButtonsForm.Title>
+            <BaseButtonsForm.Title>{t('auth.common.changePassword')}</BaseButtonsForm.Title>
           </BaseButtonsForm.Item>
         </BaseCol>
 

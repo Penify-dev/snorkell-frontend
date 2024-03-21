@@ -4,7 +4,10 @@ import notFoundImg from 'assets/images/nothing-found.webp';
 import * as S from './NotFound.styles';
 import { BaseImage } from '../BaseImage/BaseImage';
 
-export const NotFound: React.FC = () => {
+type NotFoundProps = {
+  title?: string;
+};
+export const NotFound: React.FC<NotFoundProps> = ({ title }) => {
   const { t } = useTranslation();
 
   return (
@@ -12,7 +15,7 @@ export const NotFound: React.FC = () => {
       <S.ImgWrapper>
         <BaseImage src={notFoundImg} alt="Not found" preview={false} />
       </S.ImgWrapper>
-      <S.Text>{t('common.notFound')}</S.Text>
+      <S.Text>{title ?? t('common.notFound')}</S.Text>
     </S.NotFoundWrapper>
   );
 };

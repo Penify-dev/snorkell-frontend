@@ -1,6 +1,6 @@
-import { httpApi } from '@app/api/http.api';
-import './mocks/auth.api.mock';
+import httpApi from './http.api';
 import { UserModel } from '@app/domain/UserModel';
+import qs from 'qs';
 
 export interface AuthData {
   email: string;
@@ -20,10 +20,19 @@ export interface ResetPasswordRequest {
 
 export interface SecurityCodePayload {
   code: string;
+  email: string;
 }
 
 export interface NewPasswordData {
   newPassword: string;
+  email: string;
+  code: string;
+}
+
+export interface NewPasswordDataWithOldPassword {
+  newPassword: string;
+  password: string;
+  email: string;
 }
 
 export interface LoginRequest {
@@ -34,13 +43,47 @@ export interface LoginRequest {
 export interface LoginResponse {
   token: string;
   user: UserModel;
+  tokenType: string;
 }
 
-export const login = (loginPayload: LoginRequest): Promise<LoginResponse> =>
-  httpApi.post<LoginResponse>('login', { ...loginPayload }).then(({ data }) => data);
+export interface SignUpResponse {
+  token: string;
+  token_type: string;
+  user: UserModel;
+}
 
-export const signUp = (signUpData: SignUpRequest): Promise<undefined> =>
-  httpApi.post<undefined>('signUp', { ...signUpData }).then(({ data }) => data);
+const transformSignUpRequestForBackend = (signUpData: SignUpRequest) => {
+  return {
+    ...signUpData,
+    first_name: signUpData.firstName,
+    last_name: signUpData.lastName,
+    username: signUpData.email,
+  };
+};
+
+export const login = (loginPayload: LoginRequest): Promise<LoginResponse> =>
+  httpApi
+    .post<LoginResponse>('/login', qs.stringify({ ...loginPayload, username: loginPayload.email }))
+    .then(({ data }) => data);
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export const loginGoogle = (loginPayload: LoginRequest): Promise<LoginResponse> =>
+  httpApi.get<LoginResponse>('/google/login').then(({ data }) => data);
+
+export const loginGithub = (urlParam: URLSearchParams): Promise<LoginResponse> => {
+  const url = `/github/callback?${urlParam}`;
+  return httpApi.get<LoginResponse>(url).then(({ data }) => data);
+};
+
+export const refreshToken = (): Promise<LoginResponse> => {
+  const url = '/refreshToken';
+  return httpApi.get<LoginResponse>(url).then(({ data }) => data);
+};
+
+export const signUp = async (signUpData: SignUpRequest): Promise<SignUpResponse> => {
+  const transformSignUpRequest = transformSignUpRequestForBackend(signUpData);
+  return await httpApi.post<SignUpResponse>('/signup', { ...transformSignUpRequest }).then(({ data }) => data);
+};
 
 export const resetPassword = (resetPasswordPayload: ResetPasswordRequest): Promise<undefined> =>
   httpApi.post<undefined>('forgotPassword', { ...resetPasswordPayload }).then(({ data }) => data);
@@ -50,3 +93,6 @@ export const verifySecurityCode = (securityCodePayload: SecurityCodePayload): Pr
 
 export const setNewPassword = (newPasswordData: NewPasswordData): Promise<undefined> =>
   httpApi.post<undefined>('setNewPassword', { ...newPasswordData }).then(({ data }) => data);
+
+export const setNewPasswordFromOldPassword = (newPasswordData: NewPasswordDataWithOldPassword): Promise<undefined> =>
+  httpApi.post<undefined>('setNewPasswordFromOldPassword', { ...newPasswordData }).then(({ data }) => data);

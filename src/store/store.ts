@@ -6,10 +6,7 @@ export const store = configureStore({
   reducer: rootReducer,
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
-      serializableCheck: {
-        ignoredActions: ['pwa/addDeferredPrompt'],
-        ignoredPaths: ['pwa.event'],
-      },
+      serializableCheck: false,
     }).concat(errorLoggingMiddleware),
 });
 

@@ -24,13 +24,3 @@ export const PaymentHistoryTable = styled(BaseTable)`
     font-size: ${({ theme }) => theme.fontSizes.md};
   }
 `;
-
-export const RecipientWrapper = styled.div`
-  display: flex;
-  align-items: center;
-  text-align: left;
-
-  & > span:first-of-type {
-    margin-right: 0.5rem;
-  }
-`;

@@ -13,7 +13,7 @@ interface ForgotPasswordFormData {
 }
 
 const initValues = {
-  email: 'chris.johnson@altence.com',
+  email: '',
 };
 
 export const ForgotPasswordForm: React.FC = () => {
@@ -28,7 +28,7 @@ export const ForgotPasswordForm: React.FC = () => {
     dispatch(doResetPassword(values))
       .unwrap()
       .then(() => {
-        navigate('/auth/security-code');
+        navigate(`/auth/security-code?email=${values.email}`);
       })
       .catch((err) => {
         notification.error({ message: err.message });
@@ -41,20 +41,20 @@ export const ForgotPasswordForm: React.FC = () => {
       <BaseForm layout="vertical" onFinish={handleSubmit} requiredMark="optional" initialValues={initValues}>
         <Auth.BackWrapper onClick={() => navigate(-1)}>
           <Auth.BackIcon />
-          {t('common.back')}
+          {t('auth.common.back')}
         </Auth.BackWrapper>
-        <Auth.FormTitle>{t('common.resetPassword')}</Auth.FormTitle>
-        <S.Description>{t('forgotPassword.description')}</S.Description>
+        <Auth.FormTitle>{t('auth.resetPassword')}</Auth.FormTitle>
+        <S.Description>{t('auth.forgotPasswordInfo')}</S.Description>
         <Auth.FormItem
           name="email"
-          label={t('common.email')}
-          rules={[{ required: true, message: t('common.emailError') }]}
+          label={t('auth.common.email')}
+          rules={[{ required: true, message: t('auth.common.emailError') }]}
         >
-          <Auth.FormInput placeholder={t('common.email')} />
+          <Auth.FormInput placeholder={t('auth.common.email')} />
         </Auth.FormItem>
         <BaseForm.Item noStyle>
           <S.SubmitButton type="primary" htmlType="submit" loading={isLoading}>
-            {t('forgotPassword.sendInstructions')}
+            {t('auth.sendInstructions')}
           </S.SubmitButton>
         </BaseForm.Item>
       </BaseForm>

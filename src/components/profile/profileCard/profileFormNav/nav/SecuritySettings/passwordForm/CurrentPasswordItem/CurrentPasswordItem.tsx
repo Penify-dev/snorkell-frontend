@@ -9,11 +9,11 @@ export const CurrentPasswordItem: React.FC = () => {
   return (
     <BaseButtonsForm.Item
       name="password"
-      label={t('profile.nav.securitySettings.currentPassword')}
+      label={t('auth.common.currentPassword')}
       rules={[
         {
           required: true,
-          message: t('profile.nav.securitySettings.requiredPassword'),
+          message: t('auth.common.requiredPassword'),
         },
       ]}
     >

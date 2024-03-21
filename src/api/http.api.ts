@@ -1,26 +1,34 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import axios, { AxiosError } from 'axios';
 import { ApiError } from '@app/api/ApiError';
-import { readToken } from '@app/services/localStorage.service';
+import { deleteToken, deleteUser, readToken } from '@app/services/localStorage.service';
 
-export const httpApi = axios.create({
+const httpApi = axios.create({
   baseURL: import.meta.env.VITE_BASE_URL,
 });
 
+// Request interceptor to add Authorization header
 httpApi.interceptors.request.use((config) => {
-  const headers = config.headers;
-  headers.set('Authorization', `Bearer ${readToken()}`);
+  const token = readToken();
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
   return config;
 });
 
+// Response interceptor to handle specific error codes
 httpApi.interceptors.response.use(undefined, (error: AxiosError) => {
-  if (error.response) {
-    const responseData = error.response.data as ApiErrorData;
-    throw new ApiError<ApiErrorData>(responseData.message || error.message, responseData);
-  } else {
-    throw new ApiError<ApiErrorData>(error.message, undefined);
+  if (error.response?.status === 511) {
+    deleteToken();
+    deleteUser();
+    window.location.href = '/';
   }
+
+  throw error.response?.data?.detail || error.message;
 });
 
 export interface ApiErrorData {
   message: string;
 }
+
+export default httpApi;

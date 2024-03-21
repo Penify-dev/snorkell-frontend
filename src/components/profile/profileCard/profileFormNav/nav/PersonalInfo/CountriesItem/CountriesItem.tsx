@@ -21,7 +21,7 @@ export const CountriesItem: React.FC = () => {
   const { t } = useTranslation();
 
   return (
-    <BaseButtonsForm.Item name="country" label={t('common.country')}>
+    <BaseButtonsForm.Item name="country" label={t('profilePage.heading.country')}>
       <BaseSelect
         showSearch
         filterOption={(input, option) => option?.value.toLowerCase().includes(input.toLowerCase())}

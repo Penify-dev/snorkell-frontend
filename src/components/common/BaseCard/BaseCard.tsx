@@ -13,7 +13,7 @@ export interface BaseCardProps extends CardProps {
 export const defaultPaddings = {
   xs: [30, 16],
   md: [40, 30],
-  xl: [50, 60],
+  xl: [46, 40],
 } as const satisfies WidthCategories;
 
 export const BaseCard: React.FC<BaseCardProps> = ({

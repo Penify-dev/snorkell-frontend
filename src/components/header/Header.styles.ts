@@ -1,4 +1,4 @@
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 import { BurgerIcon } from '@app/components/common/Burger/BurgerIcon';
 import { BaseCollapse } from '../common/BaseCollapse/BaseCollapse';
 import { BaseCol } from '../common/BaseCol/BaseCol';
@@ -53,21 +53,12 @@ export const MobileBurger = styled(BurgerIcon)<{ isCross: boolean }>`
   color: ${(props) => (props.isCross ? props.theme.textSecondary : props.theme.textMain)};
 `;
 
-export const SearchColumn = styled(BaseCol)`
+export const TitleColumn = styled(BaseCol)`
   padding: ${({ theme }) => `${theme.paddings.md} ${theme.paddings.xl}`};
 `;
 
-interface ProfileColumn {
-  $isTwoColumnsLayout: boolean;
-}
-
-export const ProfileColumn = styled(BaseCol)<ProfileColumn>`
+export const ProfileColumn = styled(BaseCol)`
   @media only screen and (${media('md')}) {
-    ${(props) =>
-      props.$isTwoColumnsLayout &&
-      css`
-        background-color: ${props.theme.siderBackground};
-        padding: ${({ theme }) => `${theme.paddings.md} ${theme.paddings.xl}`};
-      `}
+    padding: ${({ theme }) => `${theme.paddings.md} ${theme.paddings.xl}`};
   }
 `;

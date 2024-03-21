@@ -39,11 +39,11 @@ export const TwoFactorOptions: React.FC<TwoFactorOptionsProps> = ({ selectedOpti
   return (
     <>
       <BaseRadio.Group value={selectedOption} onChange={(e) => setSelectedOption(e.target.value)}>
+        <S.RadioBtn value="email" $isActive={isEmailActive} disabled={user?.email.verified}>
+          <EmailItem emailId={user?.email} />
+        </S.RadioBtn>
         <S.RadioBtn value="phone" $isActive={isPhoneActive} disabled={user?.phone.verified}>
           <PhoneItem required={isPhoneActive} onClick={onClickInput('phone')} verified={user?.phone.verified} />
-        </S.RadioBtn>
-        <S.RadioBtn value="email" $isActive={isEmailActive} disabled={user?.email.verified}>
-          <EmailItem required={isEmailActive} onClick={onClickInput('email')} verified={user?.email.verified} />
         </S.RadioBtn>
       </BaseRadio.Group>
     </>

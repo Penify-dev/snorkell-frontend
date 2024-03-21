@@ -48,6 +48,9 @@ export type RelativeSizeKey = Breakpoint | `${'xx' | 'xxx' | 'xxxx'}${'s' | 'l'}
 export type RelativeSizes = Record<RelativeSizeKey, number> | Record<RelativeSizeKey, string>;
 
 export interface ITheme extends ColorTypes, IndexedPrimaries, ChartColors, Partial<NamedColors> {
+  pricingTitle: string;
+  priceBg: string;
+  priceLine: string;
   primaryGradient: string;
   light: string;
   secondary: string;

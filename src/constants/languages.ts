@@ -13,11 +13,5 @@ export const languages: Language[] = [
     name: 'en',
     title: 'English',
     countryCode: 'gb',
-  },
-  {
-    id: 2,
-    name: 'de',
-    title: 'German',
-    countryCode: 'de',
-  },
+  }
 ];

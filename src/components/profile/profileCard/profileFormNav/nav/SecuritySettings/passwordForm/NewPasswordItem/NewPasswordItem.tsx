@@ -10,23 +10,23 @@ export const NewPasswordItem: React.FC = () => {
   return (
     <BaseButtonsForm.Item
       name="newPassword"
-      label={t('profile.nav.securitySettings.newPassword')}
+      label={t('auth.common.newPassword')}
       dependencies={['password']}
       rules={[
         {
           required: true,
-          message: t('profile.nav.securitySettings.requiredPassword'),
+          message: t('auth.common.requiredPassword'),
         },
         {
           pattern: passwordPattern,
-          message: t('profile.nav.securitySettings.notValidPassword'),
+          message: t('auth.common.notValidPassword'),
         },
         ({ getFieldValue }) => ({
           validator(_, value) {
             if (!value || getFieldValue('password') !== value) {
               return Promise.resolve();
             }
-            return Promise.reject(new Error(t('profile.nav.securitySettings.samePassword')));
+            return Promise.reject(new Error(t('auth.common.samePassword')));
           },
         }),
       ]}

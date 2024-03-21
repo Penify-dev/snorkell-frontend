@@ -1,66 +1,56 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BaseButtonsForm } from '@app/components/common/forms/BaseButtonsForm/BaseButtonsForm';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 import { FirstNameItem } from '@app/components/profile/profileCard/profileFormNav/nav/PersonalInfo/FirstNameItem/FirstNameItem';
 import { LastNameItem } from '@app/components/profile/profileCard/profileFormNav/nav/PersonalInfo/LastNameItem/LastNameItem';
-import { NicknameItem } from '@app/components/profile/profileCard/profileFormNav/nav/PersonalInfo/NicknameItem/NicknameItem';
 import { SexItem } from '@app/components/profile/profileCard/profileFormNav/nav/PersonalInfo/SexItem/SexItem';
 import { BirthdayItem } from '@app/components/profile/profileCard/profileFormNav/nav/PersonalInfo/BirthdayItem/BirthdayItem';
 import { LanguageItem } from '@app/components/profile/profileCard/profileFormNav/nav/PersonalInfo/LanguageItem/LanguageItem';
-import { PhoneItem } from '@app/components/profile/profileCard/profileFormNav/nav/PersonalInfo/PhoneItem/PhoneItem';
 import { EmailItem } from '@app/components/profile/profileCard/profileFormNav/nav/PersonalInfo/EmailItem/EmailItem';
 import { CountriesItem } from '@app/components/profile/profileCard/profileFormNav/nav/PersonalInfo/CountriesItem/CountriesItem';
 import { CitiesItem } from '@app/components/profile/profileCard/profileFormNav/nav/PersonalInfo/CitiesItem/CitiesItem';
 import { ZipcodeItem } from '@app/components/profile/profileCard/profileFormNav/nav/PersonalInfo/ZipcodeItem/ZipcodeItem';
 import { AddressItem } from '@app/components/profile/profileCard/profileFormNav/nav/PersonalInfo/AddressItem/AddressItem';
-import { WebsiteItem } from '@app/components/profile/profileCard/profileFormNav/nav/PersonalInfo/WebsiteItem/WebsiteItem';
-import { SocialLinksItem } from '@app/components/profile/profileCard/profileFormNav/nav/PersonalInfo/SocialLinksItem/SocialLinksItem';
-import { useAppSelector } from '@app/hooks/reduxHooks';
+import { useAppDispatch, useAppSelector } from '@app/hooks/reduxHooks';
 import { Dates } from '@app/constants/Dates';
 import { useFeedback } from '@app/hooks/useFeedback';
-import { PaymentCard } from '@app/interfaces/interfaces';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
+import { UserModel } from '@app/domain/UserModel';
+import { UserIdItem } from './UserIdItem/UserIdItem';
+import { ReferralItem } from './ReferralItem/ReferralItem';
+import { ConnectAccountItems } from './ConnectAccountItem/ConnectAccountItems';
+import { reloadUserProfile } from '@app/api/user.api';
+import { doUpdateUserProfile, setUser } from '@app/store/slices/userSlice';
+import { DashboardFooter } from '../../footer/Footer';
 
 interface PersonalInfoFormValues {
-  birthday?: string;
-  lastName: string;
-  country?: string;
-  website: string;
+  address: string;
+  birthday: string;
   city?: string;
-  address2: string;
-  nickName: string;
-  address1: string;
-  sex?: string;
-  facebook: string;
-  language?: string;
-  linkedin: string;
-  zipcode: string;
+  country?: string;
   firstName: string;
-  twitter: string;
+  gender?: string;
+  id: string;
+  language?: string;
+  lastName: string;
   phone: string;
-  email: string;
+  zipcode: string;
 }
 
 const initialPersonalInfoValues: PersonalInfoFormValues = {
+  address: '',
+  birthday: '',
+  city: '',
+  country: '',
   firstName: '',
+  gender: '',
+  id: '',
+  language: '',
   lastName: '',
-  nickName: '',
-  sex: undefined,
-  birthday: undefined,
-  language: undefined,
   phone: '',
-  email: '',
-  country: undefined,
-  city: undefined,
-  address1: '',
-  address2: '',
   zipcode: '',
-  website: '',
-  twitter: '',
-  linkedin: '',
-  facebook: '',
 };
 
 export const PersonalInfo: React.FC = () => {
@@ -69,50 +59,59 @@ export const PersonalInfo: React.FC = () => {
   const [isFieldsChanged, setFieldsChanged] = useState(false);
   const [isLoading, setLoading] = useState(false);
 
+  const [isReferredColSm, setIsReferredColSm] = useState(user?.referredBy != null);
+
+  const handleReferredCol = () => {
+    setIsReferredColSm(true);
+  };
+
   const userFormValues = useMemo(
     () =>
       user
         ? {
-            firstName: user.firstName,
-            lastName: user.lastName,
-            email: user.email.name,
-            phone: user.phone.number,
-            nickname: user.userName,
-            sex: user.sex,
-            birthday: Dates.getDate(user.birthday),
-            language: user.lang,
-            country: user.country,
+            address: user.address,
+            birthday: user.birthday ? Dates.getDate(user.birthday) : '',
             city: user.city,
-            address1: user.address1,
-            address2: user?.address2,
+            country: user.country,
+            firstName: user.firstName,
+            gender: user.gender,
+            id: user.id,
+            language: user.lang ?? 'en',
+            lastName: user.lastName,
+            phone: user.phone,
             zipcode: user.zipcode,
-            website: user?.website,
-            twitter: user?.socials?.twitter,
-            linkedin: user?.socials?.linkedin,
-            facebook: user?.socials?.facebook,
           }
         : initialPersonalInfoValues,
     [user],
   );
 
   const [form] = BaseButtonsForm.useForm();
+  const dispatch = useAppDispatch();
 
   const { t } = useTranslation();
   const { notification } = useFeedback();
 
   const onFinish = useCallback(
-    (values: PaymentCard) => {
-      // todo dispatch an action here
+    (values: UserModel) => {
       setLoading(true);
-      setTimeout(() => {
+
+      const data = { ...values };
+      dispatch(doUpdateUserProfile(data)).then(() => {
         setLoading(false);
         setFieldsChanged(false);
-        notification.success({ message: t('common.success') });
-        console.log(values);
-      }, 1000);
+        notification.success({ message: t('profilePage.success') });
+      });
     },
-    [notification, t],
+    [dispatch, notification, t],
   );
+
+  useEffect(() => {
+    if (!user) return;
+
+    reloadUserProfile()
+      .then((data) => dispatch(setUser(data)))
+      .catch((err) => console.error(err));
+  }, [dispatch]);
 
   return (
     <BaseCard>
@@ -129,8 +128,16 @@ export const PersonalInfo: React.FC = () => {
         <BaseRow gutter={{ xs: 10, md: 15, xl: 30 }}>
           <BaseCol span={24}>
             <BaseButtonsForm.Item>
-              <BaseButtonsForm.Title>{t('profile.nav.personalInfo.title')}</BaseButtonsForm.Title>
+              <BaseButtonsForm.Title>{t('profilePage.heading.personalInfo')}</BaseButtonsForm.Title>
             </BaseButtonsForm.Item>
+          </BaseCol>
+
+          <BaseCol xs={24} md={12}>
+            <UserIdItem />
+          </BaseCol>
+
+          <BaseCol xs={24} md={12}>
+            <EmailItem emailId={user?.email} />
           </BaseCol>
 
           <BaseCol xs={24} md={12}>
@@ -139,10 +146,6 @@ export const PersonalInfo: React.FC = () => {
 
           <BaseCol xs={24} md={12}>
             <LastNameItem />
-          </BaseCol>
-
-          <BaseCol xs={24} md={12}>
-            <NicknameItem />
           </BaseCol>
 
           <BaseCol xs={24} md={12}>
@@ -159,21 +162,17 @@ export const PersonalInfo: React.FC = () => {
 
           <BaseCol span={24}>
             <BaseButtonsForm.Item>
-              <BaseButtonsForm.Title>{t('profile.nav.personalInfo.contactInfo')}</BaseButtonsForm.Title>
+              <BaseButtonsForm.Title>{t('profilePage.heading.connectAccount')}</BaseButtonsForm.Title>
             </BaseButtonsForm.Item>
           </BaseCol>
 
-          <BaseCol xs={24} md={12}>
-            <PhoneItem verified={user?.phone.verified} />
-          </BaseCol>
-
-          <BaseCol xs={24} md={12}>
-            <EmailItem verified={user?.email.verified} />
+          <BaseCol span={24}>
+            <ConnectAccountItems />
           </BaseCol>
 
           <BaseCol span={24}>
             <BaseButtonsForm.Item>
-              <BaseButtonsForm.Title>{t('common.address')}</BaseButtonsForm.Title>
+              <BaseButtonsForm.Title>{t('profilePage.heading.address')}</BaseButtonsForm.Title>
             </BaseButtonsForm.Item>
           </BaseCol>
 
@@ -186,11 +185,7 @@ export const PersonalInfo: React.FC = () => {
           </BaseCol>
 
           <BaseCol xs={24} md={12}>
-            <AddressItem number={1} />
-          </BaseCol>
-
-          <BaseCol xs={24} md={12}>
-            <AddressItem number={2} />
+            <AddressItem />
           </BaseCol>
 
           <BaseCol xs={24} md={12}>
@@ -199,19 +194,21 @@ export const PersonalInfo: React.FC = () => {
 
           <BaseCol span={24}>
             <BaseButtonsForm.Item>
-              <BaseButtonsForm.Title>{t('profile.nav.personalInfo.otherInfo')}</BaseButtonsForm.Title>
+              <BaseButtonsForm.Title>{t('profilePage.heading.referral')}</BaseButtonsForm.Title>
             </BaseButtonsForm.Item>
           </BaseCol>
 
-          <BaseCol xs={24} md={12}>
-            <WebsiteItem />
-          </BaseCol>
-
-          <BaseCol span={24}>
-            <SocialLinksItem />
+          <BaseCol xs={24} md={isReferredColSm ? 12 : 16}>
+            <ReferralItem
+              referredById={user?.referredBy}
+              handleReferredCol={handleReferredCol}
+              setFieldsChanged={setFieldsChanged}
+            />
           </BaseCol>
         </BaseRow>
       </BaseButtonsForm>
+
+      <DashboardFooter placement="Personal Info" />
     </BaseCard>
   );
 };

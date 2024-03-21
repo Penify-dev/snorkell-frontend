@@ -12,18 +12,16 @@ export interface UserModel {
     number: string;
     verified: boolean;
   };
-  sex: 'male' | 'female';
+  gender: 'male' | 'female' | 'other';
   birthday: string;
   lang: 'en' | 'de';
   country: string;
   city: string;
-  address1: string;
-  address2?: string;
+  address: string;
   zipcode: number;
-  website?: string;
-  socials?: {
-    twitter?: string;
-    facebook?: string;
-    linkedin?: string;
-  };
+  githubLoginId?: string;
+  googleLoginId?: string;
+  userRole: string;
+  planType: string;
+  referredBy: number | null;
 }

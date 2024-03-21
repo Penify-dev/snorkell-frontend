@@ -2,7 +2,7 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import viteTsconfigPaths from 'vite-tsconfig-paths';
-import svgr from "vite-plugin-svgr";
+import svgr from 'vite-plugin-svgr';
 
 export default defineConfig({
   base: '/',
@@ -10,8 +10,8 @@ export default defineConfig({
     react(),
     viteTsconfigPaths(),
     svgr({
-      include: '**/*.svg'
-    })
+      include: '**/*.svg',
+    }),
   ],
   define: {
     'process.env': process.env,

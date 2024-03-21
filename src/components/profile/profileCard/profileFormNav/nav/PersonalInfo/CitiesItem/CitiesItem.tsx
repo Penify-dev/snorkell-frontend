@@ -7,7 +7,7 @@ export const CitiesItem: React.FC = () => {
   const { t } = useTranslation();
 
   return (
-    <BaseButtonsForm.Item name="city" label={t('common.city')}>
+    <BaseButtonsForm.Item name="city" label={t('profilePage.heading.city')}>
       <BaseInput />
     </BaseButtonsForm.Item>
   );

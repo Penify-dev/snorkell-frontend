@@ -10,7 +10,7 @@ const ServerErrorPage: React.FC = () => {
   return (
     <>
       <PageTitle>{t('common.serverError')}</PageTitle>
-      <Error img={serverError} msg={t('serverError.main')} />
+      <Error img={serverError} msg={t('common.serverErrorMsg')} />
     </>
   );
 };

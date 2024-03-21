@@ -46,10 +46,10 @@ const ProfileLayout: React.FC = () => {
 
   return (
     <>
-      <PageTitle>{t('profile.title')}</PageTitle>
+      <PageTitle>{t('profilePage.title')}</PageTitle>
       {!isTitleShown && (
         <Btn icon={<LeftOutlined />} type="text" onClick={() => navigate('/profile')}>
-          {t('common.back')}
+          {t('auth.common.back')}
         </Btn>
       )}
 

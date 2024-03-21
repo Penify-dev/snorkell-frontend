@@ -7,23 +7,26 @@ import { useAppDispatch } from '@app/hooks/reduxHooks';
 import { doSignUp } from '@app/store/slices/authSlice';
 import { useFeedback } from '@app/hooks/useFeedback';
 import GoogleIcon from '@app/assets/icons/google.svg';
-import FacebookIcon from '@app/assets/icons/facebook.svg';
 import * as Auth from '@app/components/layouts/AuthLayout/AuthLayout.styles';
 import * as S from './SignUpForm.styles';
+import { GITHUB_OAUTH_URL, GOOGLE_OAUTH_URL, handleOauthSubmit } from '@app/constants/oauthHandler';
+import { useResponsive } from '@app/hooks/useResponsive';
+import { GithubOutlined } from '@ant-design/icons';
 
 interface SignUpFormData {
   firstName: string;
   lastName: string;
   email: string;
   password: string;
+  termOfUse: boolean;
 }
 
 const initValues = {
-  firstName: 'Chris',
-  lastName: 'Johnson',
-  email: 'chris.johnson@altence.com',
-  password: 'test-pass',
-  confirmPassword: 'test-pass',
+  firstName: '',
+  lastName: '',
+  email: '',
+  password: '',
+  confirmPassword: '',
   termOfUse: true,
 };
 
@@ -37,12 +40,18 @@ export const SignUpForm: React.FC = () => {
 
   const handleSubmit = (values: SignUpFormData) => {
     setLoading(true);
+
+    if (!values.termOfUse) {
+      notification.error({ message: t('auth.signup.tou') });
+      setLoading(false);
+    }
+
     dispatch(doSignUp(values))
       .unwrap()
       .then(() => {
         notification.success({
-          message: t('auth.signUpSuccessMessage'),
-          description: t('auth.signUpSuccessDescription'),
+          message: t('auth.signup.signUpSuccessMessage'),
+          description: t('auth.signup.signUpSuccessDescription'),
         });
         navigate('/auth/login');
       })
@@ -52,73 +61,60 @@ export const SignUpForm: React.FC = () => {
       });
   };
 
+  const privacyPolicyUrl = `${import.meta.env.VITE_BASE_URL}/privacy-policy`;
+  const tocUrl = `${import.meta.env.VITE_BASE_URL}/toc`;
+
+  const { isDesktop } = useResponsive();
+
   return (
     <Auth.FormWrapper>
       <BaseForm layout="vertical" onFinish={handleSubmit} requiredMark="optional" initialValues={initValues}>
-        <S.Title>{t('common.signUp')}</S.Title>
+        <S.Title>{t('auth.common.signUp')}</S.Title>
         <Auth.FormItem
           name="firstName"
           label={t('common.firstName')}
-          rules={[{ required: true, message: t('common.requiredField') }]}
+          rules={[{ required: true, message: t('auth.common.requiredField') }]}
         >
           <Auth.FormInput placeholder={t('common.firstName')} />
         </Auth.FormItem>
         <Auth.FormItem
           name="lastName"
           label={t('common.lastName')}
-          rules={[{ required: true, message: t('common.requiredField') }]}
+          rules={[{ required: true, message: t('auth.common.requiredField') }]}
         >
           <Auth.FormInput placeholder={t('common.lastName')} />
         </Auth.FormItem>
         <Auth.FormItem
           name="email"
-          label={t('common.email')}
+          label={t('auth.common.email')}
           rules={[
-            { required: true, message: t('common.requiredField') },
+            { required: true, message: t('auth.common.requiredField') },
             {
               type: 'email',
-              message: t('common.notValidEmail'),
+              message: t('auth.common.notValidEmail'),
             },
           ]}
         >
-          <Auth.FormInput placeholder={t('common.email')} />
+          <Auth.FormInput placeholder={t('auth.common.email')} />
         </Auth.FormItem>
         <Auth.FormItem
-          label={t('common.password')}
+          label={t('auth.common.password')}
           name="password"
-          rules={[{ required: true, message: t('common.requiredField') }]}
+          rules={[{ required: true, message: t('auth.common.requiredField') }]}
         >
-          <Auth.FormInputPassword placeholder={t('common.password')} />
-        </Auth.FormItem>
-        <Auth.FormItem
-          label={t('common.confirmPassword')}
-          name="confirmPassword"
-          dependencies={['password']}
-          rules={[
-            { required: true, message: t('common.requiredField') },
-            ({ getFieldValue }) => ({
-              validator(_, value) {
-                if (!value || getFieldValue('password') === value) {
-                  return Promise.resolve();
-                }
-                return Promise.reject(new Error(t('common.confirmPasswordError')));
-              },
-            }),
-          ]}
-        >
-          <Auth.FormInputPassword placeholder={t('common.confirmPassword')} />
+          <Auth.FormInputPassword placeholder={t('auth.common.password')} />
         </Auth.FormItem>
         <Auth.ActionsWrapper>
           <BaseForm.Item name="termOfUse" valuePropName="checked" noStyle>
             <Auth.FormCheckbox>
               <Auth.Text>
-                {t('signup.agree')}{' '}
-                <Link to="/" target="_blank">
-                  <Auth.LinkText>{t('signup.termOfUse')}</Auth.LinkText>
+                {t('auth.signup.agree')}{' '}
+                <Link to={tocUrl} target="_blank">
+                  <Auth.LinkText>{t('auth.signup.termOfUse')}</Auth.LinkText>
                 </Link>{' '}
-                {t('signup.and')}{' '}
-                <Link to="/" target="_blank">
-                  <Auth.LinkText>{t('signup.privacyOPolicy')}</Auth.LinkText>
+                {t('auth.signup.and')}{' '}
+                <Link to={privacyPolicyUrl} target="_blank">
+                  <Auth.LinkText>{t('auth.signup.privacyOPolicy')}</Auth.LinkText>
                 </Link>
               </Auth.Text>
             </Auth.FormCheckbox>
@@ -126,30 +122,38 @@ export const SignUpForm: React.FC = () => {
         </Auth.ActionsWrapper>
         <BaseForm.Item noStyle>
           <Auth.SubmitButton type="primary" htmlType="submit" loading={isLoading}>
-            {t('common.signUp')}
+            {t('auth.common.signUp')}
           </Auth.SubmitButton>
         </BaseForm.Item>
         <BaseForm.Item noStyle>
-          <Auth.SocialButton type="default" htmlType="submit">
+          <Auth.SocialButton
+            type="default"
+            htmlType="submit"
+            onClick={() => handleOauthSubmit({}, GOOGLE_OAUTH_URL, isDesktop)}
+          >
             <Auth.SocialIconWrapper>
               <GoogleIcon />
             </Auth.SocialIconWrapper>
-            {t('signup.googleLink')}
+            {t('auth.signup.googleLink')}
           </Auth.SocialButton>
         </BaseForm.Item>
         <BaseForm.Item noStyle>
-          <Auth.SocialButton type="default" htmlType="submit">
+          <Auth.SocialButton
+            type="default"
+            htmlType="submit"
+            onClick={() => handleOauthSubmit({}, GITHUB_OAUTH_URL, isDesktop)}
+          >
             <Auth.SocialIconWrapper>
-              <FacebookIcon />
+              <GithubOutlined />
             </Auth.SocialIconWrapper>
-            {t('signup.facebookLink')}
+            {t('auth.signup.githubLink')}
           </Auth.SocialButton>
         </BaseForm.Item>
         <Auth.FooterWrapper>
           <Auth.Text>
-            {t('signup.alreadyHaveAccount')}{' '}
+            {t('auth.signup.alreadyHaveAccount')}{' '}
             <Link to="/auth/login">
-              <Auth.LinkText>{t('common.here')}</Auth.LinkText>
+              <Auth.LinkText>{t('auth.common.here')}</Auth.LinkText>
             </Link>
           </Auth.Text>
         </Auth.FooterWrapper>

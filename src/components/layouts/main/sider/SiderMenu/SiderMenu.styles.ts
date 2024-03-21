@@ -11,6 +11,10 @@ export const Menu = styled(BaseMenu)`
     border-color: ${({ theme }) => theme.primary};
   }
 
+  .ant-menu-item:hover {
+    color: ${({ theme }) => theme.textSiderPrimary} !important;
+  }
+
   .ant-menu-item:not(:last-child),
   .ant-menu-submenu-title {
     margin-bottom: 8px;

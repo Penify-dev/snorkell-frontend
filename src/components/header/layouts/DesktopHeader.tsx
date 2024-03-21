@@ -1,37 +1,28 @@
 import React from 'react';
+import { Typography } from 'antd';
 import { ProfileDropdown } from '../components/profileDropdown/ProfileDropdown/ProfileDropdown';
-import { HeaderSearch } from '../components/HeaderSearch/HeaderSearch';
 import { SettingsDropdown } from '../components/settingsDropdown/SettingsDropdown';
 import * as S from '../Header.styles';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
+import { useAppSelector } from '@app/hooks/reduxHooks';
 
-interface DesktopHeaderProps {
-  isTwoColumnsLayout: boolean;
-}
+export const DesktopHeader: React.FC = () => {
+  const { pageId } = useAppSelector((state) => state.pageState);
 
-export const DesktopHeader: React.FC<DesktopHeaderProps> = ({ isTwoColumnsLayout }) => {
-  const leftSide = isTwoColumnsLayout ? (
-    <S.SearchColumn xl={16} xxl={17}>
-      <BaseRow justify="space-between">
-        <BaseCol xl={15} xxl={12}>
-          
-        </BaseCol>
-      </BaseRow>
-    </S.SearchColumn>
-  ) : (
-    <>
-      <BaseCol lg={10} xxl={8}>
-        
-      </BaseCol>
-    </>
-  );
+  const { Title } = Typography;
 
   return (
     <BaseRow justify="space-between" align="middle">
-      {leftSide}
+      <S.TitleColumn xl={16} xxl={17}>
+        <BaseRow justify="space-between">
+          <BaseCol xl={15} xxl={12}>
+            <Title style={{ fontSize: '1.5rem' }}>{pageId}</Title>
+          </BaseCol>
+        </BaseRow>
+      </S.TitleColumn>
 
-      <S.ProfileColumn xl={8} xxl={7} $isTwoColumnsLayout={isTwoColumnsLayout}>
+      <S.ProfileColumn xl={8} xxl={7}>
         <BaseRow align="middle" justify="end" gutter={[5, 5]}>
           <BaseCol>
             <BaseRow gutter={[{ xxl: 5 }, { xxl: 5 }]}>

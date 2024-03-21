@@ -7,7 +7,7 @@ export const ZipcodeItem: React.FC = () => {
   const { t } = useTranslation();
 
   return (
-    <BaseButtonsForm.Item name="zipcode" label={t('common.zipcode')}>
+    <BaseButtonsForm.Item name="zipcode" label={t('profilePage.heading.zipcode')}>
       <BaseInput />
     </BaseButtonsForm.Item>
   );

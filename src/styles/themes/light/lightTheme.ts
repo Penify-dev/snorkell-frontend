@@ -56,6 +56,9 @@ const rgb = Object.fromEntries(
 
 export const lightColorsTheme = {
   ...indexedPrimaries,
+  pricingTitle: '#5C80BC',
+  priceBg: "#f8fbff",
+  priceLine: "#ced4da",
   successBg: '#e1f0e4',
   successBorder: '#a1d6ad',
   primaryGradient: 'linear-gradient(211.49deg, #006CCF 15.89%, #00509A 48.97%)',

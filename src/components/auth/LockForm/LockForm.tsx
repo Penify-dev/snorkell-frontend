@@ -66,15 +66,15 @@ export const LockForm: React.FC = () => {
           <S.Name>{fullName}</S.Name>
         </S.ContentWrapper>
         <S.FormItem
-          label={t('common.password')}
+          label={t('auth.common.password')}
           name="password"
-          rules={[{ required: true, message: t('common.requiredField') }]}
+          rules={[{ required: true, message: t('auth.common.requiredField') }]}
         >
-          <Auth.FormInputPassword placeholder={t('common.password')} />
+          <Auth.FormInputPassword placeholder={t('auth.common.password')} />
         </S.FormItem>
         <BaseForm.Item noStyle>
           <Auth.SubmitButton type="primary" htmlType="submit" loading={isLoading}>
-            {t('common.login')}
+            {t('auth.common.login')}
           </Auth.SubmitButton>
         </BaseForm.Item>
       </BaseForm>

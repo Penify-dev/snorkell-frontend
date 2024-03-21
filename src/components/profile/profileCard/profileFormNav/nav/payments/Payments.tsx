@@ -1,10 +1,10 @@
 import React, { useMemo } from 'react';
 import { PaymentHistory } from './paymentHistory/PaymentHistory/PaymentHistory';
-import { PaymentMethod } from './paymentMethod/PaymentMethod';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 import { useResponsive } from 'hooks/useResponsive';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
+import { PaymentPricing } from './paymentPricing/PaymentPricing';
 
 export const Payments: React.FC = () => {
   const { isTablet } = useResponsive();
@@ -13,7 +13,7 @@ export const Payments: React.FC = () => {
     () => (
       <BaseRow gutter={[0, 30]}>
         <BaseCol span={24}>
-          <PaymentMethod />
+          <PaymentPricing />
         </BaseCol>
         <BaseCol span={24}>
           <PaymentHistory />

@@ -8,22 +8,61 @@ interface ProfileInfoProps {
   profileData: UserModel | null;
 }
 
-export const ProfileInfo: React.FC<ProfileInfoProps> = ({ profileData }) => {
-  const [fullness] = useState(90);
+interface KeyCountResult {
+  totalKeys: number;
+  emptyKeys: number;
+}
 
+const countKeys = (obj: Record<string, unknown>): KeyCountResult => {
+  let totalKeys = 0;
+  let emptyKeys = 0;
+
+  for (const key in obj) {
+    if (Object.prototype.hasOwnProperty.call(obj, key)) {
+      totalKeys++;
+
+      const val = obj[key];
+
+      if (typeof val === 'object' && val !== null) {
+        const nestedCount = countKeys(val as Record<string, unknown>);
+        totalKeys += nestedCount.totalKeys;
+        emptyKeys += nestedCount.emptyKeys;
+      } else if (!val) {
+        emptyKeys++;
+      }
+    }
+  }
+
+  return {
+    totalKeys,
+    emptyKeys,
+  };
+};
+
+export const ProfileInfo: React.FC<ProfileInfoProps> = ({ profileData }) => {
   const { t } = useTranslation();
+
+  const { totalKeys, emptyKeys } = countKeys({ ...profileData });
+
+  const profilePercent = Math.ceil(((emptyKeys / totalKeys) * 100) / 5) * 5;
+
+  const [fullness] = useState(profilePercent);
+
+  const imgURL =
+    profileData?.imgUrl ??
+    `https://ui-avatars.com/api/?name=${profileData?.firstName}+${profileData?.lastName}&rounded=true&format=svg`;
 
   return profileData ? (
     <S.Wrapper>
       <S.ImgWrapper>
-        <BaseAvatar shape="circle" src={profileData?.imgUrl} alt="Profile" />
+        <BaseAvatar shape="circle" src={imgURL} alt="Profile" />
       </S.ImgWrapper>
       <S.Title>{`${profileData?.firstName} ${profileData?.lastName}`}</S.Title>
       <S.Subtitle>{profileData?.userName}</S.Subtitle>
       <S.FullnessWrapper>
         <S.FullnessLine width={fullness}>{fullness}%</S.FullnessLine>
       </S.FullnessWrapper>
-      <S.Text>{t('profile.fullness')}</S.Text>
+      <S.Text>{t('profilePage.fullness')}</S.Text>
     </S.Wrapper>
   ) : null;
 };

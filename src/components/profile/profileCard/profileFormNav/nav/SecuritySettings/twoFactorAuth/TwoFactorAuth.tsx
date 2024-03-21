@@ -48,7 +48,7 @@ export const TwoFactorAuth: React.FC = () => {
       setLoading(false);
       setFieldsChanged(false);
       setClickedVerify(false);
-      notification.success({ message: t('common.success') });
+      notification.success({ message: t('profilePage.success') });
 
       const newUser = { ...user, [selectedOption]: { ...user[selectedOption], verified: true } };
 
@@ -70,7 +70,7 @@ export const TwoFactorAuth: React.FC = () => {
         footer={
           (isEnabled && (
             <BaseButton type="link" loading={isLoading} htmlType="submit">
-              {t('profile.nav.securitySettings.verify')}
+              {t('common.verify')}
             </BaseButton>
           )) || <span />
         }

@@ -1,92 +1,42 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom';
 
 // no lazy loading for auth pages to avoid flickering
 const AuthLayout = React.lazy(() => import('@app/components/layouts/AuthLayout/AuthLayout'));
-import LoginPage from '@app/pages/LoginPage';
-import SignUpPage from '@app/pages/SignUpPage';
-import ForgotPasswordPage from '@app/pages/ForgotPasswordPage';
-import SecurityCodePage from '@app/pages/SecurityCodePage';
-import NewPasswordPage from '@app/pages/NewPasswordPage';
-import LockPage from '@app/pages/LockPage';
 
 import MainLayout from '@app/components/layouts/main/MainLayout/MainLayout';
 import ProfileLayout from '@app/components/profile/ProfileLayout';
 import RequireAuth from '@app/components/router/RequireAuth';
 import { withLoading } from '@app/hocs/withLoading.hoc';
-import NftDashboardPage from '@app/pages/DashboardPages/NftDashboardPage';
+import CouponsPage from '@app/pages/DashboardPages/CouponPage/CouponsPage';
+import ApiKeysPage from '@app/pages/DashboardPages/ApiKeyPage/ApiKeysPage';
+import LoginPage from '@app/pages/AuthPages/LoginPage/LoginPage';
+import SignUpPage from '@app/pages/AuthPages/SignUpPage/SignUpPage';
+import ForgotPasswordPage from '@app/pages/AuthPages/ForgotPasswordPage/ForgotPasswordPage';
+import SecurityCodePage from '@app/pages/AuthPages/SecurityCodePage/SecurityCodePage';
+import NewPasswordPage from '@app/pages/AuthPages/NewPasswordPage/NewPasswordPage';
+import LockPage from '@app/pages/AuthPages/LockPage/LockPage';
+import DocGenDashboardPage from '@app/pages/DashboardPages/DocGenDashboardPage/DocGenDashboardPage';
+import { RapidLogin } from '../auth/RapidLogin/RapidLogin';
+import GoogleOauthPage from '@app/pages/AuthPages/GoogleOAuthPage/GoogleOAuthPage';
+import GithubOAuthPage from '@app/pages/AuthPages/GithubOAuthPage/GithubOAuthPage';
+import DocGenTabsPage from '@app/pages/DashboardPages/DocGenDashboardPage/DocGenTabsPage/DocGenTabsPage';
+import DocGenOrgPage from '@app/pages/DashboardPages/DocGenDashboardPage/DocGenOrgPage/DocGenOrgPage';
 
-const DataTablesPage = React.lazy(() => import('@app/pages/DataTablesPage'));
-const ChartsPage = React.lazy(() => import('@app/pages/ChartsPage'));
 const ServerErrorPage = React.lazy(() => import('@app/pages/ServerErrorPage'));
 const Error404Page = React.lazy(() => import('@app/pages/Error404Page'));
-const AdvancedFormsPage = React.lazy(() => import('@app/pages/AdvancedFormsPage'));
-const PersonalInfoPage = React.lazy(() => import('@app/pages/PersonalInfoPage'));
-const SecuritySettingsPage = React.lazy(() => import('@app/pages/SecuritySettingsPage'));
-const PaymentsPage = React.lazy(() => import('@app/pages/PaymentsPage'));
-const ButtonsPage = React.lazy(() => import('@app/pages/uiComponentsPages/ButtonsPage'));
-const SpinnersPage = React.lazy(() => import('@app/pages/uiComponentsPages/SpinnersPage'));
-const AvatarsPage = React.lazy(() => import('@app/pages/uiComponentsPages/dataDisplay/AvatarsPage'));
-const BadgesPage = React.lazy(() => import('@app/pages/uiComponentsPages/dataDisplay/BadgesPage'));
-const CollapsePage = React.lazy(() => import('@app/pages/uiComponentsPages/dataDisplay/CollapsePage'));
-const PaginationPage = React.lazy(() => import('@app/pages/uiComponentsPages/dataDisplay/PaginationPage'));
-const ModalsPage = React.lazy(() => import('@app/pages/uiComponentsPages/modals/ModalsPage'));
-const PopoversPage = React.lazy(() => import('@app/pages/uiComponentsPages/modals/PopoversPage'));
-const PopconfirmsPage = React.lazy(() => import('@app/pages/uiComponentsPages/modals/PopconfirmsPage'));
-const ProgressPage = React.lazy(() => import('@app/pages/uiComponentsPages/feedback/ProgressPage'));
-const ResultsPage = React.lazy(() => import('@app/pages/uiComponentsPages/feedback/ResultsPage'));
-const AlertsPage = React.lazy(() => import('@app/pages/uiComponentsPages/feedback/AlertsPage'));
-const SkeletonsPage = React.lazy(() => import('@app/pages/uiComponentsPages/feedback/SkeletonsPage'));
-const InputsPage = React.lazy(() => import('@app/pages/uiComponentsPages/forms/InputsPage'));
-const CheckboxesPage = React.lazy(() => import('@app/pages/uiComponentsPages/forms/CheckboxesPage'));
-const RadiosPage = React.lazy(() => import('@app/pages/uiComponentsPages/forms/RadiosPage'));
-const SelectsPage = React.lazy(() => import('@app/pages/uiComponentsPages/forms/SelectsPage'));
-const SwitchesPage = React.lazy(() => import('@app/pages/uiComponentsPages/forms/SwitchesPage'));
-const UploadsPage = React.lazy(() => import('@app/pages/uiComponentsPages/forms/UploadsPage'));
-const RatesPage = React.lazy(() => import('@app/pages/uiComponentsPages/forms/RatesPage'));
-const AutoCompletesPage = React.lazy(() => import('@app/pages/uiComponentsPages/forms/AutoCompletesPage'));
-const StepsPage = React.lazy(() => import('@app/pages/uiComponentsPages/forms/StepsPage'));
-const DateTimePickersPage = React.lazy(() => import('@app/pages/uiComponentsPages/forms/DateTimePickersPage'));
-const DropdownsPage = React.lazy(() => import('@app/pages/uiComponentsPages/DropdownsPage'));
-const BreadcrumbsPage = React.lazy(() => import('@app/pages/uiComponentsPages/navigation/BreadcrumbsPage'));
-const TabsPage = React.lazy(() => import('@app/pages/uiComponentsPages/navigation/TabsPage'));
+const PersonalInfoPage = React.lazy(() => import('@app/pages/DashboardPages/ProfilePage/PersonalInfoPage'));
+const SecuritySettingsPage = React.lazy(() => import('@app/pages/AuthPages/SecuritySettingsPage/SecuritySettingsPage'));
+const PaymentsPage = React.lazy(() => import('@app/pages/DashboardPages/PaymentPage/PaymentsPage'));
 const Logout = React.lazy(() => import('./Logout'));
 
-export const NFT_DASHBOARD_PATH = '/';
+export const DASHBOARD_PATH = '/';
+export const DOC_GEN_DASHBOARD_PATH = '/documentation-generator-dashboard';
+export const DOC_GEN_DASHBOARD_REPO_PATH = `${DOC_GEN_DASHBOARD_PATH}/:orgName/:repoName/`;
+export const DOC_GEN_DASHBOARD_ORG_PATH = `${DOC_GEN_DASHBOARD_PATH}/:orgName`;
 
-const NftDashboard = withLoading(NftDashboardPage);
-const AdvancedForm = withLoading(AdvancedFormsPage);
-
-// UI Components
-const Buttons = withLoading(ButtonsPage);
-const Spinners = withLoading(SpinnersPage);
-const Inputs = withLoading(InputsPage);
-const Checkboxes = withLoading(CheckboxesPage);
-const Radios = withLoading(RadiosPage);
-const Selects = withLoading(SelectsPage);
-const Switches = withLoading(SwitchesPage);
-const Uploads = withLoading(UploadsPage);
-const Rates = withLoading(RatesPage);
-const AutoCompletes = withLoading(AutoCompletesPage);
-const Steps = withLoading(StepsPage);
-const DateTimePickers = withLoading(DateTimePickersPage);
-const Dropdowns = withLoading(DropdownsPage);
-const Breadcrumbs = withLoading(BreadcrumbsPage);
-const Tabs = withLoading(TabsPage);
-const Avatars = withLoading(AvatarsPage);
-const Badges = withLoading(BadgesPage);
-const Collapse = withLoading(CollapsePage);
-const Pagination = withLoading(PaginationPage);
-const Modals = withLoading(ModalsPage);
-const Popovers = withLoading(PopoversPage);
-const Popconfirms = withLoading(PopconfirmsPage);
-const Progress = withLoading(ProgressPage);
-const Results = withLoading(ResultsPage);
-const Alerts = withLoading(AlertsPage);
-const Skeletons = withLoading(SkeletonsPage);
-
-const DataTables = withLoading(DataTablesPage);
-const Charts = withLoading(ChartsPage);
+export const API_KEYS_DASHBOARD_PATH = '/snorkell-api-keys';
+export const COUPONS_DASHBOARD_PATH = '/redeem-coupon';
 
 const ServerError = withLoading(ServerErrorPage);
 const Error404 = withLoading(Error404Page);
@@ -96,8 +46,29 @@ const PersonalInfo = withLoading(PersonalInfoPage);
 const SecuritySettings = withLoading(SecuritySettingsPage);
 const Payments = withLoading(PaymentsPage);
 
+// Dashboard
+const DocGenDashboard = withLoading(DocGenDashboardPage);
+const DocGenTabs = withLoading(DocGenTabsPage);
+const DocGenListOrgs = withLoading(DocGenOrgPage);
+const ApiKeys = withLoading(ApiKeysPage);
+const Coupons = withLoading(CouponsPage);
+
+// Auth
 const AuthLayoutFallback = withLoading(AuthLayout);
 const LogoutFallback = withLoading(Logout);
+
+const RapidLoginAuth = withLoading(RapidLogin);
+const GoogleOauth = withLoading(GoogleOauthPage);
+const GithubOauth = withLoading(GithubOAuthPage);
+
+const Redirector: React.FC<{ to: string }> = ({ to }) => {
+  const navigate = useNavigate();
+  useEffect(() => {
+    navigate(to);
+  }, [navigate, to]);
+
+  return null;
+};
 
 export const AppRouter: React.FC = () => {
   const protectedLayout = (
@@ -109,14 +80,53 @@ export const AppRouter: React.FC = () => {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path={NFT_DASHBOARD_PATH} element={protectedLayout}>
-          <Route index element={<NftDashboard />} />
-          <Route path="forms">
-            <Route path="advanced-forms" element={<AdvancedForm />} />
-          </Route>
-          <Route path="data-tables" element={<DataTables />} />
-          <Route path="charts" element={<Charts />} />
-          
+        <Route path={DASHBOARD_PATH} element={protectedLayout}>
+          <Route index element={<Redirector to={DOC_GEN_DASHBOARD_PATH} />} />
+          <Route
+            path={DOC_GEN_DASHBOARD_PATH}
+            element={
+              <RequireAuth>
+                <DocGenDashboard />
+              </RequireAuth>
+            }
+          />
+
+          <Route
+            path={DOC_GEN_DASHBOARD_REPO_PATH}
+            element={
+              <RequireAuth>
+                <DocGenTabs />
+              </RequireAuth>
+            }
+          />
+
+          <Route
+            path={DOC_GEN_DASHBOARD_ORG_PATH}
+            element={
+              <RequireAuth>
+                <DocGenListOrgs />
+              </RequireAuth>
+            }
+          />
+
+          <Route
+            path={API_KEYS_DASHBOARD_PATH}
+            element={
+              <RequireAuth>
+                <ApiKeys />
+              </RequireAuth>
+            }
+          />
+
+          <Route
+            path={COUPONS_DASHBOARD_PATH}
+            element={
+              <RequireAuth>
+                <Coupons />
+              </RequireAuth>
+            }
+          />
+
           <Route path="server-error" element={<ServerError />} />
           <Route path="404" element={<Error404 />} />
           <Route path="profile" element={<ProfileLayout />}>
@@ -124,37 +134,10 @@ export const AppRouter: React.FC = () => {
             <Route path="security-settings" element={<SecuritySettings />} />
             <Route path="payments" element={<Payments />} />
           </Route>
-          <Route path="ui-components">
-            <Route path="button" element={<Buttons />} />
-            <Route path="spinner" element={<Spinners />} />
-            <Route path="input" element={<Inputs />} />
-            <Route path="checkbox" element={<Checkboxes />} />
-            <Route path="radio" element={<Radios />} />
-            <Route path="select" element={<Selects />} />
-            <Route path="switch" element={<Switches />} />
-            <Route path="upload" element={<Uploads />} />
-            <Route path="rate" element={<Rates />} />
-            <Route path="auto-complete" element={<AutoCompletes />} />
-            <Route path="steps" element={<Steps />} />
-            <Route path="date-time-picker" element={<DateTimePickers />} />
-            <Route path="dropdown" element={<Dropdowns />} />
-            <Route path="breadcrumbs" element={<Breadcrumbs />} />
-            <Route path="tabs" element={<Tabs />} />
-            <Route path="avatar" element={<Avatars />} />
-            <Route path="badge" element={<Badges />} />
-            <Route path="collapse" element={<Collapse />} />
-            <Route path="pagination" element={<Pagination />} />
-            <Route path="modal" element={<Modals />} />
-            <Route path="popover" element={<Popovers />} />
-            <Route path="popconfirm" element={<Popconfirms />} />
-            <Route path="progress" element={<Progress />} />
-            <Route path="result" element={<Results />} />
-            <Route path="alert" element={<Alerts />} />
-            <Route path="skeleton" element={<Skeletons />} />
-          </Route>
         </Route>
         <Route path="/auth" element={<AuthLayoutFallback />}>
           <Route path="login" element={<LoginPage />} />
+          <Route path="rapid/login" element={<RapidLoginAuth />} />
           <Route path="sign-up" element={<SignUpPage />} />
           <Route
             path="lock"
@@ -167,6 +150,10 @@ export const AppRouter: React.FC = () => {
           <Route path="forgot-password" element={<ForgotPasswordPage />} />
           <Route path="security-code" element={<SecurityCodePage />} />
           <Route path="new-password" element={<NewPasswordPage />} />
+        </Route>
+        <Route path="/oauth" element={<AuthLayoutFallback />}>
+          <Route path="google" element={<GoogleOauth />} />
+          <Route path="github" element={<GithubOauth />} />
         </Route>
         <Route path="/logout" element={<LogoutFallback />} />
       </Routes>

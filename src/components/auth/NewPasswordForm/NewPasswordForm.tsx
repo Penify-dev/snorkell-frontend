@@ -14,8 +14,8 @@ interface NewPasswordFormData {
 }
 
 const initStates = {
-  password: 'new-password',
-  confirmPassword: 'new-password',
+  password: '',
+  confirmPassword: '',
 };
 
 export const NewPasswordForm: React.FC = () => {
@@ -27,13 +27,23 @@ export const NewPasswordForm: React.FC = () => {
 
   const handleSubmit = (values: NewPasswordFormData) => {
     setLoading(true);
-    dispatch(doSetNewPassword({ newPassword: values.password }))
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const email = urlParams.get('email');
+    const code = urlParams.get('code');
+
+    if (!email || !code) {
+      return notification.error({
+        message: t('auth.emailCodeNotFound'),
+      });
+    }
+    dispatch(doSetNewPassword({ newPassword: values.password, email, code }))
       .unwrap()
       .then(() => {
         navigate('/auth/login');
         notification.success({
-          message: t('newPassword.successMessage'),
-          description: t('newPassword.successDescription'),
+          message: t('auth.newPassword.successMessage'),
+          description: t('auth.newPassword.successDescription'),
         });
       })
       .catch((err) => {
@@ -47,38 +57,39 @@ export const NewPasswordForm: React.FC = () => {
       <BaseForm layout="vertical" onFinish={handleSubmit} requiredMark="optional" initialValues={initStates}>
         <Auth.BackWrapper onClick={() => navigate(-1)}>
           <Auth.BackIcon />
-          {t('common.back')}
+          {t('auth.common.back')}
         </Auth.BackWrapper>
-        <Auth.FormTitle>{t('newPassword.title')}</Auth.FormTitle>
-        <S.Description>{t('newPassword.description')}</S.Description>
+        <Auth.FormTitle>{t('auth.newPassword.title')}</Auth.FormTitle>
+        <S.Description>{t('auth.newPassword.description')}</S.Description>
         <Auth.FormItem
           name="password"
-          label={t('common.password')}
-          rules={[{ required: true, message: t('common.requiredField') }]}
+          label={t('auth.common.password')}
+          rules={[{ required: true, message: t('auth.common.requiredField') }]}
         >
-          <Auth.FormInputPassword placeholder={t('common.password')} />
+          <Auth.FormInputPassword placeholder={t('auth.common.password')} />
         </Auth.FormItem>
         <Auth.FormItem
           name="confirmPassword"
-          label={t('common.confirmPassword')}
+          label={t('auth.common.confirmPassword')}
           dependencies={['password']}
           rules={[
-            { required: true, message: t('common.requiredField') },
+            { required: true, message: t('auth.common.requiredField') },
             ({ getFieldValue }) => ({
               validator(_, value) {
                 if (!value || getFieldValue('password') === value) {
                   return Promise.resolve();
                 }
-                return Promise.reject(new Error(t('common.confirmPasswordError')));
+                return Promise.reject(new Error(t('auth.common.confirmPasswordError')));
               },
             }),
           ]}
+          hasFeedback
         >
-          <Auth.FormInputPassword placeholder={t('common.confirmPassword')} />
+          <Auth.FormInputPassword placeholder={t('auth.common.confirmPassword')} />
         </Auth.FormItem>
         <BaseForm.Item noStyle>
           <S.SubmitButton type="primary" htmlType="submit" loading={isLoading}>
-            {t('common.resetPassword')}
+            {t('auth.resetPassword')}
           </S.SubmitButton>
         </BaseForm.Item>
       </BaseForm>
