@@ -1,6 +1,13 @@
 import { httpApi } from '@app/api/http.api';
 import { UserModel } from '@app/domain/UserModel';
 
+/**
+ * Updates the user profile with the provided user payload.
+ * 
+ * @param userPayload The user payload to update the profile.
+ * @returns A Promise that resolves to the updated user profile.
+ * @throws Throws an error if the update operation fails.
+ */
 export const updateUserProfile = (userPayload: UserModel): Promise<UserModel> => {
   
   console.log(userPayload, 'userPayload');
