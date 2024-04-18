@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { UserModel } from '@app/domain/UserModel';
 import * as S from './ProfileInfo.styles';
@@ -13,40 +13,39 @@ interface KeyCountResult {
   emptyKeys: number;
 }
 
-const countKeys = (obj: Record<string, unknown>): KeyCountResult => {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const countKeys = (obj: { [key: string]: any }): KeyCountResult => {
   let totalKeys = 0;
   let emptyKeys = 0;
 
-  for (const key in obj) {
-    if (Object.prototype.hasOwnProperty.call(obj, key)) {
-      totalKeys++;
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  Object.entries(obj).forEach(([key, val]) => {
+    totalKeys++;
 
-      const val = obj[key];
-
-      if (typeof val === 'object' && val !== null) {
-        const nestedCount = countKeys(val as Record<string, unknown>);
-        totalKeys += nestedCount.totalKeys;
-        emptyKeys += nestedCount.emptyKeys;
-      } else if (!val) {
-        emptyKeys++;
-      }
+    if (typeof val === 'object' && val !== null) {
+      const nestedCount = countKeys(val as Record<string, unknown>);
+      totalKeys += nestedCount.totalKeys;
+      emptyKeys += nestedCount.emptyKeys;
+    } else if (val == null || val === '') {
+      emptyKeys++;
     }
-  }
+  });
 
-  return {
-    totalKeys,
-    emptyKeys,
-  };
+  return { totalKeys, emptyKeys };
 };
 
 export const ProfileInfo: React.FC<ProfileInfoProps> = ({ profileData }) => {
   const { t } = useTranslation();
 
-  const { totalKeys, emptyKeys } = countKeys({ ...profileData });
+  const [fullness, setFullness] = useState(0);
 
-  const profilePercent = Math.ceil(((emptyKeys / totalKeys) * 100) / 5) * 5;
-
-  const [fullness] = useState(profilePercent);
+  useEffect(() => {
+    if (profileData) {
+      const { totalKeys, emptyKeys } = countKeys(profileData);
+      const profilePercent = Math.round(((totalKeys - emptyKeys) / totalKeys) * 100);
+      setFullness(profilePercent);
+    }
+  }, [profileData]);
 
   const imgURL =
     profileData?.imgUrl ??

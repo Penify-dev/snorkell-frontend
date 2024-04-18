@@ -2,6 +2,7 @@ import { createAction, createAsyncThunk, createSlice, PrepareAction } from '@red
 import { UserModel } from '@app/domain/UserModel';
 import { persistUser, readUser } from '@app/services/localStorage.service';
 import { updateUserProfile } from '@app/api/user.api';
+import { UserUpdateModel } from '@app/domain/UserUpdateModel';
 
 export interface UserState {
   user: UserModel | null;
@@ -32,7 +33,7 @@ export const userSlice = createSlice({
 
 export const doUpdateUserProfile = createAsyncThunk(
   'user/updateUserProfile',
-  async (updateUserPayload: UserModel, { dispatch }) =>
+  async (updateUserPayload: UserUpdateModel, { dispatch }) =>
     updateUserProfile(updateUserPayload).then((res) => {
       dispatch(setUser(res));
     }),

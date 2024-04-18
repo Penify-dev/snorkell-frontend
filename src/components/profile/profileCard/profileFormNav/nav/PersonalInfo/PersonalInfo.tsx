@@ -70,13 +70,14 @@ export const PersonalInfo: React.FC = () => {
       user
         ? {
             address: user.address,
-            birthday: user.birthday ? Dates.getDate(user.birthday) : '',
+            birthday: user.birthday ? Dates.getDate(user.birthday) : null,
             city: user.city,
             country: user.country,
             firstName: user.firstName,
             gender: user.gender,
             id: user.id,
-            language: user.lang ?? 'en',
+            //language: user.lang ?? 'en',
+            language: 'en',
             lastName: user.lastName,
             phone: user.phone,
             zipcode: user.zipcode,
@@ -91,18 +92,25 @@ export const PersonalInfo: React.FC = () => {
   const { t } = useTranslation();
   const { notification } = useFeedback();
 
+  const email = useAppSelector(({ user }) => user.user?.email?.name);
+
   const onFinish = useCallback(
     (values: UserModel) => {
       setLoading(true);
 
-      const data = { ...values };
+      const data = { ...values, email };
+
+      if (values.birthday !== user?.birthday) {
+        data['birthday'] = Dates.format(values.birthday, 'YYYY-MM-DD');
+      }
+
       dispatch(doUpdateUserProfile(data)).then(() => {
         setLoading(false);
         setFieldsChanged(false);
         notification.success({ message: t('profilePage.success') });
       });
     },
-    [dispatch, notification, t],
+    [dispatch, email, notification, t, user?.birthday],
   );
 
   useEffect(() => {

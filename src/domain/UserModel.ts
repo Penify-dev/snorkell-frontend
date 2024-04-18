@@ -4,7 +4,7 @@ export interface UserModel {
   lastName: string;
   imgUrl: string;
   userName: string;
-  email: {
+  email?: {
     name: string;
     verified: boolean;
   };
