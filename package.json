@@ -11,7 +11,7 @@
     "url": "https://github.com/SingularityX-ai/snorkell-frontend/issues"
   },
   "dependencies": {
-    "@ant-design/icons": "^5.3.5",
+    "@ant-design/icons": "^5.3.6",
     "@cashfreepayments/cashfree-js": "^1.0.4",
     "@lit-labs/react": "^2.1.3",
     "@reduxjs/toolkit": "^2.2.2",
