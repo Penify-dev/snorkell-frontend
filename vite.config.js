@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import viteTsconfigPaths from 'vite-tsconfig-paths';
 import svgr from 'vite-plugin-svgr';
+import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
   base: '/',
@@ -11,6 +12,10 @@ export default defineConfig({
     viteTsconfigPaths(),
     svgr({
       include: '**/*.svg',
+    }),
+    VitePWA({
+      registerType: 'autoUpdate',
+      manifest: false,
     }),
   ],
   define: {
