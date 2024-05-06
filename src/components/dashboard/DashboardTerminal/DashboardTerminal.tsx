@@ -37,6 +37,7 @@ export const DashboardTerminal: React.FC = () => {
       .then((response) => {
         notification.success({ message: response.message });
         setIsStarted({ message: response.message, inProgress: response.in_progress });
+        initTerminalData();
         updateTerminalData(['Documentation Generation Started....']);
       })
       .catch((err) => {
@@ -70,6 +71,14 @@ export const DashboardTerminal: React.FC = () => {
   const updateTerminalData = (newMessages: string[]) => {
     setTerminalData((prev) => {
       const updatedLogs = [...prev, ...newMessages];
+      localStorage.setItem('terminalLogs', JSON.stringify(updatedLogs));
+      return updatedLogs;
+    });
+  };
+
+  const initTerminalData = () => {
+    setTerminalData(() => {
+      const updatedLogs: string[] = [];
       localStorage.setItem('terminalLogs', JSON.stringify(updatedLogs));
       return updatedLogs;
     });
