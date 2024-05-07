@@ -1,6 +1,7 @@
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
 import { useAppSelector } from '@app/hooks/reduxHooks';
 import React, { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { PlanPricingCard } from './planPricingCard/PlanPricingCard';
 import { PlanCheckoutModal } from './planCheckoutModal/PlanCheckoutModal';
 
@@ -46,6 +47,9 @@ export const PaymentPricingContent: React.FC<PaymentContentProps> = ({
   const [checkedItems, setCheckedItems] = useState<string[]>([]);
   const [subscribedPlan, setSubscribedPlan] = useState('freemium-plan');
 
+  const [params] = useSearchParams();
+  const redirectToPayment = params.get('accept_payment');
+
   const getCurrencySymbol = (currency: string) => (currency === 'USD' ? '$' : '₹');
 
   const convertPrices = (priceInUSDStr: string): number => {
@@ -73,6 +77,12 @@ export const PaymentPricingContent: React.FC<PaymentContentProps> = ({
       setSubscribedPlan('freemium-plan');
     }
   }, [id]);
+
+  useEffect(() => {
+    if (planName === 'Basic' && redirectToPayment) {
+      setIsCheckoutModalOpen(true);
+    }
+  }, [redirectToPayment]);
 
   return (
     <BaseCol span={24} md={12} xxl={8}>

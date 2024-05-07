@@ -57,7 +57,7 @@ export const PaymentPricing = () => {
       <BaseCol span={24}>
         <BaseForm.Title>{t('common.subscription')}</BaseForm.Title>
 
-        <Flex align="center" justify="center" gap={24} style={{ margin: '1.5rem 0' }}>
+        <Flex align="center" justify="center" wrap="wrap" gap={24} style={{ margin: '1.5rem 0' }}>
           <PaymentSwitcher>
             <span className={!switchState ? 'active' : ''}>{t('time.monthly')}</span>
             <BaseSwitch defaultChecked={false} onChange={() => setSwithState(!switchState)} />
