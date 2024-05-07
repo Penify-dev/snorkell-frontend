@@ -2,13 +2,13 @@ import React, { useState } from 'react';
 import { CheckoutModal } from '../../PaymentPricing.styles';
 import Title from 'antd/es/typography/Title';
 import { useTranslation } from 'react-i18next';
-import { BaseCheckbox } from '@app/components/common/BaseCheckbox/BaseCheckbox';
 import { SelectReposDropdown } from './selectReposDropdown/SelectReposDropdown';
 import { useFeedback } from '@app/hooks/useFeedback';
 import { cashfreeDoPayment, cashfreeDoSubscription } from '@app/api/cashfree.api';
-import { Flex } from 'antd';
+import { Flex, RadioChangeEvent } from 'antd';
 import { BaseSpin } from '@app/components/common/BaseSpin/BaseSpin';
 import { DashboardFooter } from '@app/components/profile/profileCard/profileFormNav/footer/Footer';
+import { BaseRadio } from '@app/components/common/BaseRadio/BaseRadio';
 
 type PlanCheckoutModalProps = {
   isCheckoutModelOpen: boolean;
@@ -45,6 +45,10 @@ export const PlanCheckoutModal: React.FC<PlanCheckoutModalProps> = ({
   const { notification } = useFeedback();
 
   const [isLoading, setIsLoading] = useState(false);
+
+  const [paymentType, setPaymentType] = useState('monthly');
+
+  const onPaymentTypeChange = (event: RadioChangeEvent) => setPaymentType(event.target.value);
 
   const confirmPurchase = () => {
     setIsCheckoutModalOpen(false);
@@ -101,7 +105,6 @@ export const PlanCheckoutModal: React.FC<PlanCheckoutModalProps> = ({
               <td>{t('checkout.planName')}</td>
               <td>{planName}</td>
             </tr>
-
             <tr>
               <td>{t('checkout.price')}</td>
               <td>
@@ -110,7 +113,7 @@ export const PlanCheckoutModal: React.FC<PlanCheckoutModalProps> = ({
                 {checkedItems.length > 1 ? ` x ${checkedItems.length} ` : ''}
               </td>
             </tr>
-
+            {/* 
             <tr>
               <td>{t('checkout.recurring')}</td>
               <td>
@@ -124,15 +127,26 @@ export const PlanCheckoutModal: React.FC<PlanCheckoutModalProps> = ({
             </tr>
 
             <tr>
-              <td>{t('checkout.select')}</td>
+              <td>{t('checkout.billing')}</td>
+              <td>{switchState ? 'Yearly' : 'Monthly'}</td>
+            </tr>
+            */}
+
+            <tr>
+              <td>{t('checkout.paymentType')}</td>
               <td>
-                <SelectReposDropdown checkedItems={checkedItems} setCheckedItems={setCheckedItems} />
+                <BaseRadio.Group onChange={onPaymentTypeChange} value={paymentType}>
+                  <BaseRadio value="monthly">{t('checkout.monthly')}</BaseRadio>
+                  <BaseRadio value="yearly">{t('checkout.yearly')}</BaseRadio>
+                </BaseRadio.Group>
               </td>
             </tr>
 
             <tr>
-              <td>{t('checkout.billing')}</td>
-              <td>{switchState ? 'Yearly' : 'Monthly'}</td>
+              <td>{t('checkout.select')}</td>
+              <td>
+                <SelectReposDropdown checkedItems={checkedItems} setCheckedItems={setCheckedItems} />
+              </td>
             </tr>
 
             <tr>

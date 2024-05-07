@@ -7,11 +7,32 @@ import { MenuProps } from 'antd';
 import { CheckboxChangeEvent } from 'antd/lib/checkbox';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { media } from '@app/utils/utils';
+import styled from 'styled-components';
 
 type SelectReposDropdownTypes = {
   checkedItems: string[];
   setCheckedItems: React.Dispatch<React.SetStateAction<string[]>>;
 };
+
+const CustomizedBaseDropdown = styled(BaseDropdown)`
+  .ant-dropdown-menu {
+    overflow-y: auto;
+    max-height: 170px;
+
+    @media only screen and (${media('lg')}) {
+      max-height: 238px;
+    }
+
+    @media only screen and (${media('xxl')}) {
+      max-height: 340px;
+    }
+  }
+
+  .ant-dropdown-menu-title-content {
+    flex: 0 !important;
+  }
+`;
 
 export const SelectReposDropdown: React.FC<SelectReposDropdownTypes> = ({ checkedItems, setCheckedItems }) => {
   const [repoList, setRepoList] = useState<GitAppUsageType[]>([]);
@@ -61,10 +82,10 @@ export const SelectReposDropdown: React.FC<SelectReposDropdownTypes> = ({ checke
   }, [repoList, selectedRepo, setCheckedItems]);
 
   return (
-    <BaseDropdown menu={{ items: menuItems }} trigger={['click']} placement="topLeft">
+    <CustomizedBaseDropdown menu={{ items: menuItems }} trigger={['click']} placement="topLeft">
       <BaseButton>
         {checkedItems.length > 0 ? `${checkedItems.length} items selected` : 'Please select'} <DownOutlined />
       </BaseButton>
-    </BaseDropdown>
+    </CustomizedBaseDropdown>
   );
 };
