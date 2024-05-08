@@ -12,6 +12,7 @@ export interface PaymentContextProps {
   priceAmount: string;
   priceID: string;
   switchState: boolean;
+  setSwithState: (prev: boolean) => void;
   isSubscriptionEnabled: boolean;
   setIsSubscriptionEnabled: (prev: boolean) => void;
   handlePlanClick: () => void;
@@ -34,6 +35,7 @@ const defaultPaymentContext: PaymentContextProps = {
   priceAmount: '',
   priceID: '',
   switchState: false,
+  setSwithState: () => {},
   isSubscriptionEnabled: false,
   setIsSubscriptionEnabled: () => {},
   handlePlanClick: () => {},

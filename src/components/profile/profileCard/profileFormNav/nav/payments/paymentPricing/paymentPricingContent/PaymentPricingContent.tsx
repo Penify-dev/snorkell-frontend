@@ -26,6 +26,7 @@ type PaymentContentProps = {
   productPaymentPerMonth: ProductPayPerMonthType;
   productPaymentPerYear: ProductPayPerYearType;
   switchState: boolean;
+  setSwithState: (prev: boolean) => void;
   currency: string;
   exchangeRateUSDToINR: number;
 };
@@ -39,6 +40,7 @@ export const PaymentPricingContent: React.FC<PaymentContentProps> = ({
   productPaymentPerMonth,
   productPaymentPerYear,
   switchState,
+  setSwithState,
   currency,
   exchangeRateUSDToINR,
 }) => {
@@ -97,6 +99,7 @@ export const PaymentPricingContent: React.FC<PaymentContentProps> = ({
     priceAmount,
     priceID,
     switchState,
+    setSwithState,
     isSubscriptionEnabled,
     setIsSubscriptionEnabled,
     handlePlanClick,

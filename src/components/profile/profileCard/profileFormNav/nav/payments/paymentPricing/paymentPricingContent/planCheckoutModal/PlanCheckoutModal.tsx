@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { CheckoutModal } from '../../PaymentPricing.styles';
 import Title from 'antd/es/typography/Title';
 import { useTranslation } from 'react-i18next';
@@ -28,11 +28,17 @@ export const PlanCheckoutModal: React.FC = () => {
     priceAmount,
     priceID,
     isSubscriptionEnabled,
+    switchState,
+    setSwithState,
   } = useContext(PaymentContext);
 
   const [paymentType, setPaymentType] = useState('monthly');
 
-  const onPaymentTypeChange = (event: RadioChangeEvent) => setPaymentType(event.target.value);
+  const onPaymentTypeChange = (event: RadioChangeEvent) => {
+    const selectedType = event.target.value;
+    setPaymentType(selectedType);
+    setSwithState(selectedType === 'yearly');
+  };
 
   const confirmPurchase = () => {
     setIsCheckoutModalOpen(false);
@@ -62,6 +68,12 @@ export const PlanCheckoutModal: React.FC = () => {
         notification.error({ message: `Failed: ${err}` });
       });
   };
+
+  useEffect(() => {
+    setPaymentType(switchState ? 'yearly' : 'monthly');
+  }, [switchState]);
+
+  useEffect(() => console.log(switchState), [switchState]);
 
   return (
     <>

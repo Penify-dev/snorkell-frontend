@@ -60,7 +60,7 @@ export const PaymentPricing = () => {
         <Flex align="center" justify="center" wrap="wrap" gap={24} style={{ margin: '1.5rem 0' }}>
           <PaymentSwitcher>
             <span className={!switchState ? 'active' : ''}>{t('time.monthly')}</span>
-            <BaseSwitch defaultChecked={false} onChange={() => setSwithState(!switchState)} />
+            <BaseSwitch checked={switchState} onChange={() => setSwithState(!switchState)} />
             <span className={switchState ? 'active' : ''}>{t('time.annually')}</span>
           </PaymentSwitcher>
 
@@ -79,6 +79,7 @@ export const PaymentPricing = () => {
               {...items}
               key={items.planName}
               switchState={switchState}
+              setSwithState={setSwithState}
               currency={currency}
               exchangeRateUSDToINR={exchangeRateUSDToINR}
             />
