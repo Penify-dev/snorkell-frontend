@@ -1,37 +1,25 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { PricingCard } from '../../PaymentPricing.styles';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import Title from 'antd/es/typography/Title';
+import { PaymentContext } from '../../paymentContext/PaymentContext';
 
-type PlanPricingCardProps = {
-  planName: string;
-  getCurrencySymbol: (prev: string) => string;
-  currency: string;
-  convertPrices: (prev: string) => number;
-  priceAmount: string;
-  switchState: boolean;
-  handlePlanClick: () => void;
-  className: string;
-  subscribedPlan: string;
-  privateFeature: string[];
-  publicFeature: string[];
-  additionalFeature: string[];
-};
+export const PlanPricingCard: React.FC = () => {
+  const {
+    planName,
+    getCurrencySymbol,
+    currency,
+    convertPrices,
+    priceAmount,
+    switchState,
+    handlePlanClick,
+    className,
+    subscribedPlan,
+    privateFeature,
+    publicFeature,
+    additionalFeature,
+  } = useContext(PaymentContext);
 
-export const PlanPricingCard: React.FC<PlanPricingCardProps> = ({
-  planName,
-  getCurrencySymbol,
-  currency,
-  convertPrices,
-  priceAmount,
-  switchState,
-  handlePlanClick,
-  className,
-  subscribedPlan,
-  privateFeature,
-  publicFeature,
-  additionalFeature,
-}) => {
   return (
     <PricingCard>
       <Title level={5}>{planName}</Title>

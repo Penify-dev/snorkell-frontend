@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { CheckoutModal } from '../../PaymentPricing.styles';
 import Title from 'antd/es/typography/Title';
 import { useTranslation } from 'react-i18next';
@@ -9,42 +9,26 @@ import { Flex, RadioChangeEvent } from 'antd';
 import { BaseSpin } from '@app/components/common/BaseSpin/BaseSpin';
 import { DashboardFooter } from '@app/components/profile/profileCard/profileFormNav/footer/Footer';
 import { BaseRadio } from '@app/components/common/BaseRadio/BaseRadio';
+import { PaymentContext } from '../../paymentContext/PaymentContext';
 
-type PlanCheckoutModalProps = {
-  isCheckoutModelOpen: boolean;
-  setIsCheckoutModalOpen: (prev: boolean) => void;
-  checkedItems: string[];
-  setCheckedItems: React.Dispatch<React.SetStateAction<string[]>>;
-  planName: string;
-  getCurrencySymbol: (prev: string) => string;
-  currency: string;
-  convertPrices: (prev: string) => number;
-  priceAmount: string;
-  priceID: string;
-  switchState: boolean;
-  isSubscriptionEnabled: boolean;
-  setIsSubscriptionEnabled: (prev: boolean) => void;
-};
-
-export const PlanCheckoutModal: React.FC<PlanCheckoutModalProps> = ({
-  isCheckoutModelOpen,
-  setIsCheckoutModalOpen,
-  checkedItems,
-  setCheckedItems,
-  planName,
-  getCurrencySymbol,
-  currency,
-  convertPrices,
-  priceAmount,
-  priceID,
-  switchState,
-  isSubscriptionEnabled,
-  setIsSubscriptionEnabled,
-}) => {
+export const PlanCheckoutModal: React.FC = () => {
   const { t } = useTranslation();
   const { notification } = useFeedback();
 
   const [isLoading, setIsLoading] = useState(false);
+
+  const {
+    isCheckoutModelOpen,
+    setIsCheckoutModalOpen,
+    checkedItems,
+    planName,
+    getCurrencySymbol,
+    currency,
+    convertPrices,
+    priceAmount,
+    priceID,
+    isSubscriptionEnabled,
+  } = useContext(PaymentContext);
 
   const [paymentType, setPaymentType] = useState('monthly');
 
@@ -145,7 +129,7 @@ export const PlanCheckoutModal: React.FC<PlanCheckoutModalProps> = ({
             <tr>
               <td>{t('checkout.select')}</td>
               <td>
-                <SelectReposDropdown checkedItems={checkedItems} setCheckedItems={setCheckedItems} />
+                <SelectReposDropdown />
               </td>
             </tr>
 

@@ -5,10 +5,11 @@ import { BaseCheckbox } from '@app/components/common/BaseCheckbox/BaseCheckbox';
 import { BaseDropdown } from '@app/components/common/BaseDropdown/BaseDropdown';
 import { DropdownProps, MenuProps } from 'antd';
 import { CheckboxChangeEvent } from 'antd/lib/checkbox';
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { media } from '@app/utils/utils';
 import styled from 'styled-components';
+import { PaymentContext } from '../../../paymentContext/PaymentContext';
 
 type SelectReposDropdownTypes = {
   checkedItems: string[];
@@ -34,7 +35,8 @@ const CustomizedBaseDropdown = styled(BaseDropdown)`
   }
 `;
 
-export const SelectReposDropdown: React.FC<SelectReposDropdownTypes> = ({ checkedItems, setCheckedItems }) => {
+export const SelectReposDropdown: React.FC = () => {
+  const { checkedItems, setCheckedItems } = useContext(PaymentContext);
   const [repoList, setRepoList] = useState<GitAppUsageType[]>([]);
   const [isDropdownVisible, setIsDropdownVisible] = useState(false);
 

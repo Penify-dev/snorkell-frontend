@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { PlanPricingCard } from './planPricingCard/PlanPricingCard';
 import { PlanCheckoutModal } from './planCheckoutModal/PlanCheckoutModal';
+import { PaymentContext } from '../paymentContext/PaymentContext';
 
 type ProductPayPerMonthType = {
   planAmountPerMonth: string;
@@ -84,38 +85,34 @@ export const PaymentPricingContent: React.FC<PaymentContentProps> = ({
     }
   }, [redirectToPayment]);
 
-  return (
-    <BaseCol span={24} md={12} xxl={8}>
-      <PlanCheckoutModal
-        isCheckoutModelOpen={isCheckoutModelOpen}
-        setIsCheckoutModalOpen={setIsCheckoutModalOpen}
-        checkedItems={checkedItems}
-        setCheckedItems={setCheckedItems}
-        planName={planName}
-        getCurrencySymbol={getCurrencySymbol}
-        currency={currency}
-        convertPrices={convertPrices}
-        priceAmount={priceAmount}
-        priceID={priceID}
-        switchState={switchState}
-        isSubscriptionEnabled={isSubscriptionEnabled}
-        setIsSubscriptionEnabled={setIsSubscriptionEnabled}
-      />
+  const providerValues = {
+    isCheckoutModelOpen,
+    setIsCheckoutModalOpen,
+    checkedItems,
+    setCheckedItems,
+    planName,
+    getCurrencySymbol,
+    currency,
+    convertPrices,
+    priceAmount,
+    priceID,
+    switchState,
+    isSubscriptionEnabled,
+    setIsSubscriptionEnabled,
+    handlePlanClick,
+    className,
+    subscribedPlan,
+    privateFeature,
+    publicFeature,
+    additionalFeature,
+  };
 
-      <PlanPricingCard
-        planName={planName}
-        getCurrencySymbol={getCurrencySymbol}
-        currency={currency}
-        convertPrices={convertPrices}
-        priceAmount={priceAmount}
-        switchState={switchState}
-        handlePlanClick={handlePlanClick}
-        className={className}
-        subscribedPlan={subscribedPlan}
-        privateFeature={privateFeature}
-        publicFeature={publicFeature}
-        additionalFeature={additionalFeature}
-      />
-    </BaseCol>
+  return (
+    <PaymentContext.Provider value={{ ...providerValues }}>
+      <BaseCol span={24} md={12} xxl={8}>
+        <PlanCheckoutModal />
+        <PlanPricingCard />
+      </BaseCol>
+    </PaymentContext.Provider>
   );
 };
