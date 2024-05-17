@@ -27,7 +27,7 @@ export const DashboardTerminal: React.FC = () => {
   const githubLoginId = useAppSelector((state) => state.user.user?.githubLoginId);
 
   useEffect(() => {
-    const storedLogs = localStorage.getItem('terminalLogs') || '[]';
+    const storedLogs = localStorage.getItem(`terminalLogs-${orgName}/${repoName}`) || '[]';
     setTerminalData(storedLogs ? JSON.parse(storedLogs) : 'Welcome to Snorkell.ai');
   }, []);
 
@@ -71,7 +71,7 @@ export const DashboardTerminal: React.FC = () => {
   const updateTerminalData = (newMessages: string[]) => {
     setTerminalData((prev) => {
       const updatedLogs = [...prev, ...newMessages];
-      localStorage.setItem('terminalLogs', JSON.stringify(updatedLogs));
+      localStorage.setItem(`terminalLogs-${orgName}/${repoName}`, JSON.stringify(updatedLogs));
       return updatedLogs;
     });
   };
@@ -79,7 +79,7 @@ export const DashboardTerminal: React.FC = () => {
   const initTerminalData = () => {
     setTerminalData(() => {
       const updatedLogs: string[] = [];
-      localStorage.setItem('terminalLogs', JSON.stringify(updatedLogs));
+      localStorage.setItem(`terminalLogs-${orgName}/${repoName}`, JSON.stringify(updatedLogs));
       return updatedLogs;
     });
   };
