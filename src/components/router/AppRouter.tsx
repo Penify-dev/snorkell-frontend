@@ -35,7 +35,7 @@ export const DOC_GEN_DASHBOARD_PATH = '/documentation-generator-dashboard';
 export const DOC_GEN_DASHBOARD_REPO_PATH = `${DOC_GEN_DASHBOARD_PATH}/:orgName/:repoName/`;
 export const DOC_GEN_DASHBOARD_ORG_PATH = `${DOC_GEN_DASHBOARD_PATH}/:orgName`;
 
-export const API_KEYS_DASHBOARD_PATH = '/snorkell-api-keys';
+export const API_KEYS_DASHBOARD_PATH = '/penify-api-keys';
 export const COUPONS_DASHBOARD_PATH = '/redeem-coupon';
 
 const ServerError = withLoading(ServerErrorPage);

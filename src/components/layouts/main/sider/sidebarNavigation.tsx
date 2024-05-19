@@ -12,7 +12,7 @@ export interface SidebarNavigationItem {
 export const sidebarNavigation: SidebarNavigationItem[] = [
   {
     title: 'sidebar.dashboard',
-    key: 'snorkell-dashboard',
+    key: 'penify-dashboard',
     icon: <DashboardOutlined />,
     children: [
       {
@@ -24,8 +24,8 @@ export const sidebarNavigation: SidebarNavigationItem[] = [
   },
   {
     title: 'sidebar.apiKeys',
-    key: 'snorkell-api-keys',
-    url: '/snorkell-api-keys',
+    key: 'penify-api-keys',
+    url: '/penify-api-keys',
     icon: <KeyOutlined />,
   },
   {

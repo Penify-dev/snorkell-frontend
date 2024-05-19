@@ -1,6 +1,6 @@
 {
-  "name": "Snorkell.ai",
-  "short_name": "Snorkell.ai",
+  "name": "Penify.dev",
+  "short_name": "Penify.dev",
   "icons": [
     {
       "src": "/pwa-192x192.png",
@@ -31,5 +31,5 @@
   "display": "standalone",
   "background_color": "#FFFFFF",
   "theme_color": "#f8fbff",
-  "description": "Streamline your development workflow with our snorkell dashboard, where you can monitor and manage automated documentation for Python, Java, TypeScript, JavaScript, Kotlin across GitHub, GitLab, Bitbucket. Run documentation for entire repositories from your terminal, track progress,, manage API keys, generate coupons, manage user profiles, and seamlessly upgrade to premium features."
+  "description": "Streamline your development workflow with our penify dashboard, where you can monitor and manage automated documentation for Python, Java, TypeScript, JavaScript, Kotlin across GitHub, GitLab, Bitbucket. Run documentation for entire repositories from your terminal, track progress,, manage API keys, generate coupons, manage user profiles, and seamlessly upgrade to premium features."
 }
