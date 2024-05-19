@@ -14,7 +14,7 @@ export const DashboardInfo: React.FC = () => {
       <Title level={3}>{t('dashboard.welcomeTitle')}</Title>
       <Paragraph>
         {t('dashboard.welcomeDescStart')}
-        <a href="https://github.com/apps/snorkell-ai" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/apps/penify-dev" target="_blank" rel="noopener noreferrer">
           {t('dashboard.docGenLink')}.{' '}
         </a>
         {t('dashboard.welcomeDescEnd')}

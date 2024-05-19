@@ -28,7 +28,7 @@ export const DashboardTerminal: React.FC = () => {
 
   useEffect(() => {
     const storedLogs = localStorage.getItem(`terminalLogs-${orgName}/${repoName}`) || '[]';
-    setTerminalData(storedLogs ? JSON.parse(storedLogs) : 'Welcome to Snorkell.ai');
+    setTerminalData(storedLogs ? JSON.parse(storedLogs) : 'Welcome to Penify');
   }, []);
 
   const triggerDocStringGen = useCallback(() => {

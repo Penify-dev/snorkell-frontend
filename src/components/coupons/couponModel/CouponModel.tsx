@@ -61,8 +61,8 @@ export const CouponModal: React.FC<CouponModalProps> = ({ modalTypeOpen, setModa
           message: (
             <span>
               {t('coupons.checklist.githubNotInstalled.installThe')}{' '}
-              <a href="https://github.com/apps/snorkell-ai" target="_blank" rel="noopener noreferrer">
-                Snorkell App
+              <a href="https://github.com/apps/penify-dev" target="_blank" rel="noopener noreferrer">
+                Penify App
               </a>{' '}
               {t('coupons.checklist.githubNotInstalled.onGithub')}{' '}
             </span>

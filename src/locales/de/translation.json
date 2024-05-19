@@ -40,7 +40,7 @@
       "wrongNumber": "Wrong number",
       "twoFactorAuth": "Two-factor authentication",
       "errorUpdateEmail": "We couldn't update your email. Please try again later or contact support",
-      "verifyFailed": "Unable to send OTP. Please try again later or contact support@snorkell.ai"
+      "verifyFailed": "Unable to send OTP. Please try again later or contact support@penify.dev"
     },
     "emailCodeNotFound": "Email or Security Code not found. Please go back and fill them again",
     "forgotPasswordInfo": "Enter your email address and we'll send a verification code to reset your password",
@@ -74,7 +74,7 @@
       "loginLink": "here",
       "privacyOPolicy": "Privacy Policy",
       "signUpSuccessDescription": "Please use your new credentials to log in",
-      "signUpSuccessMessage": "Welcome to Snorkell.ai",
+      "signUpSuccessMessage": "Welcome to Penify.dev",
       "termOfUse": "Terms of Use",
       "tou": "Please read and agree to the Terms of Use and Privacy Policy"
     }
@@ -159,8 +159,8 @@
   },
   "dashboard": {
     "title": "Dashboard",
-    "welcomeTitle": "Welcome to Snorkell.ai!",
-    "welcomeDescStart": "👋 Hey there! Thank you for choosing Snorkell.ai: ",
+    "welcomeTitle": "Welcome to Penify.dev!",
+    "welcomeDescStart": "👋 Hey there! Thank you for choosing Penify.dev: ",
     "welcomeDescEnd": "We are super excited to have you on board.",
     "docGenLink": "Automated Documentation Generator",
     "subtitle01": "Here is what you can do with our tool:",
@@ -192,7 +192,7 @@
     "subtitle03": "Signup & Referral Coupons!",
     "referralList": {
       "list01Start": "➼ We have a referral program where you can earn ",
-      "list01End": " for every user you refer to Snorkell.ai. You can find the referral link in the dashboard.",
+      "list01End": " for every user you refer to Penify.dev. You can find the referral link in the dashboard.",
       "list02Start": "➼ You can redeem your referral coupons by going to the ",
       "list02End": " tab in the dashboard."
     },
@@ -337,13 +337,13 @@
     }
   },
   "sidebar": {
-    "dashboard": "Snorkell Dashboard",
+    "dashboard": "Penify Dashboard",
     "dashboardMenu": "Documentation Generator",
     "apiKeys": "API Keys",
     "profilePage": "Profile Page",
     "coupons": "Coupons",
     "payments": "Payments",
-    "title": "Snorkell"
+    "title": "Penify"
   },
   "time": {
     "monthly": "Monthly",

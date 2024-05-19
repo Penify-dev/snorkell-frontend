@@ -5,7 +5,7 @@ import { MainBreadcrumb, MainBreadcrumbWrapper } from './MainNavs.Styles';
 
 const pathToBreadcrumbMap: Record<string, string> = {
   '/documentation-generator-dashboard': 'Documentation Generator Dashboard',
-  '/snorkell-api-keys': 'API Keys',
+  '/penify-api-keys': 'API Keys',
   '/profile': 'Profile',
   '/profile/personal-info': 'Account',
   '/profile/security-settings': 'Security Settings',
