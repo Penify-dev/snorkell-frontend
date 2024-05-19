@@ -1,13 +1,13 @@
-name: Azure Static Web Apps CI/CD
+name: Penify - Azure Static Web Apps CI/CD
 
 on:
   push:
     branches:
       - main-penify
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main-penify
+  # pull_request:
+  #   types: [opened, synchronize, reopened, closed]
+  #   branches:
+  #     - main-penify
 
 jobs:
   build_and_deploy_job:
