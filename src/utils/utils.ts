@@ -39,11 +39,11 @@ export const getMarkAreaData = (data: string[] | number[]): MarkArea[][] =>
 export const capitalize = (word: string): string => `${word[0].toUpperCase()}${word.slice(1)}`;
 
 export const hexToRGB = (hex: string): string => {
-  const r = parseInt(hex.slice(1, 3), 16),
-    g = parseInt(hex.slice(3, 5), 16),
-    b = parseInt(hex.slice(5, 7), 16);
+  const red = parseInt(hex.slice(1, 3), 16),
+    green = parseInt(hex.slice(3, 5), 16),
+    blue = parseInt(hex.slice(5, 7), 16);
 
-  return `${r}, ${g}, ${b}`;
+  return `${red}, ${green}, ${blue}`;
 };
 
 export const getDifference = (value: number, prevValue: number): string | null =>
