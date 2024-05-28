@@ -31,7 +31,7 @@
     "react": "^18.3.1",
     "react-country-flag": "^3.1.0",
     "react-dom": "^18.3.1",
-    "react-helmet-async": "^2.0.4",
+    "react-helmet-async": "^2.0.5",
     "react-i18next": "^14.1.1",
     "react-infinite-scroll-component": "^6.1.0",
     "react-insta-stories": "^2.6.2",
