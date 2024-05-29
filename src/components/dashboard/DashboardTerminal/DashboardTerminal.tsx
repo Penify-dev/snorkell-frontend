@@ -16,10 +16,10 @@ export const DashboardTerminal: React.FC = () => {
   const navigate = useNavigate();
   const { notification } = useFeedback();
   const { t } = useTranslation();
-  const theme = useTheme();
 
   const [terminalData, setTerminalData] = useState<string[]>([]);
   const [isStarted, setIsStarted] = useState({ message: '', inProgress: false });
+  const [isFlexVisible, setIsFlexVisible] = useState(false); // New state for managing Flex visibility
   const { repoName, orgName } = useParams();
   const [params] = useSearchParams();
   const id: number = parseInt(params.get('id') as string);
@@ -29,7 +29,7 @@ export const DashboardTerminal: React.FC = () => {
   useEffect(() => {
     const storedLogs = localStorage.getItem(`terminalLogs-${orgName}/${repoName}`) || '[]';
     setTerminalData(storedLogs ? JSON.parse(storedLogs) : 'Welcome to Penify');
-  }, []);
+  }, [orgName, repoName]);
 
   const triggerDocStringGen = useCallback(() => {
     setIsStarted({ message: '', inProgress: true });
@@ -84,20 +84,13 @@ export const DashboardTerminal: React.FC = () => {
     });
   };
 
-  const handleRouteChange = () => {
-    navigate(`/profile/payments?accept_payment=${orgName}/${repoName}`);
+  const handlePopupClick = () => {
+    setIsFlexVisible((prevState) => !prevState); // Toggle Flex box visibility
   };
 
   return (
     <>
-      <Title level={5}>
-        {t('dashboard.generateDoc')}{' '}
-        <a href={`https://github.com/${orgName}/${repoName}`} target="_blank" rel="noopener noreferrer">
-          {orgName}/{repoName}
-        </a>
-      </Title>
-
-      <Flex align="center" justify="space-between" wrap="wrap" gap={16} style={{ marginBottom: '1rem' }}>
+      <p><Flex align="center" justify="space-between" wrap="wrap" gap={16} style={{ marginBottom: '1rem' }}>
         <BaseButton
           type="primary"
           icon={isStarted.inProgress ? <LoadingOutlined /> : <PoweroffOutlined />}
@@ -107,20 +100,21 @@ export const DashboardTerminal: React.FC = () => {
           {isStarted.inProgress ? t('dashboard.generateDocStatus') : t('dashboard.generateDocBtn')}
         </BaseButton>
 
-        {!premium_type && (
-          <BaseTooltip placement="topRight" title={t('dashboard.premiumBtnInfo')} color={theme.primary6}>
-            <BaseButton ghost onClick={handleRouteChange}>
-              {t('dashboard.premiumBtn')}
-            </BaseButton>
-          </BaseTooltip>
-        )}
+        <BaseButton type="default" onClick={handlePopupClick}>
+          {isFlexVisible ? t('dashboard.hideTerminal') : t('dashboard.showTerminal')}
+        </BaseButton>
       </Flex>
+      </p>
 
-      <Terminal name={t('common.generatedLogs')} colorMode={ColorMode.Dark} height="400px">
-        {terminalData.map((line, index) => (
-          <TerminalOutput key={`line-${index}`}>{line}</TerminalOutput>
-        ))}
-      </Terminal>
+      {isFlexVisible && ( // Conditionally render Flex box based on isFlexVisible state
+        <Flex direction="column" style={{ marginTop: '1rem' }}>
+          <Terminal name={t('common.generatedLogs')} colorMode={ColorMode.Dark} height="400px">
+            {terminalData.map((line, index) => (
+              <TerminalOutput key={`line-${index}`}>{line}</TerminalOutput>
+            ))}
+          </Terminal>
+        </Flex>
+      )}
     </>
   );
 };
