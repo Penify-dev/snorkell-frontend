@@ -85,12 +85,16 @@ const DocGenTabsPage: React.FC = () => {
           <IconContainer>
             {!premium_type && (
               <BaseTooltip placement="topRight" title={t('dashboard.premiumBtnInfo')} color={theme.primary6}>
-              <IconButton onClick={handleRouteChange}>
-                <CrownOutlined />
-              </IconButton>
-            </BaseTooltip>
+                <IconButton onClick={handleRouteChange}>
+                  <CrownOutlined />
+                </IconButton>
+              </BaseTooltip>
             )}
-            <StyledIconLink href={`https://github.com/${orgName}/${repoName}`} target="_blank" rel="noopener noreferrer">
+            <StyledIconLink
+              href={`https://github.com/${orgName}/${repoName}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <GithubOutlined />
             </StyledIconLink>
           </IconContainer>

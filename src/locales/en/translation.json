@@ -201,6 +201,7 @@
     "generateDocBtn": "Generate Documentation or entire repository",
     "premiumBtn": "Upgrade to Premium",
     "premiumBtnInfo": "Upgrade this repository for premium features",
+    "toggleTerminal": "Show/Hide Terminal",
     "tabs": {
       "docGenerator": "Doc Generator",
       "usageChart": "Usage Chart"

@@ -1,10 +1,10 @@
-import { LoadingOutlined, PoweroffOutlined } from '@ant-design/icons';
+import { EyeInvisibleOutlined, EyeOutlined, LoadingOutlined, PoweroffOutlined } from '@ant-design/icons';
 import { getDocStringForEntireRepositoryStatus, triggerDocStringForEntireRepository } from '@app/api/analytics.api';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseTooltip } from '@app/components/common/BaseTooltip/BaseTooltip';
 import { useAppSelector } from '@app/hooks/reduxHooks';
 import { useFeedback } from '@app/hooks/useFeedback';
-import { Flex } from 'antd';
+import { Card, Flex } from 'antd';
 import Title from 'antd/es/typography/Title';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -16,7 +16,7 @@ export const DashboardTerminal: React.FC = () => {
   const navigate = useNavigate();
   const { notification } = useFeedback();
   const { t } = useTranslation();
-
+  const theme = useTheme();
   const [terminalData, setTerminalData] = useState<string[]>([]);
   const [isStarted, setIsStarted] = useState({ message: '', inProgress: false });
   const [isFlexVisible, setIsFlexVisible] = useState(false); // New state for managing Flex visibility
@@ -37,6 +37,7 @@ export const DashboardTerminal: React.FC = () => {
       .then((response) => {
         notification.success({ message: response.message });
         setIsStarted({ message: response.message, inProgress: response.in_progress });
+        setIsFlexVisible(true);
         initTerminalData();
         updateTerminalData(['Documentation Generation Started....']);
       })
@@ -90,29 +91,37 @@ export const DashboardTerminal: React.FC = () => {
 
   return (
     <>
-      <Flex align="center" justify="space-between" wrap="wrap" gap={16} style={{ marginBottom: '1rem' }}>
-      {isStarted.inProgress ? t('dashboard.generateDocStatus') : t('dashboard.generateDocBtn')} <BaseButton
-          type="primary"
-          icon={isStarted.inProgress ? <LoadingOutlined /> : <PoweroffOutlined />}
-          onClick={() => triggerDocStringGen()}
-          disabled={isStarted.inProgress}
-        >
-          
-        </BaseButton>
-
-        <BaseButton type="default" onClick={handlePopupClick}>
-          {isFlexVisible ? t('dashboard.hideTerminal') : t('dashboard.showTerminal')}
-        </BaseButton>
-      </Flex>
-      {isFlexVisible && ( // Conditionally render Flex box based on isFlexVisible state
-        <Flex direction="column" style={{ marginTop: '1rem' }}>
-          <Terminal name={t('common.generatedLogs')} colorMode={ColorMode.Dark} height="400px">
-            {terminalData.map((line, index) => (
-              <TerminalOutput key={`line-${index}`}>{line}</TerminalOutput>
-            ))}
-          </Terminal>
+      <Card style={{ marginBottom: '1rem' }}>
+        <Flex align="center" justify="space-between" wrap="wrap" gap={16} style={{ marginBottom: '1rem' }}>
+          {isStarted.inProgress ? t('dashboard.generateDocStatus')+"....." : t('dashboard.generateDocBtn')}
+          <Flex align="center" justify="flex-end" wrap="wrap" gap={16} style={{ marginTop: '1rem' }}>
+            <BaseTooltip placement="topRight" title={t('dashboard.generateDocBtn')} color={theme.primary6}>
+              <BaseButton
+                type="primary"
+                icon={isStarted.inProgress ? <LoadingOutlined /> : <PoweroffOutlined />}
+                onClick={triggerDocStringGen}
+                disabled={isStarted.inProgress}
+              />
+            </BaseTooltip>
+            <BaseTooltip placement="topRight" title={t('dashboard.toggleTerminal')} color={theme.primary6}>
+              <BaseButton
+                type="default"
+                onClick={handlePopupClick}
+                icon={isFlexVisible ? <EyeInvisibleOutlined /> : <EyeOutlined />}
+              />
+            </BaseTooltip>
+          </Flex>
         </Flex>
-      )}
+        {isFlexVisible && ( // Conditionally render Flex box based on isFlexVisible state
+          <Flex direction="column" style={{ marginTop: '1rem' }}>
+            <Terminal name={t('common.generatedLogs')} colorMode={ColorMode.Dark} height="400px">
+              {terminalData.map((line, index) => (
+                <TerminalOutput key={`line-${index}`}>{line}</TerminalOutput>
+              ))}
+            </Terminal>
+          </Flex>
+        )}
+      </Card>
     </>
   );
 };
