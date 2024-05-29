@@ -90,22 +90,20 @@ export const DashboardTerminal: React.FC = () => {
 
   return (
     <>
-      <p><Flex align="center" justify="space-between" wrap="wrap" gap={16} style={{ marginBottom: '1rem' }}>
-        <BaseButton
+      <Flex align="center" justify="space-between" wrap="wrap" gap={16} style={{ marginBottom: '1rem' }}>
+      {isStarted.inProgress ? t('dashboard.generateDocStatus') : t('dashboard.generateDocBtn')} <BaseButton
           type="primary"
           icon={isStarted.inProgress ? <LoadingOutlined /> : <PoweroffOutlined />}
           onClick={() => triggerDocStringGen()}
           disabled={isStarted.inProgress}
         >
-          {isStarted.inProgress ? t('dashboard.generateDocStatus') : t('dashboard.generateDocBtn')}
+          
         </BaseButton>
 
         <BaseButton type="default" onClick={handlePopupClick}>
           {isFlexVisible ? t('dashboard.hideTerminal') : t('dashboard.showTerminal')}
         </BaseButton>
       </Flex>
-      </p>
-
       {isFlexVisible && ( // Conditionally render Flex box based on isFlexVisible state
         <Flex direction="column" style={{ marginTop: '1rem' }}>
           <Terminal name={t('common.generatedLogs')} colorMode={ColorMode.Dark} height="400px">
