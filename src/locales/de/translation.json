@@ -202,6 +202,9 @@
     "premiumBtn": "Upgrade to Premium",
     "premiumBtnInfo": "Upgrade this repository for premium features",
     "toggleTerminal": "Show/Hide Terminal",
+    "docstringsDocBtn": "Generate Documentation or entire repository",
+    "architectureDocBtn": "Generate Architecture Documentation",
+    "apiDocBtn": "Generate API Documentation",
     "tabs": {
       "docGenerator": "Doc Generator",
       "usageChart": "Usage Chart"
