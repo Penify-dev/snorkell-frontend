@@ -6,9 +6,13 @@ import { MainHeader } from '../MainHeader/MainHeader';
 import * as S from './MainLayout.styles';
 import { Outlet } from 'react-router-dom';
 import { MainNavs } from '../MainNav/MainNavs';
+import { useAppSelector } from '@app/hooks/reduxHooks';
+import { EmailVerification } from '@app/components/dashboard/common/EmailVerification/EmailVerification';
 
 const MainLayout: React.FC = () => {
   const [siderCollapsed, setSiderCollapsed] = useState(true);
+
+  const userIsVerified = useAppSelector((state) => state.user.user?.isVerified);
 
   const toggleSider = () => setSiderCollapsed(!siderCollapsed);
 
@@ -16,9 +20,12 @@ const MainLayout: React.FC = () => {
     <S.LayoutMaster>
       <MainSider isCollapsed={siderCollapsed} setCollapsed={setSiderCollapsed} />
       <S.LayoutMain>
-        <MainHeader>
-          <Header toggleSider={toggleSider} isSiderOpened={!siderCollapsed} />
-        </MainHeader>
+        <div style={!userIsVerified ? { marginBottom: '24px' } : { marginBottom: '0px' }}>
+          <MainHeader>
+            <EmailVerification />
+            <Header toggleSider={toggleSider} isSiderOpened={!siderCollapsed} />
+          </MainHeader>
+        </div>
 
         <MainNavs />
 

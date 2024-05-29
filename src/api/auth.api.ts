@@ -85,6 +85,9 @@ export const signUp = async (signUpData: SignUpRequest): Promise<SignUpResponse>
   return await httpApi.post<SignUpResponse>('/signup', { ...transformSignUpRequest }).then(({ data }) => data);
 };
 
+export const generateActivationLink = () =>
+  httpApi.get<{ success: boolean }>('generateActivationLink').then(({ data }) => data);
+
 export const resetPassword = (resetPasswordPayload: ResetPasswordRequest): Promise<undefined> =>
   httpApi.post<undefined>('forgotPassword', { ...resetPasswordPayload }).then(({ data }) => data);
 

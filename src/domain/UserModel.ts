@@ -24,4 +24,5 @@ export interface UserModel {
   userRole: string;
   planType: string;
   referredBy: number | null;
+  isVerified?: boolean;
 }
