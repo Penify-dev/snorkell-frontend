@@ -5,13 +5,11 @@ import { useTranslation } from 'react-i18next';
 
 const { Title, Paragraph } = Typography;
 
-// Define your custom theme object
-// Define your custom theme object
 const theme: DefaultTheme = {
-  cardBackground: '#F8F9FA', // Slack-like light background color
-  primary8: '#1259b0', // Slack primary color
-  textColor: '#1D1C1D', // Slack text color
-  borderColor: '#E1E4E8', // Slack border color
+  cardBackground: '#F8F9FA',
+  primary8: '#1259b0',
+  textColor: '#1D1C1D',
+  borderColor: '#E1E4E8',
 };
 
 const FeatureList = styled.ul`
@@ -35,7 +33,6 @@ const FeatureList = styled.ul`
   }
 `;
 
-/* Add this to your styled-components or CSS file */
 const FeatureCard = styled.div`
   display: flex;
   flex-direction: column;
@@ -53,9 +50,10 @@ const FeatureCard = styled.div`
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   }
 `;
+
 const FeatureImage = styled.img`
   width: 100%;
-  max-width: 200px;
+  max-width: 700px; /* Increased the max-width */
   height: auto;
   border-radius: 5px;
   margin-bottom: 1rem;
@@ -78,8 +76,6 @@ const FeatureContent = styled.div`
   }
 `;
 
-
-
 const Navigation = styled.div`
   display: flex;
   justify-content: space-between;
@@ -99,6 +95,8 @@ const NavButton = styled(Button)`
 `;
 
 const StyledModal = styled(Modal)`
+  width: 70vw !important; /* Increase modal width */
+  max-width: 70vw !important; /* Ensure it doesn't exceed the screen width */
   .ant-modal-content {
     background-color: ${({ theme }) => theme.cardBackground};
     border-radius: 8px;
@@ -121,7 +119,6 @@ const StyledModal = styled(Modal)`
   }
 `;
 
-
 const cardContents = [
   {
     title: 'Pull Request Documentation',
@@ -137,7 +134,6 @@ const cardContents = [
     title: 'Updated Code Documentation Generation',
     description: 'Whenever the pull request is merged to the main branch, it will generate a new pull request with a code documentation of the modified code. You can also generate code documentation from the above step using the Snorkel Config file.',
     image: 'public/prReview.png'
-
   },
   {
     title: 'Full Repository Documentation',
@@ -148,12 +144,11 @@ const cardContents = [
     title: 'Architecture Documentation',
     description: 'It will generate an architecture diagram of your repository, creating an HTML page hosted at a URL which shows how each module in your repo interacts with others. This is helpful for onboarding new developers.',
     image: 'path/to/image1.jpg'
-
   },
   {
     title: 'API Documentation',
     description: 'It will generate an HTML page of your hosted Open APIs.',
-    
+    image: 'path/to/image1.jpg'
   }
 ];
 
@@ -200,9 +195,7 @@ export const DashboardInfo: React.FC = () => {
             </Paragraph>
             <Title level={4}>Features</Title>
             <FeatureList>
-              {cardContents.filter((itm, index)=> {
-                return index> 0;
-              }).map((content, index) => (
+              {cardContents.filter((itm, index) => index > 0).map((content, index) => (
                 <li key={index}>
                   <strong>{content.title}</strong>
                 </li>
@@ -218,7 +211,7 @@ export const DashboardInfo: React.FC = () => {
               <FeatureImage src={cardContents[currentCardIndex].image} alt={`Image for ${cardContents[currentCardIndex].title}`} />
               <FeatureContent>
                 <h4>{cardContents[currentCardIndex].title}</h4>
-                <Paragraph>{cardContents[currentCardIndex-1].description}</Paragraph>
+                <Paragraph>{cardContents[currentCardIndex].description}</Paragraph>
               </FeatureContent>
             </FeatureCard>
             <Navigation>
