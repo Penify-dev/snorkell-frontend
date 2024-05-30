@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { Modal, Typography, Button } from 'antd';
-import styled, { ThemeProvider } from 'styled-components';
+import styled, { DefaultTheme, ThemeProvider } from 'styled-components';
 import { useTranslation } from 'react-i18next';
 
 const { Title, Paragraph } = Typography;
 
-const theme = {
+// Define your custom theme object
+// Define your custom theme object
+const theme: DefaultTheme = {
   cardBackground: '#F8F9FA', // Slack-like light background color
-  primary8: '#007A5A', // Slack primary color
+  primary8: '#1259b0', // Slack primary color
   textColor: '#1D1C1D', // Slack text color
   borderColor: '#E1E4E8', // Slack border color
 };
@@ -71,8 +73,11 @@ const FeatureContent = styled.div`
   p {
     font-size: 1rem;
     color: ${({ theme }) => theme.textColor};
+    line-height: 1.5;
+    margin: 0.5rem 0;
   }
 `;
+
 
 
 const Navigation = styled.div`
@@ -121,12 +126,18 @@ const cardContents = [
   {
     title: 'Pull Request Documentation',
     description: 'This card includes a summary of the pull request and code review.',
-    image: 'path/to/image1.jpg'
+    image: 'public/prReview.png'
+  },
+  {
+    title: 'Pull Request Documentation',
+    description: 'This card includes a summary of the pull request and code review.',
+    image: 'public/prReview.png'
   },
   {
     title: 'Updated Code Documentation Generation',
     description: 'Whenever the pull request is merged to the main branch, it will generate a new pull request with a code documentation of the modified code. You can also generate code documentation from the above step using the Snorkel Config file.',
-    image: 'path/to/image1.jpg'
+    image: 'public/prReview.png'
+
   },
   {
     title: 'Full Repository Documentation',
@@ -181,15 +192,17 @@ export const DashboardInfo: React.FC = () => {
         {currentCardIndex === 0 ? (
           <>
             <Paragraph>
-              {t('dashboard.welcomeDescStart')}
+              {t('dashboard.welcomeDescStart')}.<br />
+              Install {' '}
               <a href="https://github.com/apps/penify-dev" target="_blank" rel="noopener noreferrer">
-                {t('dashboard.docGenLink')}.{' '}
-              </a>
-              {t('dashboard.welcomeDescEnd')}
+                {t('dashboard.docGenLink')}{' '}
+              </a> if you haven't installed.
             </Paragraph>
             <Title level={4}>Features</Title>
             <FeatureList>
-              {cardContents.map((content, index) => (
+              {cardContents.filter((itm, index)=> {
+                return index> 0;
+              }).map((content, index) => (
                 <li key={index}>
                   <strong>{content.title}</strong>
                 </li>
@@ -205,7 +218,7 @@ export const DashboardInfo: React.FC = () => {
               <FeatureImage src={cardContents[currentCardIndex].image} alt={`Image for ${cardContents[currentCardIndex].title}`} />
               <FeatureContent>
                 <h4>{cardContents[currentCardIndex].title}</h4>
-                <Paragraph>{cardContents[currentCardIndex].description}</Paragraph>
+                <Paragraph>{cardContents[currentCardIndex-1].description}</Paragraph>
               </FeatureContent>
             </FeatureCard>
             <Navigation>
