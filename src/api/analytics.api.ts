@@ -1,5 +1,9 @@
 import httpApi from './http.api';
 
+export type sitUrls = {
+  site_url: string;
+}
+
 export type GitAppUsageType = {
   repo_name: string;
   organization_name: string;
@@ -7,6 +11,11 @@ export type GitAppUsageType = {
   id?: number;
   vendor: string;
   plan_type?: string;
+  netlify: sitUrls;
+  is_active: boolean;
+  is_private: boolean;
+  is_installed: boolean;
+  user_id: number;
 };
 
 export const getGitAppUsageForRepository = (
@@ -26,7 +35,10 @@ export const getGitAppUsage = (orgName?: string): Promise<GitAppUsageType[]> => 
   return httpApi.get<GitAppUsageType[]>(url).then(({ data }) => data);
 };
 
-
+export const getGitApp = (orgName?: string, repoName?: string, vendor?: string): Promise<GitAppUsageType> => {
+  const url = `/app/github/get/repo?orgName=${orgName}&repoName=${repoName}&vendor=${vendor}`
+  return httpApi.get<GitAppUsageType>(url).then(({ data }) => data);
+};
 
 export const exchangeRateApi = (): Promise<number> => {
   const url = `/v1/analytics/conversionRates`;

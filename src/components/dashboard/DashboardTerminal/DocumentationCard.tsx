@@ -38,6 +38,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, d
     docBackendFn(orgName || '', id, repoName || '')
       .then((response) => {
         notification.success({ message: response.message });
+        console.log("response ---> ",response);
         setIsStarted({ message: response.message, inProgress: response.in_progress });
         setIsFlexVisible(true);
         initTerminalData();
@@ -94,7 +95,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, d
   return (
     <Card style={{ marginBottom: '1rem' }}>
       <Flex align="center" justify="space-between" wrap="wrap" gap={16} style={{ marginBottom: '1rem' }}>
-        {isStarted.inProgress ? t('dashboard.generateDocStatus') + "....." : t(`dashboard.${docType}DocBtn`)}
+        {isStarted.inProgress ? t(`dashboard.${docType}Status`) + "....." : t(`dashboard.${docType}DocBtn`)}
         <Flex align="center" justify="flex-end" wrap="wrap" gap={16} style={{ marginTop: '1rem' }}>
           <BaseTooltip placement="topRight" title={t(`dashboard.${docType}DocBtn`)} color={theme.primary6}>
             <BaseButton
