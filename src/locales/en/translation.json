@@ -207,7 +207,7 @@
     "premiumBtnInfo": "Upgrade this repository for premium features",
     "gitUrl": "Click here to go to your Git repository",
     "archUrl": "Click here to go to Architecture Documentation",
-    "archUrlUnavailable": "Architecture Documentation is not available yet. Please generate it first.",
+    "archUrlUnavailable": "Architecture Documentation is not available, please generate it.",
     "toggleTerminal": "Show/Hide Terminal",
     "tabs": {
       "docGenerator": "Doc Generator",

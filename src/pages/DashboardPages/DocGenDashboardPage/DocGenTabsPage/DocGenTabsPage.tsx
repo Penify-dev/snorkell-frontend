@@ -41,7 +41,6 @@ const StyledIconLink = styled.a<{ disabled?: boolean }>`
   ${({ disabled }) =>
     disabled &&
     `
-    pointer-events: none;
     color: #d9d9d9; // Disabled color
   `}
 
@@ -92,7 +91,7 @@ const DocGenTabsPage: React.FC = () => {
         console.error(err);
       })
       .finally(() => setIsLoading(false));
-  }, [orgName]);
+  }, [orgName, repoName]);
 
   const handleRouteChange = () => {
     navigate(`/profile/payments?accept_payment=${orgName}/${repoName}`);
