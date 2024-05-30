@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { EyeInvisibleOutlined, EyeOutlined, LoadingOutlined, PoweroffOutlined } from '@ant-design/icons';
-import { getDocStringForEntireRepositoryStatus, triggerDocStringForEntireRepository } from '@app/api/analytics.api';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseTooltip } from '@app/components/common/BaseTooltip/BaseTooltip';
 import { useAppSelector } from '@app/hooks/reduxHooks';
@@ -14,16 +13,17 @@ import { useParams, useSearchParams } from 'react-router-dom';
 interface DocumentationCardProps {
   title: string;
   docType: string;
+  docBackendFn: (org_name: string, installation_id: number, repo_name: string) => Promise<{ message: string; in_progress: boolean }>;
+  docBackendFnStatus: (org_name: string, installation_id: number, repo_name: string) => Promise<string>;
 }
 
-const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType }) => {
+const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, docBackendFn, docBackendFnStatus }) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const { notification } = useFeedback();
   const { repoName, orgName } = useParams();
   const [params] = useSearchParams();
   const id: number = parseInt(params.get('id') as string);
-  const githubLoginId = useAppSelector((state) => state.user.user?.githubLoginId);
   const [terminalData, setTerminalData] = useState<string[]>([]);
   const [isStarted, setIsStarted] = useState({ message: '', inProgress: false });
   const [isFlexVisible, setIsFlexVisible] = useState(false);
@@ -35,7 +35,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType })
 
   const triggerDocStringGen = useCallback(() => {
     setIsStarted({ message: '', inProgress: true });
-    triggerDocStringForEntireRepository(orgName || '', id, repoName || '', githubLoginId || '')
+    docBackendFn(orgName || '', id, repoName || '')
       .then((response) => {
         notification.success({ message: response.message });
         setIsStarted({ message: response.message, inProgress: response.in_progress });
@@ -47,13 +47,13 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType })
         notification.error({ message: err });
         setIsStarted({ message: '', inProgress: false });
       });
-  }, [githubLoginId, id, notification, orgName, repoName]);
+  }, [id, notification, orgName, repoName]);
 
   useEffect(() => {
     if (isStarted.inProgress) {
       const checkStatus = async () => {
         try {
-          const resp = await getDocStringForEntireRepositoryStatus(orgName || '', id, repoName || '');
+          const resp = await docBackendFnStatus(orgName || '', id, repoName || '');
           if (resp === 'COMPLETE') {
             setIsStarted((prev) => ({ ...prev, inProgress: false }));
           } else {
