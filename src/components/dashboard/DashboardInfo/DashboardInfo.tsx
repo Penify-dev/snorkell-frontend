@@ -51,10 +51,12 @@ const FeatureCard = styled.div`
 
 const FeatureImage = styled.img`
   width: 100%;
-  max-width: 800px; /* Increased the max-width */
+  max-width: 800px; // Ensures image does not exceed this width
   height: auto;
   border-radius: 5px;
   margin-bottom: 1rem;
+  transition: transform 0.3s ease-in-out; // Smooth transition for scaling
+
   &:hover {
     transform: scale(1.2); // Increase size by 20%
   }
@@ -148,12 +150,12 @@ const StyledModal = styled(Modal)`
 const cardContents = [
   {
     title: 'Pull Request Documentation',
-    description: 'This card includes a summary of the Pull Request Summary Generation and Code review.',
+    description: 'Creates a summary of the Pull Request Summary and Code review.',
     image: 'public/prReview.png',
   },
   {
     title: 'Pull Request Documentation',
-    description: 'This card includes a summary of the pull request and code review.',
+    description: 'Creates a summary of the Pull Request Summary and Code review.',
     image: 'public/prReview.png',
   },
   {
