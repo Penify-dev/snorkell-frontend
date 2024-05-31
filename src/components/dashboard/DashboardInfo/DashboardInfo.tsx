@@ -173,7 +173,7 @@ const cardContents = [
   {
     title: 'Architecture Documentation',
     description:
-      'It will generate an architecture diagram of your repository, creating an HTML page(<a href="https://github.com/Snorkell-ai/crewAI/pull/1/files" target="_blank">Sample Architecture Documentation</a>) hosted at a URL which shows how each module in your repo interacts with others. This is helpful for onboarding new developers.',
+      'It will generate an architecture diagram of your repository, creating an HTML page(<a href="https://github.com/Snorkell-ai/crewAI/pull/1/files" target="_blank">Sample Architecture Documentation</a>) hosted at a URL which shows how each module in your repo interacts with others.',
     image: 'public/archDoc.png',
   },
   {
