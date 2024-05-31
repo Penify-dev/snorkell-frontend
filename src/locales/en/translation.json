@@ -198,9 +198,12 @@
     },
     "generateDoc": "Generate Documentation for",
     "generateDocStatus": "Generating Documentation",
-    "generateDocBtn": "Generate for entire repository",
+    "docstringsDocBtn": "Generate Documentation or entire repository",
+    "architectureDocBtn": "Generate Architecture Documentation",
+    "apiDocBtn": "Generate API Documentation",
     "premiumBtn": "Upgrade to Premium",
     "premiumBtnInfo": "Upgrade this repository for premium features",
+    "toggleTerminal": "Show/Hide Terminal",
     "tabs": {
       "docGenerator": "Doc Generator",
       "usageChart": "Usage Chart"
