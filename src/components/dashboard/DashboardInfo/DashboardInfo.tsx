@@ -190,7 +190,7 @@ export const DashboardInfo: React.FC = () => {
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
 
   useEffect(() => {
-    const hasSeenIntro = !localStorage.getItem('hasSeenIntro');
+    const hasSeenIntro = localStorage.getItem('hasSeenIntro');
     if (!hasSeenIntro) {
       setIsModalVisible(true);
       localStorage.setItem('hasSeenIntro', 'true');
