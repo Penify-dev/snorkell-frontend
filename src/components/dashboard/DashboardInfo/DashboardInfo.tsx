@@ -55,6 +55,9 @@ const FeatureImage = styled.img`
   height: auto;
   border-radius: 5px;
   margin-bottom: 1rem;
+  &:hover {
+    transform: scale(1.2); // Increase size by 20%
+  }
 `;
 
 const FeatureContent = styled.div`
@@ -68,6 +71,13 @@ const FeatureContent = styled.div`
   }
 
   p {
+    font-size: 1.25rem;
+    color: ${({ theme }) => theme.textColor};
+    line-height: 1.5;
+    margin: 0.5rem 0;
+  }
+
+  .description-content {
     font-size: 1.25rem;
     color: ${({ theme }) => theme.textColor};
     line-height: 1.5;
@@ -149,12 +159,13 @@ const cardContents = [
   {
     title: 'Updated Code - Documentation Generation',
     description:
-      'Whenever the pull request is merged to the main branch, it will generate a new pull request with a code documentation of the modified code. You can also generate code documentation from the above step using the Snorkel Config file.',
+      'Whenever the pull request is merged to the "main/master" branch, it will generate a new pull request with a code documentation of the modified code.',
     image: 'public/diffDoc.png',
   },
   {
     title: 'Full Repository Documentation',
-    description: 'It will generate code documentation of the entire Git repository. Here is a link to <a href="https://github.com/Snorkell-ai/crewAI/pull/1/files" target="_blank"> Sample PR </a> for the same.',
+    description:
+      'It will generate code documentation of the entire Git repository. Here is a link to <a href="https://github.com/Snorkell-ai/crewAI/pull/1/files" target="_blank"> Sample PR </a> for the same.',
     image: 'public/diffDoc.png',
   },
   {
@@ -165,7 +176,8 @@ const cardContents = [
   },
   {
     title: 'API Documentation',
-    description: 'It will generate an HTML page of your hosted Open APIs. Here is a sample <a href="https://snorkell.apidocumentation.com/reference#tag/github_app/post/api/app/github/webhook" target="_blank"> API Documentation</a> for the same.',
+    description:
+      'It will generate an HTML page of your hosted Open APIs. Here is a sample <a href="https://snorkell.apidocumentation.com/reference#tag/github_app/post/api/app/github/webhook" target="_blank"> API Documentation</a> for the same.',
     image: 'public/apiDocs.png',
   },
 ];
@@ -196,9 +208,7 @@ export const DashboardInfo: React.FC = () => {
   return (
     <ThemeProvider theme={theme}>
       <StyledModal
-        title={
-          isModalVisible && currentCardIndex === 0 ? t('dashboard.welcomeTitle') : ''
-        }
+        title={isModalVisible && currentCardIndex === 0 ? t('dashboard.welcomeTitle') : ''}
         visible={isModalVisible}
         footer={null}
         onCancel={() => setIsModalVisible(false)}
@@ -237,7 +247,10 @@ export const DashboardInfo: React.FC = () => {
               />
               <FeatureContent>
                 <h4>{cardContents[currentCardIndex].title}</h4>
-                <Paragraph>{cardContents[currentCardIndex].description}</Paragraph>
+                <div
+                  className="description-content"
+                  dangerouslySetInnerHTML={{ __html: cardContents[currentCardIndex].description }}
+                />
               </FeatureContent>
             </FeatureCard>
             <Navigation>
