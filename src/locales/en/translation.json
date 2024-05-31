@@ -160,7 +160,7 @@
   "dashboard": {
     "title": "Dashboard",
     "welcomeTitle": "Welcome to Penify.dev!",
-    "welcomeDescStart": "👋 Hey there! Thank you for choosing Penify.dev: ",
+    "welcomeDescStart": "Hey there! Thank you for choosing Penify. ",
     "welcomeDescEnd": "We are super excited to have you on board.",
     "docGenLink": "Automated Documentation Generator",
     "subtitle01": "Here is what you can do with our tool:",

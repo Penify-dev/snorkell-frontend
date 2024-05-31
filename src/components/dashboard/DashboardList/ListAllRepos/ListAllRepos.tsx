@@ -85,7 +85,7 @@ export const ListAllRepos: React.FC = () => {
   }
 
   if (!isLoading && repos.length === 0) {
-    return <DashboardInfo />;
+    return <DashboardInfo repoLen={repos.length} />;
   }
 
   return (

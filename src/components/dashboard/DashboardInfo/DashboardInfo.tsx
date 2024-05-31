@@ -183,14 +183,17 @@ const cardContents = [
     image: 'public/apiDocs.png',
   },
 ];
+//export const VendorDropdown: React.FC<VendorDropdownProps> = ({ setSelectedVendor, selectedVendor, vendorOptions }) => {
+// export const DashboardInfo: React.FC<{}> = ({repoLen: Number}) => {
 
-export const DashboardInfo: React.FC = () => {
+export const DashboardInfo: React.FC<{repoLen: number}> = ({repoLen}) => {
   const { t } = useTranslation();
   const [isModalVisible, setIsModalVisible] = useState(true);
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
 
   useEffect(() => {
-    const hasSeenIntro = localStorage.getItem('hasSeenIntro');
+    const hasSeenIntro = repoLen === 0 ? false: localStorage.getItem('hasSeenIntro');
+    console.log(repoLen, hasSeenIntro);
     if (!hasSeenIntro) {
       setIsModalVisible(true);
       localStorage.setItem('hasSeenIntro', 'true');
@@ -219,12 +222,13 @@ export const DashboardInfo: React.FC = () => {
         {currentCardIndex === 0 ? (
           <>
             <Paragraph>
-              {t('dashboard.welcomeDescStart')}.<br />
-              Install{' '}
+              {t('dashboard.welcomeDescStart')}<br />
+              Install the {' '}
               <a href="https://github.com/apps/penify-dev" target="_blank" rel="noopener noreferrer">
-                {t('dashboard.docGenLink')}{' '}
+                {t('Github App')}{' '}
               </a>{' '}
-              if you haven't installed.
+              if you haven't installed. 
+              <br />We have ton of features that will make your life easy as a Developer.
             </Paragraph>
             <Title level={4}>Features</Title>
             <FeatureList>
