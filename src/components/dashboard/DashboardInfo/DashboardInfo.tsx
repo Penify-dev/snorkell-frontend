@@ -43,17 +43,15 @@ const FeatureCard = styled.div`
   border-radius: 8px;
   padding: 2rem;
   margin: 1rem 0;
-  transition: transform 0.2s, box-shadow 0.2s;
-
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  }
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  width: 100%;
 `;
 
 const FeatureImage = styled.img`
   width: 100%;
-  max-width: 700px; /* Increased the max-width */
+  max-width: 800px; /* Increased the max-width */
   height: auto;
   border-radius: 5px;
   margin-bottom: 1rem;
@@ -61,26 +59,20 @@ const FeatureImage = styled.img`
 
 const FeatureContent = styled.div`
   text-align: center;
+  width: 100%;
 
   h4 {
-    font-size: 1.25rem;
+    font-size: 1.5rem;
     font-weight: bold;
     margin-bottom: 0.5rem;
   }
 
   p {
-    font-size: 1rem;
+    font-size: 1.25rem;
     color: ${({ theme }) => theme.textColor};
     line-height: 1.5;
     margin: 0.5rem 0;
   }
-`;
-
-const Navigation = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 1rem;
 `;
 
 const NavButton = styled(Button)`
@@ -92,16 +84,40 @@ const NavButton = styled(Button)`
     background-color: ${({ theme }) => theme.primary8};
     opacity: 0.8;
   }
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+`;
+
+const Navigation = styled.div`
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1rem;
+`;
+
+const PrevButton = styled(NavButton)`
+  left: 0;
+`;
+
+const NextButton = styled(NavButton)`
+  right: 0;
 `;
 
 const StyledModal = styled(Modal)`
-  width: 70vw !important; /* Increase modal width */
+  width: 50vw !important; /* Increase modal width */
   max-width: 70vw !important; /* Ensure it doesn't exceed the screen width */
   .ant-modal-content {
     background-color: ${({ theme }) => theme.cardBackground};
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    padding: 2rem;
+    padding: 1rem;
+    position: relative; /* Add relative positioning */
   }
   .ant-modal-header {
     background-color: ${({ theme }) => theme.cardBackground};
@@ -122,34 +138,36 @@ const StyledModal = styled(Modal)`
 const cardContents = [
   {
     title: 'Pull Request Documentation',
-    description: 'This card includes a summary of the pull request and code review.',
-    image: 'public/prReview.png'
+    description: 'This card includes a summary of the Pull Request Summary Generation and Code review.',
+    image: 'public/prReview.png',
   },
   {
     title: 'Pull Request Documentation',
     description: 'This card includes a summary of the pull request and code review.',
-    image: 'public/prReview.png'
+    image: 'public/prReview.png',
   },
   {
-    title: 'Updated Code Documentation Generation',
-    description: 'Whenever the pull request is merged to the main branch, it will generate a new pull request with a code documentation of the modified code. You can also generate code documentation from the above step using the Snorkel Config file.',
-    image: 'public/prReview.png'
+    title: 'Updated Code - Documentation Generation',
+    description:
+      'Whenever the pull request is merged to the main branch, it will generate a new pull request with a code documentation of the modified code. You can also generate code documentation from the above step using the Snorkel Config file.',
+    image: 'public/diffDoc.png',
   },
   {
     title: 'Full Repository Documentation',
-    description: 'It will generate code documentation of the entire Git repository.',
-    image: 'path/to/image1.jpg'
+    description: 'It will generate code documentation of the entire Git repository. Here is a link to <a href="https://github.com/Snorkell-ai/crewAI/pull/1/files" target="_blank"> Sample PR </a> for the same.',
+    image: 'public/diffDoc.png',
   },
   {
     title: 'Architecture Documentation',
-    description: 'It will generate an architecture diagram of your repository, creating an HTML page hosted at a URL which shows how each module in your repo interacts with others. This is helpful for onboarding new developers.',
-    image: 'path/to/image1.jpg'
+    description:
+      'It will generate an architecture diagram of your repository, creating an HTML page(<a href="https://github.com/Snorkell-ai/crewAI/pull/1/files" target="_blank">Sample Architecture Documentation</a>) hosted at a URL which shows how each module in your repo interacts with others. This is helpful for onboarding new developers.',
+    image: 'public/archDoc.png',
   },
   {
     title: 'API Documentation',
-    description: 'It will generate an HTML page of your hosted Open APIs.',
-    image: 'path/to/image1.jpg'
-  }
+    description: 'It will generate an HTML page of your hosted Open APIs. Here is a sample <a href="https://snorkell.apidocumentation.com/reference#tag/github_app/post/api/app/github/webhook" target="_blank"> API Documentation</a> for the same.',
+    image: 'public/apiDocs.png',
+  },
 ];
 
 export const DashboardInfo: React.FC = () => {
@@ -178,7 +196,9 @@ export const DashboardInfo: React.FC = () => {
   return (
     <ThemeProvider theme={theme}>
       <StyledModal
-        title={isModalVisible && currentCardIndex === 0 ? t('dashboard.welcomeTitle') : cardContents[currentCardIndex].title}
+        title={
+          isModalVisible && currentCardIndex === 0 ? t('dashboard.welcomeTitle') : ''
+        }
         visible={isModalVisible}
         footer={null}
         onCancel={() => setIsModalVisible(false)}
@@ -188,18 +208,21 @@ export const DashboardInfo: React.FC = () => {
           <>
             <Paragraph>
               {t('dashboard.welcomeDescStart')}.<br />
-              Install {' '}
+              Install{' '}
               <a href="https://github.com/apps/penify-dev" target="_blank" rel="noopener noreferrer">
                 {t('dashboard.docGenLink')}{' '}
-              </a> if you haven't installed.
+              </a>{' '}
+              if you haven't installed.
             </Paragraph>
             <Title level={4}>Features</Title>
             <FeatureList>
-              {cardContents.filter((itm, index) => index > 0).map((content, index) => (
-                <li key={index}>
-                  <strong>{content.title}</strong>
-                </li>
-              ))}
+              {cardContents
+                .filter((itm, index) => index > 0)
+                .map((content, index) => (
+                  <li key={index}>
+                    <strong>{content.title}</strong>
+                  </li>
+                ))}
             </FeatureList>
             <Button type="primary" onClick={handleNext} style={{ backgroundColor: theme.primary8, border: 'none' }}>
               {t('Get Started')}
@@ -208,15 +231,18 @@ export const DashboardInfo: React.FC = () => {
         ) : (
           <>
             <FeatureCard>
-              <FeatureImage src={cardContents[currentCardIndex].image} alt={`Image for ${cardContents[currentCardIndex].title}`} />
+              <FeatureImage
+                src={cardContents[currentCardIndex].image}
+                alt={`Image for ${cardContents[currentCardIndex].title}`}
+              />
               <FeatureContent>
                 <h4>{cardContents[currentCardIndex].title}</h4>
                 <Paragraph>{cardContents[currentCardIndex].description}</Paragraph>
               </FeatureContent>
             </FeatureCard>
             <Navigation>
-              <NavButton onClick={handlePrev}>{'<'}</NavButton>
-              <NavButton onClick={handleNext}>{'>'}</NavButton>
+              <PrevButton onClick={handlePrev}>{'<'}</PrevButton>
+              <NextButton onClick={handleNext}>{'>'}</NextButton>
             </Navigation>
           </>
         )}
