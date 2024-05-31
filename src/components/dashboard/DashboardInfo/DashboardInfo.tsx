@@ -65,6 +65,7 @@ const FeatureImage = styled.img`
 const FeatureContent = styled.div`
   text-align: center;
   width: 100%;
+  z-index: 40000;
 
   h4 {
     font-size: 1.5rem;
@@ -173,7 +174,7 @@ const cardContents = [
   {
     title: 'Architecture Documentation',
     description:
-      'It will generate an architecture diagram of your repository, creating an HTML page(<a href="https://github.com/Snorkell-ai/crewAI/pull/1/files" target="_blank">Sample Architecture Documentation</a>) hosted at a URL which shows how each module in your repo interacts with others.',
+      'It will generate an architecture diagram of your repository, creating an HTML page(<a href="https://xeno-rat-snorkell-ai-6.netlify.app/" target="_blank">Sample Architecture Documentation</a>) hosted at a URL which shows how each module in your repo interacts with others.',
     image: 'public/archDoc.png',
   },
   {
