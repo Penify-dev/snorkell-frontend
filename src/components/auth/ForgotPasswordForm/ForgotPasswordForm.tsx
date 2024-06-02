@@ -28,7 +28,7 @@ export const ForgotPasswordForm: React.FC = () => {
     dispatch(doResetPassword(values))
       .unwrap()
       .then(() => {
-        navigate(`/auth/security-code?email=${values.email}`);
+        navigate(`/auth/security-code?email=${values.email}&type=reset-password`);
       })
       .catch((err) => {
         notification.error({ message: err.message });
