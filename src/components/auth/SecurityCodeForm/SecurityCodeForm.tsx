@@ -20,6 +20,7 @@ interface SecurityCodeFormProps {
   onVerificationSuccess?: () => void;
   onResendCode?: () => void;
   emailToVerify?: string;
+  verificationType?: string;
 }
 
 export const SecurityCodeForm: React.FC<SecurityCodeFormProps> = ({
@@ -28,6 +29,7 @@ export const SecurityCodeForm: React.FC<SecurityCodeFormProps> = ({
   onVerificationSuccess,
   onResendCode,
   emailToVerify,
+  verificationType = '',
 }) => {
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -40,14 +42,13 @@ export const SecurityCodeForm: React.FC<SecurityCodeFormProps> = ({
   const [params] = useSearchParams();
   const emailId = params.get('email');
   const emailToUse = emailToVerify || emailId;
-  const optPageType = params.get('type');
   const dispatch = useAppDispatch();
 
   useEffect(() => {
     if (securityCode.length === 6 && emailToUse) {
       setLoading(true);
 
-      if (optPageType === 'reset-password') {
+      if (verificationType === 'reset-password') {
         dispatch(doVerifySecurityCode({ code: securityCode, email: emailToUse }))
           .unwrap()
           .then(onFinish || (() => navigate(`/auth/new-password?email=${emailToUse}&code=${securityCode}`)))
