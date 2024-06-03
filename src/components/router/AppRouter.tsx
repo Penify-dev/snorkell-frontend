@@ -20,7 +20,7 @@ import DocGenDashboardPage from '@app/pages/DashboardPages/DocGenDashboardPage/D
 import { RapidLogin } from '../auth/RapidLogin/RapidLogin';
 import GoogleOauthPage from '@app/pages/AuthPages/GoogleOAuthPage/GoogleOAuthPage';
 import GithubOAuthPage from '@app/pages/AuthPages/GithubOAuthPage/GithubOAuthPage';
-import DocGenTabsPage from '@app/pages/DashboardPages/DocGenDashboardPage/DocGenTabsPage/DocGenTabsPage';
+import DocGenContentPage from '@app/pages/DashboardPages/DocGenDashboardPage/DocGenContentPage/DocGenContentPage';
 import DocGenOrgPage from '@app/pages/DashboardPages/DocGenDashboardPage/DocGenOrgPage/DocGenOrgPage';
 
 const ServerErrorPage = React.lazy(() => import('@app/pages/ServerErrorPage'));
@@ -48,7 +48,7 @@ const Payments = withLoading(PaymentsPage);
 
 // Dashboard
 const DocGenDashboard = withLoading(DocGenDashboardPage);
-const DocGenTabs = withLoading(DocGenTabsPage);
+const DocGenContent = withLoading(DocGenContentPage);
 const DocGenListOrgs = withLoading(DocGenOrgPage);
 const ApiKeys = withLoading(ApiKeysPage);
 const Coupons = withLoading(CouponsPage);
@@ -95,7 +95,7 @@ export const AppRouter: React.FC = () => {
             path={DOC_GEN_DASHBOARD_REPO_PATH}
             element={
               <RequireAuth>
-                <DocGenTabs />
+                <DocGenContent />
               </RequireAuth>
             }
           />
