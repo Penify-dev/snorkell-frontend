@@ -1,46 +1,46 @@
 {
   "apiTable": {
-    "createdAt": "Created At",
-    "key": "Key",
     "actions": "Actions",
-    "delete": "Delete",
-    "create": "Create",
-    "deactivate": "Deactivate",
     "activate": "Activate",
+    "create": "Create",
+    "createdAt": "Created At",
+    "createMessage": "{{key}} created successfully",
+    "createMessageErr": "Failed to create API Key. Please try again later!",
+    "deactivate": "Deactivate",
+    "delete": "Delete",
     "deleteMessage": "{{key}} deleted successfully",
     "deleteMessageErr": "Failed to delete API Key. Please try again later!",
     "deleteTempMessage": "The key has been deleted successfully",
-    "createMessage": "{{key}} created successfully",
-    "createMessageErr": "Failed to create API Key. Please try again later!",
+    "key": "Key",
     "toggleMessage": "{{key}} updated successfully",
     "toggleMessageErr": "Failed tp update API Key. Please try again later!"
   },
   "auth": {
     "common": {
       "back": "Back",
-      "confirmPassword": "Confirm Password",
       "changePassword": "Change Password",
+      "confirmPassword": "Confirm Password",
       "confirmPasswordError": "The two passwords that you entered do not match!",
       "currentPassword": "Current Password",
       "email": "Email",
       "emailError": "Please input user's name or delete this field",
+      "errorUpdateEmail": "We couldn't update your email. Please try again later or contact support",
       "forgotPass": "Forgot Password",
-      "lock": "Lock",
       "here": "here",
+      "lock": "Lock",
       "login": "Log In",
-      "notValidPassword": "Your password should be minimum eight characters and contain at least one uppercase letter, one lowercase letter and one number",
+      "newPassword": "New Password",
       "notValidEmail": "Please input a valid email address!",
+      "notValidPassword": "Your password should be minimum eight characters and contain at least one uppercase letter, one lowercase letter and one number",
       "password": "Password",
       "requiredField": "This field is required!",
       "requiredPassword": "Please input your password!",
-      "newPassword": "New Password",
-      "signUp": "Sign Up",
       "samePassword": "Your new password can't be same as previous password",
-      "verifyCodeSent": "We have sent a verification code to your email",
-      "wrongNumber": "Wrong number",
+      "signUp": "Sign Up",
       "twoFactorAuth": "Two-factor authentication",
-      "errorUpdateEmail": "We couldn't update your email. Please try again later or contact support",
-      "verifyFailed": "Unable to send OTP. Please try again later or contact support@penify.dev"
+      "verifyCodeSent": "We have sent a verification code to your email",
+      "verifyFailed": "Unable to send OTP. Please try again later or contact support@penify.dev",
+      "wrongNumber": "Wrong number"
     },
     "emailCodeNotFound": "Email or Security Code not found. Please go back and fill them again",
     "forgotPasswordInfo": "Enter your email address and we'll send a verification code to reset your password",
@@ -80,67 +80,50 @@
     }
   },
   "checkout": {
+    "billing": "Billing Cycle",
+    "monthly": "Monthly",
     "orderSummary": "Order Summary",
+    "paymentType": "Payment Type",
     "planName": "Plan Name",
     "price": "Price",
     "recurring": "Monthly Payment",
-    "paymentType": "Payment Type",
-    "monthly": "Monthly",
-    "yearly": "Yearly",
     "select": "Select repositories",
-    "billing": "Billing Cycle",
     "tax": "Tax (0%)",
-    "total": "Total"
+    "total": "Total",
+    "yearly": "Yearly"
   },
   "common": {
+    "addEmailTitle": "Please add your Email",
+    "addEmailWarning": "to add your email to redeem coupons",
+    "cancel": "Cancel",
+    "chartUsage": "Usage",
+    "clickHere": "Click here",
+    "clientError": "Client Error",
     "connect": "Connect",
+    "currency": "Currency",
+    "docGenChartTitle": "Usage Analytics",
     "firstName": "First Name",
+    "generatedLogs": "Doc Generating Logs...",
     "here": "here",
     "lastName": "Last Name",
+    "notFound": "Sorry, page not found!",
     "oops": "Oops!",
-    "pwa": "Install PWA",
     "phone": "Phone",
-    "verify": "Verify",
-    "subscription": "Subscriptions",
-    "currency": "Currency",
-    "clientError": "Client Error",
+    "pwa": "Install PWA",
+    "save": "Save",
     "serverError": "Server Error",
     "serverErrorMsg": "Internal server error",
-    "notFound": "Sorry, page not found!",
-    "clickHere": "Click here",
-    "addEmailWarning": "to add your email to redeem coupons",
-    "addEmailTitle": "Please add your Email",
-    "chartUsage": "Usage",
-    "docGenChartTitle": "Usage Analytics",
-    "generatedLogs": "Doc Generating Logs...",
-    "cancel": "Cancel",
-    "save": "Save"
+    "subscription": "Subscriptions",
+    "verify": "Verify"
   },
   "coupons": {
-    "toRedeem": "To Redeem",
-    "pending": "Pending Amount",
-    "earned": "Earned",
-    "calc": "Calculating",
-    "redeem": "Redeem Coupon",
-    "upiPayment": "UPI Payment",
-    "upiPaymentTitle": "Enter UPI Id(For Indian Users)",
-    "upiValidID": "Not a valid UPI ID",
-    "upiSuccess": "The redeemed amount will be sent to this UPI Id.",
     "amazonPay": "Amazon Pay",
     "amazonPayment": "Amazon Pay Payment",
     "amazonPayTitle": "Enter Email to send Amazon Coupon",
     "amazonPayValidID": "Not a valid Email Id",
-    "redeemTable": {
-      "title": "Coupon Code",
-      "type": "Type of Coupon",
-      "amount": "Amount",
-      "usage": "Usage Status",
-      "status": "Payment Status",
-      "active": "Active",
-      "pending": "Pending",
-      "completed": "Completed"
-    },
+    "calc": "Calculating",
     "checklist": {
+      "bgCheck": "Background check in progress.",
       "githubNotConnected": "Connect your GitHub account.",
       "githubNotConnectedMsg": "Need a quick fix? Just head to your profile page and link your GitHub account. After that, you'll be all set to redeem your coupon!",
       "githubNotInstalled": {
@@ -149,71 +132,89 @@
       },
       "invalidEmail": "Update your email account on the profile page.",
       "invalidEmailMsg": "Looks like your email needs a quick update. Just visit your profile page, update your email details, and you'll be all set to continue!",
-      "success": "Hooray! You've redeemed your coupon and it will be sent it right to your email inbox in few hours.",
-      "bgCheck": "Background check in progress."
+      "success": "Hooray! You've redeemed your coupon and it will be sent it right to your email inbox in few hours."
     },
+    "earned": "Earned",
+    "emailIDCheck": "Please add your Email to redeem coupons",
     "okay": "Okay",
-    "submit": "Submit",
+    "pending": "Pending Amount",
+    "redeem": "Redeem Coupon",
+    "redeemTable": {
+      "active": "Active",
+      "amount": "Amount",
+      "completed": "Completed",
+      "pending": "Pending",
+      "status": "Payment Status",
+      "title": "Coupon Code",
+      "type": "Type of Coupon",
+      "usage": "Usage Status"
+    },
     "send": "Send",
-    "emailIDCheck": "Please add your Email to redeem coupons"
+    "submit": "Submit",
+    "toRedeem": "To Redeem",
+    "upiPayment": "UPI Payment",
+    "upiPaymentTitle": "Enter UPI Id(For Indian Users)",
+    "upiSuccess": "The redeemed amount will be sent to this UPI Id.",
+    "upiValidID": "Not a valid UPI ID"
   },
   "dashboard": {
-    "title": "Dashboard",
-    "welcomeTitle": "Welcome to Penify!",
-    "welcomeDescStart": "Hey there! Thank you for choosing Penify. ",
-    "welcomeDescEnd": "We are super excited to have you on board.",
+    "apiDocBtn": "Generate API Documentation",
+    "architectureDocBtn": "Generate Architecture Documentation",
+    "archUrl": "Click here to go to Architecture Documentation",
+    "archUrlUnavailable": "Architecture Documentation is not available, please generate it.",
     "docGenLink": "Automated Documentation Generator",
-    "subtitle01": "Here is what you can do with our tool:",
+    "docstringsDocBtn": "Generate Documentation or entire repository",
     "featureList": {
       "list01": {
-        "title": "Automate Your Documentation: ",
-        "desc": "Easily generate docs directly from your GitHub repositories."
+        "desc": "Easily generate docs directly from your GitHub repositories.",
+        "title": "Automate Your Documentation: "
       },
       "list02": {
-        "title": "Multi-Language Support: ",
-        "desc": "Seamlessly generate docs for projects in JavaScript, TypeScript, Python, Java, and Kotlin."
+        "desc": "Seamlessly generate docs for projects in JavaScript, TypeScript, Python, Java, and Kotlin.",
+        "title": "Multi-Language Support: "
       }
-    },
-    "subtitle02": "Need a hand getting started?",
-    "helpList": {
-      "list01": {
-        "title": "✨ Raise Pull Request: ",
-        "descStart": "Raise a pull request to your",
-        "descEnd": "branch in your repository.",
-        "element": "main/master"
-      },
-      "list02": {
-        "title": "✨ Merge Pull Request: ",
-        "descStart": "Once merged, a PR with an human-readable",
-        "descEnd": " for your changes will be raised.",
-        "element": "Docstrings"
-      }
-    },
-    "subtitle03": "Signup & Referral Coupons!",
-    "referralList": {
-      "list01Start": "➼ We have a referral program where you can earn ",
-      "list01End": " for every user you refer to Penify.dev. You can find the referral link in the dashboard.",
-      "list02Start": "➼ You can redeem your referral coupons by going to the ",
-      "list02End": " tab in the dashboard."
     },
     "generateDoc": "Generate Documentation for",
     "generateDocStatus": "Generating Documentation",
-    "docstringsDocBtn": "Generate Documentation or entire repository",
-    "architectureDocBtn": "Generate Architecture Documentation",
-    "apiDocBtn": "Generate API Documentation",
+    "gitUrl": "View the PR on GitHub",
+    "helpList": {
+      "list01": {
+        "descEnd": "branch in your repository.",
+        "descStart": "Raise a pull request to your",
+        "element": "main/master",
+        "title": "✨ Raise Pull Request: "
+      },
+      "list02": {
+        "descEnd": " for your changes will be raised.",
+        "descStart": "Once merged, a PR with an human-readable",
+        "element": "Docstrings",
+        "title": "✨ Merge Pull Request: "
+      }
+    },
     "premiumBtn": "Upgrade to Premium",
     "premiumBtnInfo": "Upgrade this repository for premium features",
-    "archUrl": "Click here to go to Architecture Documentation",
-    "archUrlUnavailable": "Architecture Documentation is not available, please generate it.",
-    "toggleTerminal": "Show/Hide Terminal",
+    "referralList": {
+      "list01End": " for every user you refer to Penify.dev. You can find the referral link in the dashboard.",
+      "list01Start": "➼ We have a referral program where you can earn ",
+      "list02End": " tab in the dashboard.",
+      "list02Start": "➼ You can redeem your referral coupons by going to the "
+    },
+    "subtitle01": "Here is what you can do with our tool:",
+    "subtitle02": "Need a hand getting started?",
+    "subtitle03": "Signup & Referral Coupons!",
     "tabs": {
       "docGenerator": "Doc Generator",
       "usageChart": "Usage Chart"
-    }
+    },
+    "title": "Dashboard",
+    "toggleTerminal": "Show/Hide Terminal",
+    "welcomeDescEnd": "We are super excited to have you on board.",
+    "welcomeDescStart": "Hey there! Thank you for choosing Penify. ",
+    "welcomeTitle": "Welcome to Penify!"
   },
   "dropdown": {
-    "selectVendor": "Select Vendor",
-    "selectedVendor": "Selected Vendor"
+    "selectedVendor": "Selected Vendor",
+    "selectVendor": "Select Vendor"
   },
   "error404": {
     "comeBack": "Return to Home",
@@ -305,53 +306,53 @@
     }
   },
   "header": {
-    "profileTitle": "Profile",
-    "profileLogout": "Logout",
     "changeLanguage": "Change language",
-    "changeTheme": "Change theme"
+    "changeTheme": "Change theme",
+    "profileLogout": "Logout",
+    "profileTitle": "Profile"
   },
   "profilePage": {
-    "title": "Profile",
     "fullness": "Profile fullness",
-    "success": "Success",
-    "nav": {
-      "personalInfo": "Personal Info",
-      "security": "Security Settings",
-      "payment": "Payments"
-    },
     "heading": {
-      "personalInfo": "Personal Info",
-      "connectAccount": "Connect your account",
       "address": "Address",
-      "referral": "Referral",
+      "amountPaid": "Amount Paid",
       "birthday": "Birthday",
       "city": "City",
-      "userID": "User ID",
-      "verified": "Verified",
+      "connectAccount": "Connect your account",
+      "country": "Country",
       "gender": "Gender",
       "lang": "Language",
-      "country": "Country",
-      "zipcode": "Zipcode",
-      "referredBy": "Referrer ID (Add the User ID of the user who referred you).",
-      "paymentHistory": "Payment History",
       "paymentDate": "Date",
-      "amountPaid": "Amount Paid",
-      "planType": "Plan Type",
+      "paymentHistory": "Payment History",
+      "paymentHistoryErr": "No data available",
       "paymentStatus": "Status",
-      "paymentHistoryErr": "No data available"
-    }
+      "personalInfo": "Personal Info",
+      "planType": "Plan Type",
+      "referral": "Referral",
+      "referredBy": "Referrer ID (Add the User ID of the user who referred you).",
+      "userID": "User ID",
+      "verified": "Verified",
+      "zipcode": "Zipcode"
+    },
+    "nav": {
+      "payment": "Payments",
+      "personalInfo": "Personal Info",
+      "security": "Security Settings"
+    },
+    "success": "Success",
+    "title": "Profile"
   },
   "sidebar": {
+    "apiKeys": "API Keys",
+    "coupons": "Coupons",
     "dashboard": "Penify Dashboard",
     "dashboardMenu": "Documentation Generator",
-    "apiKeys": "API Keys",
-    "profilePage": "Profile Page",
-    "coupons": "Coupons",
     "payments": "Payments",
+    "profilePage": "Profile Page",
     "title": "Penify"
   },
   "time": {
-    "monthly": "Monthly",
-    "annually": "Annually"
+    "annually": "Annually",
+    "monthly": "Monthly"
   }
 }
