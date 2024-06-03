@@ -203,6 +203,8 @@
     "apiDocBtn": "Generate API Documentation",
     "premiumBtn": "Upgrade to Premium",
     "premiumBtnInfo": "Upgrade this repository for premium features",
+    "archUrl": "Click here to go to Architecture Documentation",
+    "archUrlUnavailable": "Architecture Documentation is not available, please generate it.",
     "toggleTerminal": "Show/Hide Terminal",
     "tabs": {
       "docGenerator": "Doc Generator",
