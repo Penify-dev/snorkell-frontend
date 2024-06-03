@@ -56,7 +56,7 @@
     },
     "newPassword": {
       "description": "Your new password must be different from the previous password",
-      "successDescription": "Please, use your email with the new password to log in",
+      "successDescription": "Please use your email with the new password to log in",
       "successMessage": "New password was set",
       "title": "Create new password"
     },

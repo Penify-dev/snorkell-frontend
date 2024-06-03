@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BaseForm } from '@app/components/common/forms/BaseForm/BaseForm';
 import { VerificationCodeInput } from '@app/components/common/inputs/VerificationCodeInput/VerificationCodeInput';
@@ -11,6 +11,8 @@ import { BaseImage } from '@app/components/common/BaseImage/BaseImage';
 import { BaseSpin } from '@app/components/common/BaseSpin/BaseSpin';
 import { verifyEmail } from '@app/api/common.api';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
+import { useAppDispatch } from '@app/hooks/reduxHooks';
+import { doVerifySecurityCode } from '@app/store/slices/authSlice';
 
 interface SecurityCodeFormProps {
   onBack?: () => void;
@@ -18,6 +20,7 @@ interface SecurityCodeFormProps {
   onVerificationSuccess?: () => void;
   onResendCode?: () => void;
   emailToVerify?: string;
+  verificationType?: string;
 }
 
 export const SecurityCodeForm: React.FC<SecurityCodeFormProps> = ({
@@ -26,6 +29,7 @@ export const SecurityCodeForm: React.FC<SecurityCodeFormProps> = ({
   onVerificationSuccess,
   onResendCode,
   emailToVerify,
+  verificationType = '',
 }) => {
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -35,28 +39,42 @@ export const SecurityCodeForm: React.FC<SecurityCodeFormProps> = ({
 
   const [securityCode, setSecurityCode] = useState('');
   const [isLoading, setLoading] = useState(false);
+  const [params] = useSearchParams();
+  const emailId = params.get('email');
+  const emailToUse = emailToVerify || emailId;
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
-    if (securityCode.length === 6 && emailToVerify) {
+    if (securityCode.length === 6 && emailToUse) {
       setLoading(true);
 
-      verifyEmail(emailToVerify, securityCode)
-        .then((resp) => {
-          const { success, message, token } = resp.data;
+      if (verificationType === 'reset-password') {
+        dispatch(doVerifySecurityCode({ code: securityCode, email: emailToUse }))
+          .unwrap()
+          .then(onFinish || (() => navigate(`/auth/new-password?email=${emailToUse}&code=${securityCode}`)))
+          .catch((err) => {
+            notification.error({ message: err.message });
+            setLoading(false);
+          });
+      } else {
+        verifyEmail(emailToUse, securityCode)
+          .then((resp) => {
+            const { success, message, token } = resp.data;
 
-          if (success) {
-            notification.success({ message });
-            onVerificationSuccess?.();
-            onFinish?.();
-            navigate(`/auth/rapid/login?token=${token}`);
-          }
-        })
-        .catch(() => {
-          notification.error({ message: t('auth.incorrectCode') });
-        })
-        .finally(() => setLoading(false));
+            if (success) {
+              notification.success({ message });
+              onVerificationSuccess?.();
+              onFinish?.();
+              navigate(`/auth/rapid/login?token=${token}`);
+              setLoading(false);
+            }
+          })
+          .catch(() => {
+            notification.error({ message: t('auth.incorrectCode') });
+          });
+      }
     }
-  }, [emailToVerify, navigate, notification, onFinish, onVerificationSuccess, securityCode, t]);
+  }, [emailToUse, securityCode, t]);
 
   return (
     <Auth.FormWrapper>
