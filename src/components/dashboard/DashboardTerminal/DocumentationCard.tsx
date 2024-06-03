@@ -2,20 +2,44 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { EyeInvisibleOutlined, EyeOutlined, LoadingOutlined, PoweroffOutlined } from '@ant-design/icons';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseTooltip } from '@app/components/common/BaseTooltip/BaseTooltip';
-import { useAppSelector } from '@app/hooks/reduxHooks';
 import { useFeedback } from '@app/hooks/useFeedback';
-import { Card, Flex } from 'antd';
+import { Flex } from 'antd';
+import Text from 'antd/es/typography/Text';
 import Terminal, { ColorMode, TerminalOutput } from 'react-terminal-ui';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from 'styled-components';
+import styled, { useTheme } from 'styled-components';
 import { useParams, useSearchParams } from 'react-router-dom';
+import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
+import { media } from '@app/utils/utils';
 
 interface DocumentationCardProps {
   title: string;
   docType: string;
-  docBackendFn: (org_name: string, installation_id: number, repo_name: string) => Promise<{ message: string; in_progress: boolean }>;
+  docBackendFn: (
+    org_name: string,
+    installation_id: number,
+    repo_name: string,
+  ) => Promise<{ message: string; in_progress: boolean }>;
   docBackendFnStatus: (org_name: string, installation_id: number, repo_name: string) => Promise<string>;
 }
+
+const StyledBaseCard = styled(BaseCard)`
+  .ant-card-body {
+    padding: 1.25rem;
+
+    @media only screen and (${media('sm')}) {
+      padding: 1.5rem;
+    }
+
+    @media only screen and (${media('md')}) {
+      padding: 1.75rem;
+    }
+
+    @media only screen and (${media('xl')}) {
+      padding: 2.25rem;
+    }
+  }
+`;
 
 const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, docBackendFn, docBackendFnStatus }) => {
   const { t } = useTranslation();
@@ -26,7 +50,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, d
   const id: number = parseInt(params.get('id') as string);
   const [terminalData, setTerminalData] = useState<string[]>([]);
   const [isStarted, setIsStarted] = useState({ message: '', inProgress: false });
-  const [isFlexVisible, setIsFlexVisible] = useState(false);
+  const [isTerminalOpen, setIsTerminalOpen] = useState(false);
 
   useEffect(() => {
     const storedLogs = localStorage.getItem(`terminalLogs-${orgName}/${repoName}-${docType}`) || '[]';
@@ -39,7 +63,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, d
       .then((response) => {
         notification.success({ message: response.message });
         setIsStarted({ message: response.message, inProgress: response.in_progress });
-        setIsFlexVisible(true);
+        setIsTerminalOpen(true);
         initTerminalData();
         updateTerminalData(['Documentation Generation Started....']);
       })
@@ -88,14 +112,16 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, d
   };
 
   const handlePopupClick = () => {
-    setIsFlexVisible((prevState) => !prevState); // Toggle Flex box visibility
+    setIsTerminalOpen((prevState) => !prevState);
   };
 
+  const cardTitle = isStarted.inProgress ? t('dashboard.generateDocStatus') + '.....' : t(`dashboard.${docType}DocBtn`);
+
   return (
-    <Card style={{ marginBottom: '1rem' }}>
-      <Flex align="center" justify="space-between" wrap="wrap" gap={16} style={{ marginBottom: '1rem' }}>
-        {isStarted.inProgress ? t('dashboard.generateDocStatus') + "....." : t(`dashboard.${docType}DocBtn`)}
-        <Flex align="center" justify="flex-end" wrap="wrap" gap={16} style={{ marginTop: '1rem' }}>
+    <StyledBaseCard>
+      <Flex align="center" justify="space-between" wrap="wrap" gap={16}>
+        <Text>{cardTitle}</Text>
+        <Flex align="center" justify="flex-end" wrap="wrap" gap={16}>
           <BaseTooltip placement="topRight" title={t(`dashboard.${docType}DocBtn`)} color={theme.primary6}>
             <BaseButton
               type="primary"
@@ -108,21 +134,21 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, d
             <BaseButton
               type="default"
               onClick={handlePopupClick}
-              icon={isFlexVisible ? <EyeInvisibleOutlined /> : <EyeOutlined />}
+              icon={isTerminalOpen ? <EyeInvisibleOutlined /> : <EyeOutlined />}
             />
           </BaseTooltip>
         </Flex>
       </Flex>
-      {isFlexVisible && ( // Conditionally render Flex box based on isFlexVisible state
-        <Flex direction="column" style={{ marginTop: '1rem' }}>
+      {isTerminalOpen && (
+        <div style={{ marginTop: '1rem' }}>
           <Terminal name={t('common.generatedLogs')} colorMode={ColorMode.Dark} height="400px">
             {terminalData.map((line, index) => (
               <TerminalOutput key={`line-${index}`}>{line}</TerminalOutput>
             ))}
           </Terminal>
-        </Flex>
+        </div>
       )}
-    </Card>
+    </StyledBaseCard>
   );
 };
 
