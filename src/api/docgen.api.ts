@@ -4,8 +4,8 @@ function buildDocGenData(accessKey: string, orgName: string, repoName: string) {
   return {
     repo_access_key: accessKey,
     git_repo: {
-      repo_name: orgName,
-      organization_name: repoName,
+      repo_name: repoName,
+      organization_name: orgName,
     },
     vendor: 'GITHUB',
   };
