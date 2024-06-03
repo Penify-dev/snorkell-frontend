@@ -17,8 +17,7 @@ export const triggerDocStringForEntireRepository = (
   repoName: string,
 ): Promise<{ message: string; in_progress: boolean }> => {
   const data = buildDocGenData(`${repoAccessKey}`, orgName, repoName);
-
-  const url = `/api/v1/git/generate/repo/doc/status`;
+  const url = `/v1/git/generate/repo/doc`;
   return httpApi.post<{ message: string; in_progress: boolean }>(url, { ...data }).then(({ data }) => data);
 };
 
@@ -28,8 +27,7 @@ export const getDocStringForEntireRepositoryStatus = (
   repoName: string,
 ): Promise<string> => {
   const data = buildDocGenData(`${repoAccessKey}`, orgName, repoName);
-
-  const url = `/api/v1/git/generate/repo/doc/status`;
+  const url = `/v1/git/generate/repo/doc/status`;
   return httpApi.post<string>(url, { ...data }).then(({ data }) => data);
 };
 
