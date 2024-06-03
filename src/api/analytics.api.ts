@@ -1,6 +1,6 @@
 import httpApi from './http.api';
 
-export type sitUrls = {
+export type SiteUrls = {
   site_url: string;
 }
 
@@ -11,7 +11,7 @@ export type GitAppUsageType = {
   id?: number;
   vendor: string;
   plan_type?: string;
-  netlify: sitUrls;
+  netlify: SiteUrls;
   is_active: boolean;
   is_private: boolean;
   is_installed: boolean;
