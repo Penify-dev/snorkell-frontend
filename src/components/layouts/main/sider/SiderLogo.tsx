@@ -2,8 +2,10 @@ import React from 'react';
 import * as S from './MainSider/MainSider.styles';
 import { RightOutlined } from '@ant-design/icons';
 import { useResponsive } from 'hooks/useResponsive';
-import logo from 'assets/logo.png';
+import darkLogo from '@app/assets/penify-dark-logo.png';
+import lightLogo from '@app/assets/penify-light-logo.png';
 import { useTranslation } from 'react-i18next';
+import { useAppSelector } from '@app/hooks/reduxHooks';
 
 interface SiderLogoProps {
   isSiderCollapsed: boolean;
@@ -13,11 +15,13 @@ export const SiderLogo: React.FC<SiderLogoProps> = ({ isSiderCollapsed, toggleSi
   const { tabletOnly } = useResponsive();
   const { t } = useTranslation();
 
+  const isDark = useAppSelector((state) => state.theme.theme) === 'dark';
+  const logo = isDark ? darkLogo : lightLogo;
+
   return (
     <S.SiderLogoDiv>
       <S.SiderLogoLink to="/">
-        <img src={logo} alt="brand icon" width={48} height={48} />
-        <S.BrandSpan>{t('sidebar.title')}</S.BrandSpan>
+        <img src={logo} alt="brand icon" height={48} />
       </S.SiderLogoLink>
       {tabletOnly && (
         <S.CollapseButton

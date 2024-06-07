@@ -80,8 +80,7 @@ export const SiderLogoDiv = styled.div`
 
   @media only screen and (${media('md')}) {
     height: ${LAYOUT.desktop.headerHeight};
-    padding-top: ${({ theme }) => theme.paddings.md};
-    padding-bottom: ${({ theme }) => theme.paddings.md};
+    padding: ${({ theme }) => theme.paddings.md} 1.5rem;
   }
 `;
 
