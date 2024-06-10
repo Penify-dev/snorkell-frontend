@@ -10,6 +10,7 @@ export const DashboardInfo: React.FC = () => {
   const { t } = useTranslation();
 
   const [isModalOpen, setIsModalOpen] = useState(true);
+  localStorage.setItem('watchedOnce', 'true');
 
   return (
     <StyledBaseModal
