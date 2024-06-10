@@ -65,7 +65,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, d
         setIsStarted({ message: response.message, inProgress: response.in_progress });
         setIsTerminalOpen(true);
         initTerminalData();
-        updateTerminalData(['Documentation Generation Started....']);
+        updateTerminalData(['Started....']);
       })
       .catch((err) => {
         notification.error({ message: err });

@@ -1,8 +1,10 @@
 import React from 'react';
 import DocumentationCard from './DocumentationCard'; // Import the reusable component
 import {
+  getAPIDocStatus,
   getArchDocStatus,
   getDocStringForEntireRepositoryStatus,
+  triggerAPIDoc,
   triggerArchDoc,
   triggerDocStringForEntireRepository,
 } from '@app/api/docgen.api';
@@ -27,6 +29,14 @@ export const DashboardTerminal: React.FC = () => {
           docType="architecture"
           docBackendFn={triggerArchDoc}
           docBackendFnStatus={getArchDocStatus}
+        />
+      </BaseCol>
+      <BaseCol span={24}>
+        <DocumentationCard
+          title="Generate API Documentation"
+          docType="api"
+          docBackendFn={triggerAPIDoc}
+          docBackendFnStatus={getAPIDocStatus}
         />
       </BaseCol>
 

@@ -35,17 +35,16 @@ export const triggerAPIDoc = (
   orgName: string,
   repoAccessKey: number,
   repoName: string,
-  github_login_id: string,
 ): Promise<{ message: string; in_progress: boolean }> => {
   const data = buildDocGenData(`${repoAccessKey}`, orgName, repoName);
-  const url = `/app/github/start/repo/documentation?orgName=${orgName}&repoAccessKey=${repoAccessKey}&repoName=${repoName}&user_github_login_id=${github_login_id}`;
-  return httpApi.get<{ message: string; in_progress: boolean }>(url).then(({ data }) => data);
+  const url = `/v1/git/generate/api/doc`;
+  return httpApi.post<{ message: string; in_progress: boolean }>(url, { ...data }).then(({ data }) => data);
 };
 
 export const getAPIDocStatus = (orgName: string, repoAccessKey: number, repoName: string): Promise<string> => {
   const data = buildDocGenData(`${repoAccessKey}`, orgName, repoName);
-  const url = `/app/github/status/repo/documentation?orgName=${orgName}&repoAccessKey=${repoAccessKey}&repoName=${repoName}`;
-  return httpApi.get<string>(url).then(({ data }) => data);
+  const url = `/v1/git/generate/api/doc/status`;
+  return httpApi.post<string>(url, { ...data }).then(({ data }) => data); // Extract the message property
 };
 
 export const triggerArchDoc = (
