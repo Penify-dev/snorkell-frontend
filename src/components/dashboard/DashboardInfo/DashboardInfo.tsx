@@ -30,6 +30,8 @@ export const DashboardInfo: React.FC = () => {
           , now is a great time to start. Our app is packed with features that will make your life as a developer easier
           and more productive
         </Paragraph>
+        <hr />
+        <br></br>
 
         <Title level={4}>Features</Title>
 
