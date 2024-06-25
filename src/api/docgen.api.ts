@@ -1,5 +1,10 @@
 import httpApi from './http.api';
 
+export type DocGenReponse = {
+  message: string;
+  percentage: number;
+};
+
 function buildDocGenData(accessKey: string, orgName: string, repoName: string) {
   return {
     repo_access_key: accessKey,
@@ -25,10 +30,10 @@ export const getDocStringForEntireRepositoryStatus = (
   orgName: string,
   repoAccessKey: number,
   repoName: string,
-): Promise<string> => {
+): Promise<DocGenReponse> => {
   const data = buildDocGenData(`${repoAccessKey}`, orgName, repoName);
   const url = `/v1/git/generate/repo/doc/status`;
-  return httpApi.post<string>(url, { ...data }).then(({ data }) => data);
+  return httpApi.post<DocGenReponse>(url, { ...data }).then(({ data }) => data);
 };
 
 export const triggerAPIDoc = (
@@ -41,10 +46,10 @@ export const triggerAPIDoc = (
   return httpApi.post<{ message: string; in_progress: boolean }>(url, { ...data }).then(({ data }) => data);
 };
 
-export const getAPIDocStatus = (orgName: string, repoAccessKey: number, repoName: string): Promise<string> => {
+export const getAPIDocStatus = (orgName: string, repoAccessKey: number, repoName: string): Promise<DocGenReponse> => {
   const data = buildDocGenData(`${repoAccessKey}`, orgName, repoName);
   const url = `/v1/git/generate/api/doc/status`;
-  return httpApi.post<string>(url, { ...data }).then(({ data }) => data); // Extract the message property
+  return httpApi.post<DocGenReponse>(url, { ...data }).then(({ data }) => data); // Extract the message property
 };
 
 export const triggerArchDoc = (
@@ -57,8 +62,8 @@ export const triggerArchDoc = (
   return httpApi.post<{ message: string; in_progress: boolean }>(url, { ...data }).then(({ data }) => data);
 };
 
-export const getArchDocStatus = (orgName: string, repoAccessKey: number, repoName: string): Promise<string> => {
+export const getArchDocStatus = (orgName: string, repoAccessKey: number, repoName: string): Promise<DocGenReponse> => {
   const data = buildDocGenData(`${repoAccessKey}`, orgName, repoName);
   const url = `/v1/git/generate/arch/doc/status`;
-  return httpApi.post<string>(url, { ...data }).then(({ data }) => data); // Extract the message property
+  return httpApi.post<DocGenReponse>(url, { ...data }).then(({ data }) => data); // Extract the message property
 };

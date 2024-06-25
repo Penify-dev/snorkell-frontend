@@ -11,6 +11,7 @@ import styled, { useTheme } from 'styled-components';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 import { media } from '@app/utils/utils';
+import { DocGenReponse } from '@app/api/docgen.api';
 
 interface DocumentationCardProps {
   title: string;
@@ -20,7 +21,7 @@ interface DocumentationCardProps {
     installation_id: number,
     repo_name: string,
   ) => Promise<{ message: string; in_progress: boolean }>;
-  docBackendFnStatus: (org_name: string, installation_id: number, repo_name: string) => Promise<string>;
+  docBackendFnStatus: (org_name: string, installation_id: number, repo_name: string) => Promise<DocGenReponse>;
 }
 
 const StyledBaseCard = styled(BaseCard)`
@@ -49,7 +50,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, d
   const [params] = useSearchParams();
   const id: number = parseInt(params.get('id') as string);
   const [terminalData, setTerminalData] = useState<string[]>([]);
-  const [isStarted, setIsStarted] = useState({ message: '', inProgress: false });
+  const [isStarted, setIsStarted] = useState({ message: '', inProgress: false, percentage: 0 });
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
 
   useEffect(() => {
@@ -58,18 +59,18 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, d
   }, [orgName, repoName, docType]);
 
   const triggerDocStringGen = useCallback(() => {
-    setIsStarted({ message: '', inProgress: true });
+    setIsStarted({ message: '', inProgress: true, percentage: 0 });
     docBackendFn(orgName || '', id, repoName || '')
       .then((response) => {
         notification.success({ message: response.message });
-        setIsStarted({ message: response.message, inProgress: response.in_progress });
+        setIsStarted({ message: response.message, inProgress: response.in_progress, percentage: 0 });
         setIsTerminalOpen(true);
         initTerminalData();
         updateTerminalData(['Started....']);
       })
       .catch((err) => {
         notification.error({ message: err });
-        setIsStarted({ message: '', inProgress: false });
+        setIsStarted({ message: '', inProgress: false, percentage: 0 });
       });
   }, [id, notification, orgName, repoName]);
 
@@ -78,15 +79,15 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, d
       const checkStatus = async () => {
         try {
           const resp = await docBackendFnStatus(orgName || '', id, repoName || '');
-          if (resp === 'COMPLETE') {
-            setIsStarted((prev) => ({ ...prev, inProgress: false }));
+          if (resp.message === 'COMPLETE') {
+            setIsStarted((prev) => ({ ...prev, inProgress: false, percentage: 100 }));
           } else {
-            setIsStarted((prev) => ({ ...prev, message: resp }));
-            updateTerminalData([`$ ${resp}`]);
+            setIsStarted((prev) => ({ ...prev, message: resp.message, percentage: resp.percentage })); 
+            updateTerminalData([`$ ${resp.message}`]);
           }
         } catch (err) {
           console.error(err);
-          setIsStarted((prev) => ({ ...prev, inProgress: false }));
+          setIsStarted((prev) => ({ ...prev, inProgress: false, percentage: 0 }));
         }
       };
 
@@ -115,7 +116,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, d
     setIsTerminalOpen((prevState) => !prevState);
   };
 
-  const cardTitle = isStarted.inProgress ? t('dashboard.generateDocStatus') + '.....' : t(`dashboard.${docType}DocBtn`);
+  const cardTitle = isStarted.inProgress ? t('dashboard.generateDocStatus') + '.....' + `(${isStarted.percentage}%)` : t(`dashboard.${docType}DocBtn`);
 
   return (
     <StyledBaseCard>
