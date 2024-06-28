@@ -23,7 +23,7 @@
     "country-list": "^2.3.0",
     "credit-card-type": "^10.0.0",
     "dayjs": "^1.11.11",
-    "echarts": "^5.5.0",
+    "echarts": "^5.5.1",
     "echarts-for-react": "^3.0.2",
     "elt-react-credit-cards": "^0.0.1",
     "i18next": "^23.11.3",
