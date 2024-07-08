@@ -59,7 +59,6 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, d
   }, [orgName, repoName, docType]);
 
   const triggerDocStringGen = useCallback(() => {
-    setIsStarted({ message: '', inProgress: true, percentage: 0 });
     docBackendFn(orgName || '', id, repoName || '')
       .then((response) => {
         notification.success({ message: response.message });
@@ -67,6 +66,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, d
         setIsTerminalOpen(true);
         initTerminalData();
         updateTerminalData(['Started....']);
+        setIsStarted({ message: '', inProgress: true, percentage: 0 });
       })
       .catch((err) => {
         notification.error({ message: err });
