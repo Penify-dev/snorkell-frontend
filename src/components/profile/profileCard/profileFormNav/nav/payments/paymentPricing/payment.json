@@ -23,7 +23,7 @@
     "publicFeature": ["Unlimited Commits"],
     "additionalFeature": ["3 Full Repo Documentation"],
     "productPaymentPerMonth": {
-      "planAmountPerMonth": "10",
+      "planAmountPerMonth": "18",
       "price_id_monthly": "price_basic_monthly_14_feb_2023"
     },
     "productPaymentPerYear": {
