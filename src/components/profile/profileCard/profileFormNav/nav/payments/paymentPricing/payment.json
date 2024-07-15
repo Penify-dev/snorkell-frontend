@@ -27,8 +27,8 @@
       "price_id_monthly": "price_basic_monthly_14_feb_2023"
     },
     "productPaymentPerYear": {
-      "planAmountPerYear": "120",
-      "planDiscountedAmountPerYear": "110",
+      "planAmountPerYear": "216",
+      "planDiscountedAmountPerYear": "194",
       "price_id_yearly": "price_basic_yearly_14_feb_2023"
     },
     "priceType": "USD"
