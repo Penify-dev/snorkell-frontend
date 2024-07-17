@@ -9,22 +9,22 @@ export interface PaymentStatus {
 export const paymentStatuses: PaymentStatus[] = [
   {
     id: 1,
-    name: 'profile.nav.payments.status.paid',
+    name: 'paymentHistory.status.complete',
     priority: Priority.LOW,
   },
   {
     id: 2,
-    name: 'profile.nav.payments.status.scheduled',
+    name: 'paymentHistory.status.active',
     priority: Priority.INFO,
   },
   {
     id: 3,
-    name: 'profile.nav.payments.status.pending',
+    name: 'paymentHistory.status.pending',
     priority: Priority.MEDIUM,
   },
   {
     id: 4,
-    name: 'profile.nav.payments.status.failed',
+    name: 'paymentHistory.status.failed',
     priority: Priority.HIGH,
   },
 ];

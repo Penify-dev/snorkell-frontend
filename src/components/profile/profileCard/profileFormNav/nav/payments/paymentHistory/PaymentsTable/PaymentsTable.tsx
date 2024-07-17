@@ -4,24 +4,23 @@ import { useTheme } from 'styled-components';
 import { ColumnType } from 'antd/lib/table';
 import { Dates } from 'constants/Dates';
 import { Status } from '../Status/Status';
-import { PaymentStatus } from 'constants/paymentStatuses';
+import { PaymentStatus, paymentStatuses } from 'constants/paymentStatuses';
 import { colorTypeFrom } from '@app/utils/utils';
 import { PaymentHistoryTable } from './PaymentsTable.styles';
 import { BaseEmpty } from '@app/components/common/BaseEmpty/BaseEmpty';
 import { Empty } from 'antd';
+import { PaymentHistoryTypes } from '@app/api/payment.api';
 
-interface Status {
+interface PaymentHistoryRecord {
   key: number;
-  usrID: string;
   date: string;
-  totalAmount: string | React.ReactNode;
-  planType: string | React.ReactNode;
+  totalAmount: string;
+  planType: string;
   status: PaymentStatus;
 }
 
 interface PaymentsTableProps {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  payments: any[];
+  payments: PaymentHistoryTypes[];
 }
 
 export const PaymentsTable: React.FC<PaymentsTableProps> = ({ payments }) => {
@@ -39,14 +38,22 @@ export const PaymentsTable: React.FC<PaymentsTableProps> = ({ payments }) => {
     ),
   };
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const columns: ColumnType<Status>[] = useMemo(() => {
-    return [
+  const columns: ColumnType<PaymentHistoryRecord>[] = useMemo(
+    () => [
       {
         title: t('profilePage.heading.paymentDate'),
         dataIndex: 'date',
         key: 'date',
         render: (text: string) => Dates.format(text, 'LL'),
+        align: 'center',
+        sorter: (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime(),
+        sortDirections: ['ascend', 'descend'],
+        defaultSortOrder: 'descend',
+      },
+      {
+        title: t('profilePage.heading.planType'),
+        dataIndex: 'planType',
+        key: 'planType',
         align: 'center',
       },
       {
@@ -56,31 +63,35 @@ export const PaymentsTable: React.FC<PaymentsTableProps> = ({ payments }) => {
         align: 'center',
       },
       {
-        title: t('profilePage.heading.planType'),
-        dataIndex: 'planType',
-        key: 'planType',
-        align: 'center',
-      },
-      {
         title: t('profilePage.heading.paymentStatus'),
         dataIndex: 'status',
         key: 'status',
-        render: (status: PaymentStatus) => (
-          <Status color={theme[colorTypeFrom(status.priority)]} text={t(status.name).toUpperCase()} />
-        ),
+        render: (status: string) => {
+          const matchedStatus = paymentStatuses.find((s) => t(s.name) === status);
+
+          if (matchedStatus) {
+            const statusColor = theme[colorTypeFrom(matchedStatus.priority)];
+            const statusName = t(matchedStatus.name).split('_')[1].toUpperCase();
+
+            return <Status color={statusColor} text={statusName === 'COMPLETE' ? 'PAID' : statusName} />;
+          }
+        },
         align: 'center',
       },
-    ];
-  }, [t, theme]);
+    ],
+    [t, theme],
+  );
+
+  const formatPlanType = (planType: string) =>
+    `${planType.split('_')[1].charAt(0).toUpperCase() + planType.split('_')[1].slice(1)} ${planType.split('_')[2].charAt(0).toUpperCase() + planType.split('_')[2].slice(1)} Plan`;
 
   const dataSource = useMemo(
     () =>
       payments.map((payment, index) => ({
         key: index,
-        usrID: index,
-        date: payment.date,
-        totalAmount: '$ ' + payment.amount,
-        planType: payment.planType,
+        date: payment.created_at,
+        totalAmount: `${payment.order_currency} ${payment.order_amount}`,
+        planType: formatPlanType(payment.order_id),
         status: payment.status,
       })),
     [payments],
@@ -88,11 +99,13 @@ export const PaymentsTable: React.FC<PaymentsTableProps> = ({ payments }) => {
 
   return (
     <PaymentHistoryTable
-      size="middle"
       columns={columns}
       dataSource={dataSource}
-      pagination={false}
       locale={customMsg}
+      pagination={{
+        pageSize: 5,
+        total: payments.length,
+      }}
     />
   );
 };

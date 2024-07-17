@@ -10,7 +10,7 @@ export const ContentWrapper = styled.div<ContentWrapperProps>`
   ${(props) =>
     !props.isEmptyHistory &&
     css`
-      margin: ${normalizeProp([0, -defaultPaddings.xs[1], -defaultPaddings.xs[0], -defaultPaddings.xs[1]])};
+      margin: ${normalizeProp([0, 0, -defaultPaddings.xs[0], 0])};
     `}
 
   @media only screen and (${media('md')}) {

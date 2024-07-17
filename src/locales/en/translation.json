@@ -311,6 +311,14 @@
     "profileLogout": "Logout",
     "profileTitle": "Profile"
   },
+  "paymentHistory": {
+    "status": {
+      "active": "PAYMENT_ACTIVE",
+      "complete": "PAYMENT_COMPLETE",
+      "failed": "PAYMENT_FAILED",
+      "pending": "PAYMENT_PENDING"
+    }
+  },
   "profilePage": {
     "fullness": "Profile fullness",
     "heading": {

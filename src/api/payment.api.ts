@@ -1,19 +1,20 @@
 import { cardThemes } from '@app/constants/cardThemes';
 import { PaymentCard } from '@app/interfaces/interfaces';
 import { readToken } from '@app/services/localStorage.service';
+import httpApi from './http.api';
 
 export interface PaymentHistoryTypes {
-  date: number;
-  amount: number;
-  planType: string;
+  created_at: number;
+  order_amount: number;
+  order_currency: string;
+  order_id: string;
   status: string;
 }
 
-export const getPaymentHistory = () => {
-  const transaction_API_URL = `${import.meta.env.VITE_BASE_URL}/transactions?token=${readToken()}`;
+export const getPaymentHistory = (): Promise<PaymentHistoryTypes[]> =>
+  httpApi.get<PaymentHistoryTypes[]>(`/transactions?token=${readToken()}`).then(({ data }) => data);
 
-  return fetch(transaction_API_URL);
-  /*
+/*
     return new Promise((resolve) => {
     setTimeout(() => {
       resolve([
@@ -42,7 +43,6 @@ export const getPaymentHistory = () => {
     }, 1000);
   });
   */
-};
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const getPaymentCards = (id: number): Promise<PaymentCard[]> =>

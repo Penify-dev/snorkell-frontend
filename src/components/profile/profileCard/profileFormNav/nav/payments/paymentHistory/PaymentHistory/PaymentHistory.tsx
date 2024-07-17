@@ -15,8 +15,8 @@ export const PaymentHistory: React.FC = () => {
 
   useEffect(() => {
     getPaymentHistory()
-      .then((res) => res.json())
-      .then((data) => setHistory(data));
+      .then((data) => setHistory(data))
+      .catch((err) => console.error(err));
   }, []);
 
   const content = useMemo(
