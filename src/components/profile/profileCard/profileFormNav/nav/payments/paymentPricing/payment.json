@@ -2,9 +2,9 @@
   {
     "className": "freemium-plan",
     "planName": "Freemium",
-    "privateFeature": ["3 Commits Daily"],
-    "publicFeature": ["Unlimited Commits"],
-    "additionalFeature": ["1 Full Repo Documentation"],
+    "privateFeature": ["✔ Code Documentation - 5 Commits/Day", "✘ Full Repo Documentation", "✔ PR Documentation(*)", "✔ Architecture Documentation(*)", "✔ API Documentation(*)", "✔ Cli tools"],
+    "publicFeature": ["✔ Code Documentation - 5 Commits/Day", "✔ Full Repo Documentation(*)", "✔ PR Documentation(*)", "✔ Architecture Documentation(*)", "✔ API Documentation(*)", "✔ Cli tools"],
+    "additionalFeature": [],
     "productPaymentPerMonth": {
       "planAmountPerMonth": "0",
       "price_id_monthly": ""
@@ -18,10 +18,10 @@
   },
   {
     "className": "basic-plan",
-    "planName": "Basic",
-    "privateFeature": ["Unlimited Commits for 1 Repo"],
-    "publicFeature": ["Unlimited Commits"],
-    "additionalFeature": ["3 Full Repo Documentation"],
+    "planName": "Premium",
+    "privateFeature": ["✔ Code Documentation - Unlimited", "✔ Everything that is in Freemium(Public) Plan"],
+    "publicFeature": [],
+    "additionalFeature": [],
     "productPaymentPerMonth": {
       "planAmountPerMonth": "18",
       "price_id_monthly": "price_basic_monthly_14_feb_2023"
@@ -30,6 +30,23 @@
       "planAmountPerYear": "216",
       "planDiscountedAmountPerYear": "194",
       "price_id_yearly": "price_basic_yearly_14_feb_2023"
+    },
+    "priceType": "USD"
+  },
+  {
+    "className": "pro-plan",
+    "planName": "Pro",
+    "privateFeature": ["✔ Code Documentation - Unlimited", "✔ Full Repo Documentation", "✔ PR Documentation", "✔ Architecture Documentation", "✔ API Documentation", "✔ Cli tools"],
+    "publicFeature": [],
+    "additionalFeature": [],
+    "productPaymentPerMonth": {
+      "planAmountPerMonth": "25",
+      "price_id_monthly": "price_pro_monthly_26_feb_2024"
+    },
+    "productPaymentPerYear": {
+      "planAmountPerYear": "300",
+      "planDiscountedAmountPerYear": "270",
+      "price_id_yearly": "price_pro_yearly_26_feb_2023"
     },
     "priceType": "USD"
   },
