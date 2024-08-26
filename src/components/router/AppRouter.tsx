@@ -22,6 +22,7 @@ import GoogleOauthPage from '@app/pages/AuthPages/GoogleOAuthPage/GoogleOAuthPag
 import GithubOAuthPage from '@app/pages/AuthPages/GithubOAuthPage/GithubOAuthPage';
 import DocGenContentPage from '@app/pages/DashboardPages/DocGenDashboardPage/DocGenContentPage/DocGenContentPage';
 import DocGenOrgPage from '@app/pages/DashboardPages/DocGenDashboardPage/DocGenOrgPage/DocGenOrgPage';
+import { LocalHostLogin } from '../auth/LocalHostLogin/LocalHostLogin';
 
 const ServerErrorPage = React.lazy(() => import('@app/pages/ServerErrorPage'));
 const Error404Page = React.lazy(() => import('@app/pages/Error404Page'));
@@ -58,6 +59,7 @@ const AuthLayoutFallback = withLoading(AuthLayout);
 const LogoutFallback = withLoading(Logout);
 
 const RapidLoginAuth = withLoading(RapidLogin);
+const LocalHostLoginAuth = withLoading(LocalHostLogin);
 const GoogleOauth = withLoading(GoogleOauthPage);
 const GithubOauth = withLoading(GithubOAuthPage);
 
@@ -138,6 +140,7 @@ export const AppRouter: React.FC = () => {
         <Route path="/auth" element={<AuthLayoutFallback />}>
           <Route path="login" element={<LoginPage />} />
           <Route path="rapid/login" element={<RapidLoginAuth />} />
+          <Route path="localhost/login" element={<LocalHostLoginAuth />} />
           <Route path="sign-up" element={<SignUpPage />} />
           <Route
             path="lock"
