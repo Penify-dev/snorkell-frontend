@@ -61,7 +61,7 @@ export const PaymentPricing = () => {
           <PaymentSwitcher>
             <span className={!switchState ? 'active' : ''}>{t('time.monthly')}</span>
             <BaseSwitch checked={switchState} onChange={() => setSwithState(!switchState)} />
-            <span className={switchState ? 'active' : ''}>{t('time.annually')}</span>
+            <span className={switchState ? 'active' : ''}>{t('time.annually')}(10% discount)</span>
           </PaymentSwitcher>
 
           <BaseDropdown menu={{ items: currencySetterItems }} trigger={['click']} placement="bottomLeft">

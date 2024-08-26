@@ -58,20 +58,20 @@ export const PlanPricingCard: React.FC = () => {
 
             <ul>
               {privateFeature.map((data: string, index: number) => (
-                <li key={index}>✔ {data}</li>
+                <li key={index}>{data}</li>
               ))}
             </ul>
           </div>
-
+          {publicFeature.length > 0 ?(
           <div className="mini-wrap">
-            {publicFeature.length > 0 ? <Title level={3}>Public Repository</Title> : null}
+            <Title level={3}>Public Repository</Title>
 
             <ul>
               {publicFeature.map((data: string, index: number) => (
-                <li key={index}>✔ {data}</li>
+                <li key={index}>{data}</li>
               ))}
             </ul>
-          </div>
+          </div>): null}
         </>
       ) : null}
 
@@ -79,7 +79,7 @@ export const PlanPricingCard: React.FC = () => {
         <ul>
           {additionalFeature.map((data: string, index: number) => (
             <li key={index} className={`${planName === 'Elite' ? 'add-space' : ''}`}>
-              ✔ {data}
+              {data}
             </li>
           ))}
         </ul>

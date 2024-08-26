@@ -70,7 +70,9 @@ export const PaymentPricingContent: React.FC<PaymentContentProps> = ({
   const priceID = switchState ? productPaymentPerYear.price_id_yearly : productPaymentPerMonth.price_id_monthly;
 
   const handlePlanClick = () => {
-    setIsCheckoutModalOpen(planName === 'Basic');
+    const openCheckoutModel = ['Premium', 'Pro'].indexOf(planName) >= 0;
+    console.log('handlePlanClick', planName, openCheckoutModel);
+    setIsCheckoutModalOpen(openCheckoutModel);
   };
 
   const id = useAppSelector((state) => state.user?.user?.id);
@@ -82,7 +84,8 @@ export const PaymentPricingContent: React.FC<PaymentContentProps> = ({
   }, [id]);
 
   useEffect(() => {
-    if (planName === 'Basic' && redirectToPayment) {
+    const openCheckoutModel = ['Premium', 'Pro'].indexOf(planName) >= 0;
+    if (openCheckoutModel && redirectToPayment) {
       setIsCheckoutModalOpen(true);
     }
   }, [redirectToPayment]);
