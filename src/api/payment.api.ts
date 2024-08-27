@@ -14,36 +14,6 @@ export interface PaymentHistoryTypes {
 export const getPaymentHistory = (): Promise<PaymentHistoryTypes[]> =>
   httpApi.get<PaymentHistoryTypes[]>(`/transactions`).then(({ data }) => data);
 
-/*
-    return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve([
-        {
-          date: Date.now(), // Current timestamp
-          amount: 100, // Example amount
-          planType: 'Basic', // Example plan type
-          status: {
-            id: 1,
-            name: 'Paid',
-            priority: 1, // Example priority
-          },
-        },
-
-        {
-          date: Date.now(), // Current timestamp
-          amount: 100, // Example amount
-          planType: 'Pro', // Example plan type
-          status: {
-            id: 1,
-            name: 'Failed',
-            priority: 3, // Example priority
-          },
-        },
-      ]);
-    }, 1000);
-  });
-  */
-
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const getPaymentCards = (id: number): Promise<PaymentCard[]> =>
   new Promise((res) =>
