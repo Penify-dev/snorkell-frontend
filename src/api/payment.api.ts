@@ -12,7 +12,7 @@ export interface PaymentHistoryTypes {
 }
 
 export const getPaymentHistory = (): Promise<PaymentHistoryTypes[]> =>
-  httpApi.get<PaymentHistoryTypes[]>(`/transactions?token=${readToken()}`).then(({ data }) => data);
+  httpApi.get<PaymentHistoryTypes[]>(`/transactions`).then(({ data }) => data);
 
 /*
     return new Promise((resolve) => {
