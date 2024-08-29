@@ -5,5 +5,14 @@
     },
     "mimeTypes": {
         ".json": "text/json"
+    },
+    "routes": [
+    {
+      "route": "/*",
+      "headers": {
+        "X-Frame-Options": "DENY",
+        "Content-Security-Policy": "frame-ancestors 'none';"
+      }
     }
+  ]
 }
