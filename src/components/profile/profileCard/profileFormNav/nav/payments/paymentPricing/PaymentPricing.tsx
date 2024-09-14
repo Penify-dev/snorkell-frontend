@@ -1,4 +1,4 @@
-import { exchangeRateApi } from '@app/api/analytics.api';
+import { exchangeRateApi, getLocationApi } from '@app/api/analytics.api';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseForm } from '@app/components/common/forms/BaseForm/BaseForm';
@@ -50,7 +50,17 @@ export const PaymentPricing = () => {
         setExchangeRateUSDToINR(83);
         console.error('Unable to find exchange rate: ', err);
       });
-  });
+  }, []);
+
+  useEffect(() => {
+    getLocationApi()
+      .then((data) => {
+        setCurrency(data.currency_code);
+      })
+      .catch((err) => {
+        console.error('Unable to get location: ', err);
+      });
+  }, []);
 
   const content = (
     <BaseRow gutter={[32, 32]}>

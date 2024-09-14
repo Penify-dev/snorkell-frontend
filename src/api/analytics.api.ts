@@ -2,7 +2,7 @@ import httpApi from './http.api';
 
 export type SiteUrls = {
   site_url: string;
-}
+};
 
 export type GitAppUsageType = {
   repo_name: string;
@@ -35,14 +35,17 @@ export const getGitAppUsage = (orgName?: string): Promise<GitAppUsageType[]> => 
   return httpApi.get<GitAppUsageType[]>(url).then(({ data }) => data);
 };
 
-
-
 export const exchangeRateApi = (): Promise<number> => {
   const url = `/v1/analytics/conversionRates`;
   return httpApi.get<number>(url).then(({ data }) => data);
 };
 
+export const getLocationApi = (): Promise<any> => {
+  const url = `/v1/analytics/getLocation`;
+  return httpApi.get(url).then(({ data }) => data);
+};
+
 export const getGitApp = (orgName?: string, repoName?: string, vendor?: string): Promise<GitAppUsageType> => {
-  const url = `/app/github/get/repo?orgName=${orgName}&repoName=${repoName}&vendor=${vendor}`
+  const url = `/app/github/get/repo?orgName=${orgName}&repoName=${repoName}&vendor=${vendor}`;
   return httpApi.get<GitAppUsageType>(url).then(({ data }) => data);
 };
