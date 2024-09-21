@@ -1,7 +1,7 @@
 import React from 'react';
 import * as S from './MainSider/MainSider.styles';
 import { RightOutlined } from '@ant-design/icons';
-import { useResponsive } from 'hooks/useResponsive';
+import { useResponsive } from '@app/hooks/useResponsive';
 import darkLogo from '@app/assets/penify-dark-logo.png';
 import lightLogo from '@app/assets/penify-light-logo.png';
 import { useTranslation } from 'react-i18next';

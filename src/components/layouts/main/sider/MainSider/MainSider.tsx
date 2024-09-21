@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Overlay } from '@app/components/common/Overlay/Overlay';
-import { useResponsive } from 'hooks/useResponsive';
+import { useResponsive } from '@app/hooks/useResponsive';
 import * as S from './MainSider.styles';
 import { SiderLogo } from '../SiderLogo';
 import SiderMenu from '../SiderMenu/SiderMenu';

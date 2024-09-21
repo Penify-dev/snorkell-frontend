@@ -1,7 +1,7 @@
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 import './i18n';
-import 'config/config';
+import '@app/config/config';
 import { Provider } from 'react-redux';
 import { store } from '@app/store/store';
 import { createRoot } from 'react-dom/client';

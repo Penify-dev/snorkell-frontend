@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { PaymentHistory } from './paymentHistory/PaymentHistory/PaymentHistory';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
-import { useResponsive } from 'hooks/useResponsive';
+import { useResponsive } from '@app/hooks/useResponsive';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
 import { PaymentPricing } from './paymentPricing/PaymentPricing';
