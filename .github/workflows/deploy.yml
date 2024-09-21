@@ -1,0 +1,58 @@
+name: Deploy on Azure Static Web Apps CI/CD
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build_and_deploy_job:
+    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')
+    runs-on: ubuntu-latest
+    name: Build and Deploy Job
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          lfs: false
+
+      - name: Setup Node.js environment
+        uses: actions/setup-node@v4
+        with: 
+          node-version: "20"
+
+      - name: Setup Yarn v4
+        run: corepack enable && yarn set version stable
+
+      - name: Install dependencies
+        run: yarn install
+
+      - name: Build project
+        run: yarn build
+        env:
+          IS_STATIC_EXPORT: true
+
+      - name: Deploy
+        id: builddeploy
+        uses: Azure/static-web-apps-deploy@v1
+        env:
+          IS_STATIC_EXPORT: true
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_GRAY_HILL_085BE560F }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }} # Interacting with the Github repository (commenting on PR)
+          action: "upload"
+          app_location: "/build" # location of the app source code
+          api_location: "" # location of Azure Functions source code
+          output_location: "" # location of compiled application code after building
+          skip_app_build: true
+
+  close_pull_request_job:
+    if: github.event_name == 'pull_request' && github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    name: Close Pull Request Job
+    steps:
+      - name: Close Pull Request
+        id: closepullrequest
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_GRAY_HILL_085BE560F }}
+          action: "close"
