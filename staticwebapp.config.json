@@ -1,18 +1,29 @@
 {
+  "globalHeaders": {
+    "Content-Security-Policy": "default-src https: 'unsafe-eval' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'",
+    "X-Frame-Options": "DENY"
+  },
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": ["/static/images/*.{png,jpg,gif}", "/static/css/*"]
-  },
-  "mimeTypes": {
-    ".json": "application/json"
+    "exclude": ["/assets/*"]
   },
   "routes": [
     {
-      "route": "/*",
+      "route": "/assets/*",
       "headers": {
-        "X-Frame-Options": "DENY",
-        "Content-Security-Policy": "frame-ancestors 'none';"
+        "cache-control": "public, max-age=86400, must-revalidate"
       }
+    },
+    {
+      "route": "/*",
+      "serve": "/index.html",
+      "statusCode": 200
     }
-  ]
+  ],
+  "mimeTypes": {
+    ".json": "application/json",
+    ".js": "application/javascript",
+    ".css": "text/css",
+    ".html": "text/html"
+  }
 }
