@@ -8,7 +8,3 @@ export const SettingsOverlayMenu = styled.div`
 export const RadioBtn = styled(BaseRadio)`
   font-size: ${({ theme }) => theme.fontSizes.xs};
 `;
-
-export const PwaInstallWrapper = styled.div`
-  padding: 0 1rem 0.75rem;
-`;
