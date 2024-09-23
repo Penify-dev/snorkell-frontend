@@ -12,12 +12,12 @@
         "X-Frame-Options": "DENY",
         "Content-Security-Policy": "frame-ancestors 'none';"
       },
-      "serve": "/index.html",
+      "serve": "index.html",
       "statusCode": 200
     }
   ],
   "navigationFallback": {
-    "rewrite": "/index.html",
+    "rewrite": "index.html",
     "exclude": ["/images/*.{png,jpg,gif}", "/css/*", "/js/*", "/assets/*"]
   },
   "mimeTypes": {
