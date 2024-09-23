@@ -1,17 +1,17 @@
-version: '3.7'
 services:
   frontend:
-    build:
+    build: 
       context: .
       dockerfile: Dockerfile
-    stdin_open: true
-    volumes:
-      - './:/app:cached'
-      - './node_modules:/app/node_modules:cached'
-    environment:
-      - NODE_ENV=development
     ports:
       - '3000:3000'
+    environment:
+      - NODE_ENV=production
+    stdin_open: true
+    tty: true
+    volumes:
+      - './src:/snorkell-frontend/src:cached'
+      - './public:/snorkell-frontend/public:cached'
 
 networks:
   snorkell_network:

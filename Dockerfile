@@ -1,34 +1,30 @@
-# Use an official Node runtime as a parent image
-FROM node:20.12.1
+# Use the official Node.js v20 image as a base
+FROM node:20
 
-# Set the working directory in the container to /app
-RUN mkdir /app
-WORKDIR /app
+# Set the working directory to snorkell-frontend 
+WORKDIR /snorkell-frontend
 
-# Add `/app/node_modules/.bin` to $PATH
-ENV PATH /app/node_modules/.bin:$PATH
+# Enable corepack for yarn v4 support
+RUN corepack enable 
 
-# Copy package.json and yarn.lock (if available)
-COPY package.json yarn.lock ./
+# Copy package.json, yarn.lock and .yarnrc.yml
+COPY package.json yarn.lock .yarnrc.yml /snorkell-frontend/
 
-# Install any needed packages specified in package.json
-RUN yarn install
+# Set yarn version to stable v4
+RUN yarn set version stable 
 
-# Copy the rest of the current directory contents into the container at /app
-COPY . .
+# Install dependencies
+RUN yarn install --frozen-lockfile
 
-# Build the project for production.
-RUN yarn build
+# Copy the rest of the application code
+COPY . /snorkell-frontend/
 
-# Expose the port your app runs on
+# Build the react app
+RUN yarn build 
+
+# Expost the port 
 EXPOSE 3000
 EXPOSE 35729
 
-# For serving static files, use a simple server like serve
-# RUN yarn global add serve
-
-# Set the command to start the app
-# CMD [ "yarn", "start" ]
-
-# Then, use serve to serve the build directory
-CMD [ "yarn", "dlx", "serve", "-s", "build" ]
+# Start the Vite preview server
+CMD ["yarn", "vite", "preview"]
