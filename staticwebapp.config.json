@@ -8,8 +8,13 @@
     }
   ],
   "navigationFallback": {
-    "rewrite": "/index.html",
-    "exclude": ["/images/*.{png,jpg,gif}", "/css/*", "/js/*", "/assets/*"]
+    "rewrite": "index.html",
+    "exclude": [
+      "/assets/*",
+      "/images/*",
+      "/css/*",
+      "/js/*"
+    ]
   },
   "mimeTypes": {
     ".json": "application/json",
