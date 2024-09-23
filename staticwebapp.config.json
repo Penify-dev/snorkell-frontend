@@ -1,12 +1,12 @@
 {
-    "navigationFallback": {
-        "rewrite": "index.html",
-        "exclude": ["/static/images/*.{png,jpg,gif}", "/static/css/*"]
-    },
-    "mimeTypes": {
-        ".json": "text/json"
-    },
-    "routes": [
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": ["/static/images/*.{png,jpg,gif}", "/static/css/*"]
+  },
+  "mimeTypes": {
+    ".json": "application/json"
+  },
+  "routes": [
     {
       "route": "/*",
       "headers": {

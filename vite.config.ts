@@ -13,21 +13,23 @@ export default defineConfig({
       include: '**/*.svg',
     }),
   ],
-  define: {
-    'process.env': process.env,
-  },
   build: {
-    outDir: 'build',
+    outDir: './build',
     chunkSizeWarningLimit: 10000,
-    commonjsOptions: {
-      transformMixedEsModules: true,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            return 'vendor';
+          }
+        },
+      },
     },
   },
+
   server: {
+    host: true,
     port: 3000,
-    watch: {
-      usePolling: true,
-    },
   },
   preview: {
     host: true,
