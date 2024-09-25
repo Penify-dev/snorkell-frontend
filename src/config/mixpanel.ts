@@ -1,0 +1,51 @@
+import mixpanel from 'mixpanel-browser';
+
+interface Dict {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  [key: string]: any;
+}
+
+const MIXPANEL_TOKEN = '3cc6dbdcb34ee3957202eda8395b58aa';
+
+let isInitialized = false;
+
+const initMixPanel = () => {
+  try {
+    mixpanel.init(MIXPANEL_TOKEN, {
+      track_pageview: false,
+      persistence: 'localStorage',
+      ignore_dnt: true,
+    });
+
+    isInitialized = true;
+
+    console.log('Mixpanel initialized');
+  } catch (err) {
+    console.log('Error initializing Mixpanel', err);
+  }
+};
+
+const ensureInit = () => {
+  if (!isInitialized) {
+    console.warn('Mixpanel not initialized. Initializing now.');
+    initMixPanel();
+  }
+};
+
+export const trackEvent = (event_name: string, properties?: Dict) => {
+  try {
+    ensureInit();
+    mixpanel.track(event_name, properties);
+  } catch (err) {
+    console.error('Error tracking event: ', err);
+  }
+};
+
+export const trackPageView = (url: string) => {
+  try {
+    ensureInit();
+    mixpanel.track('page_view', { url });
+  } catch (err) {
+    console.error('Error tracking page view: ', err);
+  }
+};

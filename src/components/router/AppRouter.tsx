@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 
 // no lazy loading for auth pages to avoid flickering
 const AuthLayout = React.lazy(() => import('@app/components/layouts/AuthLayout/AuthLayout'));
@@ -23,6 +23,7 @@ import GithubOAuthPage from '@app/pages/AuthPages/GithubOAuthPage/GithubOAuthPag
 import DocGenContentPage from '@app/pages/DashboardPages/DocGenDashboardPage/DocGenContentPage/DocGenContentPage';
 import DocGenOrgPage from '@app/pages/DashboardPages/DocGenDashboardPage/DocGenOrgPage/DocGenOrgPage';
 import { LocalHostLogin } from '../auth/LocalHostLogin/LocalHostLogin';
+import { trackPageView } from '@app/config/mixpanel';
 
 const ServerErrorPage = React.lazy(() => import('@app/pages/ServerErrorPage'));
 const Error404Page = React.lazy(() => import('@app/pages/Error404Page'));
@@ -63,6 +64,16 @@ const LocalHostLoginAuth = withLoading(LocalHostLogin);
 const GoogleOauth = withLoading(GoogleOauthPage);
 const GithubOauth = withLoading(GithubOAuthPage);
 
+const PageViewTracker: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const location = useLocation();
+
+  useEffect(() => {
+    trackPageView(location.pathname);
+  }, [location]);
+
+  return <>{children}</>;
+};
+
 const Redirector: React.FC<{ to: string }> = ({ to }) => {
   const navigate = useNavigate();
   useEffect(() => {
@@ -81,85 +92,87 @@ export const AppRouter: React.FC = () => {
 
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path={DASHBOARD_PATH} element={protectedLayout}>
-          <Route index element={<Redirector to={DOC_GEN_DASHBOARD_PATH} />} />
-          <Route
-            path={DOC_GEN_DASHBOARD_PATH}
-            element={
-              <RequireAuth>
-                <DocGenDashboard />
-              </RequireAuth>
-            }
-          />
+      <PageViewTracker>
+        <Routes>
+          <Route path={DASHBOARD_PATH} element={protectedLayout}>
+            <Route index element={<Redirector to={DOC_GEN_DASHBOARD_PATH} />} />
+            <Route
+              path={DOC_GEN_DASHBOARD_PATH}
+              element={
+                <RequireAuth>
+                  <DocGenDashboard />
+                </RequireAuth>
+              }
+            />
 
-          <Route
-            path={DOC_GEN_DASHBOARD_REPO_PATH}
-            element={
-              <RequireAuth>
-                <DocGenContent />
-              </RequireAuth>
-            }
-          />
+            <Route
+              path={DOC_GEN_DASHBOARD_REPO_PATH}
+              element={
+                <RequireAuth>
+                  <DocGenContent />
+                </RequireAuth>
+              }
+            />
 
-          <Route
-            path={DOC_GEN_DASHBOARD_ORG_PATH}
-            element={
-              <RequireAuth>
-                <DocGenListOrgs />
-              </RequireAuth>
-            }
-          />
+            <Route
+              path={DOC_GEN_DASHBOARD_ORG_PATH}
+              element={
+                <RequireAuth>
+                  <DocGenListOrgs />
+                </RequireAuth>
+              }
+            />
 
-          <Route
-            path={API_KEYS_DASHBOARD_PATH}
-            element={
-              <RequireAuth>
-                <ApiKeys />
-              </RequireAuth>
-            }
-          />
+            <Route
+              path={API_KEYS_DASHBOARD_PATH}
+              element={
+                <RequireAuth>
+                  <ApiKeys />
+                </RequireAuth>
+              }
+            />
 
-          <Route
-            path={COUPONS_DASHBOARD_PATH}
-            element={
-              <RequireAuth>
-                <Coupons />
-              </RequireAuth>
-            }
-          />
+            <Route
+              path={COUPONS_DASHBOARD_PATH}
+              element={
+                <RequireAuth>
+                  <Coupons />
+                </RequireAuth>
+              }
+            />
 
-          <Route path="server-error" element={<ServerError />} />
-          <Route path="404" element={<Error404 />} />
-          <Route path="profile" element={<ProfileLayout />}>
-            <Route path="personal-info" element={<PersonalInfo />} />
-            <Route path="security-settings" element={<SecuritySettings />} />
-            <Route path="payments" element={<Payments />} />
+            <Route path="server-error" element={<ServerError />} />
+            <Route path="404" element={<Error404 />} />
+            <Route path="profile" element={<ProfileLayout />}>
+              <Route path="personal-info" element={<PersonalInfo />} />
+              <Route path="security-settings" element={<SecuritySettings />} />
+              <Route path="payments" element={<Payments />} />
+            </Route>
           </Route>
-        </Route>
-        <Route path="/auth" element={<AuthLayoutFallback />}>
-          <Route path="login" element={<LoginPage />} />
-          <Route path="rapid/login" element={<RapidLoginAuth />} />
-          <Route path="localhost/login" element={<LocalHostLoginAuth />} />
-          <Route path="sign-up" element={<SignUpPage />} />
-          <Route
-            path="lock"
-            element={
-              <RequireAuth>
-                <LockPage />
-              </RequireAuth>
-            }
-          />
-          <Route path="forgot-password" element={<ForgotPasswordPage />} />
-          <Route path="security-code" element={<SecurityCodePage />} />
-          <Route path="new-password" element={<NewPasswordPage />} />
-        </Route>
-        <Route path="/oauth" element={<AuthLayoutFallback />}>
-          <Route path="google" element={<GoogleOauth />} />
-          <Route path="github" element={<GithubOauth />} />
-        </Route>
-        <Route path="/logout" element={<LogoutFallback />} />
-      </Routes>
+          <Route path="/auth" element={<AuthLayoutFallback />}>
+            <Route path="login" element={<LoginPage />} />
+            <Route path="rapid/login" element={<RapidLoginAuth />} />
+            <Route path="localhost/login" element={<LocalHostLoginAuth />} />
+            <Route path="sign-up" element={<SignUpPage />} />
+            <Route
+              path="lock"
+              element={
+                <RequireAuth>
+                  <LockPage />
+                </RequireAuth>
+              }
+            />
+            <Route path="forgot-password" element={<ForgotPasswordPage />} />
+            <Route path="security-code" element={<SecurityCodePage />} />
+            <Route path="new-password" element={<NewPasswordPage />} />
+          </Route>
+          <Route path="/oauth" element={<AuthLayoutFallback />}>
+            <Route path="google" element={<GoogleOauth />} />
+            <Route path="github" element={<GithubOauth />} />
+          </Route>
+          <Route path="/logout" element={<LogoutFallback />} />
+        </Routes>
+      </PageViewTracker>
     </BrowserRouter>
   );
 };
