@@ -9,3 +9,5 @@ Snorkell Dashboard is a free and easy-to-use admin template built on React 18+. 
 - **API Key Management**: Securely manage API keys for seamless integration with your development workflow.
 - **User Profile Management**: Manage user profiles and access control within the dashboard.
 - **Premium Features**: Upgrade to premium features for enhanced functionality and support.
+
+
