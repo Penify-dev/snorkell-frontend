@@ -1,9 +1,22 @@
 {
   "semi": true,
-  "tabWidth": 2,
-  "printWidth": 120,
   "singleQuote": true,
   "trailingComma": "es5",
-  "jsxSingleQuote": true,
-  "bracketSpacing": true
+  "tabWidth": 2,
+  "useTabs": false,
+  "printWidth": 100,
+  "bracketSpacing": true,
+  "jsxBracketSameLine": false,
+  "arrowParens": "always",
+  "endOfLine": "lf",
+  "jsxSingleQuote": false,
+  "quoteProps": "as-needed",
+  "overrides": [
+    {
+      "files": "*.ts?(x)",
+      "options": {
+        "parser": "typescript"
+      }
+    }
+  ]
 }
