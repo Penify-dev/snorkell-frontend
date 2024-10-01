@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BaseForm } from '@app/components/common/forms/BaseForm/BaseForm';
@@ -33,48 +34,79 @@ export const SecurityCodeForm: React.FC<SecurityCodeFormProps> = ({
 }) => {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const { notification } = useFeedback();
 
-  const handleBackClick = () => (onBack ? onBack() : navigate(-1));
+  const dispatch = useAppDispatch();
+  const { notification } = useFeedback();
+  const [params] = useSearchParams();
 
   const [securityCode, setSecurityCode] = useState('');
   const [isLoading, setLoading] = useState(false);
-  const [params] = useSearchParams();
+
   const emailId = params.get('email');
   const emailToUse = emailToVerify || emailId;
-  const dispatch = useAppDispatch();
+
+  const handleBackClick = useCallback(() => {
+    if (onBack) {
+      onBack();
+    } else {
+      navigate(-1);
+    }
+  }, [navigate, onBack]);
+
+  const handleResetPassword = useCallback(async () => {
+    if (!emailToUse) return;
+
+    try {
+      setLoading(true);
+      await dispatch(doVerifySecurityCode({ code: securityCode, email: emailToUse })).unwrap();
+      if (onFinish) {
+        onFinish();
+      } else {
+        navigate(`/auth/new-password?email=${emailToUse}&code=${securityCode}`);
+      }
+    } catch (err: any) {
+      notification.error({ message: err.message });
+    } finally {
+      setLoading(false);
+    }
+  }, [dispatch, emailToUse, navigate, notification, onFinish, securityCode]);
+
+  const handleEmailVerification = useCallback(async () => {
+    if (!emailToUse) return;
+
+    try {
+      setLoading(true);
+      const resp = await verifyEmail(emailToUse, securityCode);
+      const { success, message, token } = resp.data;
+      if (success) {
+        notification.success({ message });
+        onVerificationSuccess?.();
+        onFinish?.();
+        navigate(`/auth/rapid/login?token=${token}`);
+      }
+    } catch (error) {
+      console.error(error);
+      notification.error({ message: t('auth.incorrectCode') });
+    } finally {
+      setLoading(false);
+    }
+  }, [emailToUse, navigate, notification, onFinish, onVerificationSuccess, securityCode, t]);
 
   useEffect(() => {
     if (securityCode.length === 6 && emailToUse) {
-      setLoading(true);
-
       if (verificationType === 'reset-password') {
-        dispatch(doVerifySecurityCode({ code: securityCode, email: emailToUse }))
-          .unwrap()
-          .then(onFinish || (() => navigate(`/auth/new-password?email=${emailToUse}&code=${securityCode}`)))
-          .catch((err) => {
-            notification.error({ message: err.message });
-            setLoading(false);
-          });
+        handleResetPassword();
       } else {
-        verifyEmail(emailToUse, securityCode)
-          .then((resp) => {
-            const { success, message, token } = resp.data;
-
-            if (success) {
-              notification.success({ message });
-              onVerificationSuccess?.();
-              onFinish?.();
-              navigate(`/auth/rapid/login?token=${token}`);
-              setLoading(false);
-            }
-          })
-          .catch(() => {
-            notification.error({ message: t('auth.incorrectCode') });
-          });
+        handleEmailVerification();
       }
     }
-  }, [emailToUse, securityCode, t]);
+  }, [
+    emailToUse,
+    handleEmailVerification,
+    handleResetPassword,
+    securityCode.length,
+    verificationType,
+  ]);
 
   return (
     <Auth.FormWrapper>
@@ -89,7 +121,11 @@ export const SecurityCodeForm: React.FC<SecurityCodeFormProps> = ({
           </S.ImageWrapper>
           <Auth.FormTitle>{t('auth.securityCodeTitle')}</Auth.FormTitle>
           <S.VerifyEmailDescription>{t('auth.common.verifyCodeSent')}</S.VerifyEmailDescription>
-          {isLoading ? <BaseSpin /> : <VerificationCodeInput autoFocus onChange={setSecurityCode} />}
+          {isLoading ? (
+            <BaseSpin />
+          ) : (
+            <VerificationCodeInput autoFocus onChange={setSecurityCode} />
+          )}
           <BaseButton type="link" onClick={() => onResendCode?.()}>
             <S.NoCodeText>{t('auth.securityCodeNoCode')}</S.NoCodeText>
           </BaseButton>

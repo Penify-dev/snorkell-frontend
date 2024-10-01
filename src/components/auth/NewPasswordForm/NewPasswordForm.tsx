@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BaseForm } from '@app/components/common/forms/BaseForm/BaseForm';
@@ -13,11 +13,6 @@ interface NewPasswordFormData {
   confirmPassword: string;
 }
 
-const initStates = {
-  password: '',
-  confirmPassword: '',
-};
-
 export const NewPasswordForm: React.FC = () => {
   const { t } = useTranslation();
   const { notification } = useFeedback();
@@ -25,36 +20,52 @@ export const NewPasswordForm: React.FC = () => {
   const dispatch = useAppDispatch();
   const [isLoading, setLoading] = useState(false);
 
-  const handleSubmit = (values: NewPasswordFormData) => {
-    setLoading(true);
+  const handleSubmit = useCallback(
+    async (values: NewPasswordFormData) => {
+      setLoading(true);
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const email = urlParams.get('email');
-    const code = urlParams.get('code');
+      const urlParams = new URLSearchParams(window.location.search);
+      const email = urlParams.get('email');
+      const code = urlParams.get('code');
 
-    if (!email || !code) {
-      return notification.error({
-        message: t('auth.emailCodeNotFound'),
-      });
-    }
-    dispatch(doSetNewPassword({ newPassword: values.password, email, code }))
-      .unwrap()
-      .then(() => {
+      if (!email || !code) {
+        notification.error({
+          message: t('auth.emailCodeNotFound'),
+        });
+
+        setLoading(false);
+        return;
+      }
+
+      try {
+        await dispatch(doSetNewPassword({ newPassword: values.password, email, code })).unwrap();
         navigate('/auth/login');
         notification.success({
           message: t('auth.newPassword.successMessage'),
           description: t('auth.newPassword.successDescription'),
         });
-      })
-      .catch((err) => {
-        notification.error({ message: err.message });
+      } catch (err) {
+        notification.error({
+          message: err instanceof Error ? err.message : 'Failed to set new password',
+        });
+      } finally {
         setLoading(false);
-      });
-  };
+      }
+    },
+    [dispatch, navigate, notification, t]
+  );
 
   return (
     <Auth.FormWrapper>
-      <BaseForm layout="vertical" onFinish={handleSubmit} requiredMark="optional" initialValues={initStates}>
+      <BaseForm
+        layout="vertical"
+        onFinish={handleSubmit}
+        requiredMark="optional"
+        initialValues={{
+          password: '',
+          confirmPassword: '',
+        }}
+      >
         <Auth.BackWrapper onClick={() => navigate(-1)}>
           <Auth.BackIcon />
           {t('auth.common.back')}

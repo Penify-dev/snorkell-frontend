@@ -32,6 +32,8 @@
       "newPassword": "New Password",
       "notValidEmail": "Please input a valid email address!",
       "notValidPassword": "Your password should be minimum eight characters and contain at least one uppercase letter, one lowercase letter and one number",
+      "otpResentToEmail": "OTP resent to your registered email - {{email}}",
+      "otpSentToEmail": "OTP sent to your registered email",
       "password": "Password",
       "requiredField": "This field is required!",
       "requiredPassword": "Please input your password!",
@@ -46,6 +48,8 @@
     "forgotPasswordInfo": "Enter your email address and we'll send a verification code to reset your password",
     "incorrectCode": "The entered code is incorrect. Please check and try again.",
     "login": {
+      "bitbucketLink": "Continue with Bitbucket",
+      "bitbucketTitle": "Bitbucket",
       "githubLink": "Continue with GitHub",
       "githubTitle": "GitHub",
       "googleLink": "Continue with Google",

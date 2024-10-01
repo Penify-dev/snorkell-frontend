@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -38,37 +38,52 @@ export const SignUpForm: React.FC = () => {
   const { t } = useTranslation();
   const { notification } = useFeedback();
 
-  const handleSubmit = (values: SignUpFormData) => {
-    setLoading(true);
+  const { isDesktop } = useResponsive();
 
-    if (!values.termOfUse) {
-      notification.error({ message: t('auth.signup.tou') });
-      setLoading(false);
-    }
+  const handleSubmit = useCallback(
+    async (values: SignUpFormData) => {
+      if (!values.termOfUse) {
+        notification.error({ message: t('auth.signup.tou') });
+        return;
+      }
 
-    dispatch(doSignUp(values))
-      .unwrap()
-      .then(() => {
+      setLoading(true);
+
+      try {
+        await dispatch(doSignUp(values)).unwrap();
         notification.success({
           message: t('auth.signup.signUpSuccessMessage'),
           description: t('auth.signup.signUpSuccessDescription'),
         });
         navigate('/auth/login');
-      })
-      .catch((err) => {
-        notification.error({ message: err.message });
+      } catch (err) {
+        notification.error({ message: err instanceof Error ? err.message : 'Sign up failed' });
+      } finally {
         setLoading(false);
-      });
-  };
+      }
+    },
+    [dispatch, navigate, notification, t]
+  );
+
+  const handleGoogleSignUp = useCallback(() => {
+    handleOauthSubmit({}, GOOGLE_OAUTH_URL, isDesktop);
+  }, [isDesktop]);
+
+  const handleGithubSignUp = useCallback(() => {
+    handleOauthSubmit({}, GITHUB_OAUTH_URL, isDesktop);
+  }, [isDesktop]);
 
   const privacyPolicyUrl = `${import.meta.env.VITE_BASE_URL}/privacy-policy`;
   const tocUrl = `${import.meta.env.VITE_BASE_URL}/toc`;
 
-  const { isDesktop } = useResponsive();
-
   return (
     <Auth.FormWrapper>
-      <BaseForm layout="vertical" onFinish={handleSubmit} requiredMark="optional" initialValues={initValues}>
+      <BaseForm
+        layout="vertical"
+        onFinish={handleSubmit}
+        requiredMark="optional"
+        initialValues={initValues}
+      >
         <S.Title>{t('auth.common.signUp')}</S.Title>
         <Auth.FormItem
           name="firstName"
@@ -126,11 +141,7 @@ export const SignUpForm: React.FC = () => {
           </Auth.SubmitButton>
         </BaseForm.Item>
         <BaseForm.Item noStyle>
-          <Auth.SocialButton
-            type="default"
-            htmlType="submit"
-            onClick={() => handleOauthSubmit({}, GOOGLE_OAUTH_URL, isDesktop)}
-          >
+          <Auth.SocialButton type="default" htmlType="submit" onClick={handleGoogleSignUp}>
             <Auth.SocialIconWrapper>
               <GoogleIcon />
             </Auth.SocialIconWrapper>
@@ -138,11 +149,7 @@ export const SignUpForm: React.FC = () => {
           </Auth.SocialButton>
         </BaseForm.Item>
         <BaseForm.Item noStyle>
-          <Auth.SocialButton
-            type="default"
-            htmlType="submit"
-            onClick={() => handleOauthSubmit({}, GITHUB_OAUTH_URL, isDesktop)}
-          >
+          <Auth.SocialButton type="default" htmlType="submit" onClick={handleGithubSignUp}>
             <Auth.SocialIconWrapper>
               <GithubOutlined />
             </Auth.SocialIconWrapper>

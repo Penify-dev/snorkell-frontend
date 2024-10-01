@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -7,88 +8,78 @@ import * as Auth from '@app/components/layouts/AuthLayout/AuthLayout.styles';
 import { useAppDispatch } from '@app/hooks/reduxHooks';
 import { doResetPassword } from '@app/store/slices/authSlice';
 import { useFeedback } from '@app/hooks/useFeedback';
-import { EmailAuthModal } from '@app/components/profile/profileCard/profileFormNav/nav/PersonalInfo/EmailItem/EmailItemStyles';
 import { SecurityCodeForm } from '../SecurityCodeForm/SecurityCodeForm';
 
-interface ForgotPasswordFormData {
+interface PasswordResetFormData {
   email: string;
 }
 
-const initValues = {
-  email: '',
-};
-
-type EmailData = {
+interface EmailState {
   email: string;
   error: string;
-};
+}
 
 export const ForgotPasswordForm: React.FC = () => {
   const { t } = useTranslation();
   const { notification } = useFeedback();
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  const [isLoading, setLoading] = useState(false);
-  const [isVerifyModalOpen, setVerifyModalOpen] = useState(false);
-  const [emailUpdate, setEmailUpdate] = useState<EmailData>({
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showVerificationModal, setShowVerificationModal] = useState(false);
+  const [emailState, setEmailState] = useState<EmailState>({
     email: '',
     error: '',
   });
 
-  const handleSubmit = (values: ForgotPasswordFormData) => {
-    setLoading(true);
-    dispatch(doResetPassword(values))
-      .unwrap()
-      .then(() => {
-        // navigate(`/auth/security-code?email=${values.email}&type=reset-password`);
-        setEmailUpdate(() => ({ email: values.email, error: '' }));
-        notification.success({ message: t('OTP sent to your registered email') });
-        setVerifyModalOpen(true);
-      })
-      .catch((err) => {
-        notification.error({ message: err.message });
-        setLoading(false);
-      });
-  };
+  const handlePasswordResetRequest = useCallback(
+    async (formData: PasswordResetFormData) => {
+      try {
+        setIsSubmitting(true);
+        await dispatch(doResetPassword(formData)).unwrap();
+        setEmailState({ email: formData.email, error: '' });
+        notification.success({ message: t('auth.common.otpSentToEmail') });
+        setShowVerificationModal(true);
+      } catch (error: any) {
+        notification.error({ message: error.message });
+      } finally {
+        setIsSubmitting(false);
+      }
+    },
+    [dispatch, notification, t]
+  );
 
-  const resendVerificationCode = useCallback(async () => {
-    // const email = emailUpdate.email;
-    console.log('resendVerificationCode');
-    setLoading(true);
-    dispatch(doResetPassword(emailUpdate))
-      .unwrap()
-      .then(() => {
-        // navigate(`/auth/security-code?email=${values.email}&type=reset-password`);
-        notification.success({ message: t(`OTP sent again your registered email - ${emailUpdate.email}`) });
-        setVerifyModalOpen(true);
-      })
-      .catch((err) => {
-        notification.error({ message: err.message });
-        setLoading(false);
+  const handleResendVerificationCode = useCallback(async () => {
+    try {
+      setIsSubmitting(true);
+      await dispatch(doResetPassword({ email: emailState.email })).unwrap();
+      notification.success({
+        message: t('auth.common.otpResentToEmail', { email: emailState.email }),
       });
-    // dispatch(doResetPassword(emailUpdate))
-    //   .unwrap()
-    //   .then(() => {
-    //     navigate(`/auth/security-code?email=${emailUpdate.email}&type=reset-password`);
-    //   })
-    //   .catch((err) => {
-    //     notification.error({ message: err.message });
-    //     setLoading(false);
-    //   });
-  }, [emailUpdate.email]);
+    } catch (error: any) {
+      notification.error({ message: error.message });
+    } finally {
+      setIsSubmitting(false);
+    }
+  }, [dispatch, emailState.email, notification, t]);
 
   return (
     <>
-      {isVerifyModalOpen ? (
+      {showVerificationModal ? (
         <SecurityCodeForm
-          onBack={() => setVerifyModalOpen(false)}
-          onResendCode={resendVerificationCode}
-          emailToVerify={emailUpdate.email}
-          verificationType='reset-password'
+          onBack={() => setShowVerificationModal(false)}
+          onResendCode={handleResendVerificationCode}
+          emailToVerify={emailState.email}
+          verificationType="reset-password"
         />
       ) : (
         <Auth.FormWrapper>
-          <BaseForm layout="vertical" onFinish={handleSubmit} requiredMark="optional" initialValues={initValues}>
+          <BaseForm
+            layout="vertical"
+            onFinish={handlePasswordResetRequest}
+            requiredMark="optional"
+            initialValues={{ email: '' }}
+          >
             <Auth.BackWrapper onClick={() => navigate(-1)}>
               <Auth.BackIcon />
               {t('auth.common.back')}
@@ -103,7 +94,7 @@ export const ForgotPasswordForm: React.FC = () => {
               <Auth.FormInput placeholder={t('auth.common.email')} />
             </Auth.FormItem>
             <BaseForm.Item noStyle>
-              <S.SubmitButton type="primary" htmlType="submit" loading={isLoading}>
+              <S.SubmitButton type="primary" htmlType="submit" loading={isSubmitting}>
                 {t('auth.sendInstructions')}
               </S.SubmitButton>
             </BaseForm.Item>
