@@ -1,48 +1,67 @@
-export const handleOauthSubmit = (params: Record<string, string>, providerLoginUrl: string, isDesktop = true) => {
+// Constants
+const POPUP_WIDTH = 600;
+const POPUP_HEIGHT = 600;
+const POPUP_CHECK_INTERVAL = 500;
+
+// URLs
+export const BITBUCKET_OAUTH2_URL =
+  'https://bitbucket.org/site/oauth2/authorize?client_id=aVJr7bcsrbJ83ZefDP&response_type=code';
+export const GITHUB_OAUTH_URL = '/oauth/github/login';
+export const GOOGLE_OAUTH_URL = '/oauth/google/login';
+export const GITHUB_CONNECTOR_URL = '/api/oauth/github/connect';
+export const GOOGLE_CONNECTOR_URL = '/api/oauth/google/connect';
+
+// Types
+type OAuthParams = Record<string, string>;
+
+// Helper Functions
+const centerPopup = (width: number, height: number) => {
+  const left = (screen.width - width) / 2;
+  const top = (screen.height - height) / 4;
+  return { left, top };
+};
+
+const openPopup = (url: string, name: string, width: number, height: number) => {
+  const { left, top } = centerPopup(width, height);
+  return window.open(url, name, `resizable=yes, width=${width}, height=${height}, top=${top}, left=${left}`);
+};
+
+const handleRedirect = (url: string) => {
+  window.location.href = url;
+};
+
+// Main Functions
+const handleOAuthModal = (loginUrl: string, isDesktop: boolean): void => {
+  if (!isDesktop) {
+    handleRedirect(loginUrl);
+    return;
+  }
+
+  const popup = openPopup(loginUrl, 'popup', POPUP_WIDTH, POPUP_HEIGHT);
+
+  if (!popup || popup.closed || typeof popup.closed === 'undefined') {
+    // Popup blocked, fallback to redirect
+    handleRedirect(loginUrl);
+    return;
+  }
+
+  const checkPopup = setInterval(() => {
+    if (!popup || popup.closed || typeof popup.closed === 'undefined') {
+      clearInterval(checkPopup);
+      handleRedirect('/');
+    }
+  }, POPUP_CHECK_INTERVAL);
+};
+
+export const handleOauthSubmit = (params: OAuthParams, providerLoginUrl: string, isDesktop = true): void => {
   const searchParams = new URLSearchParams(window.location.search);
   const queryParams = new URLSearchParams(params);
   const CLIENT_ORIGIN = import.meta.env.VITE_BASE_URL;
 
   let loginUrl = `${CLIENT_ORIGIN}${providerLoginUrl}`;
+  loginUrl += `?${searchParams}${queryParams.toString() ? `&${queryParams}` : ''}`;
 
-  if (searchParams) {
-    loginUrl = `${loginUrl}?${searchParams}`;
-  }
-
-  if (queryParams) {
-    loginUrl = `${loginUrl}&${queryParams}`;
-  }
-
-  if (!isDesktop) {
-    window.location.href = loginUrl;
-    return;
-  }
-
-  const popupWinWidth = 600;
-  const popupWinHeight = 600;
-  const left = (screen.width - popupWinWidth) / 2;
-  const top = (screen.height - popupWinHeight) / 4;
-
-  const popup = window.open(
-    loginUrl,
-    'popup',
-    `resizable=yes, width=${popupWinWidth}, height=${popupWinHeight}, top=${top}, left=${left}`,
-  );
-
-  if (!popup || popup.closed || typeof popup.closed == 'undefined') {
-    // POPUP BLOCKED
-    window.location.href = loginUrl;
-  }
-
-  const checkPopup = setInterval(() => {
-    if (!popup || popup.closed || typeof popup.closed == 'undefined') {
-      clearInterval(checkPopup);
-      window.location.href = '/';
-    }
-  }, 500);
+  handleOAuthModal(loginUrl, isDesktop);
 };
 
-export const GITHUB_OAUTH_URL = '/oauth/github/login';
-export const GOOGLE_OAUTH_URL = '/oauth/google/login';
-export const GITHUB_CONNECTOR_URL = '/api/oauth/github/connect'; // this will go as header redirect
-export const GOOGLE_CONNECTOR_URL = '/api/oauth/google/connect'; // this will go as header redirect
+export const handleOauth2Submit = (loginUrl: string, isDesktop = true): void => handleOAuthModal(loginUrl, isDesktop);
