@@ -11,5 +11,7 @@ export const InputNumber = React.forwardRef<HTMLInputElement, InputNumberProps>(
     <S.InputNumber ref={ref} $block={block} {...props}>
       {children}
     </S.InputNumber>
-  ),
+  )
 );
+
+InputNumber.displayName = 'InputNumber';

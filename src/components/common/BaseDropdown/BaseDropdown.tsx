@@ -1,7 +1,12 @@
 import type { DropdownProps } from 'antd';
 import * as S from './BaseDropdown.styles';
+import { ReactNode } from 'react';
 
-export const BaseDropdown: React.FC<DropdownProps> = ({ children, ...props }) => {
+interface BaseDropdownProps extends DropdownProps {
+  children?: ReactNode;
+}
+
+export const BaseDropdown: React.FC = ({ children, ...props }: BaseDropdownProps) => {
   return (
     <S.Dropdown getPopupContainer={(triggerNode) => triggerNode} {...props}>
       {children}

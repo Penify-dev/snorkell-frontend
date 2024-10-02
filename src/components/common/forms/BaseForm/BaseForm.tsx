@@ -19,13 +19,17 @@ export interface BaseFormInterface<T> extends FC<T> {
   Provider: typeof Form.Provider;
 }
 
-export const BaseForm: BaseFormInterface<BaseFormProps> = ({ onFinishFailed, layout = 'vertical', ...props }) => {
+export const BaseForm: BaseFormInterface<BaseFormProps> = ({
+  onFinishFailed,
+  layout = 'vertical',
+  ...props
+}: BaseFormProps) => {
   const { t } = useTranslation();
   const { notification } = useFeedback();
 
   const onFinishFailedDefault: typeof onFinishFailed = (error) => {
     notification.error({
-      message: t('common.error'),
+      message: t('auth.common.error'),
       description: error.errorFields[0].errors,
     });
   };

@@ -5,6 +5,8 @@ import * as S from './MaskedInput.styles';
 
 export type MaskedInputProps = ComponentPropsWithRef<typeof AntMaskedInput>;
 
-export const MaskedInput = forwardRef<InputRef, MaskedInputProps>((props, ref) => {
-  return <S.MaskedInput ref={ref} {...props} />;
-});
+export const MaskedInput = forwardRef<InputRef, MaskedInputProps>((props, ref) => (
+  <S.MaskedInput ref={ref} {...props} />
+));
+
+MaskedInput.displayName = 'MaskedInput';

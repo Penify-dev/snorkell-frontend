@@ -141,7 +141,7 @@ export const SignUpForm: React.FC = () => {
           </Auth.SubmitButton>
         </BaseForm.Item>
         <BaseForm.Item noStyle>
-          <Auth.SocialButton type="default" htmlType="submit" onClick={handleGoogleSignUp}>
+          <Auth.SocialButton type="default" htmlType="button" onClick={handleGoogleSignUp}>
             <Auth.SocialIconWrapper>
               <GoogleIcon />
             </Auth.SocialIconWrapper>
@@ -149,7 +149,7 @@ export const SignUpForm: React.FC = () => {
           </Auth.SocialButton>
         </BaseForm.Item>
         <BaseForm.Item noStyle>
-          <Auth.SocialButton type="default" htmlType="submit" onClick={handleGithubSignUp}>
+          <Auth.SocialButton type="default" htmlType="button" onClick={handleGithubSignUp}>
             <Auth.SocialIconWrapper>
               <GithubOutlined />
             </Auth.SocialIconWrapper>

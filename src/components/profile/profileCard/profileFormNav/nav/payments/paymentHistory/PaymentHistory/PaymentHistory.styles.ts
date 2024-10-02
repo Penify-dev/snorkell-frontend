@@ -1,6 +1,6 @@
 import styled, { css } from 'styled-components';
-import { defaultPaddings } from '@app/components/common/BaseCard/BaseCard';
 import { media, normalizeProp } from '@app/utils/utils';
+import { defaultPaddings } from '@app/interfaces/interfaces';
 
 interface ContentWrapperProps {
   isEmptyHistory: boolean;

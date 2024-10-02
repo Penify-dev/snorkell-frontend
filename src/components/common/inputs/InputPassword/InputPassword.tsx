@@ -13,5 +13,7 @@ export const InputPassword = React.forwardRef<BaseInputRef, InputPasswordProps>(
     <S.InputPassword ref={ref} className={className} {...props}>
       {children}
     </S.InputPassword>
-  ),
+  )
 );
+
+InputPassword.displayName = 'InputPassword';

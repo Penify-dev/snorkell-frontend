@@ -1,5 +1,6 @@
 import React from 'react';
-import { BaseButton, BaseButtonProps } from '@app/components/common/BaseButton/BaseButton';
+import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
+import { BaseButtonProps } from '@app/components/common/BaseButton/BaseButtonTypes';
 import { useTranslation } from 'react-i18next';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';

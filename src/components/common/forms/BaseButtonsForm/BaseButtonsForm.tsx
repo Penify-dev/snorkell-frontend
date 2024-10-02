@@ -20,13 +20,13 @@ export const BaseButtonsForm: BaseFormInterface<BaseButtonsFormProps> = ({
   loading = false,
   children,
   ...props
-}) => {
+}: BaseButtonsFormProps) => {
   const [formDefault] = BaseForm.useForm();
   const currentForm = form || formDefault;
 
   const onCancel = () => {
     currentForm?.resetFields();
-    setFieldsChanged && setFieldsChanged(false);
+    setFieldsChanged?.(false);
   };
 
   return (

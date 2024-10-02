@@ -10,7 +10,7 @@ export interface BaseCardProps extends CardProps {
   autoHeight?: boolean;
 }
 
-export const defaultPaddings = {
+const defaultPaddings = {
   xs: [30, 16],
   md: [40, 30],
   xl: [46, 40],

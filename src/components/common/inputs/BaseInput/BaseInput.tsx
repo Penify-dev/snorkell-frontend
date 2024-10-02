@@ -19,6 +19,8 @@ const InternalInput = React.forwardRef<BaseInputRef, BaseInputProps>(({ classNam
   </S.Input>
 ));
 
+InternalInput.displayName = 'InternalInput';
+
 export const BaseInput = InternalInput as BaseInputInterface;
 
 BaseInput.Group = Input.Group;

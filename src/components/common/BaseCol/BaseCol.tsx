@@ -5,3 +5,5 @@ import * as S from './BaseCol.styles';
 export type BaseColProps = ColProps;
 
 export const BaseCol = forwardRef<HTMLDivElement, BaseColProps>((props, ref) => <S.Col ref={ref} {...props} />);
+
+BaseCol.displayName = 'BaseCol';

@@ -5,8 +5,10 @@ import * as S from './BaseDatePicker.styles';
 export type BaseDatePickerProps = DatePickerProps;
 
 const DatePicker = React.forwardRef<React.Component<BaseDatePickerProps>, BaseDatePickerProps>(
-  ({ className, ...props }, ref) => <S.DatePicker ref={ref} className={className} {...props} />,
+  ({ className, ...props }, ref) => <S.DatePicker ref={ref} className={className} {...props} />
 );
+
+DatePicker.displayName = 'DatePicker';
 
 type DatePickerForwardRef = typeof DatePicker;
 

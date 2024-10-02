@@ -1,3 +1,4 @@
+import { WidthCategories } from '@app/styles/themes/types';
 import { NumericLiteral } from 'typescript';
 
 export type Dimension = number | string;
@@ -42,3 +43,9 @@ export interface PaymentCard {
   background: string;
   isEdit: boolean;
 }
+
+export const defaultPaddings = {
+  xs: [30, 16],
+  md: [40, 30],
+  xl: [46, 40],
+} as const satisfies WidthCategories;

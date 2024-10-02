@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
-import { Dates } from 'constants/Dates';
 import { BaseSelect, Option, BaseSelectProps } from '../BaseSelect/BaseSelect';
+import { Dates } from '@app/constants/Dates';
 
 export const MonthSelect: React.FC<BaseSelectProps> = ({ className, ...props }) => {
   const months = Dates.getMonths();
@@ -12,7 +12,7 @@ export const MonthSelect: React.FC<BaseSelectProps> = ({ className, ...props }) 
           {month}
         </Option>
       )),
-    [months],
+    [months]
   );
 
   return (

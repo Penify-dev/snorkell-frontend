@@ -24,5 +24,7 @@ export const BaseSelect = React.forwardRef<RefSelectProps, BaseSelectProps>(
     >
       {children}
     </S.Select>
-  ),
+  )
 );
+
+BaseSelect.displayName = 'BaseSelect';
