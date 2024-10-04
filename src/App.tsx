@@ -14,6 +14,7 @@ import { useAppSelector } from './hooks/reduxHooks';
 import { themeObject } from './styles/themes/themeVariables';
 import { getThemeConfig } from './styles/themeConfig';
 import { trackClicks } from './config/mixpanel';
+import { trackGAClicks } from './config/ga';
 
 const App: React.FC = () => {
   const { language } = useLanguage();
@@ -24,6 +25,11 @@ const App: React.FC = () => {
   useEffect(() => {
     document.addEventListener('click', trackClicks);
     return () => document.removeEventListener('click', trackClicks);
+  }, []);
+
+  useEffect(() => {
+    document.addEventListener('click', trackGAClicks);
+    return () => document.removeEventListener('click', trackGAClicks);
   }, []);
 
   useThemeWatcher();

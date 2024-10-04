@@ -24,11 +24,16 @@ import DocGenContentPage from '@app/pages/DashboardPages/DocGenDashboardPage/Doc
 import DocGenOrgPage from '@app/pages/DashboardPages/DocGenDashboardPage/DocGenOrgPage/DocGenOrgPage';
 import { LocalHostLogin } from '../auth/LocalHostLogin/LocalHostLogin';
 import { trackPageView } from '@app/config/mixpanel';
+import { trackGAPageView } from '@app/config/ga';
 
 const ServerErrorPage = React.lazy(() => import('@app/pages/ServerErrorPage'));
 const Error404Page = React.lazy(() => import('@app/pages/Error404Page'));
-const PersonalInfoPage = React.lazy(() => import('@app/pages/DashboardPages/ProfilePage/PersonalInfoPage'));
-const SecuritySettingsPage = React.lazy(() => import('@app/pages/AuthPages/SecuritySettingsPage/SecuritySettingsPage'));
+const PersonalInfoPage = React.lazy(
+  () => import('@app/pages/DashboardPages/ProfilePage/PersonalInfoPage')
+);
+const SecuritySettingsPage = React.lazy(
+  () => import('@app/pages/AuthPages/SecuritySettingsPage/SecuritySettingsPage')
+);
 const PaymentsPage = React.lazy(() => import('@app/pages/DashboardPages/PaymentPage/PaymentsPage'));
 const Logout = React.lazy(() => import('./Logout'));
 
@@ -69,6 +74,7 @@ const PageViewTracker: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
   useEffect(() => {
     trackPageView(location.pathname);
+    trackGAPageView(location.pathname);
   }, [location]);
 
   return <>{children}</>;
