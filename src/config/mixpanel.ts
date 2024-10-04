@@ -15,6 +15,7 @@ const initMixPanel = () => {
       track_pageview: false,
       persistence: 'localStorage',
       ignore_dnt: true,
+      debug: true,
     });
 
     isInitialized = true;
@@ -47,5 +48,34 @@ export const trackPageView = (url: string) => {
     mixpanel.track('page_view', { url });
   } catch (err) {
     console.error('Error tracking page view: ', err);
+  }
+};
+
+export const trackClicks = (event: MouseEvent) => {
+  const target = event.target as HTMLElement;
+
+  // check for anchor tags
+  const anchor = target.closest('a');
+  if (anchor instanceof HTMLAnchorElement) {
+    const href = anchor.getAttribute('href');
+    const linkText = anchor.textContent || 'Non-text link';
+    trackEvent('Link Clicked', {
+      destination: href,
+      linkText: linkText,
+    });
+    return;
+  }
+
+  // check for buttons
+  const btn = target.closest('button');
+  if (btn instanceof HTMLButtonElement) {
+    const btnText = btn.textContent || 'Non-text button';
+    const btnAction = btn.type || 'button';
+    trackEvent('Button Clicked', {
+      btnText,
+      btnAction,
+    });
+
+    return;
   }
 };
