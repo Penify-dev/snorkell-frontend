@@ -15,7 +15,6 @@ const initMixPanel = () => {
       track_pageview: false,
       persistence: 'localStorage',
       ignore_dnt: true,
-      debug: true,
     });
 
     isInitialized = true;
@@ -75,7 +74,6 @@ export const trackClicks = (event: MouseEvent) => {
       btnText,
       btnAction,
     });
-
     return;
   }
 };
