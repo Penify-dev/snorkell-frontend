@@ -4,12 +4,13 @@ import Title from 'antd/es/typography/Title';
 import { useTranslation } from 'react-i18next';
 import { SelectReposDropdown } from './selectReposDropdown/SelectReposDropdown';
 import { useFeedback } from '@app/hooks/useFeedback';
-import { cashfreeDoPayment, cashfreeDoSubscription } from '@app/api/cashfree.api';
+import { cashfreeDoSubscription } from '@app/api/cashfree.api';
 import { Flex, RadioChangeEvent } from 'antd';
 import { BaseSpin } from '@app/components/common/BaseSpin/BaseSpin';
 import { DashboardFooter } from '@app/components/profile/profileCard/profileFormNav/footer/Footer';
 import { BaseRadio } from '@app/components/common/BaseRadio/BaseRadio';
 import { PaymentContext } from '../../paymentContext/PaymentContext';
+import { paymentSelector } from '@app/api/paymentSelector.ts';
 
 export const PlanCheckoutModal: React.FC = () => {
   const { t } = useTranslation();
@@ -51,7 +52,7 @@ export const PlanCheckoutModal: React.FC = () => {
     }
 
     if (!isSubscriptionEnabled) {
-      cashfreeDoPayment(priceID, checkedItems.join(',')).catch((err) => {
+      paymentSelector(priceID, checkedItems.join(','), currency).catch((err) => {
         console.error(err);
         notification.error({ message: `Failed: ${err}` });
         setIsLoading(false);

@@ -1,9 +1,6 @@
 import { load } from '@cashfreepayments/cashfree-js';
 import httpApi from './http.api';
-
-export interface CashFreeCheckoutResponse {
-  cashfree_session_id: string;
-}
+import { paymentCheckout, PaymentCheckoutResponse } from '@app/api/paymentSelector.ts';
 
 export interface CashFreeSubscriptionResponse {
   message: string;
@@ -21,11 +18,6 @@ async function initializeCashfree() {
 
 initializeCashfree();
 
-export const cashFreeCheckout = (productId: string, repo_ids: string): Promise<CashFreeCheckoutResponse> => {
-  const url = `/cashfree/checkout?product_id=${productId}&repo_ids=${repo_ids}`;
-  return httpApi.get<CashFreeCheckoutResponse>(url).then(({ data }) => data);
-};
-
 export const cashfreeSubscription = async (
   productId: string,
   repo_ids: string,
@@ -34,10 +26,9 @@ export const cashfreeSubscription = async (
   return httpApi.get<CashFreeSubscriptionResponse>(url).then(({ data }) => data);
 };
 
-export const cashfreeDoPayment = async (productId: string, repo_ids: string) => {
-  const cashfreeCheckout: CashFreeCheckoutResponse = await cashFreeCheckout(productId, repo_ids);
+export const cashfreeDoPayment = async (sessionId: string) => {
   const checkoutOptions = {
-    paymentSessionId: cashfreeCheckout.cashfree_session_id,
+    paymentSessionId: sessionId,
     redirectTarget: '_self',
   };
   cashfree.checkout(checkoutOptions);
