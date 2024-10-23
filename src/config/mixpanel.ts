@@ -1,5 +1,15 @@
 import mixpanel from 'mixpanel-browser';
-import { UserModel } from '@app/domain/UserModel.ts';
+
+interface UserModel {
+  id: number;
+  firstName: string;
+  lastName: string;
+  email?: {
+    name: string
+  };
+  githubLoginId?: string;
+  googleLoginId?: string
+}
 
 interface Dict {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -37,9 +47,10 @@ const createUserProperties = (user?: UserModel | null) => {
   if (!user) return {};
 
   return {
-    distinct_id: user.id,
+    distinct_id: user.email?.name ?? user.id,
     user_id: user.id,
     user_email: user.email?.name,
+    user_fullName: `${user.firstName} ${user.lastName}`,
     github_id: user.githubLoginId,
     google_id: user.googleLoginId
   }
@@ -82,7 +93,7 @@ export const trackClicks = (event: MouseEvent, user: UserModel | null) => {
     trackEvent('Link Clicked', {
       destination: href,
       linkText: linkText,
-      user,
+      ...createUserProperties(user)
     });
     return;
   }
@@ -95,7 +106,7 @@ export const trackClicks = (event: MouseEvent, user: UserModel | null) => {
     trackEvent('Button Clicked', {
       btnText,
       btnAction,
-      user,
+      ...createUserProperties(user)
     });
     return;
   }
