@@ -25,6 +25,7 @@ import DocGenOrgPage from '@app/pages/DashboardPages/DocGenDashboardPage/DocGenO
 import { LocalHostLogin } from '../auth/LocalHostLogin/LocalHostLogin';
 import { trackPageView } from '@app/config/mixpanel';
 import { trackGAPageView } from '@app/config/ga';
+import { useAppSelector } from '@app/hooks/reduxHooks.ts';
 
 const ServerErrorPage = React.lazy(() => import('@app/pages/ServerErrorPage'));
 const Error404Page = React.lazy(() => import('@app/pages/Error404Page'));
@@ -71,11 +72,12 @@ const GithubOauth = withLoading(GithubOAuthPage);
 
 const PageViewTracker: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const location = useLocation();
+  const user = useAppSelector(state => state.user.user);
 
   useEffect(() => {
-    trackPageView(location.pathname);
+    trackPageView(location.pathname, user);
     trackGAPageView(location.pathname);
-  }, [location]);
+  }, [location, user]);
 
   return <>{children}</>;
 };

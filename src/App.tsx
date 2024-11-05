@@ -19,13 +19,14 @@ import { trackGAClicks } from './config/ga';
 const App: React.FC = () => {
   const { language } = useLanguage();
   const theme = useAppSelector((state) => state.theme.theme);
+  const user = useAppSelector(state => state.user.user);
   const currentTheme = themeObject[theme];
   const themeConfig = React.useMemo(() => getThemeConfig(currentTheme), [currentTheme]);
 
   useEffect(() => {
-    document.addEventListener('click', trackClicks);
-    return () => document.removeEventListener('click', trackClicks);
-  }, []);
+    document.addEventListener('click', event => trackClicks(event, user));
+    return () => document.removeEventListener('click', event => trackClicks(event, user));
+  }, [user]);
 
   useEffect(() => {
     document.addEventListener('click', trackGAClicks);

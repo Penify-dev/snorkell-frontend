@@ -1,5 +1,16 @@
 import mixpanel from 'mixpanel-browser';
 
+interface UserModel {
+  id: number;
+  firstName: string;
+  lastName: string;
+  email?: {
+    name: string
+  };
+  githubLoginId?: string;
+  googleLoginId?: string
+}
+
 interface Dict {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   [key: string]: any;
@@ -32,25 +43,46 @@ const ensureInit = () => {
   }
 };
 
-export const trackEvent = (event_name: string, properties?: Dict) => {
+const createUserProperties = (user?: UserModel | null) => {
+  if (!user) return {};
+
+  return {
+    distinct_id: user.email?.name ?? user.id,
+    user_id: user.id,
+    user_email: user.email?.name,
+    user_fullName: `${user.firstName} ${user.lastName}`,
+    github_id: user.githubLoginId,
+    google_id: user.googleLoginId
+  }
+}
+
+export const trackEvent = (event_name: string, properties?: Dict, user?: UserModel | null) => {
   try {
     ensureInit();
-    mixpanel.track(event_name, properties);
+    const eventProperties = {
+      ...properties,
+      ...createUserProperties(user),
+    }
+    mixpanel.track(event_name, eventProperties);
   } catch (err) {
     console.error('Error tracking event: ', err);
   }
 };
 
-export const trackPageView = (url: string) => {
+export const trackPageView = (url: string, user: UserModel | null) => {
   try {
     ensureInit();
-    mixpanel.track('page_view', { url });
+    const properties = {
+      url,
+      ...createUserProperties(user)
+    }
+    mixpanel.track('page_view', properties);
   } catch (err) {
     console.error('Error tracking page view: ', err);
   }
 };
 
-export const trackClicks = (event: MouseEvent) => {
+export const trackClicks = (event: MouseEvent, user: UserModel | null) => {
   const target = event.target as HTMLElement;
 
   // check for anchor tags
@@ -61,6 +93,7 @@ export const trackClicks = (event: MouseEvent) => {
     trackEvent('Link Clicked', {
       destination: href,
       linkText: linkText,
+      ...createUserProperties(user)
     });
     return;
   }
@@ -73,6 +106,7 @@ export const trackClicks = (event: MouseEvent) => {
     trackEvent('Button Clicked', {
       btnText,
       btnAction,
+      ...createUserProperties(user)
     });
     return;
   }

@@ -9,9 +9,16 @@ import { useFeedback } from '@app/hooks/useFeedback';
 import GoogleIcon from '@app/assets/icons/google.svg';
 import * as Auth from '@app/components/layouts/AuthLayout/AuthLayout.styles';
 import * as S from './SignUpForm.styles';
-import { GITHUB_OAUTH_URL, GOOGLE_OAUTH_URL, handleOauthSubmit } from '@app/constants/oauthHandler';
+import {
+  BITBUCKET_OAUTH2_URL,
+  GITHUB_OAUTH_URL,
+  GOOGLE_OAUTH_URL,
+  handleOauth2Submit,
+  handleOauthSubmit,
+} from '@app/constants/oauthHandler';
 import { useResponsive } from '@app/hooks/useResponsive';
 import { GithubOutlined } from '@ant-design/icons';
+import { BitBucketOutlined } from '@app/components/dashboard/common/VendorDropdown/vendorIcons/VendorIcons';
 
 interface SignUpFormData {
   firstName: string;
@@ -71,6 +78,10 @@ export const SignUpForm: React.FC = () => {
 
   const handleGithubSignUp = useCallback(() => {
     handleOauthSubmit({}, GITHUB_OAUTH_URL, isDesktop);
+  }, [isDesktop]);
+
+  const handleBitBucketSignUp = useCallback(() => {
+    handleOauth2Submit(BITBUCKET_OAUTH2_URL, isDesktop);
   }, [isDesktop]);
 
   const privacyPolicyUrl = `${import.meta.env.VITE_BASE_URL}/privacy-policy`;
@@ -154,6 +165,14 @@ export const SignUpForm: React.FC = () => {
               <GithubOutlined />
             </Auth.SocialIconWrapper>
             {t('auth.signup.githubLink')}
+          </Auth.SocialButton>
+        </BaseForm.Item>
+        <BaseForm.Item noStyle>
+          <Auth.SocialButton type="default" htmlType="button" onClick={handleBitBucketSignUp}>
+            <Auth.SocialIconWrapper>
+              <BitBucketOutlined />
+            </Auth.SocialIconWrapper>
+            {t('auth.signup.bitbucketLink')}
           </Auth.SocialButton>
         </BaseForm.Item>
         <Auth.FooterWrapper>

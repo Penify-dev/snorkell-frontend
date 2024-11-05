@@ -9,8 +9,15 @@ import GoogleIcon from '@app/assets/icons/google.svg';
 import * as S from './LoginForm.styles';
 import * as Auth from '@app/components/layouts/AuthLayout/AuthLayout.styles';
 import { useResponsive } from '@app/hooks/useResponsive';
-import { GITHUB_OAUTH_URL, GOOGLE_OAUTH_URL, handleOauthSubmit } from '@app/constants/oauthHandler';
+import {
+  BITBUCKET_OAUTH2_URL,
+  GITHUB_OAUTH_URL,
+  GOOGLE_OAUTH_URL,
+  handleOauth2Submit,
+  handleOauthSubmit,
+} from '@app/constants/oauthHandler';
 import { GithubOutlined } from '@ant-design/icons';
+import { BitBucketOutlined } from '@app/components/dashboard/common/VendorDropdown/vendorIcons/VendorIcons';
 
 interface LoginFormData {
   email: string;
@@ -67,6 +74,11 @@ export const LoginForm: React.FC = () => {
 
   const handleGithubLogin = useCallback(
     async () => handleOauthSubmit({}, GITHUB_OAUTH_URL, pageState ? false : isDesktop),
+    [isDesktop, pageState]
+  );
+
+  const handleBitbucketLogin = useCallback(
+    async () => handleOauth2Submit(BITBUCKET_OAUTH2_URL, pageState ? false : isDesktop),
     [isDesktop, pageState]
   );
 
@@ -132,6 +144,14 @@ export const LoginForm: React.FC = () => {
               <GithubOutlined />
             </Auth.SocialIconWrapper>
             {t('auth.login.githubLink')}
+          </Auth.SocialButton>
+        </BaseForm.Item>
+        <BaseForm.Item noStyle>
+          <Auth.SocialButton type="default" htmlType="button" onClick={handleBitbucketLogin}>
+            <Auth.SocialIconWrapper>
+              <BitBucketOutlined />
+            </Auth.SocialIconWrapper>
+            {t('auth.login.bitbucketLink')}
           </Auth.SocialButton>
         </BaseForm.Item>
         <Auth.FooterWrapper>
