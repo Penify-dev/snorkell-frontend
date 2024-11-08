@@ -10,7 +10,7 @@ interface CashfreeSubscriptionResponse {
   redirect_link: string;
 }
 
-const CASHFREE_MODE = "sandbox";
+const CASHFREE_MODE = "production"; // "sandbox"
 const STANDARD_CHECKOUT_URL = '/cashfree/checkout';
 const SUBSCRIPTION_CHECKOUT_URL = '/cashfree/subscription';
 
