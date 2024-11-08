@@ -1,46 +1,45 @@
 import { load } from '@cashfreepayments/cashfree-js';
 import httpApi from './http.api';
-import { paymentCheckout, PaymentCheckoutResponse } from '@app/api/paymentSelector.ts';
 
-export interface CashFreeSubscriptionResponse {
+interface CashfreeStandardResponse {
+  session_id: string;
+}
+
+interface CashfreeSubscriptionResponse {
   message: string;
   redirect_link: string;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-let cashfree: any;
+const CASHFREE_MODE = "sandbox";
+const STANDARD_CHECKOUT_URL = '/cashfree/checkout';
+const SUBSCRIPTION_CHECKOUT_URL = '/cashfree/subscription';
 
-async function initializeCashfree() {
-  cashfree = await load({
-    mode: 'production', //or sandbox
-  });
+async function loadCashfreeInstance() {
+  return await load({ mode: CASHFREE_MODE });
 }
 
-initializeCashfree();
+export async function cashfreeStandardCheckout(productId: string, repoId: string) {
+  try {
+    const cashfree = await loadCashfreeInstance();
+    const { data } = await httpApi.get<CashfreeStandardResponse>(
+      `${STANDARD_CHECKOUT_URL}?product_id=${productId}&repo_ids=${repoId}`
+    );
+    cashfree.checkout({
+      paymentSessionId: data.session_id,
+      redirectTarget: '_self',
+    });
+  } catch (error) {
+    console.error('Error initiating standard checkout:', error);
+  }
+}
 
-export const cashfreeSubscription = async (
-  productId: string,
-  repo_ids: string,
-): Promise<CashFreeSubscriptionResponse> => {
-  const url = `/cashfree/subscription?product_id=${productId}&repo_ids=${repo_ids}`;
-  return httpApi.get<CashFreeSubscriptionResponse>(url).then(({ data }) => data);
-};
-
-export const cashfreeDoPayment = async (sessionId: string) => {
-  const checkoutOptions = {
-    paymentSessionId: sessionId,
-    redirectTarget: '_self',
-  };
-  cashfree.checkout(checkoutOptions);
-};
-
-export const cashfreeDoSubscription = async (productId: string, repo_ids: string) => {
-  // const cashfreeCheckout: CashFreeCheckoutResponse = await cashFreeCheckout(productId, repo_ids);
-  // const checkoutOptions = {
-  //   paymentSessionId: cashfreeCheckout.cashfree_session_id,
-  //   redirectTarget: '_self',
-  // };
-  // cashfree.checkout(checkoutOptions);
-  const response: CashFreeSubscriptionResponse = await cashfreeSubscription(productId, repo_ids);
-  return response.redirect_link;
-};
+export async function cashfreeSubscriptionCheckout(productId: string, repoId: string) {
+  try {
+    const { data } = await httpApi.get<CashfreeSubscriptionResponse>(
+      `${SUBSCRIPTION_CHECKOUT_URL}?product_id=${productId}&repo_ids=${repoId}`
+    );
+    window.location.href = data.redirect_link;
+  } catch (error) {
+    console.error('Error initiating subscription checkout:', error);
+  }
+}

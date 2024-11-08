@@ -4,13 +4,13 @@ import Title from 'antd/es/typography/Title';
 import { useTranslation } from 'react-i18next';
 import { SelectReposDropdown } from './selectReposDropdown/SelectReposDropdown';
 import { useFeedback } from '@app/hooks/useFeedback';
-import { cashfreeDoSubscription } from '@app/api/cashfree.api';
 import { Flex, RadioChangeEvent } from 'antd';
 import { BaseSpin } from '@app/components/common/BaseSpin/BaseSpin';
 import { DashboardFooter } from '@app/components/profile/profileCard/profileFormNav/footer/Footer';
 import { BaseRadio } from '@app/components/common/BaseRadio/BaseRadio';
 import { PaymentContext } from '../../paymentContext/PaymentContext';
-import { paymentSelector } from '@app/api/paymentSelector.ts';
+import { cashfreeStandardCheckout, cashfreeSubscriptionCheckout } from '@app/api/cashfree.api';
+import { paypalStandardCheckout } from '@app/api/paypal.api';
 
 export const PlanCheckoutModal: React.FC = () => {
   const { t } = useTranslation();
@@ -51,23 +51,15 @@ export const PlanCheckoutModal: React.FC = () => {
       return;
     }
 
-    if (!isSubscriptionEnabled) {
-      paymentSelector(priceID, checkedItems.join(','), currency).catch((err) => {
-        console.error(err);
-        notification.error({ message: `Failed: ${err}` });
-        setIsLoading(false);
-      });
-      return;
+    if (isSubscriptionEnabled) {
+      cashfreeSubscriptionCheckout(priceID, checkedItems.join(','))
+    } else {
+      if (currency === "INR") {
+        cashfreeStandardCheckout(priceID, checkedItems.join(","))
+      } else {
+        paypalStandardCheckout(priceID, checkedItems.join(","))
+      }
     }
-
-    cashfreeDoSubscription(priceID, checkedItems.join(','))
-      .then((redirectUrl) => {
-        location.href = redirectUrl;
-      })
-      .catch((err) => {
-        console.error(err);
-        notification.error({ message: `Failed: ${err}` });
-      });
   };
 
   useEffect(() => {
