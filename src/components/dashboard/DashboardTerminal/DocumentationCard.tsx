@@ -228,7 +228,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
 
   // Modal button handlers
   const handleBuyPro = () => {
-    navigate(`/profile/payments?accept_payment=${orgName}/${repoName}`);
+    window.open(`/profile/payments?accept_payment=${orgName}/${repoName}`, '_blank', 'noopener,noreferrer');
   };
 
   const handleBuyFullRepo = () => {
@@ -292,7 +292,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
 
       {/* Premium required modal */}
       <StyledModal
-        title="Premium Feature Required"
+        title="Pro Feature Required"
         visible={premiumModalVisible}
         onCancel={() => setPremiumModalVisible(false)}
         footer={[
@@ -300,7 +300,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
             Buy Pro
           </Button>,
           <Button key="fullrepo" type="primary" onClick={handleBuyFullRepo} style={{ fontSize: '0.9rem' }}>
-            Buy Full Repo ($1)
+            Document Full Repo ($1)
           </Button>,
           <Button key="free" onClick={handleTryFree} style={{ fontSize: '0.9rem' }} >
             Try Free({maxFilesForFreeRepo} files)

@@ -24,12 +24,12 @@
     "additionalFeature": [],
     "productPaymentPerMonth": {
       "planAmountPerMonth": "18",
-      "price_id_monthly": "price_basic_monthly_14_feb_2023"
+      "price_id_monthly": "price_basic_monthly_14_feb_2024"
     },
     "productPaymentPerYear": {
       "planAmountPerYear": "216",
       "planDiscountedAmountPerYear": "194",
-      "price_id_yearly": "price_basic_yearly_14_feb_2023"
+      "price_id_yearly": "price_basic_yearly_14_feb_2024"
     },
     "priceType": "USD"
   },
@@ -46,7 +46,7 @@
     "productPaymentPerYear": {
       "planAmountPerYear": "300",
       "planDiscountedAmountPerYear": "270",
-      "price_id_yearly": "price_pro_yearly_26_feb_2023"
+      "price_id_yearly": "price_pro_yearly_26_feb_2024"
     },
     "priceType": "USD"
   },
