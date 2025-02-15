@@ -22,6 +22,7 @@ interface DocumentationCardProps {
     repo_name: string,
   ) => Promise<{ message: string; in_progress: boolean }>;
   docBackendFnStatus: (org_name: string, installation_id: number, repo_name: string) => Promise<DocGenReponse>;
+  className?: string;
 }
 
 const StyledBaseCard = styled(BaseCard)`
@@ -42,7 +43,7 @@ const StyledBaseCard = styled(BaseCard)`
   }
 `;
 
-const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, docBackendFn, docBackendFnStatus }) => {
+const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, docBackendFn, docBackendFnStatus, className }) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const { notification } = useFeedback();
@@ -119,7 +120,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, d
   const cardTitle = isStarted.inProgress ? t('dashboard.generateDocStatus') + '.....' + `(${isStarted.percentage}%)` : t(`dashboard.${docType}DocBtn`);
 
   return (
-    <StyledBaseCard>
+    <StyledBaseCard className={className}>
       <Flex align="center" justify="space-between" wrap="wrap" gap={16}>
         <Text>{cardTitle}</Text>
         <Flex align="center" justify="flex-end" wrap="wrap" gap={16}>

@@ -1,5 +1,6 @@
 import { CrownOutlined, GithubOutlined, LinkOutlined } from '@ant-design/icons';
-import { GitAppUsageType, getGitApp } from '@app/api/analytics.api';
+import { GitAppUsageType, PlanType, getGitApp } from '@app/api/analytics.api';
+import { useFeedback } from '@app/hooks/useFeedback';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseSpace } from '@app/components/common/BaseSpace/BaseSpace';
 import { BaseSpin } from '@app/components/common/BaseSpin/BaseSpin';
@@ -53,13 +54,19 @@ export const DashboardContent: React.FC = () => {
   const { repoName, orgName } = useParams();
   const [params] = useSearchParams();
 
-  const premium_type = params.has('premium');
+  const [premiumType, setPremiumType] = useState<Boolean>(params.has('premium'));
   const [repo, setRepo] = useState<GitAppUsageType>();
   const [isLoading, setIsLoading] = useState(true);
+  // const 
 
   useEffect(() => {
     getGitApp(orgName || '', repoName || '', 'GITHUB')
-      .then((resp) => setRepo(resp))
+      .then((resp) => {
+        setRepo(resp);
+        if ([PlanType.PREMIUM, PlanType.PRO].includes(resp.plan_type)) {
+          setPremiumType(true);
+        }
+      })
       .catch((err) => console.error(err))
       .finally(() => setIsLoading(false));
   }, [orgName, repoName]);
@@ -84,7 +91,7 @@ export const DashboardContent: React.FC = () => {
         </Title>
 
         <StyledBaseSpace size="middle">
-          {!premium_type && (
+          {!premiumType && (
             <BaseTooltip placement="topRight" title={t('dashboard.premiumBtnInfo')} color={theme.primary6}>
               <BaseButton
                 type="text"
@@ -124,8 +131,7 @@ export const DashboardContent: React.FC = () => {
           </BaseTooltip>
         </StyledBaseSpace>
       </Flex>
-
-      <DashboardTabs />
+        {(repo) &&<DashboardTabs repoDetails = {repo}/>}
     </>
   );
 };
