@@ -89,6 +89,7 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
             docBackendFn={triggerDocStringForEntireRepository}
             docBackendFnStatus={getDocStringForEntireRepositoryStatus}
             requiresPremiumAccess={true}
+            repoDetails={repoDetails}
           />
         ) : (
           <DocumentationCard
@@ -96,6 +97,7 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
             docType="docstrings"
             docBackendFn={triggerDocStringForEntireRepository}
             docBackendFnStatus={getDocStringForEntireRepositoryStatus}
+            repoDetails={repoDetails}
           />
         )}
       </BaseCol>
@@ -106,6 +108,7 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
           docType="architecture"
           docBackendFn={triggerArchDoc}
           docBackendFnStatus={getArchDocStatus}
+          repoDetails={repoDetails}
         />
       </BaseCol>
       <BaseCol span={24}>
@@ -114,6 +117,7 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
           docType="api"
           docBackendFn={triggerAPIDoc}
           docBackendFnStatus={getAPIDocStatus}
+          repoDetails={repoDetails}
         />
       </BaseCol>
 

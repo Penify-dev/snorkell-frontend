@@ -14,15 +14,17 @@ import Text from 'antd/es/typography/Text';
 import Terminal, { ColorMode, TerminalOutput } from 'react-terminal-ui';
 import { useTranslation } from 'react-i18next';
 import styled, { useTheme } from 'styled-components';
-import { useParams, useSearchParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 import { media } from '@app/utils/utils';
 import { DocGenReponse } from '@app/api/docgen.api';
 import { Modal, Button } from 'antd';
+import { GitAppUsageType, PlanType } from '@app/api/analytics.api';
 
 interface DocumentationCardProps {
   title: string;
   docType: string;
+  repoDetails: GitAppUsageType;
   docBackendFn: (
     org_name: string,
     installation_id: number,
@@ -73,7 +75,7 @@ const StyledModal = styled(Modal)`
 
   /* Header with gradient background */
   .ant-modal-header {
-    background: linear-gradient(45deg, #a770ef, #cf8bf3, #fdb99b);
+    background: linear-gradient(45deg, #4a90e2, #5ac8fa);
     border-bottom: none;
     padding: 24px;
   }
@@ -123,6 +125,7 @@ const StyledModal = styled(Modal)`
 const DocumentationCard: React.FC<DocumentationCardProps> = ({
   title,
   docType,
+  repoDetails,
   docBackendFn,
   docBackendFnStatus,
   className,
@@ -132,6 +135,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   const theme = useTheme();
   const { notification } = useFeedback();
   const { repoName, orgName } = useParams();
+  const navigate = useNavigate();
   const [params] = useSearchParams();
   const id: number = parseInt(params.get('id') as string);
 
@@ -224,7 +228,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
 
   // Modal button handlers
   const handleBuyPremium = () => {
-    window.location.href = '/payment?plan=premium';
+    navigate(`/profile/payments?accept_payment=${orgName}/${repoName}`);
   };
 
   const handleBuyFullRepo = () => {
@@ -235,6 +239,16 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     setPremiumModalVisible(false);
     startDocGeneration();
   };
+
+  let maxFilesForFreeRepo = 3;
+  if(repoDetails.plan_type === PlanType.FREE) {
+    if(repoDetails.is_private) {
+      maxFilesForFreeRepo = 3;
+    }
+    else {
+      maxFilesForFreeRepo = 10;
+    }
+  }
 
   // Title changes if doc generation is in progress
   const cardTitle = isStarted.inProgress
@@ -281,14 +295,14 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
         visible={premiumModalVisible}
         onCancel={() => setPremiumModalVisible(false)}
         footer={[
-          <Button key="premium" type="primary" onClick={handleBuyPremium}>
+          <Button key="premium" type="primary" onClick={handleBuyPremium} style={{ fontSize: '0.9rem' }}>
             Buy Premium
           </Button>,
-          <Button key="fullrepo" type="primary" onClick={handleBuyFullRepo}>
-            Buy Full Repo for $1
+          <Button key="fullrepo" type="primary" onClick={handleBuyFullRepo} style={{ fontSize: '0.9rem' }}>
+            Buy Full Repo ($1)
           </Button>,
-          <Button key="free" onClick={handleTryFree}>
-            Try Free
+          <Button key="free" onClick={handleTryFree} style={{ fontSize: '0.9rem' }} >
+            Try Free({maxFilesForFreeRepo} files)
           </Button>,
         ]}
       >
@@ -297,8 +311,8 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
           <ExclamationCircleOutlined style={{ fontSize: '48px', color: '#faad14' }} />
         </div>
         {/* Explanation text */}
-        <p style={{ marginBottom: '0' }}>
-          Your repository is not on a premium plan. Upgrade to unlock advanced features, or choose an alternative option:
+        <p style={{ marginBottom: '0', textAlign: 'left' }}>
+          Your repository is on a <b>Free</b> plan.<br></br><br></br>You will be able to generate Documentation for up to <b>3 files in Private</b> or <b>10 files in Public </b>Repo.<br/><br/>Upgrade to unlock advanced features, or choose an alternative option:
         </p>
       </StyledModal>
     </StyledBaseCard>
