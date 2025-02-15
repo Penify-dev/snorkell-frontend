@@ -52,6 +52,7 @@ export const PaymentPricingContent: React.FC<PaymentContentProps> = ({
 
   const [params] = useSearchParams();
   const redirectToPayment = params.get('accept_payment');
+  const planNameFromUrl = params.get('plan_name') || 'Pro';
 
   const getCurrencySymbol = (currency: string) => (currency === 'USD' ? '$' : '₹');
 
@@ -84,7 +85,7 @@ export const PaymentPricingContent: React.FC<PaymentContentProps> = ({
   }, [id]);
 
   useEffect(() => {
-    const openCheckoutModel = ['Premium', 'Pro'].indexOf(planName) >= 0;
+    const openCheckoutModel = planNameFromUrl === planName;
     if (openCheckoutModel && redirectToPayment) {
       setIsCheckoutModalOpen(true);
     }

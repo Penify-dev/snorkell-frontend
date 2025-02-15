@@ -227,7 +227,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   };
 
   // Modal button handlers
-  const handleBuyPremium = () => {
+  const handleBuyPro = () => {
     navigate(`/profile/payments?accept_payment=${orgName}/${repoName}`);
   };
 
@@ -296,8 +296,8 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
         visible={premiumModalVisible}
         onCancel={() => setPremiumModalVisible(false)}
         footer={[
-          <Button key="premium" type="primary" onClick={handleBuyPremium} style={{ fontSize: '0.9rem' }}>
-            Buy Premium
+          <Button key="pro" type="primary" onClick={handleBuyPro} style={{ fontSize: '0.9rem' }}>
+            Buy Pro
           </Button>,
           <Button key="fullrepo" type="primary" onClick={handleBuyFullRepo} style={{ fontSize: '0.9rem' }}>
             Buy Full Repo ($1)
