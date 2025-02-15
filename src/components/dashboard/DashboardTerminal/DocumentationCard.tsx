@@ -18,7 +18,6 @@ import { useParams, useSearchParams } from 'react-router-dom';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 import { media } from '@app/utils/utils';
 import { DocGenReponse } from '@app/api/docgen.api';
-// NEW: Import Modal and Button from antd
 import { Modal, Button } from 'antd';
 
 interface DocumentationCardProps {
@@ -35,7 +34,7 @@ interface DocumentationCardProps {
     repo_name: string,
   ) => Promise<DocGenReponse>;
   className?: string;
-  // NEW: Optional flag to indicate that this action requires premium access
+  // Indicates that the user must be premium or buy doc generation
   requiresPremiumAccess?: boolean;
 }
 
@@ -57,13 +56,77 @@ const StyledBaseCard = styled(BaseCard)`
   }
 `;
 
+/**
+ * Styled Modal for a clean “premium” feel:
+ * - Gradient header
+ * - White body with subtle text
+ * - Centered icon and text
+ * - Button row in footer
+ */
+const StyledModal = styled(Modal)`
+  .ant-modal-content {
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Header with gradient background */
+  .ant-modal-header {
+    background: linear-gradient(45deg, #a770ef, #cf8bf3, #fdb99b);
+    border-bottom: none;
+    padding: 24px;
+  }
+
+  .ant-modal-title {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  /* Close icon in the header */
+  .ant-modal-close-x {
+    line-height: 1;
+    color: #fff;
+    font-size: 16px;
+  }
+
+  /* Body styling */
+  .ant-modal-body {
+    color: #444;
+    font-size: 1rem;
+    padding: 24px;
+    text-align: center;
+  }
+
+  /* Footer with button layout */
+  .ant-modal-footer {
+    border-top: none;
+    padding: 16px 24px;
+    background: #fafafa;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  /* Button styling */
+  .ant-modal-footer button {
+    border-radius: 6px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+`;
+
 const DocumentationCard: React.FC<DocumentationCardProps> = ({
   title,
   docType,
   docBackendFn,
   docBackendFnStatus,
   className,
-  requiresPremiumAccess, // NEW
+  requiresPremiumAccess,
 }) => {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -71,18 +134,22 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   const { repoName, orgName } = useParams();
   const [params] = useSearchParams();
   const id: number = parseInt(params.get('id') as string);
+
+  // Terminal and progress states
   const [terminalData, setTerminalData] = useState<string[]>([]);
   const [isStarted, setIsStarted] = useState({ message: '', inProgress: false, percentage: 0 });
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
-  // NEW: State to control modal visibility
+
+  // Controls the “premium required” modal
   const [premiumModalVisible, setPremiumModalVisible] = useState(false);
 
+  // Load any existing logs from localStorage
   useEffect(() => {
     const storedLogs = localStorage.getItem(`terminalLogs-${orgName}/${repoName}-${docType}`) || '[]';
     setTerminalData(storedLogs ? JSON.parse(storedLogs) : [`Welcome to ${docType} Documentation Generator`]);
   }, [orgName, repoName, docType]);
 
-  // NEW: Extract the actual function that triggers the backend call
+  // The actual doc generation call
   const startDocGeneration = () => {
     docBackendFn(orgName || '', id, repoName || '')
       .then((response) => {
@@ -99,15 +166,16 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
       });
   };
 
-  // NEW: Modify the click handler to check for premium requirement.
+  // Handle user click for doc generation
   const triggerDocStringGen = useCallback(() => {
     if (requiresPremiumAccess) {
       setPremiumModalVisible(true);
-      return;
+    } else {
+      startDocGeneration();
     }
-    startDocGeneration();
   }, [requiresPremiumAccess, orgName, id, repoName, docBackendFn, notification]);
 
+  // Poll for doc generation status if in progress
   useEffect(() => {
     if (isStarted.inProgress) {
       const checkStatus = async () => {
@@ -115,8 +183,9 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
           const resp = await docBackendFnStatus(orgName || '', id, repoName || '');
           if (resp.message === 'COMPLETE') {
             setIsStarted((prev) => ({ ...prev, inProgress: false, percentage: 100 }));
+            updateTerminalData(['Documentation generation complete!']);
           } else {
-            setIsStarted((prev) => ({ ...prev, message: resp.message, percentage: resp.percentage })); 
+            setIsStarted((prev) => ({ ...prev, message: resp.message, percentage: resp.percentage }));
             updateTerminalData([`$ ${resp.message}`]);
           }
         } catch (err) {
@@ -130,6 +199,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     }
   }, [isStarted.inProgress, orgName, id, repoName, docBackendFnStatus]);
 
+  // Helper to append new lines to the terminal
   const updateTerminalData = (newMessages: string[]) => {
     setTerminalData((prev) => {
       const updatedLogs = [...prev, ...newMessages];
@@ -138,6 +208,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     });
   };
 
+  // Helper to clear the terminal
   const initTerminalData = () => {
     setTerminalData(() => {
       const updatedLogs: string[] = [];
@@ -146,29 +217,28 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     });
   };
 
+  // Toggle the terminal UI
   const handlePopupClick = () => {
     setIsTerminalOpen((prevState) => !prevState);
   };
 
-  // NEW: Handlers for the modal actions
+  // Modal button handlers
   const handleBuyPremium = () => {
-    // Redirect to the payment page for Premium
     window.location.href = '/payment?plan=premium';
   };
 
   const handleBuyFullRepo = () => {
-    // Redirect to the payment gateway for full repo doc generation for $1
     window.location.href = '/payment?plan=fullrepo';
   };
 
   const handleTryFree = () => {
-    // Close the modal and proceed with free/trial doc generation
     setPremiumModalVisible(false);
     startDocGeneration();
   };
 
+  // Title changes if doc generation is in progress
   const cardTitle = isStarted.inProgress
-    ? t('dashboard.generateDocStatus') + '.....' + `(${isStarted.percentage}%)`
+    ? `${t('dashboard.generateDocStatus')}.....(${isStarted.percentage}%)`
     : t(`dashboard.${docType}DocBtn`);
 
   return (
@@ -180,7 +250,6 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
             <BaseButton
               type="primary"
               icon={isStarted.inProgress ? <LoadingOutlined /> : <PoweroffOutlined />}
-              // Use the modified click handler
               onClick={triggerDocStringGen}
               disabled={isStarted.inProgress}
             />
@@ -194,6 +263,8 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
           </BaseTooltip>
         </Flex>
       </Flex>
+
+      {/* Terminal output */}
       {isTerminalOpen && (
         <div style={{ marginTop: '1rem' }}>
           <Terminal name={t('common.generatedLogs')} colorMode={ColorMode.Dark} height="400px">
@@ -204,34 +275,32 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
         </div>
       )}
 
-      {/* NEW: Render the modal if premium access is required */}
-      {premiumModalVisible && (
-        <Modal
-          title="Premium Feature Required"
-          visible={premiumModalVisible}
-          onCancel={() => setPremiumModalVisible(false)}
-          footer={[
-            <Button key="premium" type="primary" onClick={handleBuyPremium}>
-              Buy Premium
-            </Button>,
-            <Button key="fullrepo" type="primary" onClick={handleBuyFullRepo}>
-              Buy Full Repo for $1
-            </Button>,
-            <Button key="free" onClick={handleTryFree}>
-              Try Free
-            </Button>,
-          ]}
-        >
-          <p>
-            Your repository is not on a Premium Plan. Please choose one of the following options:
-          </p>
-          <ul>
-            <li>Make this repository premium</li>
-            <li>Generate full repository documentation for $1</li>
-            <li>Or try for free</li>
-          </ul>
-        </Modal>
-      )}
+      {/* Premium required modal */}
+      <StyledModal
+        title="Premium Feature Required"
+        visible={premiumModalVisible}
+        onCancel={() => setPremiumModalVisible(false)}
+        footer={[
+          <Button key="premium" type="primary" onClick={handleBuyPremium}>
+            Buy Premium
+          </Button>,
+          <Button key="fullrepo" type="primary" onClick={handleBuyFullRepo}>
+            Buy Full Repo for $1
+          </Button>,
+          <Button key="free" onClick={handleTryFree}>
+            Try Free
+          </Button>,
+        ]}
+      >
+        {/* Centered icon */}
+        <div style={{ textAlign: 'center', marginBottom: '16px' }}>
+          <ExclamationCircleOutlined style={{ fontSize: '48px', color: '#faad14' }} />
+        </div>
+        {/* Explanation text */}
+        <p style={{ marginBottom: '0' }}>
+          Your repository is not on a premium plan. Upgrade to unlock advanced features, or choose an alternative option:
+        </p>
+      </StyledModal>
     </StyledBaseCard>
   );
 };
