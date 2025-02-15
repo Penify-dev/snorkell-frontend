@@ -35,6 +35,14 @@ const CustomizedBaseDropdown = styled(BaseDropdown)`
   }
 `;
 
+// Styled version of BaseButton that makes the border thicker if items are selected.
+const StyledBaseButton = styled(BaseButton)<{ selected: boolean }>`
+  font-weight: bold;
+  border: ${({ selected }) =>
+    selected ? '2px solid #01509a !important' : '1px solid rgba(0, 0, 0, 0.15)'};
+  color: ${({ selected }) => (selected ? '#01509a' : 'rgba(0, 0, 0, 0.85)')};
+`;
+
 export const SelectReposDropdown: React.FC = () => {
   const { checkedItems, setCheckedItems } = useContext(PaymentContext);
   const [repoList, setRepoList] = useState<GitAppUsageType[]>([]);
@@ -98,9 +106,9 @@ export const SelectReposDropdown: React.FC = () => {
       open={isDropdownVisible}
       onOpenChange={onDropdownVisible}
     >
-      <BaseButton>
-        {checkedItems.length > 0 ? `${checkedItems.length} items selected` : 'Please select'} <DownOutlined />
-      </BaseButton>
+      <StyledBaseButton selected={checkedItems.length > 0}>
+        {checkedItems.length > 0 ? `Selected ${checkedItems.length} Repo` : 'Please select'} <DownOutlined />
+      </StyledBaseButton>
     </CustomizedBaseDropdown>
   );
 };
