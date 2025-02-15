@@ -207,3 +207,14 @@ export const getPaymentCardTypeIcon = (type: string): string | null => {
 export const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
 export const isEmailValid = (email: string): boolean => emailRegex.test(email);
+
+
+export const convertPrices = (priceInUSDStr: string, currency: string, exchangeRateUSDToINR: number): number => {
+  const priceInUSD = parseInt(priceInUSDStr);
+  const priceInINR = priceInUSD * exchangeRateUSDToINR;
+
+  const value = currency === 'USD' ? priceInUSD : priceInINR;
+  return parseInt(value.toFixed(0));
+};
+
+export const getCurrencySymbol = (currency: string) => (currency === 'USD' ? '$' : '₹');

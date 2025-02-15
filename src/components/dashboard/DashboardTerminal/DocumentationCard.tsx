@@ -16,12 +16,13 @@ import { useTranslation } from 'react-i18next';
 import styled, { useTheme } from 'styled-components';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
-import { media } from '@app/utils/utils';
+import { getCurrencySymbol, media } from '@app/utils/utils';
 import { DocGenReponse } from '@app/api/docgen.api';
 import { Modal, Button } from 'antd';
-import { getLocationApi, GitAppUsageType, PlanType } from '@app/api/analytics.api';
+import { exchangeRateApi, getLocationApi, GitAppUsageType, PlanType } from '@app/api/analytics.api';
 import { paypalStandardCheckout } from '@app/api/paypal.api';
 import { cashfreeStandardCheckout } from '@app/api/cashfree.api';
+import { convertPrices } from '@app/utils/utils';
 
 interface DocumentationCardProps {
   title: string;
@@ -140,6 +141,8 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const id: number = parseInt(params.get('id') as string);
+  const [exchangeRateUSDToINR, setExchangeRateUSDToINR] = useState(83);
+
 
   // Terminal and progress states
   const [terminalData, setTerminalData] = useState<string[]>([]);
@@ -223,6 +226,17 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
       return updatedLogs;
     });
   };
+  
+  useEffect(() => {
+    exchangeRateApi()
+      .then((data) => {
+        setExchangeRateUSDToINR(data);
+      })
+      .catch((err) => {
+        setExchangeRateUSDToINR(83);
+        console.error('Unable to find exchange rate: ', err);
+      });
+  }, []);
 
   // Toggle the terminal UI
   const handlePopupClick = () => {
@@ -326,7 +340,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
             Buy Pro
           </Button>,
           <Button key="fullrepo" type="primary" onClick={handleBuyFullRepo} style={{ fontSize: '0.9rem' }}>
-            Document Full Repo ($1)
+            Document Full Repo ({getCurrencySymbol(currency)}{convertPrices("1",currency, exchangeRateUSDToINR)})
           </Button>,
           <Button key="free" onClick={handleTryFree} style={{ fontSize: '0.9rem' }} >
             Try Free({maxFilesForFreeRepo} files)

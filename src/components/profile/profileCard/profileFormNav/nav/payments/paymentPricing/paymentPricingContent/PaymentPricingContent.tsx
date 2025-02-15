@@ -5,6 +5,7 @@ import { useSearchParams } from 'react-router-dom';
 import { PlanPricingCard } from './planPricingCard/PlanPricingCard';
 import { PlanCheckoutModal } from './planCheckoutModal/PlanCheckoutModal';
 import { PaymentContext } from '../paymentContext/PaymentContext';
+import { getCurrencySymbol } from '@app/utils/utils';
 
 type ProductPayPerMonthType = {
   planAmountPerMonth: string;
@@ -53,8 +54,6 @@ export const PaymentPricingContent: React.FC<PaymentContentProps> = ({
   const [params] = useSearchParams();
   const redirectToPayment = params.get('accept_payment');
   const planNameFromUrl = params.get('plan_name') || 'Pro';
-
-  const getCurrencySymbol = (currency: string) => (currency === 'USD' ? '$' : '₹');
 
   const convertPrices = (priceInUSDStr: string): number => {
     const priceInUSD = parseInt(priceInUSDStr);

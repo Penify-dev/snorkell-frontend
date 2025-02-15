@@ -98,7 +98,7 @@ export const PlanCheckoutModal: React.FC = () => {
               <td>{t('checkout.price')}</td>
               <td>
                 {getCurrencySymbol(currency)}
-                {convertPrices(priceAmount)} {currency}
+                {convertPrices(priceAmount, )} {currency}
                 {checkedItems.length > 1 ? ` x ${checkedItems.length} ` : ''}
               </td>
             </tr>
