@@ -4,18 +4,26 @@ export type SiteUrls = {
   site_url: string;
 };
 
+export enum PlanType {
+  FREE = "FREE",
+  PREMIUM = "PREMIUM",
+  PRO = "PRO",
+}
+
 export type GitAppUsageType = {
   repo_name: string;
   organization_name: string;
   installation_id: number;
-  id?: number;
+  id: number;
   vendor: string;
-  plan_type?: string;
+  plan_type: PlanType;
   netlify: SiteUrls;
   is_active: boolean;
   is_private: boolean;
   is_installed: boolean;
   user_id: number;
+  full_repo_count: number;
+  
 };
 
 export const getGitAppUsageForRepository = (

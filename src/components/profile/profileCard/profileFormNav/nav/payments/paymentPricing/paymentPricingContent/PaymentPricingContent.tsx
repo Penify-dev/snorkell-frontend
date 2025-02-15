@@ -5,6 +5,7 @@ import { useSearchParams } from 'react-router-dom';
 import { PlanPricingCard } from './planPricingCard/PlanPricingCard';
 import { PlanCheckoutModal } from './planCheckoutModal/PlanCheckoutModal';
 import { PaymentContext } from '../paymentContext/PaymentContext';
+import { getCurrencySymbol } from '@app/utils/utils';
 
 type ProductPayPerMonthType = {
   planAmountPerMonth: string;
@@ -52,8 +53,7 @@ export const PaymentPricingContent: React.FC<PaymentContentProps> = ({
 
   const [params] = useSearchParams();
   const redirectToPayment = params.get('accept_payment');
-
-  const getCurrencySymbol = (currency: string) => (currency === 'USD' ? '$' : '₹');
+  const planNameFromUrl = params.get('plan_name') || 'Pro';
 
   const convertPrices = (priceInUSDStr: string): number => {
     const priceInUSD = parseInt(priceInUSDStr);
@@ -84,7 +84,7 @@ export const PaymentPricingContent: React.FC<PaymentContentProps> = ({
   }, [id]);
 
   useEffect(() => {
-    const openCheckoutModel = ['Premium', 'Pro'].indexOf(planName) >= 0;
+    const openCheckoutModel = planNameFromUrl === planName;
     if (openCheckoutModel && redirectToPayment) {
       setIsCheckoutModalOpen(true);
     }

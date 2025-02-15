@@ -1,5 +1,11 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { EyeInvisibleOutlined, EyeOutlined, LoadingOutlined, PoweroffOutlined } from '@ant-design/icons';
+import {
+  EyeInvisibleOutlined,
+  EyeOutlined,
+  LoadingOutlined,
+  PoweroffOutlined,
+  ExclamationCircleOutlined,
+} from '@ant-design/icons';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseTooltip } from '@app/components/common/BaseTooltip/BaseTooltip';
 import { useFeedback } from '@app/hooks/useFeedback';
@@ -8,20 +14,33 @@ import Text from 'antd/es/typography/Text';
 import Terminal, { ColorMode, TerminalOutput } from 'react-terminal-ui';
 import { useTranslation } from 'react-i18next';
 import styled, { useTheme } from 'styled-components';
-import { useParams, useSearchParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
-import { media } from '@app/utils/utils';
+import { getCurrencySymbol, media } from '@app/utils/utils';
 import { DocGenReponse } from '@app/api/docgen.api';
+import { Modal, Button } from 'antd';
+import { exchangeRateApi, getLocationApi, GitAppUsageType, PlanType } from '@app/api/analytics.api';
+import { paypalStandardCheckout } from '@app/api/paypal.api';
+import { cashfreeStandardCheckout } from '@app/api/cashfree.api';
+import { convertPrices } from '@app/utils/utils';
 
 interface DocumentationCardProps {
   title: string;
   docType: string;
+  repoDetails: GitAppUsageType;
   docBackendFn: (
     org_name: string,
     installation_id: number,
     repo_name: string,
   ) => Promise<{ message: string; in_progress: boolean }>;
-  docBackendFnStatus: (org_name: string, installation_id: number, repo_name: string) => Promise<DocGenReponse>;
+  docBackendFnStatus: (
+    org_name: string,
+    installation_id: number,
+    repo_name: string,
+  ) => Promise<DocGenReponse>;
+  className?: string;
+  // Indicates that the user must be premium or buy doc generation
+  requiresPremiumAccess?: boolean;
 }
 
 const StyledBaseCard = styled(BaseCard)`
@@ -42,23 +61,106 @@ const StyledBaseCard = styled(BaseCard)`
   }
 `;
 
-const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, docBackendFn, docBackendFnStatus }) => {
+/**
+ * Styled Modal for a clean “premium” feel:
+ * - Gradient header
+ * - White body with subtle text
+ * - Centered icon and text
+ * - Button row in footer
+ */
+const StyledModal = styled(Modal)`
+  .ant-modal-content {
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Header with gradient background */
+  .ant-modal-header {
+    background: linear-gradient(45deg, #4a90e2, #5ac8fa);
+    border-bottom: none;
+    padding: 24px;
+  }
+
+  .ant-modal-title {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  /* Close icon in the header */
+  .ant-modal-close-x {
+    line-height: 1;
+    color: #fff;
+    font-size: 16px;
+  }
+
+  /* Body styling */
+  .ant-modal-body {
+    color: #444;
+    font-size: 1rem;
+    padding: 24px;
+    text-align: center;
+  }
+
+  /* Footer with button layout */
+  .ant-modal-footer {
+    border-top: none;
+    padding: 16px 24px;
+    background: #fafafa;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  /* Button styling */
+  .ant-modal-footer button {
+    border-radius: 6px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+`;
+
+const DocumentationCard: React.FC<DocumentationCardProps> = ({
+  title,
+  docType,
+  repoDetails,
+  docBackendFn,
+  docBackendFnStatus,
+  className,
+  requiresPremiumAccess,
+}) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const { notification } = useFeedback();
   const { repoName, orgName } = useParams();
+  const navigate = useNavigate();
   const [params] = useSearchParams();
   const id: number = parseInt(params.get('id') as string);
+  const [exchangeRateUSDToINR, setExchangeRateUSDToINR] = useState(83);
+
+
+  // Terminal and progress states
   const [terminalData, setTerminalData] = useState<string[]>([]);
   const [isStarted, setIsStarted] = useState({ message: '', inProgress: false, percentage: 0 });
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
 
+  // Controls the “premium required” modal
+  const [premiumModalVisible, setPremiumModalVisible] = useState(false);
+  const [currency, setCurrency] = useState('USD');
+
+  // Load any existing logs from localStorage
   useEffect(() => {
     const storedLogs = localStorage.getItem(`terminalLogs-${orgName}/${repoName}-${docType}`) || '[]';
     setTerminalData(storedLogs ? JSON.parse(storedLogs) : [`Welcome to ${docType} Documentation Generator`]);
   }, [orgName, repoName, docType]);
 
-  const triggerDocStringGen = useCallback(() => {
+  // The actual doc generation call
+  const startDocGeneration = () => {
     docBackendFn(orgName || '', id, repoName || '')
       .then((response) => {
         notification.success({ message: response.message });
@@ -72,8 +174,18 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, d
         notification.error({ message: err });
         setIsStarted({ message: '', inProgress: false, percentage: 0 });
       });
-  }, [id, notification, orgName, repoName]);
+  };
 
+  // Handle user click for doc generation
+  const triggerDocStringGen = useCallback(() => {
+    if (requiresPremiumAccess) {
+      setPremiumModalVisible(true);
+    } else {
+      startDocGeneration();
+    }
+  }, [requiresPremiumAccess, orgName, id, repoName, docBackendFn, notification]);
+
+  // Poll for doc generation status if in progress
   useEffect(() => {
     if (isStarted.inProgress) {
       const checkStatus = async () => {
@@ -81,8 +193,9 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, d
           const resp = await docBackendFnStatus(orgName || '', id, repoName || '');
           if (resp.message === 'COMPLETE') {
             setIsStarted((prev) => ({ ...prev, inProgress: false, percentage: 100 }));
+            updateTerminalData(['Documentation generation complete!']);
           } else {
-            setIsStarted((prev) => ({ ...prev, message: resp.message, percentage: resp.percentage })); 
+            setIsStarted((prev) => ({ ...prev, message: resp.message, percentage: resp.percentage }));
             updateTerminalData([`$ ${resp.message}`]);
           }
         } catch (err) {
@@ -94,8 +207,9 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, d
       const intervalId = setInterval(checkStatus, 3000);
       return () => clearInterval(intervalId);
     }
-  }, [isStarted.inProgress, orgName, id, repoName]);
+  }, [isStarted.inProgress, orgName, id, repoName, docBackendFnStatus]);
 
+  // Helper to append new lines to the terminal
   const updateTerminalData = (newMessages: string[]) => {
     setTerminalData((prev) => {
       const updatedLogs = [...prev, ...newMessages];
@@ -104,6 +218,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, d
     });
   };
 
+  // Helper to clear the terminal
   const initTerminalData = () => {
     setTerminalData(() => {
       const updatedLogs: string[] = [];
@@ -111,15 +226,78 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, d
       return updatedLogs;
     });
   };
+  
+  useEffect(() => {
+    exchangeRateApi()
+      .then((data) => {
+        setExchangeRateUSDToINR(data);
+      })
+      .catch((err) => {
+        setExchangeRateUSDToINR(83);
+        console.error('Unable to find exchange rate: ', err);
+      });
+  }, []);
 
+  // Toggle the terminal UI
   const handlePopupClick = () => {
     setIsTerminalOpen((prevState) => !prevState);
   };
 
-  const cardTitle = isStarted.inProgress ? t('dashboard.generateDocStatus') + '.....' + `(${isStarted.percentage}%)` : t(`dashboard.${docType}DocBtn`);
+  // Modal button handlers
+  const handleBuyPro = () => {
+    window.open(`/profile/payments?accept_payment=${orgName}/${repoName}`, '_blank', 'noopener,noreferrer');
+  };
+
+  useEffect(() => {
+      const storedCurrency = localStorage.getItem('userCurrency');
+      console.log('storedCurrency', storedCurrency);
+      if (storedCurrency) {
+        setCurrency(storedCurrency);
+      } else {
+        getLocationApi()
+          .then((data) => {
+            setCurrency(data.currency_code);
+            localStorage.setItem('userCurrency', data.currency_code);
+          })
+          .catch((err) => {
+            console.error('Unable to get location: ', err);
+          });
+      }
+    }, []);
+
+  const handleBuyFullRepo = () => {
+    const priceID = "price_full_repo_26_feb_2024";
+    const repoId = repoDetails.id.toString();
+    if (currency === "INR") {
+      cashfreeStandardCheckout(priceID, repoId)
+    } else {
+      paypalStandardCheckout(priceID, repoId)
+    }
+  };
+
+  const handleTryFree = () => {
+    setPremiumModalVisible(false);
+    startDocGeneration();
+  };
+
+  let maxFilesForFreeRepo = 3;
+  console.log(repoDetails);
+  if(repoDetails.plan_type === PlanType.FREE) {
+    if(repoDetails.is_private) {
+      maxFilesForFreeRepo = 3;
+    }
+    else {
+      maxFilesForFreeRepo = 10;
+    }
+  }
+
+  // Title changes if doc generation is in progress
+  const cardTitle = isStarted.inProgress
+    ? `${t('dashboard.generateDocStatus')}.....(${isStarted.percentage}%)`
+    : t(`dashboard.${docType}DocBtn`);
 
   return (
-    <StyledBaseCard>
+    <StyledBaseCard className={className}>
       <Flex align="center" justify="space-between" wrap="wrap" gap={16}>
         <Text>{cardTitle}</Text>
         <Flex align="center" justify="flex-end" wrap="wrap" gap={16}>
@@ -140,6 +318,8 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, d
           </BaseTooltip>
         </Flex>
       </Flex>
+
+      {/* Terminal output */}
       {isTerminalOpen && (
         <div style={{ marginTop: '1rem' }}>
           <Terminal name={t('common.generatedLogs')} colorMode={ColorMode.Dark} height="400px">
@@ -149,6 +329,33 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({ title, docType, d
           </Terminal>
         </div>
       )}
+
+      {/* Premium required modal */}
+      <StyledModal
+        title="Pro Feature Required"
+        visible={premiumModalVisible}
+        onCancel={() => setPremiumModalVisible(false)}
+        footer={[
+          <Button key="pro" type="primary" onClick={handleBuyPro} style={{ fontSize: '0.9rem' }}>
+            Buy Pro
+          </Button>,
+          <Button key="fullrepo" type="primary" onClick={handleBuyFullRepo} style={{ fontSize: '0.9rem' }}>
+            Document Full Repo ({getCurrencySymbol(currency)}{convertPrices("1",currency, exchangeRateUSDToINR)})
+          </Button>,
+          <Button key="free" onClick={handleTryFree} style={{ fontSize: '0.9rem' }} >
+            Try Free({maxFilesForFreeRepo} files)
+          </Button>,
+        ]}
+      >
+        {/* Centered icon */}
+        <div style={{ textAlign: 'center', marginBottom: '16px' }}>
+          <ExclamationCircleOutlined style={{ fontSize: '48px', color: '#faad14' }} />
+        </div>
+        {/* Explanation text */}
+        <p style={{ marginBottom: '0', textAlign: 'left' }}>
+          Your repository is on a <b>Free</b> plan.<br></br><br></br>You will be able to generate Documentation for up to <b>3 files in Private</b> or <b>10 files in Public </b>Repo.<br/><br/>Upgrade to unlock advanced features, or choose an alternative option:
+        </p>
+      </StyledModal>
     </StyledBaseCard>
   );
 };
