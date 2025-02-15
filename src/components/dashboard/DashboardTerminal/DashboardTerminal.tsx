@@ -88,6 +88,7 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
             docType="docstrings"
             docBackendFn={triggerDocStringForEntireRepository}
             docBackendFnStatus={getDocStringForEntireRepositoryStatus}
+            requiresPremiumAccess={true}
           />
         ) : (
           <DocumentationCard
