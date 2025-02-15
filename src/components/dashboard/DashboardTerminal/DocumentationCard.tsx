@@ -19,7 +19,9 @@ import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 import { media } from '@app/utils/utils';
 import { DocGenReponse } from '@app/api/docgen.api';
 import { Modal, Button } from 'antd';
-import { GitAppUsageType, PlanType } from '@app/api/analytics.api';
+import { getLocationApi, GitAppUsageType, PlanType } from '@app/api/analytics.api';
+import { paypalStandardCheckout } from '@app/api/paypal.api';
+import { cashfreeStandardCheckout } from '@app/api/cashfree.api';
 
 interface DocumentationCardProps {
   title: string;
@@ -146,6 +148,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
 
   // Controls the “premium required” modal
   const [premiumModalVisible, setPremiumModalVisible] = useState(false);
+  const [currency, setCurrency] = useState('USD');
 
   // Load any existing logs from localStorage
   useEffect(() => {
@@ -231,8 +234,31 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     window.open(`/profile/payments?accept_payment=${orgName}/${repoName}`, '_blank', 'noopener,noreferrer');
   };
 
+  useEffect(() => {
+      const storedCurrency = localStorage.getItem('userCurrency');
+      console.log('storedCurrency', storedCurrency);
+      if (storedCurrency) {
+        setCurrency(storedCurrency);
+      } else {
+        getLocationApi()
+          .then((data) => {
+            setCurrency(data.currency_code);
+            localStorage.setItem('userCurrency', data.currency_code);
+          })
+          .catch((err) => {
+            console.error('Unable to get location: ', err);
+          });
+      }
+    }, []);
+
   const handleBuyFullRepo = () => {
-    window.location.href = '/payment?plan=fullrepo';
+    const priceID = "price_full_repo_26_feb_2024";
+    const repoId = repoDetails.id.toString();
+    if (currency === "INR") {
+      cashfreeStandardCheckout(priceID, repoId)
+    } else {
+      paypalStandardCheckout(priceID, repoId)
+    }
   };
 
   const handleTryFree = () => {

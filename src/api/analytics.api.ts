@@ -14,7 +14,7 @@ export type GitAppUsageType = {
   repo_name: string;
   organization_name: string;
   installation_id: number;
-  id?: number;
+  id: number;
   vendor: string;
   plan_type: PlanType;
   netlify: SiteUrls;

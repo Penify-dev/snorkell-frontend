@@ -28,17 +28,14 @@ export const PaymentPricing = () => {
 
   const [exchangeRateUSDToINR, setExchangeRateUSDToINR] = useState(83);
 
+  const handleMenuClick = (e: { key: string }) => {
+    setCurrency(e.key);
+    localStorage.setItem('userCurrency', e.key);
+  };
+
   const currencySetterItems = [
-    {
-      key: 'USD',
-      label: 'USD',
-      onClick: () => setCurrency('USD'),
-    },
-    {
-      key: 'INR',
-      label: 'INR',
-      onClick: () => setCurrency('INR'),
-    },
+    { key: 'USD', label: 'USD' },
+    { key: 'INR', label: 'INR' },
   ];
 
   useEffect(() => {
@@ -53,13 +50,20 @@ export const PaymentPricing = () => {
   }, []);
 
   useEffect(() => {
-    getLocationApi()
-      .then((data) => {
-        setCurrency(data.currency_code);
-      })
-      .catch((err) => {
-        console.error('Unable to get location: ', err);
-      });
+    const storedCurrency = localStorage.getItem('userCurrency');
+    console.log('storedCurrency', storedCurrency);
+    if (storedCurrency) {
+      setCurrency(storedCurrency);
+    } else {
+      getLocationApi()
+        .then((data) => {
+          setCurrency(data.currency_code);
+          localStorage.setItem('userCurrency', data.currency_code);
+        })
+        .catch((err) => {
+          console.error('Unable to get location: ', err);
+        });
+    }
   }, []);
 
   const content = (
@@ -74,7 +78,11 @@ export const PaymentPricing = () => {
             <span className={switchState ? 'active' : ''}>{t('time.annually')}(10% discount)</span>
           </PaymentSwitcher>
 
-          <BaseDropdown menu={{ items: currencySetterItems }} trigger={['click']} placement="bottomLeft">
+          <BaseDropdown
+            menu={{ items: currencySetterItems, onClick: handleMenuClick }}
+            trigger={['click']}
+            placement="bottomLeft"
+          >
             <BaseButton>
               {t('common.currency')} - {currency} <DownOutlined />
             </BaseButton>
