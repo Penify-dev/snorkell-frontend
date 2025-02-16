@@ -29,11 +29,11 @@ const MainLayout: React.FC = () => {
 
         <MainNavs />
 
-        <MainContent id="main-content">
+        <S.MainContent id="main-content">
           <div>
             <Outlet />
           </div>
-        </MainContent>
+        </S.MainContent>
       </S.LayoutMain>
     </S.LayoutMaster>
   );
