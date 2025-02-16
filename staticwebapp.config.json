@@ -9,12 +9,6 @@
   },
   "routes": [
     {
-      "route": "/index.html",
-      "headers": {
-        "cache-control": "no-cache, no-store, must-revalidate"
-      }
-    },
-    {
       "route": "/assets/*",
       "headers": {
         "cache-control": "public, max-age=86400, must-revalidate"
@@ -23,7 +17,10 @@
     {
       "route": "/*",
       "serve": "/index.html",
-      "statusCode": 200
+      "statusCode": 200,
+      "headers": {
+        "cache-control": "no-store"
+      }
     }
   ],
   "mimeTypes": {
