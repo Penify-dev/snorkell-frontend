@@ -70,6 +70,34 @@ export const InnerBaseCard = styled(BaseCard)`
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
   }
 
+  &.premium-card {
+    border: 1px solid rgba(252, 180, 68, 0.3) !important;
+    box-shadow: 0 0 15px rgba(252, 180, 68, 0.3),
+               5px 5px 10px #1f1f1f,
+               -5px -5px 10px #353535;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        45deg,
+        rgba(252, 180, 68, 0.1) 0%,
+        rgba(252, 180, 68, 0) 50%
+      );
+      // animation: shine 3s infinite;
+      z-index: 1;
+    }
+  }
+
+  @keyframes shine {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(100%, 100%); }
+  }
+
 `;
 
 export const TransparentCard = styled.div`
@@ -92,11 +120,11 @@ export const TransparentCard = styled.div`
   }
 
   &.premium-card {
-    background: rgba(252, 180, 68, 0.1);
+    background: rgba(252, 180, 68, 0.15);
     
     .anticon {
-      color: #fcb444;
-      text-shadow: 0 0 8px rgba(252, 180, 68, 0.4);
+      color: #fcb444 !important;
+      filter: drop-shadow(0 0 8px rgba(252, 180, 68, 0.6));
     }
   }
 
