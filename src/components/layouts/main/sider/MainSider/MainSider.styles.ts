@@ -11,7 +11,10 @@ export const Sider = styled(BaseLayout.Sider)`
   z-index: 5;
   min-height: 100vh;
   max-height: 100vh;
-  color: ${({ theme }) => theme.textSecondary};
+  color: #ccc;
+  background: #2e2e2e;
+  border-radius: 12px;
+  box-shadow: 8px 8px 16px #1e1e1e, -8px -8px 16px #3a3a3a;
 
   @media only screen and (${media('md')}) {
     right: unset;
@@ -20,7 +23,8 @@ export const Sider = styled(BaseLayout.Sider)`
 
   &.ant-layout-sider {
     position: fixed;
-    background: ${({ theme }) => theme.layoutSiderBg};
+    background: #2e2e2e;
+    box-shadow: 8px 8px 16px #1e1e1e, -8px -8px 16px #3a3a3a;
 
     @media only screen and (${media('xl')}) {
       position: unset;
@@ -33,12 +37,15 @@ interface Collapse {
 }
 
 export const CollapseButton = styled(BaseButton)<Collapse>`
-  background: ${({ theme }) => theme.collapseBackground};
-  border: 1px solid ${({ theme }) => theme.border};
+  background: #2e2e2e;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 4px 4px 8px #1e1e1e, -4px -4px 8px #3a3a3a;
   transition: all 0.2s ease;
   position: absolute;
   right: 0.5rem;
-  color: ${({ theme }) => theme.textSecondary};
+  color: #ccc;
+  padding: 0.5rem;
 
   ${(props) =>
     props.$isCollapsed &&
@@ -46,11 +53,11 @@ export const CollapseButton = styled(BaseButton)<Collapse>`
       right: -1rem;
     `}
 
-  &.ant-btn:not(:disabled):hover,
-  &.ant-btn:not(:disabled):focus {
-    color: ${({ theme }) => theme.textSecondary};
-    background: ${({ theme }) => theme.primary};
-    border: 1px solid ${({ theme }) => theme.border};
+  &:hover,
+  &:focus {
+    color: #fff;
+    background: #2e2e2e;
+    box-shadow: inset 4px 4px 8px #1e1e1e, inset -4px -4px 8px #3a3a3a;
   }
 `;
 
@@ -58,6 +65,10 @@ export const SiderContent = styled.div`
   overflow-y: auto;
   overflow-x: hidden;
   max-height: calc(100vh - ${LAYOUT.mobile.headerHeight});
+  padding: 1rem;
+  background: #2e2e2e;
+  border-radius: 12px;
+  box-shadow: inset 8px 8px 16px #1e1e1e, inset -8px -8px 16px #3a3a3a;
 
   @media only screen and (${media('md')}) {
     max-height: calc(100vh - ${LAYOUT.desktop.headerHeight});
@@ -73,20 +84,23 @@ export const SiderLogoLink = styled(Link)`
 
 export const SiderLogoDiv = styled.div`
   height: ${LAYOUT.mobile.headerHeight};
-  padding: ${({ theme }) => theme.paddings.sm};
+  padding: 0.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  background: #2e2e2e;
+  border-radius: 12px;
+  box-shadow: 4px 4px 8px #1e1e1e, -4px -4px 8px #3a3a3a;
 
   @media only screen and (${media('md')}) {
     height: ${LAYOUT.desktop.headerHeight};
-    padding: ${({ theme }) => theme.paddings.md} 1.5rem;
+    padding: 1rem 1.5rem;
   }
 `;
 
 export const BrandSpan = styled.span`
   margin: 0 1rem;
-  font-weight: ${({ theme }) => theme.fontWeights.bold};
-  font-size: ${({ theme }) => theme.fontSizes.lg};
-  color: ${({ theme }) => theme.white};
+  font-weight: bold;
+  font-size: 1.25rem;
+  color: #fff;
 `;
