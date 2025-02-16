@@ -1,7 +1,6 @@
-import { useMemo } from 'react';
-import { Overlay } from '@app/components/common/Overlay/Overlay';
-import { useResponsive } from '@app/hooks/useResponsive';
+import React, { useMemo } from 'react';
 import * as S from './MainSider.styles';
+import { useResponsive } from '@app/hooks/useResponsive';
 import { SiderLogo } from '../SiderLogo';
 import SiderMenu from '../SiderMenu/SiderMenu';
 
@@ -32,7 +31,9 @@ const MainSider: React.FC<MainSiderProps> = ({ isCollapsed, setCollapsed, ...pro
           <SiderMenu setCollapsed={setCollapsed} />
         </S.SiderContent>
       </S.Sider>
-      {mobileOnly && <Overlay onClick={toggleSider} show={!isCollapsed} />}
+
+      {/* The overlay that appears in mobile view if the Sider is open */}
+      {mobileOnly && <S.Overlay onClick={toggleSider} show={!isCollapsed} />}
     </>
   );
 };

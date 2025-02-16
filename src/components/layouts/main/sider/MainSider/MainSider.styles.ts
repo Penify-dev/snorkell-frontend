@@ -1,36 +1,31 @@
 import styled, { css } from 'styled-components';
-import { Link } from 'react-router-dom';
-import { media } from '@app/utils/utils';
-import { LAYOUT } from '@app/styles/themes/constants';
+import { Layout } from 'antd';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
-import { BaseLayout } from '@app/components/common/BaseLayout/BaseLayout';
+import { LAYOUT } from '@app/styles/themes/constants';
+import { media } from '@app/utils/utils';
+import { Link } from 'react-router-dom';
 
-export const Sider = styled(BaseLayout.Sider)`
-  overflow: visible;
-  right: 0;
-  z-index: 5;
-  min-height: 100vh;
-  max-height: 100vh;
-  color: ${({ theme }) => theme.textSecondary};
+/*
+ * We’ll apply a subtle neumorphic-like style to the sider.
+ * Feel free to tweak the colors and box-shadows to match your brand.
+ */
+export const Sider = styled(Layout.Sider)`
+  background: #e0e5ec; /* typical light gray for a neumorphic feel */
+  box-shadow: 10px 10px 20px #bebebe, -10px -10px 20px #ffffff;
+  border-radius: 0 16px 16px 0; /* rounding right edge for a “soft” shape */
 
-  @media only screen and (${media('md')}) {
-    right: unset;
-    left: 0;
-  }
-
-  &.ant-layout-sider {
-    position: fixed;
-    background: ${({ theme }) => theme.layoutSiderBg};
-
-    @media only screen and (${media('xl')}) {
-      position: unset;
-    }
+  /* By default, Ant Sider is position: relative; you can modify if needed: */
+  position: relative;
+  
+  .ant-layout-sider-children {
+    display: flex;
+    flex-direction: column;
   }
 `;
-
 interface Collapse {
   $isCollapsed: boolean;
 }
+
 
 export const CollapseButton = styled(BaseButton)<Collapse>`
   background: ${({ theme }) => theme.collapseBackground};
@@ -54,15 +49,6 @@ export const CollapseButton = styled(BaseButton)<Collapse>`
   }
 `;
 
-export const SiderContent = styled.div`
-  overflow-y: auto;
-  overflow-x: hidden;
-  max-height: calc(100vh - ${LAYOUT.mobile.headerHeight});
-
-  @media only screen and (${media('md')}) {
-    max-height: calc(100vh - ${LAYOUT.desktop.headerHeight});
-  }
-`;
 
 export const SiderLogoLink = styled(Link)`
   display: flex;
@@ -84,9 +70,22 @@ export const SiderLogoDiv = styled.div`
   }
 `;
 
-export const BrandSpan = styled.span`
-  margin: 0 1rem;
-  font-weight: ${({ theme }) => theme.fontWeights.bold};
-  font-size: ${({ theme }) => theme.fontSizes.lg};
-  color: ${({ theme }) => theme.white};
+/*
+ * Container for Sider content, ensuring some padding and
+ * a consistent background for the menu region
+ */
+export const SiderContent = styled.div`
+  flex: 1;
+  padding: 1rem;
+  overflow: auto;
 `;
+
+/* Add an overlay for mobile view (when the sider is toggled open) */
+export const Overlay = styled.div<{ show: boolean }>`
+  display: ${({ show }) => (show ? 'block' : 'none')};
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 999; /* ensure it's above other elements */
+`;
+

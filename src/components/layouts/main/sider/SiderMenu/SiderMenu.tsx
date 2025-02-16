@@ -27,30 +27,35 @@ const SiderMenu: React.FC<SiderContentProps> = ({ setCollapsed }) => {
   const defaultOpenKeys = openedSubmenu ? [openedSubmenu.key] : [];
 
   return (
-    <S.Menu
-      mode="inline"
-      defaultSelectedKeys={defaultSelectedKeys}
-      defaultOpenKeys={defaultOpenKeys}
-      onClick={() => setCollapsed(true)}
-      items={sidebarNavigation.map((nav) => {
-        const isSubMenu = nav.children?.length;
+    <S.SidebarWrapper>
+      {/* Optionally, place a logo or title here */}
+      <S.NeoMenuContainer>
+        <S.Menu
+          mode="inline"
+          defaultSelectedKeys={defaultSelectedKeys}
+          defaultOpenKeys={defaultOpenKeys}
+          onClick={() => setCollapsed(true)}
+          items={sidebarNavigation.map((nav) => {
+            const isSubMenu = nav.children?.length;
 
-        return {
-          key: nav.key,
-          title: t(nav.title),
-          label: isSubMenu ? t(nav.title) : <Link to={nav.url || ''}>{t(nav.title)}</Link>,
-          icon: nav.icon,
-          children:
-            isSubMenu &&
-            nav.children &&
-            nav.children.map((childNav) => ({
-              key: childNav.key,
-              label: <Link to={childNav.url || ''}>{t(childNav.title)}</Link>,
-              title: t(childNav.title),
-            })),
-        };
-      })}
-    />
+            return {
+              key: nav.key,
+              title: t(nav.title),
+              label: isSubMenu ? t(nav.title) : <Link to={nav.url || ''}>{t(nav.title)}</Link>,
+              icon: nav.icon,
+              children:
+                isSubMenu &&
+                nav.children &&
+                nav.children.map((childNav) => ({
+                  key: childNav.key,
+                  label: <Link to={childNav.url || ''}>{t(childNav.title)}</Link>,
+                  title: t(childNav.title),
+                })),
+            };
+          })}
+        />
+      </S.NeoMenuContainer>
+    </S.SidebarWrapper>
   );
 };
 
