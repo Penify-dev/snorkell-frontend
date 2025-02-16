@@ -38,13 +38,43 @@ export const VendorDropdown: React.FC<VendorDropdownProps> = ({ setSelectedVendo
     onClick: () => setSelectedVendor(vendor.toLowerCase()),
   }));
 
+  
   return (
-    <BaseDropdown menu={{ items: menuItems }} placement="bottomRight" arrow trigger={['click']}>
-      <BaseButton>
-        {selectedVendor !== 'all'
-          ? `${t('dropdown.selectedVendor')}: ${vendorNameFormatted[selectedVendor.toUpperCase()]}`
-          : t('dropdown.selectVendor')}{' '}
-        <DownOutlined />
+    <BaseDropdown
+      menu={{ 
+        items: menuItems,
+      }}
+      placement="bottomRight"
+      trigger={['click']}
+      getPopupContainer={(triggerNode) => triggerNode.parentElement!}
+    >
+      <BaseButton
+        icon={
+          selectedVendor !== 'all' && 
+          vendorIcon[selectedVendor.toLowerCase() as VendorIconKey]
+        }
+        style={{ 
+          padding: '0 24px',
+          background: 'linear-gradient(145deg, #2a2a2a, #242424)'
+        }}
+      >
+        <span style={{
+          background: 'linear-gradient(45deg, #ffffff, #fcb444)',
+          WebkitBackgroundClip: 'text',
+          WebkitTextFillColor: 'transparent'
+        }}>
+          {selectedVendor !== 'all'
+            ? `${t('dropdown.selectedVendor')}: ${vendorNameFormatted[selectedVendor.toUpperCase()]}`
+            : t('dropdown.selectVendor')}
+        </span>
+        <DownOutlined style={{ 
+          fontSize: '12px',
+          marginLeft: '8px',
+          background: 'linear-gradient(45deg, #ffffff, #fcb444)',
+          WebkitBackgroundClip: 'text',
+          WebkitTextFillColor: 'transparent',
+          transition: 'transform 0.3s ease'
+        }} />
       </BaseButton>
     </BaseDropdown>
   );
