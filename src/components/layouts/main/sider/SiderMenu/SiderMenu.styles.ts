@@ -29,7 +29,7 @@ export const Menu = styled(BaseMenu)`
                inset -5px -5px 10px #353535 !important;
   }
 
-  .ant-menu-item:not(:last-child),
+  .ant-menu-item,
   .ant-menu-submenu-title {
     margin-bottom: 8px;
     border-radius: 12px;
@@ -40,6 +40,10 @@ export const Menu = styled(BaseMenu)`
       box-shadow: inset 5px 5px 10px #1f1f1f,
                  inset -5px -5px 10px #353535 !important;
     }
+  }
+
+  .ant-menu-item:last-child {
+    margin-bottom: 8px;
   }
 
   .ant-menu-submenu-title {
