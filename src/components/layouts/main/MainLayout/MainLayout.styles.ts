@@ -14,7 +14,8 @@ export const LayoutMain = styled(BaseLayout)`
   flex: 1;
   position: relative;
   z-index: 2;
-  background: #2a2a2a;
+  background: #1c1c1b;
+  height: max-content;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   min-height: 100vh;
   box-shadow: -8px 0 24px rgba(0, 0, 0, 0.25);

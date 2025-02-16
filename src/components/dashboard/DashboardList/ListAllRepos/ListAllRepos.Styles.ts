@@ -2,6 +2,7 @@
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 import { media } from '@app/utils/utils';
 import styled from 'styled-components';
+import { vendorIcon, VendorIconKey } from '../../common/VendorDropdown/VendorDropdown';
 
 export const OuterBaseCard = styled(BaseCard)`
   background: #2a2a2a;
@@ -52,45 +53,23 @@ export const InnerBaseCard = styled(BaseCard)`
     width: 100%;
     height: 100%;
     background: linear-gradient(45deg,
-      rgba(255,255,255,0.02) 0%,
-      rgba(0,0,0,0.1) 100%);
-  }
-
-  &:hover {
-    transform: translateY(-3px);
-    box-shadow: 8px 8px 16px #1a1a1a,
-               -8px -8px 16px #2a2a2a;
+      rgba(255,255,255,0.01) 0%,
+      rgba(0,0,0,0.05) 100%);
   }
 
   .ant-card-body {
     padding: 16px;
     position: relative;
-    z-index: 1;
+    z-index: 2; // Ensure content is above the gradient
   }
 
-  &.premium-card {
-    box-shadow: 0 0 15px rgba(252, 180, 68, 0.3),
-               5px 5px 10px #1f1f1f,
-               -5px -5px 10px #353535;
-    
-    &::after {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: linear-gradient(45deg,
-        rgba(252,180,68,0.1) 0%,
-        rgba(252,180,68,0) 50%);
-      animation: shine 3s infinite;
-    }
+  span {
+    color: #ffffff;
+    opacity: 0.9;
+    font-weight: 500;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
   }
 
-  @keyframes shine {
-    0% { transform: translate(0, 0); }
-    100% { transform: translate(100%, 100%); }
-  }
 `;
 
 export const TransparentCard = styled.div`
@@ -122,9 +101,7 @@ export const TransparentCard = styled.div`
   }
 
   .anticon {
-    font-size: 32px;
-    color: #339cfd;
-    filter: drop-shadow(0 0 4px rgba(51, 156, 253, 0.4));
-    transition: all 0.3s ease;
+    color: #ffffff !important;
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.2));
   }
 `;
