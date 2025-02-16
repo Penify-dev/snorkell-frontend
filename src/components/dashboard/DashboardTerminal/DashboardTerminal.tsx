@@ -76,15 +76,16 @@ interface DashboardTerminalProps {
 
 export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetails }) => {
   const user = useAppSelector((state) => state.user.user);
-  let isPremium = [PlanType.PREMIUM, PlanType.PRO].includes(repoDetails.plan_type);
-  isPremium = isPremium || user > 0;
+  if (!user) return null;
+  let shouldShowPremium = [PlanType.PREMIUM, PlanType.PRO].includes(repoDetails.plan_type);
+  shouldShowPremium = shouldShowPremium || user.countRepoGen > 0;
 
   
 
   return (
     <BaseRow gutter={[16, 16]}>
       <BaseCol span={24}>
-        {true ? (
+        {!shouldShowPremium ? (
           <PremiumDocCard
             title="Generate Docstrings"
             docType="docstrings"
