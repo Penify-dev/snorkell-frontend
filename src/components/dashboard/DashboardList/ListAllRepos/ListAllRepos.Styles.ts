@@ -1,33 +1,95 @@
+// ListAllRepos.Styles.ts
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 import { media } from '@app/utils/utils';
 import styled from 'styled-components';
 
 export const OuterBaseCard = styled(BaseCard)`
-  
+  background: #2a2a2a;
+  border: none;
+  box-shadow: 8px 8px 16px #1f1f1f,
+             -8px -8px 16px #353535;
+  border-radius: 20px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 12px 12px 24px #1a1a1a,
+                -12px -12px 24px #2a2a2a;
+  }
+
+  .ant-card-head {
+    border-bottom: none;
+    padding: 16px 24px;
+    font-size: 1.25rem;
+    color: #e0e0e0;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  }
+
   .ant-card-body {
+    padding: 24px;
     @media only screen and (${media('xl')}) {
-      padding: 24px 48px 48px;
-      flex-grow: 0;
+      padding: 32px 48px;
     }
   }
 `;
 
 export const InnerBaseCard = styled(BaseCard)`
   cursor: pointer;
-  border-color: #339cfd !important;
+  background: #2a2a2a;
+  border: none;
+  border-radius: 15px;
+  box-shadow: 5px 5px 10px #1f1f1f,
+             -5px -5px 10px #353535;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg,
+      rgba(255,255,255,0.02) 0%,
+      rgba(0,0,0,0.1) 100%);
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 8px 8px 16px #1a1a1a,
+               -8px -8px 16px #2a2a2a;
+  }
 
   .ant-card-body {
-    @media only screen and (${media('xl')}) {
-      padding: 30px 16px;
-    }
+    padding: 16px;
+    position: relative;
+    z-index: 1;
   }
 
   &.premium-card {
-    border-color: rgb(252, 180, 68) !important;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 21 21'%3E%3Cg fill='none' fill-rule='evenodd' stroke='%23fcb444' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15.5 4l3 4l-8 10l-8-10l3.009-4zm-13 4h16m-11 0l3 10m3-10l-3 10'/%3E%3Cpath d='M5.509 4L7.5 8l3-4l3 4l2-4'/%3E%3C/g%3E%3C/svg%3E")
-      no-repeat;
-    background-position: calc(100% - 12px) 12px;
-    background-size: 20px;
+    box-shadow: 0 0 15px rgba(252, 180, 68, 0.3),
+               5px 5px 10px #1f1f1f,
+               -5px -5px 10px #353535;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg,
+        rgba(252,180,68,0.1) 0%,
+        rgba(252,180,68,0) 50%);
+      animation: shine 3s infinite;
+    }
+  }
+
+  @keyframes shine {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(100%, 100%); }
   }
 `;
 
@@ -36,20 +98,33 @@ export const TransparentCard = styled.div`
   width: 100%;
   height: 100%;
   inset: 0;
-  background: #339cfd50;
-  border-radius: 7px;
+  background: rgba(51, 156, 253, 0.1);
+  border-radius: 15px;
   display: flex;
   align-items: center;
   justify-content: center;
   opacity: 0;
-  backdrop-filter: blur(2px);
-  transition: opacity 350ms ease-in;
+  backdrop-filter: blur(4px);
+  transition: all 0.3s ease;
+  z-index: 2;
 
   &:hover {
     opacity: 1;
   }
 
   &.premium-card {
-    background: #fcb44480;
+    background: rgba(252, 180, 68, 0.1);
+    
+    .anticon {
+      color: #fcb444;
+      text-shadow: 0 0 8px rgba(252, 180, 68, 0.4);
+    }
+  }
+
+  .anticon {
+    font-size: 32px;
+    color: #339cfd;
+    filter: drop-shadow(0 0 4px rgba(51, 156, 253, 0.4));
+    transition: all 0.3s ease;
   }
 `;
