@@ -250,7 +250,6 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
 
   useEffect(() => {
       const storedCurrency = localStorage.getItem('userCurrency');
-      console.log('storedCurrency', storedCurrency);
       if (storedCurrency) {
         setCurrency(storedCurrency);
       } else {
@@ -281,7 +280,6 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   };
 
   let maxFilesForFreeRepo = 3;
-  console.log(repoDetails);
   if(repoDetails.plan_type === PlanType.FREE) {
     if(repoDetails.is_private) {
       maxFilesForFreeRepo = 3;

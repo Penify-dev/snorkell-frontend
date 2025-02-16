@@ -12,6 +12,7 @@ import {
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
 import { GitAppUsageType, PlanType } from '@app/api/analytics.api';
+import { useAppSelector } from '@app/hooks/reduxHooks';
 
 const PremiumDocCard = styled(DocumentationCard)`
   /* Background gradient and subtle rounded corners */
@@ -74,8 +75,9 @@ interface DashboardTerminalProps {
 
 
 export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetails }) => {
+  const user = useAppSelector((state) => state.user.user);
   let isPremium = [PlanType.PREMIUM, PlanType.PRO].includes(repoDetails.plan_type);
-  isPremium = isPremium || repoDetails.full_repo_count > 0;
+  isPremium = isPremium || user > 0;
 
   
 

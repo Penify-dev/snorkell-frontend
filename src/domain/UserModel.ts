@@ -25,4 +25,5 @@ export interface UserModel {
   planType: string;
   referredBy: number | null;
   isVerified?: boolean;
+  count_repo_gen: number;
 }

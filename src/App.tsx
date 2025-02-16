@@ -10,11 +10,13 @@ import 'typeface-lato';
 import { AppRouter } from './components/router/AppRouter';
 import { useLanguage } from './hooks/useLanguage';
 import { useThemeWatcher } from './hooks/useThemeWatcher';
-import { useAppSelector } from './hooks/reduxHooks';
+import { useAppDispatch, useAppSelector } from './hooks/reduxHooks';
 import { themeObject } from './styles/themes/themeVariables';
 import { getThemeConfig } from './styles/themeConfig';
 import { trackClicks } from './config/mixpanel';
 import { trackGAClicks } from './config/ga';
+import { reloadUserProfile } from './api/user.api';
+import { setUser } from './store/slices/userSlice';
 
 const App: React.FC = () => {
   const { language } = useLanguage();
@@ -22,6 +24,16 @@ const App: React.FC = () => {
   const user = useAppSelector(state => state.user.user);
   const currentTheme = themeObject[theme];
   const themeConfig = React.useMemo(() => getThemeConfig(currentTheme), [currentTheme]);
+  const dispatch = useAppDispatch();
+
+  useEffect(() => {
+      if (!user) return;
+  
+      reloadUserProfile()
+        .then((data) => dispatch(setUser(data)))
+        .catch((err) => console.error(err));
+    }, [dispatch]);
+  
 
   useEffect(() => {
     document.addEventListener('click', event => trackClicks(event, user));

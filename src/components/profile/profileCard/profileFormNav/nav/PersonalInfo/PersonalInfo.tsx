@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BaseButtonsForm } from '@app/components/common/forms/BaseButtonsForm/BaseButtonsForm';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
@@ -21,8 +21,7 @@ import { UserModel } from '@app/domain/UserModel';
 import { UserIdItem } from './UserIdItem/UserIdItem';
 import { ReferralItem } from './ReferralItem/ReferralItem';
 import { ConnectAccountItems } from './ConnectAccountItem/ConnectAccountItems';
-import { reloadUserProfile } from '@app/api/user.api';
-import { doUpdateUserProfile, setUser } from '@app/store/slices/userSlice';
+import { doUpdateUserProfile } from '@app/store/slices/userSlice';
 import { DashboardFooter } from '../../footer/Footer';
 
 interface PersonalInfoFormValues {
@@ -112,15 +111,6 @@ export const PersonalInfo: React.FC = () => {
     },
     [dispatch, email, notification, t, user?.birthday],
   );
-
-  useEffect(() => {
-    if (!user) return;
-
-    reloadUserProfile()
-      .then((data) => dispatch(setUser(data)))
-      .catch((err) => console.error(err));
-  }, [dispatch]);
-
   return (
     <BaseCard>
       <BaseButtonsForm
