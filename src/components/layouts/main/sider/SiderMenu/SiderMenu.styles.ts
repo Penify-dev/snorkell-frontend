@@ -2,34 +2,62 @@ import styled from 'styled-components';
 import { BaseMenu } from '@app/components/common/BaseMenu/BaseMenu';
 
 export const Menu = styled(BaseMenu)`
-  background: #2e2e2e;
-  border-radius: 12px;
-  box-shadow: 4px 4px 8px #1e1e1e, -4px -4px 8px #3a3a3a;
-  padding: 1rem;
+  background: transparent;
+  border-right: none;
+  padding: 0 8px;
 
   a {
     width: 100%;
     display: block;
-    color: #ccc;
-    text-decoration: none;
+    color: #e0e0e0 !important;
+    border-radius: 12px;
+    margin: 8px 0;
+    transition: all 0.3s ease;
   }
 
-  .ant-menu-item,
-  .ant-menu-submenu-title {
-    background: #2e2e2e;
-    margin-bottom: 8px;
-    border-radius: 8px;
-    box-shadow: 2px 2px 4px #1e1e1e, -2px -2px 4px #3a3a3a;
-    padding: 0.5rem 1rem;
-    transition: all 0.2s ease;
-  }
-
-  .ant-menu-item.ant-menu-item-selected::after {
-    border-color: #f0f0f0;
+  .ant-menu-item.ant-menu-item-selected {
+    background: #2a2a2a !important;
+    box-shadow: inset 5px 5px 10px #1f1f1f,
+               inset -5px -5px 10px #353535 !important;
+    color: #ffffff !important;
   }
 
   .ant-menu-item:hover {
-    color: #fff !important;
-    box-shadow: inset 2px 2px 4px #1e1e1e, inset -2px -2px 4px #3a3a3a;
+    color: #ffffff !important;
+    background: #2a2a2a !important;
+    box-shadow: inset 5px 5px 10px #1f1f1f,
+               inset -5px -5px 10px #353535 !important;
+  }
+
+  .ant-menu-item:not(:last-child),
+  .ant-menu-submenu-title {
+    margin-bottom: 8px;
+    border-radius: 12px;
+    box-shadow: 5px 5px 10px #1f1f1f,
+              -5px -5px 10px #353535;
+    
+    &:hover {
+      box-shadow: inset 5px 5px 10px #1f1f1f,
+                 inset -5px -5px 10px #353535 !important;
+    }
+  }
+
+  .ant-menu-submenu-title {
+    color: #e0e0e0 !important;
+    
+    &:hover {
+      color: #ffffff !important;
+    }
+  }
+
+  .ant-menu-submenu-arrow {
+    color: #e0e0e0 !important;
+  }
+
+  .ant-menu-submenu-open {
+    .ant-menu-submenu-title {
+      box-shadow: inset 5px 5px 10px #1f1f1f,
+                 inset -5px -5px 10px #353535 !important;
+    }
   }
 `;
