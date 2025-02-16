@@ -361,8 +361,8 @@
   "sidebar": {
     "apiKeys": "API Keys",
     "coupons": "Coupons",
-    "dashboard": "Penify Dashboard",
-    "dashboardMenu": "Documentation Generator",
+    "dashboard": "Dashboard",
+    "dashboardMenu": "DocGen",
     "payments": "Payments",
     "profilePage": "Profile Page",
     "title": "Penify"

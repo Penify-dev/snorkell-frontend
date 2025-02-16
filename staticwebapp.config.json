@@ -11,7 +11,7 @@
     {
       "route": "/index.html",
       "headers": {
-        "cache-control": "no-store"
+        "cache-control": "no-cache, no-store, must-revalidate"
       }
     },
     {

@@ -347,11 +347,9 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
           </Button>,
         ]}
       >
-        {/* Centered icon */}
         <div style={{ textAlign: 'center', marginBottom: '16px' }}>
           <ExclamationCircleOutlined style={{ fontSize: '48px', color: '#faad14' }} />
         </div>
-        {/* Explanation text */}
         <p style={{ marginBottom: '0', textAlign: 'left' }}>
           Your repository is on a <b>Free</b> plan.<br></br><br></br>You will be able to generate Documentation for up to <b>3 files in Private</b> or <b>10 files in Public </b>Repo.<br/><br/>Upgrade to unlock advanced features, or choose an alternative option:
         </p>
