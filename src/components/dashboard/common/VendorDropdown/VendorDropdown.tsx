@@ -55,7 +55,8 @@ export const VendorDropdown: React.FC<VendorDropdownProps> = ({ setSelectedVendo
         }
         style={{ 
           padding: '0 24px',
-          background: 'linear-gradient(145deg, #2a2a2a, #242424)'
+          background: 'linear-gradient(145deg, #2a2a2a, #242424)',
+          height: "50px"
         }}
       >
         <span style={{
