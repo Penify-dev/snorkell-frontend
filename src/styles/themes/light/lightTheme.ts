@@ -14,7 +14,7 @@ import {
 import type { ChartColors, ColorType, ITheme, IndexedPrimaries } from '../types';
 
 const colorTypes = {
-  primary: '#01509A',
+  primary: '#e0e0e0',
   success: '#30AF5B',
   warning: '#FFB155',
   error: '#FF5252',
@@ -46,7 +46,7 @@ const chartColors = {
   chartColor5Tint: '#FFC1C1',
 } as const satisfies ChartColors;
 
-const background = BASE_COLORS.white;
+const background = BASE_COLORS.gray;
 
 const rgb = Object.fromEntries(
   Object.entries({ ...colorTypes, ...indexedPrimaries, ...chartColors, background } satisfies ITheme['rgb']).map(
@@ -74,7 +74,7 @@ export const lightColorsTheme = {
   spinnerBase: '#f42f25',
   scroll: '#c5d3e0',
   border: '#cce1f4',
-  textMain: '#404040',
+  textMain: '#f5f5f5',
   textLight: '#9A9B9F',
   textSuperLight: '#BEC0C6',
   textSecondary: BASE_COLORS.white,

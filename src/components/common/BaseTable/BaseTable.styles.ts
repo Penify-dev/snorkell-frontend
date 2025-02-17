@@ -68,6 +68,19 @@ export const Table = styled(AntTable)`
     border: none; /* remove bottom border lines */
     color: black; 
   }
+  
+  /* 
+    ------------------------------------------------------
+    for the last column only in body
+    ------------------------------------------------------
+  */
+  .ant-table-tbody > tr > td:last-child {
+    background: linear-gradient(135deg, #7e7e81, #595b5d);
+    &:hover {
+      background: unset;
+
+    }
+  }
 
   /* 
     Row hover: a subtle highlight 

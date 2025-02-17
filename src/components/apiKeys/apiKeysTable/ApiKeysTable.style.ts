@@ -10,10 +10,10 @@ export const ActionRowContainer = styled.div`
   border-radius: 8px;
 
   /* Eye-catching gradient for the action area */
-  background: linear-gradient(135deg, #7e7e81, #595b5d);
+//   background: unset;
 
   /* Optional subtle shadow for a “raised” look */
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+//   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
 
   /* A small vertical divider between activate/deactivate and delete */
   .divider {
