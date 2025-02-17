@@ -40,9 +40,9 @@ export const LayoutMain = styled(BaseLayout)`
 `;
 
 export const MainContent = styled.div`
-  background: rgba(42, 42, 42, 0.6);
+  // background: rgba(42, 42, 42, 0.6);
   border-radius: 16px;
-  box-shadow: 8px 8px 24px #1a1a1a,
+  // box-shadow: 8px 8px 24px #1a1a1a,
              -8px -8px 24px #2a2a2a;
 
   @media only screen and (${media('md')}) {

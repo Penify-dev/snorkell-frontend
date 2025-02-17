@@ -77,6 +77,7 @@ interface DashboardTerminalProps {
 export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetails }) => {
   const user = useAppSelector((state) => state.user.user);
   if (!user) return null;
+  if (!repoDetails) return null;
   let shouldShowPremium = [PlanType.PREMIUM, PlanType.PRO].includes(repoDetails.plan_type);
   shouldShowPremium = shouldShowPremium || user.countRepoGen > 0;
 

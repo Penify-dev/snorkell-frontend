@@ -70,7 +70,7 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({ repos }) => {
       showArrow={false}
       placement="bottomLeft"
     >
-      <div style={{ cursor: 'pointer' }}>
+      <div style={{ cursor: 'pointer', paddingBottom: '1rem' }}>
         <InputSearch
           width="100%"
           value={searchQuery}
@@ -78,7 +78,7 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({ repos }) => {
           onChange={(event) => setSearchQuery(event.target.value)}
           enterButton={null}
           addonAfter={null}
-          style={{ width: '100%' }}
+          style={{ width: '100%', fontSize: '1.5rem' }}
         />
         <div ref={dropdownRef} style={{ position: 'absolute', width: '100%' }} />
       </div>

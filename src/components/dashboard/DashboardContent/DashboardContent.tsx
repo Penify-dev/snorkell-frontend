@@ -11,12 +11,39 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import styled, { useTheme } from 'styled-components';
 import { DashboardTabs } from '../DashboardTabs/DashboardTabs';
+import { DashboardTerminal } from '../DashboardTerminal/DashboardTerminal';
 
-const PremiumContainer = styled.div`
-  background: linear-gradient(to bottom, #f7f7f7, #eeeeee);
-  border-radius: 8px;
+export const PremiumContainer = styled.div`
+  /* A subtle gradient with low-opacity whites for a dreamy effect */
+  background: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.02) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+
+  /* Neumorphic rounding */
+  border-radius: 16px;
+
+  /* Spacing inside the container */
   padding: 1.5rem;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+
+  /* The “soft” 3D effect:
+     - Two main box-shadows (one darker, one lighter) that simulate depth
+     - Adjust the RGBA/blur values to taste
+  */
+  box-shadow:
+    8px 8px 20px rgba(0, 0, 0, 0.2),
+    -8px -8px 20px rgba(255, 255, 255, 0.08);
+
+  /* Smooth animation when hovering */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      12px 12px 30px rgba(0, 0, 0, 0.25),
+      -12px -12px 30px rgba(255, 255, 255, 0.12);
+  }
 `;
 
 const HeaderContainer = styled(Flex)`
@@ -104,7 +131,7 @@ export const DashboardContent: React.FC = () => {
   return (
     <PremiumContainer>
       <HeaderContainer justify="space-between" align="center" wrap="wrap" gap=".75rem">
-        <Title level={4} style={{ marginBottom: '0' }}>
+        <Title level={4} style={{ marginBottom: '0', color: '#fff' }}>
           {orgName}/{repoName}
         </Title>
 
@@ -153,8 +180,7 @@ export const DashboardContent: React.FC = () => {
           </BaseTooltip>
         </StyledBaseSpace>
       </HeaderContainer>
-      
-      {repo && <DashboardTabs repoDetails={repo} />}
+      <DashboardTerminal repoDetails={repo}/>
     </PremiumContainer>
   );
 };
