@@ -111,7 +111,7 @@ export const lightColorsTheme = {
   layoutHeaderBg: 'transparent',
   layoutSiderBg: 'linear-gradient(261.31deg, #006ccf -29.57%, #00509a 121.11%)',
   inputPlaceholder: '#404040',
-  itemHoverBg: '#f5f5f5',
+  itemHoverBg: 'black',
   backgroundColorBase: '#F5F5F5',
   avatarBg: '#ccc',
   alertTextColor: BASE_COLORS.white,
