@@ -23,6 +23,7 @@ import { exchangeRateApi, getLocationApi, GitAppUsageType, PlanType } from '@app
 import { paypalStandardCheckout } from '@app/api/paypal.api';
 import { cashfreeStandardCheckout } from '@app/api/cashfree.api';
 import { convertPrices } from '@app/utils/utils';
+import { color } from 'echarts';
 
 interface DocumentationCardProps {
   title: string;
@@ -43,9 +44,36 @@ interface DocumentationCardProps {
   requiresPremiumAccess?: boolean;
 }
 
-const StyledBaseCard = styled(BaseCard)`
+export const StyledBaseCard = styled(BaseCard)`
+  background: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.02) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  border-radius: 16px;
+  border: none;
+  overflow: hidden;
+  position: relative;
+
+  /* Smooth hover animation for a “lifting” effect */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  /* The core “neumorphic” shadows: one darker, one lighter */
+  box-shadow:
+    8px 8px 20px rgba(0, 0, 0, 0.2),
+    -8px -8px 20px rgba(255, 255, 255, 0.08);
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      12px 12px 30px rgba(0, 0, 0, 0.25),
+      -12px -12px 30px rgba(255, 255, 255, 0.12);
+  }
+
+  /* Style the card body to match the neomorphic theme */
   .ant-card-body {
     padding: 1.25rem;
+    background-color: transparent;
 
     @media only screen and (${media('sm')}) {
       padding: 1.5rem;
@@ -60,7 +88,6 @@ const StyledBaseCard = styled(BaseCard)`
     }
   }
 `;
-
 /**
  * Styled Modal for a clean “premium” feel:
  * - Gradient header
@@ -82,7 +109,7 @@ const StyledModal = styled(Modal)`
     border-bottom: none;
     padding: 24px;
   }
-
+  
   .ant-modal-title {
     color: #fff;
     font-size: 1.5rem;
@@ -297,7 +324,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   return (
     <StyledBaseCard className={className}>
       <Flex align="center" justify="space-between" wrap="wrap" gap={16}>
-        <Text>{cardTitle}</Text>
+        <Text style={{color: "white"}}>{cardTitle}</Text>
         <Flex align="center" justify="flex-end" wrap="wrap" gap={16}>
           <BaseTooltip placement="topRight" title={t(`dashboard.${docType}DocBtn`)} color={theme.primary6}>
             <BaseButton

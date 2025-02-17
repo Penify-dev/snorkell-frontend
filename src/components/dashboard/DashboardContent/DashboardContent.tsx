@@ -15,11 +15,7 @@ import { DashboardTerminal } from '../DashboardTerminal/DashboardTerminal';
 
 export const PremiumContainer = styled.div`
   /* A subtle gradient with low-opacity whites for a dreamy effect */
-  background: linear-gradient(
-    45deg,
-    rgba(255, 255, 255, 0.02) 0%,
-    rgba(255, 255, 255, 0.05) 100%
-  );
+  background: #2a2a2a;
 
   /* Neumorphic rounding */
   border-radius: 16px;
@@ -103,6 +99,7 @@ export const DashboardContent: React.FC = () => {
   const [premiumType, setPremiumType] = useState<Boolean>(params.has('premium'));
   const [repo, setRepo] = useState<GitAppUsageType>();
   const [isLoading, setIsLoading] = useState(true);
+  
 
   useEffect(() => {
     getGitApp(orgName || '', repoName || '', 'GITHUB')
