@@ -13,9 +13,7 @@ export const ApiKeys: React.FC = () => {
   if (!user) return null;
 
   const content = (
-    <BaseCard>
       <ApiKeyTable />
-    </BaseCard>
   );
 
   return isDesktop ? (

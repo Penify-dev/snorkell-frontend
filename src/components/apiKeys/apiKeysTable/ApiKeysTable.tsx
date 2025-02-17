@@ -150,11 +150,20 @@ export const ApiKeyTable: React.FC = () => {
               <BaseButton ghost onClick={() => handleToggleRow(record.id)}>
                 {record.isActive ? t('apiTable.deactivate') : t('apiTable.activate')}
               </BaseButton>
-              <BaseButton type="default" danger onClick={() => handleDeleteRow(record.id)}>
-                {t('apiTable.delete')}
-              </BaseButton>
             </>
           )}
+        </BaseSpace>
+      ),
+    },
+    {
+      title: 'Delete',
+      dataIndex: 'actions',
+      width: '15%',
+      render: (_, record) => (
+        <BaseSpace>
+          <BaseButton type="default" danger onClick={() => handleDeleteRow(record.id)}>
+                {t('apiTable.delete')}
+              </BaseButton>
         </BaseSpace>
       ),
     },
@@ -169,6 +178,7 @@ export const ApiKeyTable: React.FC = () => {
       onChange={handleTableChange}
       scroll={{ x: 800 }}
       bordered
+      style={{ padding: '2rem' }}
     />
   );
 };

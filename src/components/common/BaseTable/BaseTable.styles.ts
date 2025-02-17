@@ -8,7 +8,6 @@ import { Table as AntTable } from 'antd';
  */
 export const Table = styled(AntTable)`
   /* If you don't want the border from "bordered" prop, disable it forcibly */
-  border: none !important;
 
   /* Rounded corners + dark gradient background for a subtle effect */
   border-radius: 16px;
@@ -37,23 +36,15 @@ export const Table = styled(AntTable)`
 
   /* Remove default AntD container border for "bordered" tables */
   .ant-table-container {
-    border: none;
     border-radius: 16px; /* Ensures corners are consistently rounded */
     background: transparent; /* Let the parent's gradient show through */
     overflow: hidden;
   }
-
-  /* 
-    The actual table element inside .ant-table-container 
-    Overriding borders to avoid double edges 
-  */
-  table {
-    border: none !important;
-  }
-
-  .ant-table-content {
-    border: none !important;
-  }
+  
+  .ant-table-bordered {
+    border: 2px solid #2e2e2e; /* Remove the default border */
+    border-radius: 15px; /* Ensure corners are consistently rounded */
+    }
 
   /* 
     ------------------------------------------------------
@@ -61,7 +52,6 @@ export const Table = styled(AntTable)`
     ------------------------------------------------------
   */
   .ant-table-thead > tr > th {
-    border: none; /* remove bottom border if using 'bordered' prop */
     background-color: #2e2e2e; /* distinct dark shade for header cells */
     color: #ccc; /* lighter text color for contrast */
     text-transform: uppercase;
@@ -87,39 +77,6 @@ export const Table = styled(AntTable)`
     background: rgba(255, 255, 255, 0.05);
   }
 
-  /* 
-    ------------------------------------------------------
-    PAGINATION / FOOTER / ETC.
-    ------------------------------------------------------
-    You can style the pagination if you want it dark too:
   
-    .ant-table-pagination {
-      .ant-pagination-item {
-        background-color: #2e2e2e;
-        border: none;
-
-        a {
-          color: #ccc;
-        }
-        &:hover a {
-          color: #fff;
-        }
-      }
-      .ant-pagination-item-active {
-        background-color: #444;
-      }
-      // etc...
-    }
-  */
-
-  /* If you still see any double borders in specific scenarios, 
-     forcibly remove them with !important. 
-     For instance: 
-     .ant-table-bordered & {
-       .ant-table-tbody > tr > td,
-       .ant-table-thead > tr > th {
-         border: none !important;
-       }
-     }
-  */
+  
 `;

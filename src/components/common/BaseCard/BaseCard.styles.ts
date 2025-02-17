@@ -90,9 +90,4 @@ export const Card = styled(AntCard)<CardInternalProps>`
     background-color: transparent; /* keep the gradient consistent */
     padding: ${(props) => props.$padding && normalizeProp(props.$padding)};
   }
-
-  /* Remove the default bordered styles from AntD if present */
-  .ant-card-bordered {
-    border: none !important;
-  }
 `;
