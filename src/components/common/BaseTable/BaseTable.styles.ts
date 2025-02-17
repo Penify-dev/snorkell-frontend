@@ -56,8 +56,8 @@ export const Table = styled(AntTable)`
     color: #ccc; /* lighter text color for contrast */
     text-transform: uppercase;
     font-weight: 600;
+    text-align: center;
   }
-
   /* 
     ------------------------------------------------------
     TABLE BODY (tbody)
