@@ -23,14 +23,6 @@ export const PremiumContainer = styled.div`
   /* Spacing inside the container */
   padding: 1.5rem;
 
-  /* The “soft” 3D effect:
-     - Two main box-shadows (one darker, one lighter) that simulate depth
-     - Adjust the RGBA/blur values to taste
-  */
-  box-shadow:
-    8px 8px 20px rgba(0, 0, 0, 0.2),
-    -8px -8px 20px rgba(255, 255, 255, 0.08);
-
   /* Smooth animation when hovering */
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 
@@ -126,7 +118,7 @@ export const DashboardContent: React.FC = () => {
   }
 
   return (
-    <PremiumContainer>
+    <PremiumContainer style={{ "boxShadow": premiumType ? "8px 8px 20px rgb(192 160 14 / 20%)": "8px 8px 20px rgba(0, 0, 0, 0.2), -8px -8px 20px rgba(255, 255, 255, 0.08)"}}>
       <HeaderContainer justify="space-between" align="center" wrap="wrap" gap=".75rem">
         <Title level={4} style={{ marginBottom: '0', color: '#fff' }}>
           {orgName}/{repoName}

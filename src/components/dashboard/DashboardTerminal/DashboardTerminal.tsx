@@ -77,8 +77,8 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
   const user = useAppSelector((state) => state.user.user);
   if (!user) return null;
   if (!repoDetails) return null;
-  // let shouldShowPremium = [PlanType.PREMIUM, PlanType.PRO].includes(repoDetails.plan_type);
-  // shouldShowPremium = shouldShowPremium || user.countRepoGen > 0;
+  let shouldShowPremium = [PlanType.PREMIUM, PlanType.PRO].includes(repoDetails.plan_type);
+  shouldShowPremium = shouldShowPremium || user.countRepoGen > 0;
 
   
 
@@ -90,7 +90,7 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
             docType="docstrings"
             docBackendFn={triggerDocStringForEntireRepository}
             docBackendFnStatus={getDocStringForEntireRepositoryStatus}
-            requiresPremiumAccess={true}
+            requiresPremiumAccess={shouldShowPremium}
             repoDetails={repoDetails}
           />
       </BaseCol>
