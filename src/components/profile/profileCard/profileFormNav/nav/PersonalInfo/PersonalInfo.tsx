@@ -61,30 +61,30 @@ export const NeumorphicSection = styled.div`
   padding: 1rem;
   margin-bottom: 1rem;
   box-shadow:
-    8px 8px 16px #1c1c1c,  /* darker drop shadow */
+    8px 8px 16px #1c1c1c,   /* darker drop shadow */
     -8px -8px 16px #444444; /* lighter "highlight" shadow */
-
-  /* Optional: Make text inside white for contrast */
   color: #ffffff;
 
-  /* If you have buttons, inputs, etc. inside, 
-   * you can give them inset shadows or color overrides here too. */
+  /* Add or adjust min-height to align with other sections */
+  min-height: 220px; /* or any value that suits your layout */
+
   .ant-btn {
     background: #2f2f2f;
     border: none;
     color: #ffffff;
-    box-shadow: 
+    box-shadow:
       inset 2px 2px 5px #1c1c1c,
       inset -2px -2px 5px #444444;
-    
+
     &:hover {
       box-shadow:
         inset 2px 2px 5px #1c1c1c,
         inset -2px -2px 5px #444444,
-        0 0 2px 1px #00509a; /* or your theme's primary color for a "focus" effect */
+        0 0 2px 1px #00509a; /* or theme’s primary color for focus */
     }
   }
 `;
+
 
 
 export const PersonalInfo: React.FC = () => {
@@ -193,16 +193,11 @@ export const PersonalInfo: React.FC = () => {
             <LanguageItem />
           </BaseCol>
 
-          <BaseCol span={24}>
-            <NeumorphicSection>
+          <BaseCol xs={24} md={12}>
               <BaseButtonsForm.Item>
-                <BaseButtonsForm.Title>
                   {t('profilePage.heading.connectAccount')}
-                </BaseButtonsForm.Title>
+                <ConnectAccountItems />
               </BaseButtonsForm.Item>
-
-              <ConnectAccountItems />
-            </NeumorphicSection>
           </BaseCol>
 
           <BaseCol span={24}>
