@@ -129,14 +129,14 @@ export const ApiKeyTable: React.FC = () => {
       title: t('apiTable.key'),
       dataIndex: 'key',
       render: (text: string, record) => {
-      return !record.isActive ?<span>{text}</span> : <span style={{ color: 'rgba(0, 0, 0, 0.25)' }}>{text}</span>;
+      return !record.isActive ?<span>{text}</span> : <span style={{ color: '#cccccc82' }}>{text}</span>;
       },
     },
     {
       title: t('apiTable.createdAt'),
       dataIndex: 'createdAt',
       render: (text: string, record: ApiTableRow) =>
-        !record.isActive ?(record.id !== -1 ? <span>{dayjs(text).format('DD-MM-YYYY HH:mm:ss')}</span> : <span></span>): (record.id !== -1 ? <span style={{ color: 'rgba(0, 0, 0, 0.25)' }}>{dayjs(text).format('DD-MM-YYYY HH:mm:ss')}</span> : <span></span>),
+        !record.isActive ?(record.id !== -1 ? <span>{dayjs(text).format('DD-MM-YYYY HH:mm:ss')}</span> : <span></span>): (record.id !== -1 ? <span style={{ color: '#cccccc82' }}>{dayjs(text).format('DD-MM-YYYY HH:mm:ss')}</span> : <span></span>),
     },
     {
       title: t('apiTable.actions'),

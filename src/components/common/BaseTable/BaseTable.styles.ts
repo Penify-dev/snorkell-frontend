@@ -66,7 +66,7 @@ export const Table = styled(AntTable)`
   .ant-table-tbody > tr > td {
     background-color: transparent; 
     border: none; /* remove bottom border lines */
-    color: black; 
+    color: #ccc; 
   }
   
   /* 
