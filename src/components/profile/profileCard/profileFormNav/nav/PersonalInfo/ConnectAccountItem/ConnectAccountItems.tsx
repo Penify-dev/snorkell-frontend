@@ -1,4 +1,4 @@
-import { ConfigConnector, getAllConnectors} from '@app/constants/config/connectors';
+import { ConfigConnector, getAllConnectors } from '@app/constants/config/connectors';
 import { useResponsive } from '@app/hooks/useResponsive';
 import { useEffect, useMemo, useState } from 'react';
 import { ConnectAccountItem } from './accounts/ConnectAccountItem';
@@ -8,7 +8,6 @@ import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
 
 export const ConnectAccountItems: React.FC = () => {
   const [connectors, setConnectors] = useState<ConfigConnector[]>([]);
-
   const { mobileOnly, isTablet: isTabletOrHigher } = useResponsive();
 
   useEffect(() => {
@@ -17,12 +16,12 @@ export const ConnectAccountItems: React.FC = () => {
 
   const accountList = useMemo(() => {
     return {
-      mobile: connectors.map((item, index) => <ConnectAccountItem key={index} {...item} />).slice(0, 3),
+      mobile: connectors.slice(0, 3).map((item, index) => (
+        <ConnectAccountItem key={index} {...item} />
+      )),
       tablet: connectors.map((item, index) => (
         <BaseCol key={index} span={12}>
-          <div style={{ margin: '0 0.625rem' }}>
-            <ConnectAccountItem {...item} />
-          </div>
+          <ConnectAccountItem {...item} />
         </BaseCol>
       )),
     };
@@ -30,9 +29,15 @@ export const ConnectAccountItems: React.FC = () => {
 
   return (
     <SectionWrapper>
+      {/* On mobile, show a simplified list */}
       {mobileOnly && accountList.mobile}
 
-      <BaseRow gutter={[30, 30]}>{isTabletOrHigher && connectors.length > 0 && accountList.tablet}</BaseRow>
+      {/* On tablet/desktop, show a grid */}
+      {isTabletOrHigher && connectors.length > 0 && (
+        <BaseRow gutter={[30, 30]}>
+          {accountList.tablet}
+        </BaseRow>
+      )}
     </SectionWrapper>
   );
 };
