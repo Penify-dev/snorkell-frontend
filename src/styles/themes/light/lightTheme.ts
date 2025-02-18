@@ -106,7 +106,7 @@ export const lightColorsTheme = {
   heading: '#13264d',
   borderBase: '#bec0c6',
   disabled: 'rgba(0, 0, 0, 0.25)',
-  disabledBg: '#c5d3e0',
+  disabledBg: '#4f4f4f',
   layoutBodyBg: '#f8fbff',
   layoutHeaderBg: 'transparent',
   layoutSiderBg: 'linear-gradient(261.31deg, #006ccf -29.57%, #00509a 121.11%)',
