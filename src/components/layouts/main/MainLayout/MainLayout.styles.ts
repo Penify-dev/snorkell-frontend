@@ -47,6 +47,6 @@ export const MainContent = styled.div`
 
   @media only screen and (${media('md')}) {
     margin: 24px;
-    padding: 32px;
+    padding: 0px 32px 32px 32px;
   }
 `;
