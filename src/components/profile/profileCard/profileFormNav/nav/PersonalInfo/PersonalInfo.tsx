@@ -52,6 +52,41 @@ const initialPersonalInfoValues: PersonalInfoFormValues = {
   zipcode: '',
 };
 
+// NeumorphicSection.ts
+import styled from 'styled-components';
+
+export const NeumorphicSection = styled.div`
+  background: #2f2f2f;
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow:
+    8px 8px 16px #1c1c1c,  /* darker drop shadow */
+    -8px -8px 16px #444444; /* lighter "highlight" shadow */
+
+  /* Optional: Make text inside white for contrast */
+  color: #ffffff;
+
+  /* If you have buttons, inputs, etc. inside, 
+   * you can give them inset shadows or color overrides here too. */
+  .ant-btn {
+    background: #2f2f2f;
+    border: none;
+    color: #ffffff;
+    box-shadow: 
+      inset 2px 2px 5px #1c1c1c,
+      inset -2px -2px 5px #444444;
+    
+    &:hover {
+      box-shadow:
+        inset 2px 2px 5px #1c1c1c,
+        inset -2px -2px 5px #444444,
+        0 0 2px 1px #00509a; /* or your theme's primary color for a "focus" effect */
+    }
+  }
+`;
+
+
 export const PersonalInfo: React.FC = () => {
   const user = useAppSelector((state) => state.user.user);
 
@@ -159,13 +194,15 @@ export const PersonalInfo: React.FC = () => {
           </BaseCol>
 
           <BaseCol span={24}>
-            <BaseButtonsForm.Item>
-              <BaseButtonsForm.Title>{t('profilePage.heading.connectAccount')}</BaseButtonsForm.Title>
-            </BaseButtonsForm.Item>
-          </BaseCol>
+            <NeumorphicSection>
+              <BaseButtonsForm.Item>
+                <BaseButtonsForm.Title>
+                  {t('profilePage.heading.connectAccount')}
+                </BaseButtonsForm.Title>
+              </BaseButtonsForm.Item>
 
-          <BaseCol span={24}>
-            <ConnectAccountItems />
+              <ConnectAccountItems />
+            </NeumorphicSection>
           </BaseCol>
 
           <BaseCol span={24}>
@@ -190,13 +227,7 @@ export const PersonalInfo: React.FC = () => {
             <ZipcodeItem />
           </BaseCol>
 
-          <BaseCol span={24}>
-            <BaseButtonsForm.Item>
-              <BaseButtonsForm.Title>{t('profilePage.heading.referral')}</BaseButtonsForm.Title>
-            </BaseButtonsForm.Item>
-          </BaseCol>
-
-          <BaseCol xs={24} md={isReferredColSm ? 12 : 16}>
+          <BaseCol xs={24} md={isReferredColSm ? 12 : 12}>
             <ReferralItem
               referredById={user?.referredBy}
               handleReferredCol={handleReferredCol}

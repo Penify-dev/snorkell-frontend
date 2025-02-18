@@ -345,7 +345,7 @@
       "personalInfo": "Personal Info",
       "planType": "Plan Type",
       "referral": "Referral",
-      "referredBy": "Referrer ID (Add the User ID of the user who referred you).",
+      "referredBy": "Referrer ID (User ID of the user who referred you).",
       "userID": "User ID",
       "verified": "Verified",
       "zipcode": "Zipcode"
