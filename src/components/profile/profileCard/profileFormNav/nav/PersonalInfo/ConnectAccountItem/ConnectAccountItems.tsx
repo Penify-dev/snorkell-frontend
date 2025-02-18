@@ -1,10 +1,11 @@
-import { ConfigConnector, getAllConnectors } from '@app/constants/config/connectors';
-import { useResponsive } from '@app/hooks/useResponsive';
-import { useEffect, useMemo, useState } from 'react';
-import { ConnectAccountItem } from './accounts/ConnectAccountItem';
-import { SectionWrapper } from './accounts/ConnectAccountItem.styles';
+// ConnectAccountItems.tsx
+import React, { useEffect, useMemo, useState } from 'react';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
+import { ConfigConnector, getAllConnectors } from '@app/constants/config/connectors';
+import { useResponsive } from '@app/hooks/useResponsive';
+import { ConnectAccountItem } from './accounts/ConnectAccountItem';
+import { SectionWrapper } from './accounts/ConnectAccountItem.styles';
 
 export const ConnectAccountItems: React.FC = () => {
   const [connectors, setConnectors] = useState<ConfigConnector[]>([]);
@@ -15,28 +16,25 @@ export const ConnectAccountItems: React.FC = () => {
   }, []);
 
   const accountList = useMemo(() => {
-    return {
-      mobile: connectors.slice(0, 3).map((item, index) => (
-        <ConnectAccountItem key={index} {...item} />
-      )),
-      tablet: connectors.map((item, index) => (
-        <BaseCol key={index} span={12}>
-          <ConnectAccountItem {...item} />
-        </BaseCol>
-      )),
-    };
+    // For mobile: show the first 3, or everything if you prefer
+    const mobileView = connectors.slice(0, 3).map((item, index) => (
+      <ConnectAccountItem key={item.name + index} {...item} />
+    ));
+    // For tablet & up: 2 columns (12 + 12)
+    const tabletView = connectors.map((item, index) => (
+      <BaseCol key={item.name + index} span={12}>
+        <ConnectAccountItem {...item} />
+      </BaseCol>
+    ));
+    return { mobileView, tabletView };
   }, [connectors]);
 
   return (
     <SectionWrapper>
-      {/* On mobile, show a simplified list */}
-      {mobileOnly && accountList.mobile}
+      {mobileOnly && <>{accountList.mobileView}</>}
 
-      {/* On tablet/desktop, show a grid */}
       {isTabletOrHigher && connectors.length > 0 && (
-        <BaseRow gutter={[30, 30]}>
-          {accountList.tablet}
-        </BaseRow>
+        <BaseRow gutter={[16, 16]}>{accountList.tabletView}</BaseRow>
       )}
     </SectionWrapper>
   );

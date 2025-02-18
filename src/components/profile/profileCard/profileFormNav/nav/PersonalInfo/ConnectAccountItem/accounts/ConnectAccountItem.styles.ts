@@ -1,102 +1,104 @@
+// ConnectAccountItem.styles.ts
 import styled from 'styled-components';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseTypography } from '@app/components/common/BaseTypography/BaseTypography';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 
 /** 
- * If you want these colors to come from your theme, 
- * replace #2f2f2f, #1c1c1c, and #444444 with theme variables. 
+ * If you have theme-based colors (like theme.neumorphicDark, etc.),
+ * replace #2f2f2f, #1c1c1c, and #444444 with your theme variables.
  */
 
-/** Image at the top of the card **/
+/** Slightly smaller image (e.g., 60px tall) **/
 export const AccountImage = styled.img`
   width: 100%;
-  height: 80px; /* smaller image */
+  height: 60px;
   object-fit: cover;
   border-top-left-radius: ${({ theme }) => theme.borderRadius};
   border-top-right-radius: ${({ theme }) => theme.borderRadius};
 `;
 
-/** Card content container **/
+/** Container for info text and the avatar, with reduced padding **/
 export const AccountInfo = styled.div`
   position: relative;
-  padding: 1rem;
+  padding: 0.5rem 0.75rem; /* smaller padding */
 `;
 
-/** Simple row to align the text/title and any other action **/
+/** Row for the “title” or any sub-items side-by-side **/
 export const InfoRow = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
 `;
 
-/** Slightly smaller title text **/
+/** Smaller heading **/
 export const Title = styled(BaseTypography.Title)`
   margin-bottom: 0 !important;
-  font-size: ${({ theme }) => theme.fontSizes.sm}; 
+  font-size: ${({ theme }) => theme.fontSizes.xs}; /* smaller text */
   color: #ffffff; /* or theme.textMain, etc. */
 `;
 
-/** Avatar container for provider icon (e.g. Google, GitHub) **/
+/** Position the avatar in the top-right or top-left corner **/
 export const IconAvatarWrapper = styled.div`
   position: absolute;
-  top: -20px;
-  right: 1rem;
+  top: -18px;
+  right: 0.75rem;
   border-radius: 50%;
 `;
 
-/** Connect Button with a subtle inset shadow and smaller size **/
+/** The connect button is also smaller with subtle inset shadows **/
 export const ConnectButton = styled(BaseButton)`
-  font-size: ${({ theme }) => theme.fontSizes.xs};
-  padding: 0.5rem 0.75rem;
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  font-size: ${({ theme }) => theme.fontSizes.xxs};
   border: none;
   background: #2f2f2f;
   color: #ffffff;
 
-  /* Dark neumorphic effect */
   box-shadow:
-    inset 2px 2px 4px #1c1c1c,
-    inset -2px -2px 4px #444444;
-
-  transition: all 0.3s ease;
+    inset 1px 1px 3px #1c1c1c,
+    inset -1px -1px 3px #444444;
+  
+  transition: all 0.2s ease;
 
   &:hover {
     box-shadow:
-      inset 2px 2px 4px #1c1c1c,
-      inset -2px -2px 4px #444444,
-      0 0 0 2px #0085ff; /* slight highlight ring on hover */
+      inset 1px 1px 3px #1c1c1c,
+      inset -1px -1px 3px #444444,
+      0 0 0 2px #00509a; /* small highlight ring */
   }
 `;
 
-/** The card container itself with a dark, raised neumorphic look **/
+/** Small, dark, neumorphic card **/
 export const Card = styled(BaseCard)`
   background: #2f2f2f;
-  border-radius: 10px;
+  border-radius: 8px;
   overflow: hidden;
-  border: none; /* remove default antd border */
-  margin: 0.5rem 0; /* some spacing */
+  border: none;
+  margin: 0.5rem 0; /* spacing between items */
 
+  /* Slightly smaller, softer shadow: */
   box-shadow:
-    6px 6px 12px #1c1c1c,   /* dark drop shadow */
-    -6px -6px 12px #444444; /* light “highlight” shadow */
+    4px 4px 8px #1c1c1c, 
+    -4px -4px 8px #444444;
 
-  /* If "connected" => you can add a subtle border or highlight */
   &.ant-card-bordered {
-    border: 2px solid #30af5b; /* or theme.success, or remove entirely */
+    border: 2px solid #30af5b; /* highlight if “connected” */
   }
 
-  /* On hover, simply intensify the shadow a bit (optional) */
+  /* Optional subtle hover effect: intensify shadow slightly */
   &:hover {
     box-shadow:
-      8px 8px 16px #1c1c1c,
-      -8px -8px 16px #444444;
+      5px 5px 10px #1c1c1c,
+      -5px -5px 10px #444444;
   }
 `;
 
-/** Responsive container for the entire “Connect Account” section **/
+/** The wrapper for the entire “Connect Account” section **/
 export const SectionWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
+  gap: 0.75rem; /* smaller gap between cards */
 `;

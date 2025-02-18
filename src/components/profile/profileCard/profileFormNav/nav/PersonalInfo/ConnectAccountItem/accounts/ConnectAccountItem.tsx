@@ -1,11 +1,19 @@
+// ConnectAccountItem.tsx
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { BaseAvatar } from '@app/components/common/BaseAvatar/BaseAvatar';
 import { ConfigConnector } from '@app/constants/config/connectors';
 import { useAppSelector } from '@app/hooks/reduxHooks';
-import { GITHUB_CONNECTOR_URL, GITHUB_OAUTH_URL, GOOGLE_CONNECTOR_URL, GOOGLE_OAUTH_URL, handleOauthSubmit } from '@app/constants/oauthHandler';
+import {
+  GITHUB_CONNECTOR_URL,
+  GITHUB_OAUTH_URL,
+  GOOGLE_CONNECTOR_URL,
+  GOOGLE_OAUTH_URL,
+  handleOauthSubmit,
+} from '@app/constants/oauthHandler';
 import { useResponsive } from '@app/hooks/useResponsive';
 
-/* Import updated styles below: */
+/* Import the smaller styles */
 import * as S from './ConnectAccountItem.styles';
 
 export const ConnectAccountItem: React.FC<ConfigConnector> = ({ title, image, Icon, name }) => {
@@ -39,10 +47,10 @@ export const ConnectAccountItem: React.FC<ConfigConnector> = ({ title, image, Ic
   const { isConnectionCreated, providerLoginUrl, queryParams } = getOAuthDetails(name);
 
   return (
-    <S.Card bordered={isConnectionCreated ? true : false}>
+    <S.Card bordered={isConnectionCreated}>
       <S.AccountImage src={image} alt={title} />
 
-      {/* If not connected, show the connect button */}
+      {/* Only show button if not connected */}
       {!isConnectionCreated && (
         <S.ConnectButton onClick={() => handleOauthSubmit(queryParams, providerLoginUrl, isDesktop)}>
           {t('common.connect')}
@@ -51,7 +59,7 @@ export const ConnectAccountItem: React.FC<ConfigConnector> = ({ title, image, Ic
 
       <S.AccountInfo>
         <S.IconAvatarWrapper>
-          <BaseAvatar shape="circle" size={48} src={<Icon />} alt="icon" />
+          <BaseAvatar shape="circle" size={32} src={<Icon />} alt={`${name}-icon`} />
         </S.IconAvatarWrapper>
 
         <S.InfoRow>
