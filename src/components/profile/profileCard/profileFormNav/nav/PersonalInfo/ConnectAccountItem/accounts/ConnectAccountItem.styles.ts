@@ -38,6 +38,10 @@ export const Card = styled(BaseCard)<CardProps>`
   margin: 0.5rem 0;
   cursor: ${({ $connected }) => ($connected ? 'default' : 'pointer')};
 
+  .ant-card-body {
+    padding: 0; /* remove default padding */
+  }
+
   /* Dark neumorphic shadow */
   box-shadow:
     4px 4px 8px #1c1c1c, 

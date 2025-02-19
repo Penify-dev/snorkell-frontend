@@ -50,7 +50,7 @@ export const ConnectAccountItem: React.FC<ConfigConnector> = ({ title, image, Ic
   };
 
   return (
-    <S.Card $connected={isConnectionCreated} onClick={handleClick} style={{ padding: '0px' }}>
+    <S.Card $connected={isConnectionCreated} onClick={handleClick} >
       {/* We won't show the "image" at all if you want pure icon; 
           Or if you want, you can do <img src={image} alt={title} ... /> here. 
           But let's keep it minimal. */}
