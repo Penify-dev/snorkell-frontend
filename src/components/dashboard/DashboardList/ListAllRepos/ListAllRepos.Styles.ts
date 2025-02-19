@@ -40,31 +40,51 @@ export const OuterBaseCard = styled(BaseCard)`
 
 export const InnerBaseCard = styled(BaseCard)`
   cursor: pointer;
-  background: #2a2a2a;
-  border: none;
-  border-radius: 15px;
-  box-shadow: 5px 5px 10px #1f1f1f,
-             -5px -5px 10px #353535;
-  transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
+  border-radius: 20px;
+  border: none;
 
+  /* A dark-ish base color with a subtle gradient */
+  background-color: #2a2a2a;
+  background: linear-gradient(145deg, #292929, #2e2e2e);
+
+  /* Outer + inset shadows for a “soft pillow” look */
+  box-shadow:
+    /* Outer, bottom-right shadow (darker) */
+    10px 10px 22px rgba(0, 0, 0, 0.6),
+    /* Outer, top-left highlight */
+    -10px -10px 22px rgba(60, 60, 60, 0.06),
+    /* Inset shadow to give a velvety dip */
+    inset 0 0 10px rgba(0, 0, 0, 0.3);
+  
+  transition: all 0.3s ease;
+
+  /* 
+   * Subtle texture overlay.
+   * You can swap this out for your own pattern, 
+   * or remove it if you prefer a clean look.
+   */
   &::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(45deg,
-      rgba(255,255,255,0.01) 0%,
-      rgba(0,0,0,0.05) 100%);
+    inset: 0;
+    /* Very subtle radial highlights in corners */
+    background: 
+      radial-gradient(circle at top left, rgba(255, 255, 255, 0.02), transparent 60%), 
+      radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.02), transparent 60%);
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 1;
+    /* Mix-blend or overlay can enhance the “soft” effect */
+    mix-blend-mode: overlay;
   }
 
+  /* Position content above the texture layer */
   .ant-card-body {
-    padding: 16px;
     position: relative;
-    z-index: 2; // Ensure content is above the gradient
+    z-index: 2;
+    padding: 16px;
   }
 
   span {
@@ -74,12 +94,32 @@ export const InnerBaseCard = styled(BaseCard)`
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
   }
 
+  /* Hover: slightly scale up & adjust shadow for “lift” */
+  &:hover {
+    transform: scale(1.02);
+    box-shadow:
+      12px 12px 28px rgba(0, 0, 0, 0.65),
+      -12px -12px 28px rgba(60, 60, 60, 0.06),
+      inset 0 0 12px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Active: pop it “inward” to simulate a pressed state */
+  &:active {
+    transform: scale(0.98);
+    box-shadow: 
+      inset 10px 10px 20px rgba(0, 0, 0, 0.5),
+      inset -10px -10px 20px rgba(60, 60, 60, 0.05);
+  }
+
+  /* Premium style overrides: keep your existing logic */
   &.premium-card {
     border: 1px solid rgba(252, 180, 68, 0.3) !important;
-    box-shadow: 0 0 15px rgba(252, 180, 68, 0.3),
-               5px 5px 10px #1f1f1f,
-               -5px -5px 10px #353535;
-    
+    box-shadow:
+      0 0 15px rgba(252, 180, 68, 0.3),
+      10px 10px 22px rgba(0, 0, 0, 0.6),
+      -10px -10px 22px rgba(60, 60, 60, 0.06),
+      inset 0 0 10px rgba(0, 0, 0, 0.3);
+
     &::after {
       content: '';
       position: absolute;
@@ -92,16 +132,21 @@ export const InnerBaseCard = styled(BaseCard)`
         rgba(252, 180, 68, 0.1) 0%,
         rgba(252, 180, 68, 0) 50%
       );
-      // animation: shine 3s infinite;
       z-index: 1;
+      /* uncomment if you want an animated "shine" 
+      animation: shine 3s infinite;
+      */
     }
   }
 
   @keyframes shine {
-    0% { transform: translate(0, 0); }
-    100% { transform: translate(100%, 100%); }
+    0% {
+      transform: translate(0, 0);
+    }
+    100% {
+      transform: translate(100%, 100%);
+    }
   }
-
 `;
 
 export const TransparentCard = styled.div`
