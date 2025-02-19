@@ -96,61 +96,6 @@ export const SignUpForm: React.FC = () => {
         initialValues={initValues}
       >
         <S.Title>{t('auth.common.signUp')}</S.Title>
-        <Auth.FormItem
-          name="firstName"
-          label={t('common.firstName')}
-          rules={[{ required: true, message: t('auth.common.requiredField') }]}
-        >
-          <Auth.FormInput placeholder={t('common.firstName')} />
-        </Auth.FormItem>
-        <Auth.FormItem
-          name="lastName"
-          label={t('common.lastName')}
-          rules={[{ required: true, message: t('auth.common.requiredField') }]}
-        >
-          <Auth.FormInput placeholder={t('common.lastName')} />
-        </Auth.FormItem>
-        <Auth.FormItem
-          name="email"
-          label={t('auth.common.email')}
-          rules={[
-            { required: true, message: t('auth.common.requiredField') },
-            {
-              type: 'email',
-              message: t('auth.common.notValidEmail'),
-            },
-          ]}
-        >
-          <Auth.FormInput placeholder={t('auth.common.email')} />
-        </Auth.FormItem>
-        <Auth.FormItem
-          label={t('auth.common.password')}
-          name="password"
-          rules={[{ required: true, message: t('auth.common.requiredField') }]}
-        >
-          <Auth.FormInputPassword placeholder={t('auth.common.password')} />
-        </Auth.FormItem>
-        <Auth.ActionsWrapper>
-          <BaseForm.Item name="termOfUse" valuePropName="checked" noStyle>
-            <Auth.FormCheckbox>
-              <Auth.Text>
-                {t('auth.signup.agree')}{' '}
-                <Link to={tocUrl} target="_blank">
-                  <Auth.LinkText>{t('auth.signup.termOfUse')}</Auth.LinkText>
-                </Link>{' '}
-                {t('auth.signup.and')}{' '}
-                <Link to={privacyPolicyUrl} target="_blank">
-                  <Auth.LinkText>{t('auth.signup.privacyOPolicy')}</Auth.LinkText>
-                </Link>
-              </Auth.Text>
-            </Auth.FormCheckbox>
-          </BaseForm.Item>
-        </Auth.ActionsWrapper>
-        <BaseForm.Item noStyle>
-          <Auth.SubmitButton type="primary" htmlType="submit" loading={isLoading}>
-            {t('auth.common.signUp')}
-          </Auth.SubmitButton>
-        </BaseForm.Item>
         <BaseForm.Item noStyle>
           <Auth.SocialButton type="default" htmlType="button" onClick={handleGoogleSignUp}>
             <Auth.SocialIconWrapper>
@@ -175,7 +120,22 @@ export const SignUpForm: React.FC = () => {
             {t('auth.signup.bitbucketLink')}
           </Auth.SocialButton>
         </BaseForm.Item>
+        
         <Auth.FooterWrapper>
+          <BaseForm.Item name="termOfUse" valuePropName="checked" noStyle>
+            <Auth.FormCheckbox >
+              <Auth.Text style={{ marginTop: '1rem',  textAlign: 'center' }}>
+                {t('auth.signup.agree')}{' '}
+                <Link to={tocUrl} target="_blank">
+                  <Auth.LinkText>{t('auth.signup.termOfUse')}</Auth.LinkText>
+                </Link>{' '}
+                {t('auth.signup.and')}{' '}
+                <Link to={privacyPolicyUrl} target="_blank">
+                  <Auth.LinkText>{t('auth.signup.privacyOPolicy')}</Auth.LinkText>
+                </Link>
+              </Auth.Text>
+            </Auth.FormCheckbox>
+          </BaseForm.Item>
           <Auth.Text>
             {t('auth.signup.alreadyHaveAccount')}{' '}
             <Link to="/auth/login">
