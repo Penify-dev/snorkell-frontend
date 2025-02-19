@@ -17,7 +17,7 @@ export const IconWrapper = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 0.5rem; 
+  margin-top: 0.2rem; 
 `;
 
 /** Minimal “title” text under the icon */
@@ -38,9 +38,9 @@ export const Card = styled(BaseCard)<CardProps>`
   margin: 0.5rem 0;
   cursor: ${({ $connected }) => ($connected ? 'default' : 'pointer')};
 
-  // .ant-card-body {
-  //   padding: 0; /* remove default padding */
-  // }
+  .ant-card-body {
+    padding: 0; /* remove default padding */
+  }
 
   /* Dark neumorphic shadow */
   box-shadow:
