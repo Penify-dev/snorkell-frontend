@@ -132,14 +132,14 @@ export const SignUpForm: React.FC = () => {
           </Auth.Text>
         </Auth.FooterWrapper>
         <Auth.FooterWrapper>
-          <Auth.Text>
+          <Auth.Text style={{fontSize: "11px"}}>
             {t('auth.signup.agree')}{' '}
-            <Link to={tocUrl} target="_blank">
-              <Auth.LinkText>{t('auth.signup.termOfUse')}</Auth.LinkText>
+            <Link to={tocUrl} target="_blank" >
+              <Auth.LinkText style={{fontSize: "11px"}}>{t('auth.signup.termOfUse')}</Auth.LinkText>
             </Link>{' '}
             {t('auth.signup.and')}{' '}
             <Link to={privacyPolicyUrl} target="_blank">
-              <Auth.LinkText>{t('auth.signup.privacyOPolicy')}</Auth.LinkText>
+              <Auth.LinkText style={{fontSize: "11px"}}>{t('auth.signup.privacyOPolicy')}</Auth.LinkText>
             </Link>
           </Auth.Text>
         </Auth.FooterWrapper>
