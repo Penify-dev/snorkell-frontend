@@ -1,21 +1,41 @@
-import { useEffect } from 'react';
+// ProfileLayout.tsx
+import React, { useEffect } from 'react';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { LeftOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
-import { Outlet, useLocation } from 'react-router-dom';
-import styled from 'styled-components';
-import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
-import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
-import { ProfileInfo } from '@app/components/profile/profileCard/ProfileInfo/ProfileInfo';
+import { BaseRow } from '../common/BaseRow/BaseRow';
+import { BaseCol } from '../common/BaseCol/BaseCol';
 import { PageTitle } from '@app/components/common/PageTitle/PageTitle';
+import { ProfileInfo } from '@app/components/profile/profileCard/ProfileInfo/ProfileInfo';
 import { ProfileNav } from '@app/components/profile/profileCard/ProfileNav/ProfileNav';
 import { useResponsive } from '@app/hooks/useResponsive';
 import { useAppSelector } from '@app/hooks/reduxHooks';
-import { BaseRow } from '../common/BaseRow/BaseRow';
-import { BaseCol } from '../common/BaseCol/BaseCol';
+import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
+import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
+import { ProfileLayoutContainer } from './ProfileLayout.styles'; // <-- import your new container
+
+import styled from 'styled-components';
 
 const ProfileCard = styled(BaseCard)`
-  height: unset;
+  /* Override or combine with your existing neumorphic styles. */
+  background: linear-gradient(45deg, rgba(0, 0, 0, 0.3) 0%, rgba(30, 30, 30, 0.6) 100%);
+  border-radius: 16px;
+  border: none;
+  box-shadow:
+    8px 8px 20px rgba(0, 0, 0, 0.4),
+    -8px -8px 20px rgba(255, 255, 255, 0.04);
+
+  /* Light lift on hover */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      12px 12px 30px rgba(0, 0, 0, 0.45),
+      -12px -12px 30px rgba(255, 255, 255, 0.06);
+  }
+
+  /* Because the background is dark, ensure internal text is light */
+  color: #ffffff;
 `;
 
 const Btn = styled(BaseButton)`
@@ -53,12 +73,16 @@ const ProfileLayout: React.FC = () => {
   const isMenuShown = isTabletOrHigher || (mobileOnly && location.pathname !== '/profile');
 
   useEffect(() => {
-    isTablet && location.pathname === '/profile' && navigate('personal-info');
+    if (isTablet && location.pathname === '/profile') {
+      navigate('personal-info');
+    }
   }, [isTablet, location.pathname, navigate]);
 
   return (
-    <>
+    <ProfileLayoutContainer> {/* <--- Use the new background container */}
       <PageTitle>{t('profilePage.title')}</PageTitle>
+
+      {/* Mobile "Back" button if needed */}
       {!isTitleShown && (
         <Btn icon={<LeftOutlined />} type="text" onClick={() => navigate('/profile')}>
           {t('auth.common.back')}
@@ -68,12 +92,12 @@ const ProfileLayout: React.FC = () => {
       <BaseRow gutter={[30, 30]}>
         {isTitleShown && (
           <BaseCol xs={24} md={24} xl={8}>
+            {/* Neumorphic card in a dark theme */}
             <ProfileCard>
               <BaseRow gutter={[30, 30]}>
                 <BaseCol xs={24} md={12} xl={24}>
                   <ProfileInfo profileData={user} />
                 </BaseCol>
-
                 <BaseCol xs={24} md={12} xl={24}>
                   <ProfileNav />
                 </BaseCol>
@@ -88,7 +112,7 @@ const ProfileLayout: React.FC = () => {
           </BaseCol>
         )}
       </BaseRow>
-    </>
+    </ProfileLayoutContainer>
   );
 };
 
