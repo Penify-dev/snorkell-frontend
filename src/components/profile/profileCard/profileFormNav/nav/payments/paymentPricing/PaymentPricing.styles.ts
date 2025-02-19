@@ -31,8 +31,6 @@ export const PaymentSwitcher = styled.div`
 `;
 
 export const PricingCard = styled(BaseCard)`
-  background: ${({ theme }) => theme.priceBg};
-
   .ant-card-body {
     padding: 1.75rem;
 
