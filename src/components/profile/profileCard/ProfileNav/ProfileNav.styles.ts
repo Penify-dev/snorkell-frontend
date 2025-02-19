@@ -36,3 +36,22 @@ export const Btn = styled(BaseButton)<BtnProps>`
     background-color: rgba(${({ theme }) => theme.rgb.primary}, 0.05);
   }
 `;
+
+export const NavItem = styled.div<{ $active: boolean }>`
+  background: ${({ $active }) => 
+    $active 
+      ? 'linear-gradient(145deg, #2d2d2d, #1a1a1a)'
+      : 'transparent'};
+  box-shadow: ${({ $active }) => 
+    $active 
+      ? '4px 4px 8px rgba(0, 0, 0, 0.2), -4px -4px 8px rgba(255, 255, 255, 0.05)'
+      : 'none'};
+  border-radius: 12px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 
+      inset 3px 3px 6px rgba(0, 0, 0, 0.2),
+      inset -3px -3px 6px rgba(255, 255, 255, 0.05);
+  }
+`;

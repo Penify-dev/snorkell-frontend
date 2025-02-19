@@ -18,14 +18,10 @@ export const ImgWrapper = styled.div`
   display: flex;
   justify-content: center;
   border-radius: 50%;
-  background: conic-gradient(
-    from -35.18deg at 50% 50%,
-    #006ccf -154.36deg,
-    #ff5252 24.13deg,
-    #ffb155 118.76deg,
-    #006ccf 205.64deg,
-    #ff5252 384.13deg
-  );
+  box-shadow: 
+    8px 8px 16px rgba(0, 0, 0, 0.2),
+    -8px -8px 16px rgba(255, 255, 255, 0.05);
+  background: linear-gradient(145deg, #2d2d2d, #1a1a1a);
 
   @media only screen and (${media('xl')}) {
     width: 11.125rem;
@@ -66,26 +62,22 @@ export const Subtitle = styled(BaseTypography.Text)`
 
 export const FullnessWrapper = styled.div`
   border-radius: 50px;
-  height: 1.875rem;
-  margin-bottom: 0.625rem;
-  background-color: rgba(${({ theme }) => theme.rgb.warning}, 0.5);
-
-  @media only screen and (${media('xl')}) {
-    height: ${({ theme }) => theme.heights.sm};
-    margin-bottom: 1rem;
-  }
+  background: linear-gradient(145deg, #1a1a1a, #2d2d2d);
+  box-shadow: 
+    inset 3px 3px 6px rgba(0, 0, 0, 0.2),
+    inset -3px -3px 6px rgba(255, 255, 255, 0.05);
 `;
 
 export const FullnessLine = styled.div<FullnessLineProps>`
   display: flex;
   justify-content: flex-end;
-  align-items: center;
   height: 100%;
-  padding-right: 0.625rem;
   border-radius: 50px;
   width: ${(props) => props.width}%;
   background: ${({ theme }) => `linear-gradient(90deg, ${theme.warning} 0%, ${theme.error} 100%)`};
-  color: ${({ theme }) => theme.textSecondary};
+  box-shadow: 
+    inset 3px 3px 6px rgba(0, 0, 0, 0.2),
+    inset -3px -3px 6px rgba(255, 255, 255, 0.05);
 
   @media only screen and (${media('xl')}) {
     font-size: ${({ theme }) => theme.fontSizes.md};

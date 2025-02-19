@@ -61,7 +61,6 @@ export const ProfileInfo: React.FC<ProfileInfoProps> = ({ profileData }) => {
       <S.FullnessWrapper>
         <S.FullnessLine width={fullness}>{fullness}%</S.FullnessLine>
       </S.FullnessWrapper>
-      <S.Text>{t('profilePage.fullness')}</S.Text>
     </S.Wrapper>
   ) : null;
 };

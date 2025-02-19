@@ -25,6 +25,18 @@ const Btn = styled(BaseButton)`
   padding: 0;
   height: unset;
   color: ${({ theme }) => theme.secondary};
+  background: linear-gradient(145deg, #2d2d2d, #1a1a1a);
+  border: none;
+  box-shadow: 
+    4px 4px 8px rgba(0, 0, 0, 0.2),
+    -4px -4px 8px rgba(255, 255, 255, 0.05);
+  
+  &:hover {
+    box-shadow: 
+      2px 2px 4px rgba(0, 0, 0, 0.2),
+      -2px -2px 4px rgba(255, 255, 255, 0.05);
+    transform: translateY(1px);
+  }
 `;
 
 const ProfileLayout: React.FC = () => {
