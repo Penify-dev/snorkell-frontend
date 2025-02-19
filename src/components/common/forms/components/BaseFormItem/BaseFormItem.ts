@@ -77,6 +77,7 @@ export const BaseFormItem = styled(Form.Item as React.FC<FormItemProps>)<Interna
         content: '✓ ${props.$successText || ''}';
         color: #30af5b;
         margin-left: 0.5rem;
+        font-size: 1em; 
       }
     `}
 

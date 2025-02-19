@@ -83,7 +83,7 @@ export const lightColorsTheme = {
   textSiderSecondary: '#ffffff',
   subText: 'rgba(0, 0, 0, 0.45)',
   shadow: 'rgba(0, 0, 0, 0.07)',
-  boxShadow: '0 2px 8px 0 rgba(0, 0, 0, 0.07)',
+  boxShadow: '4px 4px 8px #1c1c1c,-4px -4px 8px #444444',
   boxShadowHover: '0 4px 16px 0 rgba(0, 0, 0, 0.2)',
   ...colorTypes,
   rgb,
