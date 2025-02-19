@@ -103,7 +103,7 @@ export const lightColorsTheme = {
     warning: '#FFF4E7',
     error: '#FFE2E2',
   },
-  heading: '#13264d',
+  heading: '#f5f5f5',
   borderBase: '#bec0c6',
   disabled: 'rgba(0, 0, 0, 0.25)',
   disabledBg: '#4f4f4f',
