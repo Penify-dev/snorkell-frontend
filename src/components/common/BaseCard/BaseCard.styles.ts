@@ -11,15 +11,6 @@ interface CardInternalProps {
 export const Card = styled(AntCard)<CardInternalProps>`
   display: flex;
   flex-direction: column;
-
-  /* 
-    ————————————————————————
-    NEUMORPHIC BACKGROUND & SHADOW
-    ————————————————————————  
-    1) Subtle gradient background for a soft effect.
-    2) Outward box-shadows for a raised look.
-    3) Rounded corners to match typical neumorphic designs.
-  */
   background: linear-gradient(
     45deg,
     rgba(255, 255, 255, 0.02) 0%,
@@ -31,10 +22,6 @@ export const Card = styled(AntCard)<CardInternalProps>`
     8px 8px 20px rgba(0, 0, 0, 0.2),
     -8px -8px 20px rgba(255, 255, 255, 0.08);
 
-  /* 
-    Smooth hover transition that slightly lifts the card 
-    and emphasizes shadows.
-  */
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   &:hover {
     transform: translateY(-3px);
