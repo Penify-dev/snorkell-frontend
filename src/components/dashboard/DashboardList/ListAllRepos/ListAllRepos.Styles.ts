@@ -2,20 +2,24 @@
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 import { media } from '@app/utils/utils';
 import styled from 'styled-components';
-import { vendorIcon, VendorIconKey } from '../../common/VendorDropdown/VendorDropdown';
 
 export const OuterBaseCard = styled(BaseCard)`
   background: #2a2a2a;
   border: none;
-  box-shadow: 8px 8px 16px #1f1f1f,
-             -8px -8px 16px #353535;
+  background: linear-gradient(145deg, #1a1a1a, #2d2d2d);
   border-radius: 20px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-
+  border: none;
+  box-shadow: 
+    8px 8px 16px rgba(0, 0, 0, 0.2),
+    -8px -8px 16px rgba(255, 255, 255, 0.05);
+  
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  
   &:hover {
+    box-shadow: 
+      12px 12px 24px rgba(0, 0, 0, 0.25),
+      -12px -12px 24px rgba(255, 255, 255, 0.08);
     transform: translateY(-2px);
-    box-shadow: 12px 12px 24px #1a1a1a,
-                -12px -12px 24px #2a2a2a;
   }
 
   .ant-card-head {
