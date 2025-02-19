@@ -18,13 +18,6 @@ export const profileNavData: ProfileNavItem[] = [
     href: 'personal-info',
   },
   {
-    id: 2,
-    name: 'profilePage.nav.security',
-    icon: <SecurityScanOutlined />,
-    color: 'success',
-    href: 'security-settings',
-  },
-  {
     id: 3,
     name: 'profilePage.nav.payment',
     icon: <DollarOutlined />,
