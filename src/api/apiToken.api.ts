@@ -11,6 +11,7 @@ export interface ApiTableRow {
   key: string;
   isActive: boolean;
   createdAt: Date;
+  updatedAt: Date;
 }
 
 export interface Pagination {

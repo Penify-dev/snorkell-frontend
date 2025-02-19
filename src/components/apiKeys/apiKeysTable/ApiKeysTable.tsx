@@ -6,8 +6,6 @@ import {
   getApiTableData,
   toggleApiToken,
 } from '@app/api/apiToken.api';
-import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
-import { BaseSpace } from '@app/components/common/BaseSpace/BaseSpace';
 import { BaseTable } from '@app/components/common/BaseTable/BaseTable';
 import { useFeedback } from '@app/hooks/useFeedback';
 import { useMounted } from '@app/hooks/useMounted';
@@ -77,6 +75,10 @@ export const ApiKeyTable: React.FC = () => {
   };
 
   const handleToggleRow = (rowId: number) => {
+    if (rowId === -1) {
+      handleCreateRow();
+      return;
+    }
     toggleApiToken(rowId)
       .then((resp) => {
         setTableData((prev) => ({
@@ -131,6 +133,12 @@ export const ApiKeyTable: React.FC = () => {
       render: (text: string, record) => {
       return !record.isActive ?<span>{text}</span> : <span style={{ color: '#cccccc82' }}>{text}</span>;
       },
+    },
+    {
+      title: t('apiTable.lastUsed'),
+      dataIndex: 'updatedAt',
+      render: (text: string, record: ApiTableRow) =>
+        !record.isActive ?(record.id !== -1 ? <span>{dayjs(text).format('DD-MM-YYYY HH:mm:ss')}</span> : <span></span>): (record.id !== -1 ? <span style={{ color: '#cccccc82' }}>{dayjs(text).format('DD-MM-YYYY HH:mm:ss')}</span> : <span></span>),
     },
     {
       title: t('apiTable.createdAt'),
