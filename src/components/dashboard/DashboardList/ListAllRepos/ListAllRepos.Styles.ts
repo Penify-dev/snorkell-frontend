@@ -29,7 +29,7 @@ export const OuterBaseCard = styled(BaseCard)`
   .ant-card-body {
     padding: 24px;
     @media only screen and (${media('xl')}) {
-      padding: 32px 48px;
+      padding: 32px 48px !important;
     }
   }
 `;
