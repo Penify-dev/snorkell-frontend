@@ -12,14 +12,28 @@ export const Wrapper = styled.div`
   height: 100vh;
   width: 100vw;
   display: flex;
+  position: relative;
 `;
 
 export const BackgroundWrapper = styled.div`
   width: 100%;
   height: 100%;
-  background: url(${loginBackground});
-  background-size: cover;
   position: relative;
+  background: #fff; /* White background */
+`;
+
+/**
+ * A styled canvas that covers the entire BackgroundWrapper.
+ * Pointer events are set to none so clicks pass through,
+ * but you can remove that if needed.
+ */
+export const Canvas = styled.canvas`
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 `;
 
 export const LoginWrapper = styled.div`
