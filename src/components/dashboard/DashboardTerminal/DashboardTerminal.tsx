@@ -16,7 +16,6 @@ import { useAppSelector } from '@app/hooks/reduxHooks';
 
 const PremiumDocCard = styled(DocumentationCard)`
   /* Background gradient and subtle rounded corners */
-  background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
   border: none;
   border-radius: 12px;
   overflow: hidden;
@@ -77,6 +76,7 @@ interface DashboardTerminalProps {
 export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetails }) => {
   const user = useAppSelector((state) => state.user.user);
   if (!user) return null;
+  if (!repoDetails) return null;
   let shouldShowPremium = [PlanType.PREMIUM, PlanType.PRO].includes(repoDetails.plan_type);
   shouldShowPremium = shouldShowPremium || user.countRepoGen > 0;
 
@@ -85,24 +85,14 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
   return (
     <BaseRow gutter={[16, 16]}>
       <BaseCol span={24}>
-        {!shouldShowPremium ? (
           <PremiumDocCard
             title="Generate Docstrings"
             docType="docstrings"
             docBackendFn={triggerDocStringForEntireRepository}
             docBackendFnStatus={getDocStringForEntireRepositoryStatus}
-            requiresPremiumAccess={true}
+            requiresPremiumAccess={shouldShowPremium}
             repoDetails={repoDetails}
           />
-        ) : (
-          <DocumentationCard
-            title="Generate Docstrings"
-            docType="docstrings"
-            docBackendFn={triggerDocStringForEntireRepository}
-            docBackendFnStatus={getDocStringForEntireRepositoryStatus}
-            repoDetails={repoDetails}
-          />
-        )}
       </BaseCol>
 
       <BaseCol span={24}>

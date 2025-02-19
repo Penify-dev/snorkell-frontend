@@ -11,7 +11,10 @@ export const Sider = styled(BaseLayout.Sider)`
   z-index: 5;
   min-height: 100vh;
   max-height: 100vh;
-  color: ${({ theme }) => theme.textSecondary};
+  background: #2a2a2a !important;
+  border-right: none !important;
+  box-shadow: 10px 10px 20px #1f1f1f, 
+             -10px -10px 20px #353535;
 
   @media only screen and (${media('md')}) {
     right: unset;
@@ -20,7 +23,6 @@ export const Sider = styled(BaseLayout.Sider)`
 
   &.ant-layout-sider {
     position: fixed;
-    background: ${({ theme }) => theme.layoutSiderBg};
 
     @media only screen and (${media('xl')}) {
       position: unset;
@@ -33,24 +35,31 @@ interface Collapse {
 }
 
 export const CollapseButton = styled(BaseButton)<Collapse>`
-  background: ${({ theme }) => theme.collapseBackground};
-  border: 1px solid ${({ theme }) => theme.border};
+  background: #2a2a2a;
+  border: none;
+  border-radius: 15px;
+  box-shadow: 5px 5px 10px #1f1f1f, 
+             -5px -5px 10px #353535;
+  width: 40px;
+  height: 40px;
   transition: all 0.2s ease;
   position: absolute;
   right: 0.5rem;
-  color: ${({ theme }) => theme.textSecondary};
+  color: #e0e0e0;
 
   ${(props) =>
     props.$isCollapsed &&
     css`
       right: -1rem;
+      box-shadow: inset 5px 5px 10px #1f1f1f, 
+                  inset -5px -5px 10px #353535;
     `}
 
   &.ant-btn:not(:disabled):hover,
   &.ant-btn:not(:disabled):focus {
-    color: ${({ theme }) => theme.textSecondary};
-    background: ${({ theme }) => theme.primary};
-    border: 1px solid ${({ theme }) => theme.border};
+    color: #ffffff;
+    box-shadow: inset 5px 5px 10px #1f1f1f, 
+                inset -5px -5px 10px #353535;
   }
 `;
 
@@ -58,6 +67,7 @@ export const SiderContent = styled.div`
   overflow-y: auto;
   overflow-x: hidden;
   max-height: calc(100vh - ${LAYOUT.mobile.headerHeight});
+  padding: 16px 8px;
 
   @media only screen and (${media('md')}) {
     max-height: calc(100vh - ${LAYOUT.desktop.headerHeight});
@@ -87,6 +97,8 @@ export const SiderLogoDiv = styled.div`
 export const BrandSpan = styled.span`
   margin: 0 1rem;
   font-weight: ${({ theme }) => theme.fontWeights.bold};
-  font-size: ${({ theme }) => theme.fontSizes.lg};
-  color: ${({ theme }) => theme.white};
+  font-size: 1.5rem;
+  color: #e0e0e0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3),
+              -1px -1px 0 rgba(255, 255, 255, 0.1);
 `;

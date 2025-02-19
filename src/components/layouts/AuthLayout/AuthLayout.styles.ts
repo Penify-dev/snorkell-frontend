@@ -3,7 +3,7 @@ import { LeftOutlined } from '@ant-design/icons';
 import { BaseForm } from '@app/components/common/forms/BaseForm/BaseForm';
 import { BaseInput as CommonInput } from '@app/components/common/inputs/BaseInput/BaseInput';
 import { InputPassword as CommonInputPassword } from '@app/components/common/inputs/InputPassword/InputPassword';
-import loginBackground from '@app/assets/images/login-bg.webp';
+import loginBackground from '@app/assets/images/login.webp';
 import { media } from '@app/utils/utils';
 import { BaseCheckbox } from '@app/components/common/BaseCheckbox/BaseCheckbox';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
@@ -83,11 +83,11 @@ export const FormCheckbox = styled(BaseCheckbox)`
 
   & .ant-checkbox-inner {
     border-radius: 3px;
-    transform: scale(1.375);
+    transform: scale(0.775);
   }
 
   & .ant-checkbox-input {
-    transform: scale(1.375);
+    transform: scale(0.775);
   }
 `;
 
@@ -154,17 +154,64 @@ export const SubmitButton = styled(BaseButton)`
 `;
 
 export const SocialButton = styled(BaseButton)`
-  font-size: ${({ theme }) => theme.fontSizes.md};
-  font-weight: ${({ theme }) => theme.fontWeights.semibold};
-  color: ${({ theme }) => theme.primary};
-  border: 1px solid ${({ theme }) => theme.primary};
+  /* Basic button styling */
   width: 100%;
   margin-top: 1rem;
   display: flex;
-  justify-content: center;
   align-items: center;
-  background: transparent;
+  justify-content: center;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  border-radius: 16px; /* A bit more rounding for a softer look */
+
+  /* Font styling */
+  font-size: ${({ theme }) => theme.fontSizes.md};
+  font-weight: ${({ theme }) => theme.fontWeights.semibold};
+  color: #fff;
+
+  /* 
+   * Use a background similar to your overall container BG.
+   * Adjust the gradient & pure color to match or be slightly different
+   * so shadows stand out. 
+   */
+  background: linear-gradient(145deg, #2e2e2e, #333333);
+
+  /* Neumorphic outer shadows */
+  box-shadow: 
+    10px 10px 20px #1f1f1f,   /* darker drop shadow (bottom-right) */
+    -10px -10px 20px #404040; /* lighter highlight (top-left) */
+
+  transition: all 0.3s ease-in-out;
+
+  &:hover {
+    /* 
+     * Subtle changes on hover — you can
+     * increase or decrease the size/blur to taste 
+     */
+    box-shadow: 
+      12px 12px 24px #1b1b1b,
+      -12px -12px 24px #444444;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    /* 
+     * Inset shadows to simulate a “pressed” look 
+     */
+    box-shadow: 
+      inset 10px 10px 20px #1f1f1f,
+      inset -10px -10px 20px #404040;
+    transform: translateY(0px);
+  }
+
+  /* If you need a focus outline for accessibility: */
+  &:focus-visible {
+    outline: 2px solid #666;
+  }
 `;
+
+
 
 export const FooterWrapper = styled.div`
   margin-top: 1.25rem;

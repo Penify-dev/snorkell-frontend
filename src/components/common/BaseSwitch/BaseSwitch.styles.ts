@@ -3,7 +3,7 @@ import { Switch as AntSwitch } from 'antd';
 
 export const Switch = styled(AntSwitch)`
   &.ant-switch-checked:focus {
-    box-shadow: 0 0 0 2px ${({ theme }) => theme.primary1};
+    box-shadow: 0 0 0 2px ${({ theme }) => theme.inputPlaceholder};
   }
 
   &.ant-switch[aria-checked='false'] {

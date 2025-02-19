@@ -15,6 +15,7 @@ import { ColumnsType } from 'antd/es/table';
 import dayjs from 'dayjs';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ActionRow } from './ActionRow';
 
 const initialPagination: Pagination = {
   current: 1,
@@ -127,37 +128,32 @@ export const ApiKeyTable: React.FC = () => {
     {
       title: t('apiTable.key'),
       dataIndex: 'key',
-      render: (text: string) => <span>{text}</span>,
+      render: (text: string, record) => {
+      return !record.isActive ?<span>{text}</span> : <span style={{ color: '#cccccc82' }}>{text}</span>;
+      },
     },
     {
       title: t('apiTable.createdAt'),
       dataIndex: 'createdAt',
       render: (text: string, record: ApiTableRow) =>
-        record.id !== -1 ? <span>{dayjs(text).format('DD-MM-YYYY HH:mm:ss')}</span> : <span></span>,
+        !record.isActive ?(record.id !== -1 ? <span>{dayjs(text).format('DD-MM-YYYY HH:mm:ss')}</span> : <span></span>): (record.id !== -1 ? <span style={{ color: '#cccccc82' }}>{dayjs(text).format('DD-MM-YYYY HH:mm:ss')}</span> : <span></span>),
     },
     {
       title: t('apiTable.actions'),
       dataIndex: 'actions',
       width: '15%',
-      render: (_, record) => (
-        <BaseSpace>
-          {record.id === -1 ? (
-            <BaseButton ghost onClick={() => handleCreateRow()}>
-              {t('apiTable.create')}
-            </BaseButton>
-          ) : (
-            <>
-              <BaseButton ghost onClick={() => handleToggleRow(record.id)}>
-                {record.isActive ? t('apiTable.deactivate') : t('apiTable.activate')}
-              </BaseButton>
-              <BaseButton type="default" danger onClick={() => handleDeleteRow(record.id)}>
-                {t('apiTable.delete')}
-              </BaseButton>
-            </>
-          )}
-        </BaseSpace>
-      ),
-    },
+      render: (_, record) => {
+        const isCreating = record.id === -1;
+      return (
+        <ActionRow
+          record={record}
+          isCreating={isCreating}
+          handleToggleRow={handleToggleRow}
+          handleDeleteRow={handleDeleteRow}
+          t={t}
+        />);
+      },
+    }
   ];
 
   return (
@@ -169,6 +165,7 @@ export const ApiKeyTable: React.FC = () => {
       onChange={handleTableChange}
       scroll={{ x: 800 }}
       bordered
+      style={{ padding: '2rem' }}
     />
   );
 };

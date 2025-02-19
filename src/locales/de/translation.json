@@ -171,7 +171,7 @@
     "archUrl": "Click here to go to Architecture Documentation",
     "archUrlUnavailable": "Architecture Documentation is not available, please generate it.",
     "docGenLink": "Automated Documentation Generator",
-    "docstringsDocBtn": "Generate Repository Documentation",
+    "docstringsDocBtn": "Generate Full Repository Documentation",
     "featureList": {
       "list01": {
         "desc": "Easily generate docs directly from your GitHub repositories.",
@@ -345,7 +345,7 @@
       "personalInfo": "Personal Info",
       "planType": "Plan Type",
       "referral": "Referral",
-      "referredBy": "Referrer ID (Add the User ID of the user who referred you).",
+      "referredBy": "Referrer ID (User ID of the user who referred you).",
       "userID": "User ID",
       "verified": "Verified",
       "zipcode": "Zipcode"

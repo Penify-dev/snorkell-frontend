@@ -1,127 +1,82 @@
-import styled from 'styled-components';
-import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
-import { BaseTypography } from '@app/components/common/BaseTypography/BaseTypography';
+import styled, { css } from 'styled-components';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
-import { media } from '@app/utils/utils';
+import { BaseTypography } from '@app/components/common/BaseTypography/BaseTypography';
+import { BaseAvatar } from '@app/components/common/BaseAvatar/BaseAvatar';
 
-interface CardInternalProps {
-  $img: string;
+/** 
+ * Extra small styling for a dark, neumorphic effect.
+ * Replace hard-coded #2f2f2f, #1c1c1c, #444444 with your theme colors if desired.
+ */
+
+interface CardProps {
+  $connected?: boolean;
 }
 
-export const AccountImage = styled.img`
-  animation: imgOut 0.5s;
-  width: 100%;
-  height: 120px;
-  object-fit: cover;
-  border-top-left-radius: ${({ theme }) => theme.borderRadius};
-  border-top-right-radius: ${({ theme }) => theme.borderRadius};
-`;
-
-export const AccountInfo = styled.div`
-  position: relative;
-  padding: 2rem 1.25rem 1.5rem;
-`;
-
-export const InfoRow = styled.div`
+/** Wrapper around the avatar icon (Google/Github) */
+export const IconWrapper = styled.div`
   display: flex;
   align-items: center;
-  justify-content: space-between;
-
-  &:not(:last-of-type) {
-    margin-bottom: 0.1rem;
-  }
+  justify-content: center;
+  margin-top: 0.2rem; 
 `;
 
-export const Title = styled(BaseTypography.Title)`
-  transition: all 0.5s ease;
-
-  &.ant-typography {
-    margin-bottom: 0;
-    font-size: ${({ theme }) => theme.fontSizes.md};
-  }
+/** Minimal “title” text under the icon */
+export const Title = styled(BaseTypography.Text)`
+  margin-top: 0.25rem;
+  font-size: ${({ theme }) => theme.fontSizes.xs};
+  color: #fff; /* or theme.textLight, etc. */
 `;
 
-export const IconAvatarWrapper = styled.div`
-  transition: all 0.5s ease;
-  position: absolute;
-  top: -45px;
-  border-radius: 50%;
-`;
-
-export const ConnectButton = styled(BaseButton)`
-  transition: all 0.5s ease;
-  position: absolute;
-  top: 40px;
-  right: 40px;
-  padding: 10px 14px;
-  font-size: ${({ theme }) => theme.fontSizes.md};
-  border-style: solid;
-`;
-
-export const Card = styled(BaseCard)<CardInternalProps>`
+/** The entire card to show the provider (Google, GitHub). */
+export const Card = styled(BaseCard)<CardProps>`
+  position: relative;
+  width: 45px;     /* small, fixed width */
+  height: 45px;    /* small, fixed height */
+  background: #2f2f2f;
+  border-radius: 8px;
   overflow: hidden;
-  border-width: 3px;
-  &.ant-card-bordered {
-    border-color: green;
+  margin: 0.5rem 0;
+  cursor: ${({ $connected }) => ($connected ? 'default' : 'pointer')};
+
+  .ant-card-body {
+    padding: 0; /* remove default padding */
   }
 
+  /* Dark neumorphic shadow */
+  box-shadow:
+    4px 4px 8px #1c1c1c, 
+    -4px -4px 8px #444444;
+
+  /* If connected, use a green border highlight or something subtle */
+  ${(p) =>
+    p.$connected &&
+    css`
+      border: 2px solid #30af5b; /* or theme.success */
+    `}
+
+  /* If NOT connected => grayscale the entire card  */
+  ${(p) =>
+    !p.$connected &&
+    css`
+      filter: grayscale(1);
+    `}
+  
+  /* Hover effect for non-connected cards only */
   &:hover {
-    & {
-      background: ${(props) => `url(${props.$img})`};
-      background-repeat: no-repeat;
-      background-size: cover;
-      background-position: center;
-      position: relative;
-    }
-
-    ${AccountImage} {
-      animation: imgIn 0.5s;
-      animation-fill-mode: forwards;
-    }
-
-    ${Title} {
-      color: ${({ theme }) => theme.textSecondary};
-    }
-
-    ${IconAvatarWrapper} {
-      transform: translateY(-70px) scale(1.1);
-    }
-
-    ${ConnectButton} {
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(1.1);
-      position: absolute;
-    }
-  }
-
-  @keyframes imgIn {
-    99% {
-      transform: scale(2);
-    }
-
-    100% {
-      opacity: 0;
-    }
-  }
-
-  @keyframes imgOut {
-    0% {
-      transform: scale(2);
-    }
-
-    100% {
-      transform: scale(1);
-    }
+    ${({ $connected }) =>
+      !$connected &&
+      css`
+        box-shadow:
+          5px 5px 10px #1c1c1c,
+          -5px -5px 10px #444444;
+        filter: grayscale(0.7);
+      `}
   }
 `;
 
-export const SectionWrapper = styled.div`
-  @media only screen and (${media('md')}) {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    gap: 1.25rem;
-    margin-bottom: 1.5rem;
-  }
+/** A small, circular avatar for the provider icon */
+export const ProviderAvatar = styled(BaseAvatar)`
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50%;
 `;

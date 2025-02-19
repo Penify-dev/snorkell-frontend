@@ -1,95 +1,73 @@
-import { BasePopover } from '@app/components/common/BasePopover/BasePopover';
-import { BaseTypography } from '@app/components/common/BaseTypography/BaseTypography';
-import { SearchInput } from '@app/components/common/inputs/SearchInput/SearchInput.styles';
-import { media } from '@app/utils/utils';
+// SearchDropdown.styles.ts
 import styled from 'styled-components';
+import { BaseList } from '@app/components/common/BaseList/BaseList';
+import { Popover as AntdPopover } from 'antd';
 
-export const Popover = styled(BasePopover)`
-  .ant-popover {
-    width: 100%;
-    max-width: calc(100% - 16px);
-    box-shadow: ${({ theme }) => theme.boxShadow};
+export const SearchResultsWrapper = styled.div`
+  max-height: 60vh;
+  overflow-y: auto;
+  background: #2a2a2a;
+  border-radius: 15px;
+  box-shadow: 8px 8px 16px #1f1f1f,
+             -8px -8px 16px #353535;
+  min-width: 400px;
 
-    @media screen and (${media('md')}) {
-      max-width: calc(100% - 16px - 170px - 14px);
-    }
-
-    @media screen and (${media('xl')}) {
-      max-width: calc(100% - 30px - 170px - 14px);
+  .ant-list-item {
+    padding: 12px 16px;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateX(8px);
+      border-radius: 15px;
     }
   }
 
-  .searchRef {
-    .ant-popover-content {
-      overflow-y: auto;
-      max-height: 252px;
-
-      border: 1px solid ${({ theme }) => theme.primary};
-      border-radius: 7px;
+  a {
+    color: #e0e0e0 !important;
+    
+    &:hover {
+      color: #ffffff !important;
     }
   }
 `;
 
-export const InputSearch = styled(SearchInput)`
-  .ant-input-group-addon {
+export const InputSearch = styled.input`
+  /* Keep existing styles */
+  width: 100%;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 30px;
+  background: #2a2a2a;
+  color: #e0e0e0;
+  box-shadow: inset 5px 5px 10px #1f1f1f,
+             inset -5px -5px 10px #353535;
+`;
+
+export const Popover = styled(AntdPopover)`
+  .ant-popover-inner {
+    background: transparent;
+    box-shadow: none;
+    border-radius: 15px;
+  }
+
+  .ant-popover-content {
+    margin-top: 10px;
+  }
+
+  .ant-popover-arrow {
     display: none;
-  }
-
-  .ant-input-group > .ant-input:first-child {
-    border-radius: 7px;
-  }
-
-  @media only screen and (${media('md')}) {
-    .ant-input-group .ant-input-affix-wrapper:not(:last-child) {
-      border-radius: 3.125rem;
-      border: 0;
-      padding: 0.5625rem 1.25rem;
-    }
   }
 `;
 
 export const Menu = styled.div`
-  max-height: 50vh;
-  overflow-y: auto;
+  background: transparent;
 `;
 
-export const SearchResultsWrapper = styled.div`
-  & > div {
-    .ant-typography {
-      font-size: ${({ theme }) => theme.fontSizes.xs};
-
-      &:hover {
-        text-decoration: none;
-      }
-    }
-
-    & .ant-list-header {
-      font-size: ${({ theme }) => theme.fontSizes.xxs};
-      padding-bottom: 0.375rem;
-      color: ${({ theme }) => theme.primary};
-
-      @media only screen and (${media('md')}) {
-        font-size: ${({ theme }) => theme.fontSizes.xs};
-      }
-    }
-
-    & .ant-list-items {
-      .ant-list-item {
-        padding-left: 0.5rem;
-        border-radius: 4px;
-
-        &:hover {
-          background: #339cfd50;
-        }
-      }
-    }
-  }
-`;
-
-export const Text = styled(BaseTypography.Text)`
-  color: ${({ theme }) => theme.textMain};
-
-  &:hover {
-    text-decoration: underline;
-  }
+export const Text = styled.span`
+  color: #e0e0e0;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 `;

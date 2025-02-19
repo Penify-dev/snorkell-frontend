@@ -1,6 +1,5 @@
 import styled, { css } from 'styled-components';
 import { Form, FormItemProps } from 'antd';
-import { media } from '@app/utils/utils';
 
 interface InternalFormItemProps {
   $isSuccess?: boolean;
@@ -10,138 +9,80 @@ interface InternalFormItemProps {
 export type BaseFormItemProps = FormItemProps;
 
 export const BaseFormItem = styled(Form.Item as React.FC<FormItemProps>)<InternalFormItemProps>`
+  /* Give the container (the Form Item) a dark background and soft shadows. */
+  background: #2f2f2f;
+  border-radius: 10px;
+  padding: 1rem; /* Optional extra spacing to see the effect clearly */
+  box-shadow:
+    8px 8px 16px #1c1c1c,   /* darker drop shadow */
+    -8px -8px 16px #444444; /* lighter “highlight” shadow */
+
+  /* Tweak the label color for better contrast in a dark theme */
+  .ant-form-item-label > label {
+    color: #ffffff; /* or use your theme color if you prefer */
+    font-size: ${({ theme }) => theme.fontSizes.xs};
+  }
+
+  /* Style the inputs in a neumorphic manner as well */
   .ant-input {
     font-size: ${({ theme }) => theme.fontSizes.md};
-    background: inherit;
-    border-color: ${({ theme }) => theme.borderBase};
-  }
+    background: #2f2f2f;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    /* Inset shadow to appear “pushed in” */
+    box-shadow:
+      inset 2px 2px 5px #1c1c1c,
+      inset -3px -3px 5px #444444;
+    
+    /* Remove the default border and use subtle focus states */
+    &:focus {
+      outline: none;
+      box-shadow:
+        inset 2px 2px 5px #1c1c1c,
+        inset -3px -3px 5px #444444,
+        0 0 2px 1px #00509a; /* or your brand’s primary color */
+    }
 
-  .ant-input:focus {
-    box-shadow: ${({ theme }) => theme.boxShadow};
-    border-color: ${({ theme }) => theme.primary5};
-  }
-
-  .ant-input:disabled {
-    color: ${({ theme }) => theme.disabled};
-    background-color: ${({ theme }) => theme.disabledBg};
-    cursor: not-allowed;
-  }
-
-  .ant-form-item-label > label {
-    color: ${({ theme }) => theme.primary};
-    font-size: ${({ theme }) => theme.fontSizes.xs};
-
-    .ant-form-item-optional {
-      color: ${({ theme }) => theme.subText};
+    &:disabled {
+      cursor: not-allowed;
+      /* Slightly lighter or use theme’s disabled color */
+      opacity: 0.6;
     }
   }
 
-  .ant-input-group-addon:first-of-type {
-    font-weight: ${({ theme }) => theme.fontWeights.semibold};
-    width: 5rem;
-    color: ${({ theme }) => theme.primary};
-
-    .anticon,
-    svg {
-      font-size: ${({ theme }) => theme.fontSizes.xl};
-    }
-
-    @media only screen and (${media('md')}) {
-      width: 5.5rem;
-      font-size: ${({ theme }) => theme.fontSizes.lg};
-    }
-
-    @media only screen and (${media('xl')}) {
-      font-size: ${({ theme }) => theme.fontSizes.xxl};
-    }
-  }
-
-  .ant-input-suffix .ant-btn {
-    padding: 0;
-    width: unset;
-    height: unset;
-    line-height: 1;
-  }
-
+  /* Adjust the error message or success indicators if you like */
   .ant-form-item-explain-error {
-    display: flex;
-    margin: 0.5rem 0;
-    line-height: 1;
-
+    /* For a dark theme, you might want to change the “X” or background color */
     &:before {
       content: 'X';
-      display: inline-flex;
-      flex-shrink: 0;
-      align-items: center;
-      justify-content: center;
-      margin: 0 0.25rem;
-      color: ${({ theme }) => theme.textSecondary};
-      background: ${({ theme }) => theme.error};
-      border-radius: 50%;
-      width: 1rem;
-      height: 1rem;
-      font-size: 0.5rem;
-    }
-
-    &:not(:first-of-type) {
-      display: none;
+      color: #2f2f2f;
+      background: #ff5252;
     }
   }
 
+  /* Success state example */
   ${(props) =>
     props.$isSuccess &&
     css`
       .ant-input {
-        &,
-        &:hover {
-          border-color: ${({ theme }) => theme.success};
-        }
+        border-color: #30af5b;
+        box-shadow:
+          inset 2px 2px 5px #1c1c1c,
+          inset -3px -3px 5px #444444,
+          0 0 2px 1px #30af5b;
       }
 
-      .ant-form-item-control-input {
-        display: block;
-
-        &::after {
-          content: '✓ ${props.$successText}';
-          color: ${({ theme }) => theme.success};
-        }
+      .ant-form-item-control-input::after {
+        content: '✓';
+        color: #30af5b;
+        margin-left: 0.5rem;
+        font-size: 1em; 
       }
     `}
 
+  /* Remove or hide the default feedback icons */
   &.ant-form-item-has-feedback .ant-form-item-children-icon {
     display: none;
-  }
-
-  .ant-picker-suffix,
-  .ant-select-arrow {
-    font-size: ${({ theme }) => theme.fontSizes.md};
-  }
-
-  .ant-select-arrow {
-    width: unset;
-    height: unset;
-    top: 50%;
-  }
-
-  &.ant-form-item-has-error {
-    .ant-input,
-    .ant-input-affix-wrapper,
-    .ant-input:hover,
-    .ant-input-affix-wrapper:hover {
-      border-color: ${({ theme }) => theme.error};
-    }
-  }
-
-  &.ant-form-item-has-success.ant-form-item-has-feedback {
-    .ant-input,
-    .ant-input-affix-wrapper,
-    .ant-input:hover,
-    .ant-input-affix-wrapper:hover {
-      border-color: ${({ theme }) => theme.success};
-    }
-  }
-
-  & .ant-form-item-row {
-    flex-wrap: inherit;
   }
 `;

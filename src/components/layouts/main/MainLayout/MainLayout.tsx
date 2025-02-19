@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Header } from '@app/components/header/Header';
 import MainSider from '../sider/MainSider/MainSider';
-import MainContent from '../MainContent/MainContent';
 import { MainHeader } from '../MainHeader/MainHeader';
 import * as S from './MainLayout.styles';
 import { Outlet } from 'react-router-dom';
@@ -29,11 +28,11 @@ const MainLayout: React.FC = () => {
 
         <MainNavs />
 
-        <MainContent id="main-content">
+        <S.MainContent id="main-content">
           <div>
             <Outlet />
           </div>
-        </MainContent>
+        </S.MainContent>
       </S.LayoutMain>
     </S.LayoutMaster>
   );

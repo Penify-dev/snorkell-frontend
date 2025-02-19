@@ -13,14 +13,8 @@ export const sidebarNavigation: SidebarNavigationItem[] = [
   {
     title: 'sidebar.dashboard',
     key: 'penify-dashboard',
+    url: '/documentation-generator-dashboard',
     icon: <DashboardOutlined />,
-    children: [
-      {
-        title: 'sidebar.dashboardMenu',
-        key: 'documentation-generator-dashboard',
-        url: '/documentation-generator-dashboard',
-      },
-    ],
   },
   {
     title: 'sidebar.apiKeys',

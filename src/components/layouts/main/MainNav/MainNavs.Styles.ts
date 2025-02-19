@@ -1,25 +1,80 @@
+// MainNavs.Styles.ts
 import { media } from '@app/utils/utils';
 import { Breadcrumb } from 'antd';
 import styled from 'styled-components';
 
 export const MainBreadcrumb = styled(Breadcrumb)`
-  padding: 12px;
-  border-radius: 8px;
-  background: ${({ theme }) => theme.background};
+  padding: 12px 20px;
+  border-radius: 15px;
+  background: #2a2a2a;
+  box-shadow: 8px 8px 16px #1f1f1f,
+             -8px -8px 16px #353535;
+  margin: 16px 24px;
+  transition: all 0.3s ease;
 
-  li:nth-of-type(2) {
-    text-transform: capitalize;
+  .ant-breadcrumb-separator {
+    color: #e0e0e0;
+    margin: 0 12px;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    
+    &:nth-of-type(2) {
+      text-transform: capitalize;
+    }
+
+    a {
+      color: #e0e0e0 !important;
+      padding: 8px 16px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      
+      &:hover {
+        color: #ffffff !important;
+        box-shadow: inset 4px 4px 8px #1f1f1f,
+                   inset -4px -4px 8px #353535;
+      }
+    }
+
+    &:last-child {
+        color: #ffffff;
+        padding: 8px 16px;
+        border-radius: 10px;
+        background: #2a2a2a;
+        box-shadow: inset 5px 5px 10px #1f1f1f,
+                   inset -5px -5px 10px #353535;
+    }
   }
 
   @media only screen and (${media('md')}) {
-    padding: 14px;
+    padding: 14px 24px;
+    margin: 24px 32px;
+  }
+
+  @media only screen and (${media('xl')}) {
+    margin: 24px 48px;
   }
 `;
 
 export const MainBreadcrumbWrapper = styled.div`
-  padding: ${({ theme }) => `4px ${theme.paddings.sm}`};
+  position: relative;
+  z-index: 2;
 
-  @media only screen and (${media('md')}) {
-    padding: ${({ theme }) => `4px ${theme.paddings.xl}`};
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, 
+      rgba(255,255,255,0.1) 0%,
+      rgba(64,64,64,0.3) 50%,
+      rgba(255,255,255,0.1) 100%);
   }
 `;

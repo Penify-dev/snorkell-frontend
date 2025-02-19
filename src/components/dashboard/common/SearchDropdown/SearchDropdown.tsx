@@ -61,21 +61,24 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({ repos }) => {
           <SearchResultsWrapper>{renderSearchResults}</SearchResultsWrapper>
         </Menu>
       }
+      overlayStyle={{
+        position: 'fixed',
+        width: dropdownRef.current?.clientWidth // Match input width
+      }}
       open={isDropdownOpen}
       getPopupContainer={() => dropdownRef.current || document.body}
       showArrow={false}
       placement="bottomLeft"
     >
-      <div style={{ cursor: 'pointer' }}>
+      <div style={{ cursor: 'pointer', paddingBottom: '0rem' }}>
         <InputSearch
           width="100%"
           value={searchQuery}
           placeholder="Search for repositories..."
           onChange={(event) => setSearchQuery(event.target.value)}
-          enterButton={null}
-          addonAfter={null}
+          style={{ width: '100%', fontSize: '1.5rem' }}
         />
-        <div ref={dropdownRef} className="searchRef" />
+        <div ref={dropdownRef} style={{ position: 'absolute', width: '100%' }} />
       </div>
     </Popover>
   );

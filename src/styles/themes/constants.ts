@@ -7,7 +7,6 @@ export const BASE_COLORS = {
   black: '#000000',
   green: '#008000',
   orange: '#ffb155',
-  gray: '#808080',
   lightgray: '#c5d3e0',
   violet: '#ee82ee',
   lightgreen: '#89dca0',
@@ -15,6 +14,8 @@ export const BASE_COLORS = {
   blue: '#0000ff',
   skyblue: '#35a0dc',
   red: '#ff5252',
+  gray: '#232322'
+
 } as const satisfies Partial<NamedColors>;
 
 export const LAYOUT = {
