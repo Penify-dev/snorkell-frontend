@@ -93,43 +93,7 @@ export const LoginForm: React.FC = () => {
           password: '',
         }}
       >
-        <Auth.FormTitle>{t('auth.common.login')}</Auth.FormTitle>
-        <S.LoginDescription>{t('auth.login.loginInfo')}</S.LoginDescription>
-        <Auth.FormItem
-          name="email"
-          label={t('auth.common.email')}
-          rules={[
-            { required: true, message: t('auth.common.requiredField') },
-            {
-              type: 'email',
-              message: t('auth.common.notValidEmail'),
-            },
-          ]}
-        >
-          <Auth.FormInput placeholder={t('auth.common.email')} />
-        </Auth.FormItem>
-        <Auth.FormItem
-          label={t('auth.common.password')}
-          name="password"
-          rules={[{ required: true, message: t('auth.common.requiredField') }]}
-        >
-          <Auth.FormInputPassword placeholder={t('auth.common.password')} />
-        </Auth.FormItem>
-        <Auth.ActionsWrapper>
-          <BaseForm.Item name="rememberMe" valuePropName="checked" noStyle>
-            <Auth.FormCheckbox>
-              <S.RememberMeText>{t('auth.login.rememberMe')}</S.RememberMeText>
-            </Auth.FormCheckbox>
-          </BaseForm.Item>
-          <Link to="/auth/forgot-password">
-            <S.ForgotPasswordText>{t('auth.common.forgotPass')}</S.ForgotPasswordText>
-          </Link>
-        </Auth.ActionsWrapper>
-        <BaseForm.Item noStyle>
-          <Auth.SubmitButton type="primary" htmlType="submit" loading={isLoading}>
-            {t('auth.common.login')}
-          </Auth.SubmitButton>
-        </BaseForm.Item>
+        <Auth.FormTitle style={{textAlign: "center"}}>{t('auth.common.login')}</Auth.FormTitle>        
         <BaseForm.Item noStyle>
           <Auth.SocialButton type="default" htmlType="button" onClick={handleGoogleLogin}>
             <Auth.SocialIconWrapper>
