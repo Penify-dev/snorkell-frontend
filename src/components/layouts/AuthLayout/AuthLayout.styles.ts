@@ -3,7 +3,7 @@ import { LeftOutlined } from '@ant-design/icons';
 import { BaseForm } from '@app/components/common/forms/BaseForm/BaseForm';
 import { BaseInput as CommonInput } from '@app/components/common/inputs/BaseInput/BaseInput';
 import { InputPassword as CommonInputPassword } from '@app/components/common/inputs/InputPassword/InputPassword';
-import loginBackground from '@app/assets/images/login-bg.webp';
+import loginBackground from '@app/assets/images/login.webp';
 import { media } from '@app/utils/utils';
 import { BaseCheckbox } from '@app/components/common/BaseCheckbox/BaseCheckbox';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
@@ -83,11 +83,11 @@ export const FormCheckbox = styled(BaseCheckbox)`
 
   & .ant-checkbox-inner {
     border-radius: 3px;
-    transform: scale(1.375);
+    transform: scale(0.775);
   }
 
   & .ant-checkbox-input {
-    transform: scale(1.375);
+    transform: scale(0.775);
   }
 `;
 

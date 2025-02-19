@@ -95,7 +95,8 @@ export const SignUpForm: React.FC = () => {
         requiredMark="optional"
         initialValues={initValues}
       >
-        <S.Title>{t('auth.common.signUp')}</S.Title>
+        <S.Title style={{textAlign: "center"}}>{t('auth.common.signUp')}</S.Title>
+        <hr></hr>
         <BaseForm.Item noStyle>
           <Auth.SocialButton type="default" htmlType="button" onClick={handleGoogleSignUp}>
             <Auth.SocialIconWrapper>
@@ -122,24 +123,23 @@ export const SignUpForm: React.FC = () => {
         </BaseForm.Item>
         
         <Auth.FooterWrapper>
-          <BaseForm.Item name="termOfUse" valuePropName="checked" noStyle>
-            <Auth.FormCheckbox >
-              <Auth.Text style={{ marginTop: '1rem',  textAlign: 'center' }}>
-                {t('auth.signup.agree')}{' '}
-                <Link to={tocUrl} target="_blank">
-                  <Auth.LinkText>{t('auth.signup.termOfUse')}</Auth.LinkText>
-                </Link>{' '}
-                {t('auth.signup.and')}{' '}
-                <Link to={privacyPolicyUrl} target="_blank">
-                  <Auth.LinkText>{t('auth.signup.privacyOPolicy')}</Auth.LinkText>
-                </Link>
-              </Auth.Text>
-            </Auth.FormCheckbox>
-          </BaseForm.Item>
+              
           <Auth.Text>
             {t('auth.signup.alreadyHaveAccount')}{' '}
             <Link to="/auth/login">
               <Auth.LinkText>{t('auth.common.here')}</Auth.LinkText>
+            </Link>
+          </Auth.Text>
+        </Auth.FooterWrapper>
+        <Auth.FooterWrapper>
+          <Auth.Text>
+            {t('auth.signup.agree')}{' '}
+            <Link to={tocUrl} target="_blank">
+              <Auth.LinkText>{t('auth.signup.termOfUse')}</Auth.LinkText>
+            </Link>{' '}
+            {t('auth.signup.and')}{' '}
+            <Link to={privacyPolicyUrl} target="_blank">
+              <Auth.LinkText>{t('auth.signup.privacyOPolicy')}</Auth.LinkText>
             </Link>
           </Auth.Text>
         </Auth.FooterWrapper>

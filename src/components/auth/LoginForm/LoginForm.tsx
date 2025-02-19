@@ -93,7 +93,8 @@ export const LoginForm: React.FC = () => {
           password: '',
         }}
       >
-        <Auth.FormTitle style={{textAlign: "center"}}>{t('auth.common.login')}</Auth.FormTitle>        
+        <Auth.FormTitle style={{textAlign: "center"}}>{t('auth.common.login')}</Auth.FormTitle>
+        <hr></hr>      
         <BaseForm.Item noStyle>
           <Auth.SocialButton type="default" htmlType="button" onClick={handleGoogleLogin}>
             <Auth.SocialIconWrapper>
