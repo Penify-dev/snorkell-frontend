@@ -1,13 +1,13 @@
 import React from 'react';
 import { Outlet } from 'react-router-dom';
 import * as S from './AuthLayout.styles';
-import { ThreeBirdsScene } from './ThreeBirdsScene';
+import { PenifyIntroScene } from './PenifyIntroScene';
 
 const AuthLayout: React.FC = () => {
   return (
     <S.Wrapper>
       <S.BackgroundWrapper>
-      <ThreeBirdsScene />
+      <PenifyIntroScene />
         <S.LoginWrapper>
           <Outlet />
         </S.LoginWrapper>
