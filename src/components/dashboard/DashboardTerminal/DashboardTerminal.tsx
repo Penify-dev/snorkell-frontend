@@ -42,13 +42,6 @@ const PremiumDocCard = styled(DocumentationCard)`
     font-weight: bold;
   }
 
-  /* Style the card body */
-  .ant-card-body {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    padding: 1.5rem;
-  }
-
   /* Add a diagonal 'PREMIUM' badge */
   &::after {
     content: 'PREMIUM';
