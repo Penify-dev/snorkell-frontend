@@ -27,11 +27,10 @@ const App: React.FC = () => {
   const dispatch = useAppDispatch();
 
   useEffect(() => {
-    if (!user) {
       reloadUserProfile()
         .then((data) => dispatch(setUser(data)))
         .catch((err) => console.error(err));
-    }
+    
   }, [user, dispatch]);
 
   useEffect(() => {
