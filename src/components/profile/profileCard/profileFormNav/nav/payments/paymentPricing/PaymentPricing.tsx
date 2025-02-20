@@ -1,7 +1,6 @@
 import { exchangeRateApi, getLocationApi } from '@app/api/analytics.api';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
-import { BaseForm } from '@app/components/common/forms/BaseForm/BaseForm';
 import { useResponsive } from '@app/hooks/useResponsive';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -11,12 +10,10 @@ import { BaseSwitch } from '@app/components/common/BaseSwitch/BaseSwitch';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 import { BaseDropdown } from '@app/components/common/BaseDropdown/BaseDropdown';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
-import { DownOutlined, ManOutlined, WomanOutlined } from '@ant-design/icons';
+import { DownOutlined } from '@ant-design/icons';
 import { Flex } from 'antd';
 import pricingData from './payment.json';
 import { PaymentPricingContent } from './paymentPricingContent/PaymentPricingContent';
-import { BaseSpace } from '@app/components/common/BaseSpace/BaseSpace';
-import { BaseSelect, Option } from '@app/components/common/selects/BaseSelect/BaseSelect';
 import { BaseButtonsForm } from '@app/components/common/forms/BaseButtonsForm/BaseButtonsForm';
 
 export const PaymentPricing = () => {
