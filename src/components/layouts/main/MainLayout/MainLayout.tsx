@@ -1,17 +1,27 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Header } from '@app/components/header/Header';
 import MainSider from '../sider/MainSider/MainSider';
 import { MainHeader } from '../MainHeader/MainHeader';
 import * as S from './MainLayout.styles';
 import { Outlet } from 'react-router-dom';
 import { MainNavs } from '../MainNav/MainNavs';
-import { useAppSelector } from '@app/hooks/reduxHooks';
+import { useAppDispatch, useAppSelector } from '@app/hooks/reduxHooks';
 import { EmailVerification } from '@app/components/dashboard/common/EmailVerification/EmailVerification';
+import { fetchUserProfile } from '@app/store/slices/userSlice';
 
 const MainLayout: React.FC = () => {
   const [siderCollapsed, setSiderCollapsed] = useState(true);
 
   const userIsVerified = useAppSelector((state) => state.user.user?.isVerified);
+
+  const dispatch = useAppDispatch();
+  const user = useAppSelector(state => state.user.user);
+  
+  useEffect(() => {
+    console.log('user', user);
+    dispatch(fetchUserProfile(user));
+  }, [user, dispatch]);
+
 
   const toggleSider = () => setSiderCollapsed(!siderCollapsed);
 

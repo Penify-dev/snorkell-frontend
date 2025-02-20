@@ -126,6 +126,7 @@ export const SecurityCodeForm: React.FC<SecurityCodeFormProps> = ({
           ) : (
             <VerificationCodeInput autoFocus onChange={setSecurityCode} />
           )}
+          <br></br>
           <BaseButton type="link" onClick={() => onResendCode?.()}>
             <S.NoCodeText>{t('auth.securityCodeNoCode')}</S.NoCodeText>
           </BaseButton>

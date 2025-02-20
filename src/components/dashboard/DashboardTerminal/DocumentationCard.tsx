@@ -44,6 +44,84 @@ interface DocumentationCardProps {
   requiresPremiumAccess?: boolean;
 }
 
+const ProgressIndicator = styled.div<{ progress: number }>`
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: ${({ progress }) => `
+    linear-gradient(
+      45deg,
+      rgba(64, 153, 255, ${progress * 0.15}) 0%,
+      rgba(96, 189, 255, ${progress * 0.1}) 100%
+    )
+  `};
+  transition: background 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+`;
+
+const CardContent = styled.div`
+  position: relative;
+  z-index: 1;
+`;
+
+const ProgressBar = styled.div<{ progress: number }>`
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    rgba(64, 153, 255, 0.8) 0%,
+    rgba(96, 189, 255, 0.8) ${props => props.progress}%,
+    rgba(255, 255, 255, 0.1) ${props => props.progress}%
+  );
+  transition: all 0.3s ease;
+`;
+
+const ProgressOverlay = styled.div<{ progress: number }>`
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: ${props => props.progress}%;
+  height: 100%;
+  background: linear-gradient(
+    45deg,
+    rgba(64, 153, 255, 0.1) 0%,
+    rgba(96, 189, 255, 0.15) 100%
+  );
+  transition: width 0.3s ease-out;
+  pointer-events: none;
+`;
+
+const ProgressLine = styled.div<{ progress: number }>`
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: ${props => props.progress}%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      #4a90e2 0%,
+      #60bdff 100%
+    );
+    transition: width 0.3s ease-out;
+  }
+`;
+
 export const StyledBaseCard = styled(BaseCard)`
   background: linear-gradient(
     45deg,
@@ -70,6 +148,17 @@ export const StyledBaseCard = styled(BaseCard)`
       -12px -12px 30px rgba(255, 255, 255, 0.12);
   }
 
+  /* Add a subtle pulsing animation when in progress */
+  @keyframes pulse {
+    0% { box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.2), -8px -8px 20px rgba(255, 255, 255, 0.08); }
+    50% { box-shadow: 12px 12px 30px rgba(0, 0, 0, 0.25), -12px -12px 30px rgba(255, 255, 255, 0.12); }
+    100% { box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.2), -8px -8px 20px rgba(255, 255, 255, 0.08); }
+  }
+
+  &[data-in-progress="true"] {
+    animation: pulse 2s infinite ease-in-out;
+  }
+
   /* Style the card body to match the neomorphic theme */
   .ant-card-body {
     padding: 1.25rem;
@@ -86,6 +175,27 @@ export const StyledBaseCard = styled(BaseCard)`
     @media only screen and (${media('xl')}) {
       padding: 2.25rem;
     }
+    /* Text color adjustment */
+  .ant-typography {
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Button styling within card */
+  .ant-btn {
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+      4px 4px 8px rgba(0, 0, 0, 0.4),
+      -2px -2px 6px rgba(255, 255, 255, 0.05);
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        6px 6px 12px rgba(0, 0, 0, 0.5),
+        -3px -3px 8px rgba(255, 255, 255, 0.07);
+    }
+  }
   }
 `;
 /**
@@ -97,58 +207,168 @@ export const StyledBaseCard = styled(BaseCard)`
  */
 const StyledModal = styled(Modal)`
   .ant-modal-content {
-    border-radius: 12px;
-    overflow: hidden;
-    background: #fff;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(145deg, #1f1f24, #18181d);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 
+      20px 20px 60px rgba(0, 0, 0, 0.8),
+      -8px -8px 40px rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    margin: 20px;
+    max-width: 90vw;
+    width: auto !important;
+
+    @media (min-width: 768px) {
+      margin: 0 auto;
+      width: 600px !important;
+    }
   }
 
-  /* Header with gradient background */
   .ant-modal-header {
-    background: linear-gradient(45deg, #4a90e2, #5ac8fa);
-    border-bottom: none;
-    padding: 24px;
+    background: linear-gradient(145deg, #2a2a32, #1f1f24);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 16px;
+
+    @media (min-width: 768px) {
+      padding: 24px;
+    }
   }
   
   .ant-modal-title {
-    color: #fff;
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin: 0;
-  }
-
-  /* Close icon in the header */
-  .ant-modal-close-x {
-    line-height: 1;
-    color: #fff;
-    font-size: 16px;
-  }
-
-  /* Body styling */
-  .ant-modal-body {
-    color: #444;
-    font-size: 1rem;
-    padding: 24px;
-    text-align: center;
-  }
-
-  /* Footer with button layout */
-  .ant-modal-footer {
-    border-top: none;
-    padding: 16px 24px;
-    background: #fafafa;
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-  }
-
-  /* Button styling */
-  .ant-modal-footer button {
-    border-radius: 6px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.2rem;
     font-weight: 500;
-    display: inline-flex;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+
+    @media (min-width: 768px) {
+      font-size: 1.5rem;
+    }
+  }
+
+  .ant-modal-body {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    padding: 16px;
+    background: linear-gradient(145deg, #1f1f24, #18181d);
+
+    @media (min-width: 768px) {
+      font-size: 1rem;
+      padding: 24px;
+    }
+
+    b {
+      color: rgba(255, 255, 255, 0.9);
+    }
+  }
+
+  .ant-modal-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 12px 16px;
+    background: linear-gradient(145deg, #1a1a1f, #15151a);
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
+    gap: 8px;
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      justify-content: center;
+      padding: 16px 24px;
+      gap: 12px;
+    }
+  }
+
+  .ant-btn {
+    width: 100%;
+    margin: 0;
+    padding: 8px 16px;
+    background: linear-gradient(145deg, #2a2a32, #1f1f24);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    
+    /* Neumorphic convex effect */
+    background: linear-gradient(
+      225deg,
+      rgba(45, 45, 55, 1) 0%,
+      rgba(35, 35, 45, 1) 100%
+    );
+    box-shadow:
+      6px 6px 12px rgba(0, 0, 0, 0.5),
+      -2px -2px 6px rgba(255, 255, 255, 0.05),
+      inset -2px -2px 6px rgba(255, 255, 255, 0.05),
+      inset 2px 2px 6px rgba(0, 0, 0, 0.3);
+    
+    /* Add subtle top highlight for more depth */
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.1),
+        transparent
+      );
+    }
+
+    @media (min-width: 768px) {
+      width: auto;
+      min-width: 120px;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(
+        225deg,
+        rgba(50, 50, 60, 1) 0%,
+        rgba(40, 40, 50, 1) 100%
+      );
+      box-shadow:
+        8px 8px 16px rgba(0, 0, 0, 0.6),
+        -3px -3px 8px rgba(255, 255, 255, 0.08),
+        inset -2px -2px 6px rgba(255, 255, 255, 0.08),
+        inset 2px 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    &:active {
+      transform: translateY(1px);
+      box-shadow:
+        4px 4px 8px rgba(0, 0, 0, 0.4),
+        -1px -1px 4px rgba(255, 255, 255, 0.03),
+        inset -1px -1px 4px rgba(255, 255, 255, 0.03),
+        inset 1px 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    &.ant-btn-primary {
+      background: linear-gradient(
+        225deg,
+        rgba(74, 144, 226, 1) 0%,
+        rgba(58, 123, 199, 1) 100%
+      );
+      border: none;
+
+      &:hover {
+        background: linear-gradient(
+          225deg,
+          rgba(90, 158, 232, 1) 0%,
+          rgba(65, 133, 209, 1) 100%
+        );
+      }
+
+      &:active {
+        background: linear-gradient(
+          225deg,
+          rgba(58, 123, 199, 1) 0%,
+          rgba(74, 144, 226, 1) 100%
+        );
+      }
+    }
   }
 `;
 
@@ -205,6 +425,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
 
   // Handle user click for doc generation
   const triggerDocStringGen = useCallback(() => {
+    console.log('triggerDocStringGen', requiresPremiumAccess);
     if (requiresPremiumAccess) {
       setPremiumModalVisible(true);
     } else {
@@ -323,6 +544,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
 
   return (
     <StyledBaseCard className={className}>
+      <ProgressOverlay progress={isStarted.percentage} />
       <Flex align="center" justify="space-between" wrap="wrap" gap={16}>
         <Text style={{color: "white"}}>{cardTitle}</Text>
         <Flex align="center" justify="flex-end" wrap="wrap" gap={16}>
@@ -361,13 +583,13 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
         visible={premiumModalVisible}
         onCancel={() => setPremiumModalVisible(false)}
         footer={[
-          <Button key="pro" type="primary" onClick={handleBuyPro} style={{ fontSize: '0.9rem' }}>
-            Buy Pro
+          <Button key="pro" type="primary" onClick={handleBuyPro} style={{ fontSize: '0.85rem' }}>
+            Buy Pro(25$)
           </Button>,
-          <Button key="fullrepo" type="primary" onClick={handleBuyFullRepo} style={{ fontSize: '0.9rem' }}>
+          <Button key="fullrepo" type="primary" onClick={handleBuyFullRepo} style={{ fontSize: '0.85rem' }}>
             Document Full Repo ({getCurrencySymbol(currency)}{convertPrices("1",currency, exchangeRateUSDToINR)})
           </Button>,
-          <Button key="free" onClick={handleTryFree} style={{ fontSize: '0.9rem' }} >
+          <Button key="free" onClick={handleTryFree} style={{ fontSize: '0.85rem' }} >
             Try Free({maxFilesForFreeRepo} files)
           </Button>,
         ]}

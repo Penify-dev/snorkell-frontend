@@ -42,13 +42,6 @@ const PremiumDocCard = styled(DocumentationCard)`
     font-weight: bold;
   }
 
-  /* Style the card body */
-  .ant-card-body {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    padding: 1.5rem;
-  }
-
   /* Add a diagonal 'PREMIUM' badge */
   &::after {
     content: 'PREMIUM';
@@ -77,8 +70,9 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
   const user = useAppSelector((state) => state.user.user);
   if (!user) return null;
   if (!repoDetails) return null;
-  let shouldShowPremium = [PlanType.PREMIUM, PlanType.PRO].includes(repoDetails.plan_type);
+  let shouldShowPremium = ![PlanType.PREMIUM, PlanType.PRO].includes(repoDetails.plan_type);
   shouldShowPremium = shouldShowPremium || user.countRepoGen > 0;
+
 
   
 

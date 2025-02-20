@@ -36,7 +36,6 @@ export const Table = styled(AntTable)`
 
   /* Remove default AntD container border for "bordered" tables */
   .ant-table-container {
-    border-radius: 16px; /* Ensures corners are consistently rounded */
     background: transparent; /* Let the parent's gradient show through */
     overflow: hidden;
   }

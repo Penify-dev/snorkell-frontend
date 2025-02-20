@@ -17,7 +17,7 @@ import pricingData from './payment.json';
 import { PaymentPricingContent } from './paymentPricingContent/PaymentPricingContent';
 import { BaseSpace } from '@app/components/common/BaseSpace/BaseSpace';
 import { BaseSelect, Option } from '@app/components/common/selects/BaseSelect/BaseSelect';
-
+import { BaseButtonsForm } from '@app/components/common/forms/BaseButtonsForm/BaseButtonsForm';
 
 export const PaymentPricing = () => {
   const location = useLocation();
@@ -72,14 +72,18 @@ export const PaymentPricing = () => {
   const content = (
     <BaseRow gutter={[32, 32]}>
       <BaseCol span={24}>
-        <BaseForm.Title>{t('common.subscription')}</BaseForm.Title>
-
+        <BaseButtonsForm.Item>
+          <BaseButtonsForm.Title>{t('common.subscription')}</BaseButtonsForm.Title>
+        </BaseButtonsForm.Item>
+        <BaseButtonsForm.Item>
         <Flex align="center" justify="center" wrap="wrap" gap={24} style={{ margin: '1.5rem 0' }}>
+        
           <PaymentSwitcher>
             <span className={!switchState ? 'active' : ''}>{t('time.monthly')}</span>
             <BaseSwitch checked={switchState} onChange={() => setSwithState(!switchState)} />
             <span className={switchState ? 'active' : ''}>{t('time.annually')}(10% discount)</span>
           </PaymentSwitcher>
+          
           {/* <BaseSelect placeholder="Choose your gender">
             <Option value="male">
               <BaseSpace align="center">
@@ -104,7 +108,9 @@ export const PaymentPricing = () => {
               {t('common.currency')} - {currency} <DownOutlined />
             </BaseButton>
           </BaseDropdown>
+        
         </Flex>
+        </BaseButtonsForm.Item>
       </BaseCol>
 
       <BaseCol span={24}>

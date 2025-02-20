@@ -29,12 +29,6 @@ export const sidebarNavigation: SidebarNavigationItem[] = [
     icon: <UserOutlined />,
   },
   {
-    title: 'sidebar.coupons',
-    key: 'redeem-coupon',
-    url: '/redeem-coupon',
-    icon: <GiftOutlined />,
-  },
-  {
     title: 'sidebar.payments',
     key: 'payments',
     url: '/profile/payments',
