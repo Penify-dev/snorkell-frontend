@@ -110,6 +110,16 @@ export const PricingCard = styled(BaseCard)`
 `;
 
 export const CheckoutModal = styled(BaseModal)`
+  // Force the modal to be centered in the viewport
+  position: fixed !important;
+  margin: auto;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+
+  // Ensure the modal stays above other content
+  z-index: 1000;
+
   table {
     width: 100%;
     border-collapse: collapse;
