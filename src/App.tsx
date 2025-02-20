@@ -16,7 +16,7 @@ import { getThemeConfig } from './styles/themeConfig';
 import { trackClicks } from './config/mixpanel';
 import { trackGAClicks } from './config/ga';
 import { reloadUserProfile } from './api/user.api';
-import { setUser } from './store/slices/userSlice';
+import { fetchUserProfile, setUser } from './store/slices/userSlice';
 
 const App: React.FC = () => {
   const { language } = useLanguage();
@@ -27,16 +27,13 @@ const App: React.FC = () => {
   const dispatch = useAppDispatch();
 
   useEffect(() => {
-      reloadUserProfile()
-        .then((data) => dispatch(setUser(data)))
-        .catch((err) => console.error(err));
-    
-  }, [user, dispatch]);
+    dispatch(fetchUserProfile());
+  }, [dispatch]);
 
   useEffect(() => {
     document.addEventListener('click', event => trackClicks(event, user));
     return () => document.removeEventListener('click', event => trackClicks(event, user));
-  }, [user]);
+  }, []);
 
   useEffect(() => {
     document.addEventListener('click', trackGAClicks);

@@ -6,6 +6,11 @@ export const EmailAuthModal = styled(BaseModal)`
   align-items: center;
   justify-content: center;
 
+  .ant-modal {
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+  }
+
   .ant-modal-body {
     padding: 0;
   }
