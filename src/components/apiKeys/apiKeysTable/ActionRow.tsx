@@ -39,7 +39,7 @@ export const ActionRow: React.FC<ActionRowProps> = ({
         onClick={() => handleToggleRow(record.id)}
         icon={record.isActive ? <StopOutlined /> : <CheckCircleOutlined />}
       >
-        {record.isActive ? t('apiTable.deactivate') : t('apiTable.activate')}
+        {!record.isActive ? t('apiTable.deactivate') : t('apiTable.activate')}
       </BaseButton>
 
       <div className="divider" />
