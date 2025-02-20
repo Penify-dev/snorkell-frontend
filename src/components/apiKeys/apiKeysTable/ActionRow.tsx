@@ -40,7 +40,7 @@ export const ActionRow: React.FC<ActionRowProps> = ({
         icon={record.isActive ? <StopOutlined /> : <CheckCircleOutlined />}
         style={{color: !record.isActive ? '' : '#777777'}}
       >
-        {!record.isActive ? t('apiTable.deactivate') : t('apiTable.activate')}
+        {record.isActive ? t('apiTable.deactivate') : t('apiTable.activate')}
       </BaseButton>
 
       <div className="divider" />
