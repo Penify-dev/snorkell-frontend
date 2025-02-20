@@ -53,7 +53,7 @@ export const getApiTableData = (pagination: Pagination): Promise<ApiTableData> =
   return new Promise((res) => {
     const noPrevData: ApiTableRow = {
       id: -1,
-      key: "No API key found, please click an 'Create' button to generate one.",
+      key: "No API key found, please click on 'Create' button to generate one.",
       createdAt: new Date(),
       isActive: false,
       updatedAt: new Date(),
@@ -61,7 +61,7 @@ export const getApiTableData = (pagination: Pagination): Promise<ApiTableData> =
 
     const addFirstEntry: ApiTableRow = {
       id: -1,
-      key: "Please click an 'Create' button to generate one.",
+      key: "Please click on 'Create' button to generate one.",
       createdAt: new Date(),
       isActive: false,
       updatedAt: new Date(),
