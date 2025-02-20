@@ -154,7 +154,6 @@ export const SubmitButton = styled(BaseButton)`
 `;
 
 export const SocialButton = styled(BaseButton)`
-  /* Basic button styling */
   width: 100%;
   margin-top: 1rem;
   display: flex;
@@ -163,55 +162,43 @@ export const SocialButton = styled(BaseButton)`
   border: none;
   outline: none;
   cursor: pointer;
-  border-radius: 16px; /* A bit more rounding for a softer look */
+  border-radius: 50px; /* More rounded corners */
 
   /* Font styling */
   font-size: ${({ theme }) => theme.fontSizes.md};
   font-weight: ${({ theme }) => theme.fontWeights.semibold};
   color: #fff;
+  text-align: center; /* Ensure text is centered */
 
-  /* 
-   * Use a background similar to your overall container BG.
-   * Adjust the gradient & pure color to match or be slightly different
-   * so shadows stand out. 
-   */
-  background: linear-gradient(145deg, #2e2e2e, #333333);
+  /* Neumorphic background */
+  background: linear-gradient(-45deg, rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.25));
+  background-color: #333; /* Base color */
 
-  /* Neumorphic outer shadows */
+  /* Neumorphic shadows */
   box-shadow: 
-    10px 10px 20px #1f1f1f,   /* darker drop shadow (bottom-right) */
-    -10px -10px 20px #404040; /* lighter highlight (top-left) */
+    12px 12px 16px rgba(0, 0, 0, 0.25),  /* Darker shadow */
+    -8px -8px 12px rgba(255, 255, 255, 0.3); /* Lighter highlight */
 
   transition: all 0.3s ease-in-out;
 
   &:hover {
-    /* 
-     * Subtle changes on hover — you can
-     * increase or decrease the size/blur to taste 
-     */
     box-shadow: 
-      12px 12px 24px #1b1b1b,
-      -12px -12px 24px #444444;
+      14px 14px 18px rgba(0, 0, 0, 0.3),
+      -10px -10px 14px rgba(255, 255, 255, 0.35);
     transform: translateY(-2px);
   }
 
   &:active {
-    /* 
-     * Inset shadows to simulate a “pressed” look 
-     */
     box-shadow: 
-      inset 10px 10px 20px #1f1f1f,
-      inset -10px -10px 20px #404040;
+      inset 12px 12px 16px rgba(0, 0, 0, 0.25),
+      inset -8px -8px 12px rgba(255, 255, 255, 0.3);
     transform: translateY(0px);
   }
 
-  /* If you need a focus outline for accessibility: */
   &:focus-visible {
     outline: 2px solid #666;
   }
 `;
-
-
 
 export const FooterWrapper = styled.div`
   margin-top: 1.25rem;

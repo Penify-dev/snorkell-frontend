@@ -21,7 +21,6 @@ export const VerifyEmailDescription = styled.div`
 `;
 
 export const NoCodeText = styled.div`
-  margin-top: 1rem;
   color: ${({ theme }) => theme.primary};
   font-size: ${({ theme }) => theme.fontSizes.xs};
   font-weight: ${({ theme }) => theme.fontWeights.regular};

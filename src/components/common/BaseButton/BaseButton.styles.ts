@@ -4,7 +4,6 @@ import { Button as AntButton } from 'antd';
 
 export const Button = styled(AntButton)`
   && {
-    height: 40px;
     padding: 0 24px;
     border: none;
     border-radius: 20px;
