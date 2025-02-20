@@ -340,7 +340,7 @@
       "gender": "Gender",
       "lang": "Language",
       "paymentDate": "Date",
-      "paymentHistory": "Payment History",
+      "paymentHistory": "Transactions History",
       "paymentHistoryErr": "No data available",
       "paymentStatus": "Status",
       "personalInfo": "Personal Info",
@@ -354,7 +354,8 @@
     "nav": {
       "payment": "Payments",
       "personalInfo": "Personal Info",
-      "security": "Security Settings"
+      "security": "Security Settings",
+      "paymentsHistory": "Transactions History"
     },
     "success": "Success",
     "title": "Profile"

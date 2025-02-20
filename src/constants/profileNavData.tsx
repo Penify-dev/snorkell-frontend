@@ -1,4 +1,4 @@
-import { DollarOutlined, SecurityScanOutlined, UserOutlined } from '@ant-design/icons';
+import { DollarOutlined, TransactionOutlined, UserOutlined } from '@ant-design/icons';
 import React from 'react';
 
 interface ProfileNavItem {
@@ -23,5 +23,12 @@ export const profileNavData: ProfileNavItem[] = [
     icon: <DollarOutlined />,
     color: 'warning',
     href: 'payments',
+  },
+  {
+    id: 3,
+    name: 'profilePage.nav.paymentsHistory',
+    icon: <TransactionOutlined />,
+    color: 'warning',
+    href: 'paymentsHistory',
   },
 ];

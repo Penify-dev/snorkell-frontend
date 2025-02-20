@@ -36,6 +36,7 @@ const SecuritySettingsPage = React.lazy(
   () => import('@app/pages/AuthPages/SecuritySettingsPage/SecuritySettingsPage')
 );
 const PaymentsPage = React.lazy(() => import('@app/pages/DashboardPages/PaymentPage/PaymentsPage'));
+const PaymentsHistoryPage = React.lazy(() => import('@app/pages/DashboardPages/PaymentHistoryPage/PaymentsHistoryPage'));
 const Logout = React.lazy(() => import('./Logout'));
 
 export const DASHBOARD_PATH = '/';
@@ -53,6 +54,7 @@ const Error404 = withLoading(Error404Page);
 const PersonalInfo = withLoading(PersonalInfoPage);
 const SecuritySettings = withLoading(SecuritySettingsPage);
 const Payments = withLoading(PaymentsPage);
+const PaymentsHistory = withLoading(PaymentsHistoryPage);
 
 // Dashboard
 const DocGenDashboard = withLoading(DocGenDashboardPage);
@@ -155,6 +157,7 @@ export const AppRouter: React.FC = () => {
               <Route path="personal-info" element={<PersonalInfo />} />
               <Route path="security-settings" element={<SecuritySettings />} />
               <Route path="payments" element={<Payments />} />
+              <Route path="paymentsHistory" element={<PaymentsHistory />} />
             </Route>
           </Route>
           <Route path="/auth" element={<AuthLayoutFallback />}>
