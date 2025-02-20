@@ -9,8 +9,6 @@ export const Sider = styled(BaseLayout.Sider)`
   overflow: visible;
   right: 0;
   z-index: 5;
-  min-height: 100vh;
-  max-height: 100vh;
   background: #2a2a2a !important;
   border-right: none !important;
   box-shadow: 10px 10px 20px #1f1f1f, 
