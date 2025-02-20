@@ -11,12 +11,12 @@ export const Table = styled(AntTable)`
 
   /* Rounded corners + dark gradient background for a subtle effect */
   border-radius: 16px;
-  background: linear-gradient(145deg, #2a2a2a, #303030);
+  background: linear-gradient(145deg, #343434, #3a3a3a);
 
   /* Soft outward shadows for a lightly raised feel on a dark background */
   box-shadow:
-    8px 8px 15px rgba(0, 0, 0, 0.5),
-    -8px -8px 15px rgba(255, 255, 255, 0.03);
+    6px 6px 12px rgba(0, 0, 0, 0.3),
+    -6px -6px 12px rgba(255, 255, 255, 0.05);
 
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 
@@ -75,11 +75,7 @@ export const Table = styled(AntTable)`
     ------------------------------------------------------
   */
   .ant-table-tbody > tr > td:last-child {
-    background: linear-gradient(135deg, #7e7e81, #595b5d);
-    &:hover {
-      background: unset;
-
-    }
+    /* Remove special background styling */
   }
 
   /* 

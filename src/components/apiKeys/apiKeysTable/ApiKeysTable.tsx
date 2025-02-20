@@ -1,6 +1,5 @@
 import {
   ApiTableRow,
-  Pagination,
   createApiToken,
   deleteApiToken,
   getApiTableData,
@@ -15,41 +14,28 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActionRow } from './ActionRow';
 
-const initialPagination: Pagination = {
-  current: 1,
-  pageSize: 5,
-};
-
 export const ApiKeyTable: React.FC = () => {
-  const [tableData, setTableData] = useState<{ data: ApiTableRow[]; pagination: Pagination; loading: boolean }>({
+  const [tableData, setTableData] = useState<{ data: ApiTableRow[]; loading: boolean }>({
     data: [],
-    pagination: initialPagination,
     loading: false,
   });
   const { t } = useTranslation();
   const { isMounted } = useMounted();
   const { notification } = useFeedback();
 
-  const fetchData = useCallback(
-    (pagination: Pagination) => {
-      setTableData((prev) => ({ ...prev, loading: true }));
+  const fetchData = useCallback(() => {
+    setTableData((prev) => ({ ...prev, loading: true }));
 
-      getApiTableData(pagination).then((res) => {
-        if (isMounted.current) {
-          setTableData({ data: res.data, pagination: res.pagination, loading: false });
-        }
-      });
-    },
-    [isMounted],
-  );
+    getApiTableData().then((res) => {
+      if (isMounted.current) {
+        setTableData({ data: res.data, loading: false });
+      }
+    });
+  }, [isMounted]);
 
   useEffect(() => {
-    fetchData(initialPagination);
+    fetchData();
   }, [fetch]);
-
-  const handleTableChange = (pagination: Pagination) => {
-    fetchData(pagination);
-  };
 
   const handleCreateRow = () => {
     createApiToken()
@@ -60,10 +46,6 @@ export const ApiKeyTable: React.FC = () => {
           return {
             ...prev,
             data: updatedData,
-            pagination: {
-              ...prev.pagination,
-              total: prev.pagination.total ? prev.pagination.total + 1 : prev.pagination.total,
-            },
           };
         });
 
@@ -99,10 +81,6 @@ export const ApiKeyTable: React.FC = () => {
         setTableData((prev) => ({
           ...prev,
           data: prev.data.filter((token) => token.id !== rowId),
-          pagination: {
-            ...prev.pagination,
-            total: prev.pagination.total ? prev.pagination.total - 1 : prev.pagination.total,
-          },
         }));
 
         notification.success({ message: t('apiTable.deleteMessage', { key: resp.key }) });
@@ -116,10 +94,6 @@ export const ApiKeyTable: React.FC = () => {
         setTableData((prev) => ({
           ...prev,
           data: prev.data.filter((token) => token.id !== rowId),
-          pagination: {
-            ...prev.pagination,
-            total: prev.pagination.total ? prev.pagination.total - 1 : prev.pagination.total,
-          },
         }));
 
         notification.success({ message: t('apiTable.deleteTempMessage') });
@@ -164,16 +138,18 @@ export const ApiKeyTable: React.FC = () => {
     }
   ];
 
+  if (!tableData.loading && !tableData.data.length) {
+    return <div style={{ padding: '2rem' }}>Please click on 'Create' button to generate one.</div>;
+  }
+
   return (
     <BaseTable
       rowKey={(record) => record.id}
       columns={columns}
       dataSource={tableData.data}
-      pagination={tableData.pagination}
       loading={tableData.loading}
-      onChange={handleTableChange}
+      pagination={false}
       scroll={{ x: 800 }}
-      bordered
       style={{ padding: '2rem' }}
     />
   );
