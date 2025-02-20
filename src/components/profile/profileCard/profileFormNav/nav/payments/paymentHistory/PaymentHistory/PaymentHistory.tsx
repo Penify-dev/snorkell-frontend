@@ -10,6 +10,7 @@ import { PaymentHistoryTypes, getPaymentHistory } from '@app/api/payment.api';
 import { PaymentPricing } from '../../paymentPricing/PaymentPricing';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 import { useResponsive } from '@app/hooks/useResponsive';
+import { BaseButtonsForm } from '@app/components/common/forms/BaseButtonsForm/BaseButtonsForm';
 
 export const PaymentHistory: React.FC = () => {
   const [history, setHistory] = useState<PaymentHistoryTypes[]>([]);
@@ -27,7 +28,9 @@ export const PaymentHistory: React.FC = () => {
     () => (
       <BaseRow gutter={[32, 32]}>
         <BaseCol span={24}>
-          <BaseForm.Title>{t('profilePage.heading.paymentHistory')}</BaseForm.Title>
+          <BaseButtonsForm.Item>
+          <BaseButtonsForm.Title>{t('profilePage.heading.paymentHistory')}</BaseButtonsForm.Title>
+          </BaseButtonsForm.Item>
         </BaseCol>
 
         <BaseCol span={24}>
