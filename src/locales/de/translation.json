@@ -68,8 +68,8 @@
     },
     "resetPassword": "Reset password",
     "securityCodeNoCode": "Didn't get a verification code?",
-    "securityCodeTitle": "Check your mail",
-    "sendInstructions": "Send instructions",
+    "securityCodeTitle": "Check your Email",
+    "sendInstructions": "Send Instructions",
     "signup": {
       "agree": "I agree to the",
       "alreadyHaveAccount": "Already have an account? Log in",
