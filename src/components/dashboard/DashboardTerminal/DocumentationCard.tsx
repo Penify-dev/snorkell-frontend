@@ -192,13 +192,41 @@ const StyledModal = styled(Modal)`
   .ant-btn {
     width: 100%;
     margin: 0;
+    padding: 8px 16px;
     background: linear-gradient(145deg, #2a2a32, #1f1f24);
     border: 1px solid rgba(255, 255, 255, 0.05);
     color: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    
+    /* Neumorphic convex effect */
+    background: linear-gradient(
+      225deg,
+      rgba(45, 45, 55, 1) 0%,
+      rgba(35, 35, 45, 1) 100%
+    );
     box-shadow:
-      5px 5px 10px rgba(0, 0, 0, 0.3),
-      -2px -2px 6px rgba(255, 255, 255, 0.02);
-    transition: all 0.3s ease;
+      6px 6px 12px rgba(0, 0, 0, 0.5),
+      -2px -2px 6px rgba(255, 255, 255, 0.05),
+      inset -2px -2px 6px rgba(255, 255, 255, 0.05),
+      inset 2px 2px 6px rgba(0, 0, 0, 0.3);
+    
+    /* Add subtle top highlight for more depth */
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.1),
+        transparent
+      );
+    }
 
     @media (min-width: 768px) {
       width: auto;
@@ -207,18 +235,49 @@ const StyledModal = styled(Modal)`
 
     &:hover {
       transform: translateY(-2px);
-      background: linear-gradient(145deg, #32323a, #25252c);
+      background: linear-gradient(
+        225deg,
+        rgba(50, 50, 60, 1) 0%,
+        rgba(40, 40, 50, 1) 100%
+      );
       box-shadow:
-        8px 8px 16px rgba(0, 0, 0, 0.4),
-        -3px -3px 8px rgba(255, 255, 255, 0.03);
+        8px 8px 16px rgba(0, 0, 0, 0.6),
+        -3px -3px 8px rgba(255, 255, 255, 0.08),
+        inset -2px -2px 6px rgba(255, 255, 255, 0.08),
+        inset 2px 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    &:active {
+      transform: translateY(1px);
+      box-shadow:
+        4px 4px 8px rgba(0, 0, 0, 0.4),
+        -1px -1px 4px rgba(255, 255, 255, 0.03),
+        inset -1px -1px 4px rgba(255, 255, 255, 0.03),
+        inset 1px 1px 4px rgba(0, 0, 0, 0.2);
     }
 
     &.ant-btn-primary {
-      background: linear-gradient(145deg, #4a90e2, #3a7bc7);
+      background: linear-gradient(
+        225deg,
+        rgba(74, 144, 226, 1) 0%,
+        rgba(58, 123, 199, 1) 100%
+      );
       border: none;
 
       &:hover {
-        background: linear-gradient(145deg, #5a9ee8, #4185d1);
+        background: linear-gradient(
+          225deg,
+          rgba(90, 158, 232, 1) 0%,
+          rgba(65, 133, 209, 1) 100%
+        );
+      }
+
+      &:active {
+        background: linear-gradient(
+          225deg,
+          rgba(58, 123, 199, 1) 0%,
+          rgba(74, 144, 226, 1) 100%
+        );
       }
     }
   }
