@@ -125,35 +125,47 @@ const StyledModal = styled(Modal)`
       20px 20px 60px rgba(0, 0, 0, 0.8),
       -8px -8px 40px rgba(255, 255, 255, 0.03);
     backdrop-filter: blur(10px);
+    margin: 20px;
+    max-width: 90vw;
+    width: auto !important;
+
+    @media (min-width: 768px) {
+      margin: 0 auto;
+      width: 600px !important;
+    }
   }
 
   .ant-modal-header {
     background: linear-gradient(145deg, #2a2a32, #1f1f24);
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    padding: 24px;
+    padding: 16px;
+
+    @media (min-width: 768px) {
+      padding: 24px;
+    }
   }
   
   .ant-modal-title {
     color: rgba(255, 255, 255, 0.9);
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     font-weight: 500;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-  }
 
-  .ant-modal-close-x {
-    color: rgba(255, 255, 255, 0.7);
-    transition: color 0.2s;
-    
-    &:hover {
-      color: rgba(255, 255, 255, 0.9);
+    @media (min-width: 768px) {
+      font-size: 1.5rem;
     }
   }
 
   .ant-modal-body {
     color: rgba(255, 255, 255, 0.7);
-    font-size: 1rem;
-    padding: 24px;
+    font-size: 0.9rem;
+    padding: 16px;
     background: linear-gradient(145deg, #1f1f24, #18181d);
+
+    @media (min-width: 768px) {
+      font-size: 1rem;
+      padding: 24px;
+    }
 
     b {
       color: rgba(255, 255, 255, 0.9);
@@ -162,14 +174,24 @@ const StyledModal = styled(Modal)`
 
   .ant-modal-footer {
     border-top: 1px solid rgba(255, 255, 255, 0.05);
-    padding: 16px 24px;
+    padding: 12px 16px;
     background: linear-gradient(145deg, #1a1a1f, #15151a);
     display: flex;
-    justify-content: center;
-    gap: 12px;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      justify-content: center;
+      padding: 16px 24px;
+      gap: 12px;
+    }
   }
 
   .ant-btn {
+    width: 100%;
+    margin: 0;
     background: linear-gradient(145deg, #2a2a32, #1f1f24);
     border: 1px solid rgba(255, 255, 255, 0.05);
     color: rgba(255, 255, 255, 0.9);
@@ -177,6 +199,11 @@ const StyledModal = styled(Modal)`
       5px 5px 10px rgba(0, 0, 0, 0.3),
       -2px -2px 6px rgba(255, 255, 255, 0.02);
     transition: all 0.3s ease;
+
+    @media (min-width: 768px) {
+      width: auto;
+      min-width: 120px;
+    }
 
     &:hover {
       transform: translateY(-2px);
