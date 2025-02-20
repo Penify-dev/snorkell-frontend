@@ -4,7 +4,7 @@ import { PaymentsTable } from '@app/components/profile/profileCard/profileFormNa
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
 import { PaymentHistoryTypes, getPaymentHistory } from '@app/api/payment.api';
-\import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
+import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 import { useResponsive } from '@app/hooks/useResponsive';
 import { BaseButtonsForm } from '@app/components/common/forms/BaseButtonsForm/BaseButtonsForm';
 
