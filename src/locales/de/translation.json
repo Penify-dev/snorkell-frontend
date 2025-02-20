@@ -352,7 +352,7 @@
       "zipcode": "Zipcode"
     },
     "nav": {
-      "payment": "Payments",
+      "payment": "Subscriptions",
       "personalInfo": "Personal Info",
       "security": "Security Settings",
       "paymentsHistory": "Transactions History"
