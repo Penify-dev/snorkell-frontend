@@ -44,6 +44,84 @@ interface DocumentationCardProps {
   requiresPremiumAccess?: boolean;
 }
 
+const ProgressIndicator = styled.div<{ progress: number }>`
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: ${({ progress }) => `
+    linear-gradient(
+      45deg,
+      rgba(64, 153, 255, ${progress * 0.15}) 0%,
+      rgba(96, 189, 255, ${progress * 0.1}) 100%
+    )
+  `};
+  transition: background 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+`;
+
+const CardContent = styled.div`
+  position: relative;
+  z-index: 1;
+`;
+
+const ProgressBar = styled.div<{ progress: number }>`
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    rgba(64, 153, 255, 0.8) 0%,
+    rgba(96, 189, 255, 0.8) ${props => props.progress}%,
+    rgba(255, 255, 255, 0.1) ${props => props.progress}%
+  );
+  transition: all 0.3s ease;
+`;
+
+const ProgressOverlay = styled.div<{ progress: number }>`
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: ${props => props.progress}%;
+  height: 100%;
+  background: linear-gradient(
+    45deg,
+    rgba(64, 153, 255, 0.1) 0%,
+    rgba(96, 189, 255, 0.15) 100%
+  );
+  transition: width 0.3s ease-out;
+  pointer-events: none;
+`;
+
+const ProgressLine = styled.div<{ progress: number }>`
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: ${props => props.progress}%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      #4a90e2 0%,
+      #60bdff 100%
+    );
+    transition: width 0.3s ease-out;
+  }
+`;
+
 export const StyledBaseCard = styled(BaseCard)`
   background: linear-gradient(
     45deg,
@@ -68,6 +146,17 @@ export const StyledBaseCard = styled(BaseCard)`
     box-shadow:
       12px 12px 30px rgba(0, 0, 0, 0.25),
       -12px -12px 30px rgba(255, 255, 255, 0.12);
+  }
+
+  /* Add a subtle pulsing animation when in progress */
+  @keyframes pulse {
+    0% { box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.2), -8px -8px 20px rgba(255, 255, 255, 0.08); }
+    50% { box-shadow: 12px 12px 30px rgba(0, 0, 0, 0.25), -12px -12px 30px rgba(255, 255, 255, 0.12); }
+    100% { box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.2), -8px -8px 20px rgba(255, 255, 255, 0.08); }
+  }
+
+  &[data-in-progress="true"] {
+    animation: pulse 2s infinite ease-in-out;
   }
 
   /* Style the card body to match the neomorphic theme */
@@ -455,6 +544,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
 
   return (
     <StyledBaseCard className={className}>
+      <ProgressOverlay progress={isStarted.percentage} />
       <Flex align="center" justify="space-between" wrap="wrap" gap={16}>
         <Text style={{color: "white"}}>{cardTitle}</Text>
         <Flex align="center" justify="flex-end" wrap="wrap" gap={16}>
