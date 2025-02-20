@@ -24,11 +24,6 @@ const App: React.FC = () => {
   const user = useAppSelector(state => state.user.user);
   const currentTheme = themeObject[theme];
   const themeConfig = React.useMemo(() => getThemeConfig(currentTheme), [currentTheme]);
-  const dispatch = useAppDispatch();
-
-  useEffect(() => {
-    dispatch(fetchUserProfile());
-  }, [dispatch]);
 
   useEffect(() => {
     document.addEventListener('click', event => trackClicks(event, user));

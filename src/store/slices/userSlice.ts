@@ -21,10 +21,12 @@ export const setUser = createAction<PrepareAction<UserModel>>('user/setUser', (n
   };
 });
 
-export const fetchUserProfile = () => async (dispatch: AppDispatch) => {
+export const fetchUserProfile = (user: UserModel | null) => async (dispatch: AppDispatch) => {
   try {
     const data = await reloadUserProfile();
-    dispatch(setUser(data));
+    if (data && JSON.stringify(data) !== JSON.stringify(user)) {
+      dispatch(setUser(data));
+    }
   } catch (err) {
     console.error(err);
   }
