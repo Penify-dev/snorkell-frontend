@@ -86,6 +86,27 @@ export const StyledBaseCard = styled(BaseCard)`
     @media only screen and (${media('xl')}) {
       padding: 2.25rem;
     }
+    /* Text color adjustment */
+  .ant-typography {
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Button styling within card */
+  .ant-btn {
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+      4px 4px 8px rgba(0, 0, 0, 0.4),
+      -2px -2px 6px rgba(255, 255, 255, 0.05);
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        6px 6px 12px rgba(0, 0, 0, 0.5),
+        -3px -3px 8px rgba(255, 255, 255, 0.07);
+    }
+  }
   }
 `;
 /**
