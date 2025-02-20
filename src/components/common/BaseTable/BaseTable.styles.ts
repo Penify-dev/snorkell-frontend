@@ -52,7 +52,7 @@ export const Table = styled(AntTable)`
     ------------------------------------------------------
   */
   .ant-table-thead > tr > th {
-    background-color: #2e2e2e; /* distinct dark shade for header cells */
+    background-color: #232322; /* distinct dark shade for header cells */
     color: #ccc; /* lighter text color for contrast */
     text-transform: uppercase;
     font-weight: 600;
