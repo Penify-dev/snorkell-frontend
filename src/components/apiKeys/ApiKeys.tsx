@@ -1,6 +1,5 @@
 import { useAppSelector } from '@app/hooks/reduxHooks';
 import { useResponsive } from '@app/hooks/useResponsive';
-import { BaseCard } from '../common/BaseCard/BaseCard';
 import { ApiKeyTable } from './apiKeysTable/ApiKeysTable';
 import { BaseRow } from '../common/BaseRow/BaseRow';
 import { BaseCol } from '../common/BaseCol/BaseCol';

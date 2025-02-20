@@ -15,9 +15,9 @@ export const Payments: React.FC = () => {
         <BaseCol span={24}>
           <PaymentPricing />
         </BaseCol>
-        <BaseCol span={24}>
+        {/* <BaseCol span={24}>
           <PaymentHistory />
-        </BaseCol>
+        </BaseCol> */}
       </BaseRow>
     ),
     [],

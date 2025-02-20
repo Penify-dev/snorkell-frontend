@@ -11,10 +11,13 @@ import { BaseSwitch } from '@app/components/common/BaseSwitch/BaseSwitch';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 import { BaseDropdown } from '@app/components/common/BaseDropdown/BaseDropdown';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
-import { DownOutlined } from '@ant-design/icons';
+import { DownOutlined, ManOutlined, WomanOutlined } from '@ant-design/icons';
 import { Flex } from 'antd';
 import pricingData from './payment.json';
 import { PaymentPricingContent } from './paymentPricingContent/PaymentPricingContent';
+import { BaseSpace } from '@app/components/common/BaseSpace/BaseSpace';
+import { BaseSelect, Option } from '@app/components/common/selects/BaseSelect/BaseSelect';
+
 
 export const PaymentPricing = () => {
   const location = useLocation();
@@ -77,6 +80,20 @@ export const PaymentPricing = () => {
             <BaseSwitch checked={switchState} onChange={() => setSwithState(!switchState)} />
             <span className={switchState ? 'active' : ''}>{t('time.annually')}(10% discount)</span>
           </PaymentSwitcher>
+          {/* <BaseSelect placeholder="Choose your gender">
+            <Option value="male">
+              <BaseSpace align="center">
+                <ManOutlined />
+                {t('forms.stepFormLabels.male')}
+              </BaseSpace>
+            </Option>
+            <Option value="female">
+              <BaseSpace align="center">
+                <WomanOutlined />
+                {t('forms.stepFormLabels.female')}
+              </BaseSpace>
+            </Option>
+          </BaseSelect> */}
 
           <BaseDropdown
             menu={{ items: currencySetterItems, onClick: handleMenuClick }}

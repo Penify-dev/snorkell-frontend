@@ -4,7 +4,6 @@ import { media } from '@app/utils/utils';
 import { BaseLayout } from '@app/components/common/BaseLayout/BaseLayout';
 
 export const LayoutMaster = styled(BaseLayout)`
-  height: 100vh;
   background: #1a1a1a;
   position: relative;
   display: flex;

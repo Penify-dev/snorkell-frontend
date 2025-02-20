@@ -4,6 +4,7 @@
     "activate": "Activate",
     "create": "Create",
     "createdAt": "Created At",
+    "lastUsed": "Last Used",
     "createMessage": "{{key}} created successfully",
     "createMessageErr": "Failed to create API Key. Please try again later!",
     "deactivate": "Deactivate",
@@ -13,7 +14,7 @@
     "deleteTempMessage": "The key has been deleted successfully",
     "key": "Key",
     "toggleMessage": "{{key}} updated successfully",
-    "toggleMessageErr": "Failed tp update API Key. Please try again later!"
+    "toggleMessageErr": "Failed to update API Key. Please try again later!"
   },
   "auth": {
     "common": {
@@ -339,7 +340,7 @@
       "gender": "Gender",
       "lang": "Language",
       "paymentDate": "Date",
-      "paymentHistory": "Payment History",
+      "paymentHistory": "Transactions History",
       "paymentHistoryErr": "No data available",
       "paymentStatus": "Status",
       "personalInfo": "Personal Info",
@@ -353,7 +354,8 @@
     "nav": {
       "payment": "Payments",
       "personalInfo": "Personal Info",
-      "security": "Security Settings"
+      "security": "Security Settings",
+      "paymentsHistory": "Transactions History"
     },
     "success": "Success",
     "title": "Profile"

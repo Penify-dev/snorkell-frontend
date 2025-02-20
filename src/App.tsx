@@ -27,13 +27,12 @@ const App: React.FC = () => {
   const dispatch = useAppDispatch();
 
   useEffect(() => {
-      if (!user) return;
-  
+    if (!user) {
       reloadUserProfile()
         .then((data) => dispatch(setUser(data)))
         .catch((err) => console.error(err));
-    }, [dispatch]);
-  
+    }
+  }, [user, dispatch]);
 
   useEffect(() => {
     document.addEventListener('click', event => trackClicks(event, user));
