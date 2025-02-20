@@ -118,58 +118,82 @@ export const StyledBaseCard = styled(BaseCard)`
  */
 const StyledModal = styled(Modal)`
   .ant-modal-content {
-    border-radius: 12px;
-    overflow: hidden;
-    background: #fff;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(145deg, #1f1f24, #18181d);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 
+      20px 20px 60px rgba(0, 0, 0, 0.8),
+      -8px -8px 40px rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
   }
 
-  /* Header with gradient background */
   .ant-modal-header {
-    background: linear-gradient(45deg, #4a90e2, #5ac8fa);
-    border-bottom: none;
+    background: linear-gradient(145deg, #2a2a32, #1f1f24);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     padding: 24px;
   }
   
   .ant-modal-title {
-    color: #fff;
+    color: rgba(255, 255, 255, 0.9);
     font-size: 1.5rem;
-    font-weight: 600;
-    margin: 0;
+    font-weight: 500;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
   }
 
-  /* Close icon in the header */
   .ant-modal-close-x {
-    line-height: 1;
-    color: #fff;
-    font-size: 16px;
+    color: rgba(255, 255, 255, 0.7);
+    transition: color 0.2s;
+    
+    &:hover {
+      color: rgba(255, 255, 255, 0.9);
+    }
   }
 
-  /* Body styling */
   .ant-modal-body {
-    color: #444;
+    color: rgba(255, 255, 255, 0.7);
     font-size: 1rem;
     padding: 24px;
-    text-align: center;
+    background: linear-gradient(145deg, #1f1f24, #18181d);
+
+    b {
+      color: rgba(255, 255, 255, 0.9);
+    }
   }
 
-  /* Footer with button layout */
   .ant-modal-footer {
-    border-top: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
     padding: 16px 24px;
-    background: #fafafa;
+    background: linear-gradient(145deg, #1a1a1f, #15151a);
     display: flex;
     justify-content: center;
     gap: 12px;
   }
 
-  /* Button styling */
-  .ant-modal-footer button {
-    border-radius: 6px;
-    font-weight: 500;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+  .ant-btn {
+    background: linear-gradient(145deg, #2a2a32, #1f1f24);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.9);
+    box-shadow:
+      5px 5px 10px rgba(0, 0, 0, 0.3),
+      -2px -2px 6px rgba(255, 255, 255, 0.02);
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(145deg, #32323a, #25252c);
+      box-shadow:
+        8px 8px 16px rgba(0, 0, 0, 0.4),
+        -3px -3px 8px rgba(255, 255, 255, 0.03);
+    }
+
+    &.ant-btn-primary {
+      background: linear-gradient(145deg, #4a90e2, #3a7bc7);
+      border: none;
+
+      &:hover {
+        background: linear-gradient(145deg, #5a9ee8, #4185d1);
+      }
+    }
   }
 `;
 
