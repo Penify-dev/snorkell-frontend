@@ -205,6 +205,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
 
   // Handle user click for doc generation
   const triggerDocStringGen = useCallback(() => {
+    console.log('triggerDocStringGen', requiresPremiumAccess);
     if (requiresPremiumAccess) {
       setPremiumModalVisible(true);
     } else {
