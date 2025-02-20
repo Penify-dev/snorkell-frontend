@@ -166,6 +166,7 @@ export const ApiKeyTable: React.FC = () => {
 
   return (
     <BaseTable
+      rowKey={(record) => record.id}
       columns={columns}
       dataSource={tableData.data}
       pagination={tableData.pagination}
