@@ -2,43 +2,34 @@ import { DownOutlined } from '@ant-design/icons';
 import { GitAppUsageType, getGitAppUsage } from '@app/api/analytics.api';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseCheckbox } from '@app/components/common/BaseCheckbox/BaseCheckbox';
-import { DropdownProps, MenuProps } from 'antd';
+import { Button, DropdownProps, MenuProps } from 'antd';
 import { CheckboxChangeEvent } from 'antd/lib/checkbox';
 import { useContext, useEffect, useState, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import styled from 'styled-components';
 import { PaymentContext } from '../../../paymentContext/PaymentContext';
 import { Dropdown as AntDropdown } from 'antd';
+import { neumorphicButtonStyles } from '@app/styles/neumorphicStyles';
 
-const StyledBaseButton = styled(BaseButton)<{ selected: boolean }>`
-  font-weight: bold;
-  padding: 12px 20px;
-  border-radius: 15px;
-  background: #2a2a2a;
-  border: none !important;
-  color: ${({ selected }) => (selected ? '#ffffff' : '#808080')};
-  box-shadow: 6px 6px 12px #1a1a1a,
-              -6px -6px 12px #3a3a3a;
-  transition: all 0.3s ease;
-
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 8px 8px 15px #1a1a1a,
-                -8px -8px 15px #3a3a3a;
-  }
-
-  &:active {
-    transform: translateY(1px);
-    box-shadow: inset 4px 4px 8px #1a1a1a,
-                inset -4px -4px 8px #3a3a3a;
-  }
+const StyledBaseButton = styled(Button)<{ selected: boolean }>`
+  ${neumorphicButtonStyles}
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 200px;
+  box-shadow: 3px 3px 6px #131315, -3px -3px 6px #25252a;
 
   .anticon {
+    margin-left: 8px;
     transition: transform 0.3s ease;
   }
 
   &:hover .anticon {
     transform: rotate(180deg);
+  }
+
+  &.selected {
+    color: #4a90e2;
   }
 `;
 
@@ -261,8 +252,9 @@ export const SelectReposDropdown: React.FC = () => {
         </DropdownWrapper>
       )}
     >
-      <StyledBaseButton selected={checkedItems.length > 0}>
-        {checkedItems.length > 0 ? `Selected ${checkedItems.length} Repo` : 'Please select'} <DownOutlined />
+      <StyledBaseButton selected={checkedItems.length > 0} className={checkedItems.length > 0 ? 'selected' : ''}>
+        {checkedItems.length > 0 ? `Selected ${checkedItems.length} Repo` : 'Please select'} 
+        <DownOutlined />
       </StyledBaseButton>
     </AntDropdown>
   );

@@ -1,5 +1,6 @@
 import styled from 'styled-components';
 import { Radio as AntRadio } from 'antd';
+import { neumorphicButtonStyles } from '@app/styles/neumorphicStyles';
 
 export const Radio = styled(AntRadio)`
   .ant-radio-input:focus-visible + .ant-radio-inner {
@@ -27,8 +28,16 @@ export const Radio = styled(AntRadio)`
 `;
 
 export const RadioButton = styled(AntRadio.Button)`
-  &.ant-radio-button-wrapper:has(:focus-visible) {
-    box-shadow: ${({ theme }) => theme.radioBoxShadow};
+  &.ant-radio-button-wrapper {
+    ${neumorphicButtonStyles}
+
+    &:not(:first-child)::before {
+      display: none;
+    }
+
+    &:has(:focus-visible) {
+      box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+    }
   }
 
   &.ant-radio-button-wrapper-disabled {
