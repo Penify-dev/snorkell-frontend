@@ -46,14 +46,15 @@ const DropdownWrapper = styled.div`
   .ant-dropdown-menu {
     max-height: 400px;
     overflow-y: auto;
-    background: #2a2a2a;
+    background: #1a1a1a;
     border-radius: 20px;
     padding: 16px;
-    box-shadow: 10px 10px 20px #1a1a1a,
-                -10px -10px 20px #3a3a3a;
+    box-shadow: 5px 5px 10px #1a1a1a,
+                -5px -5px 10px #3a3a3a;
 
     &::-webkit-scrollbar {
       width: 8px;
+      border-radius: 4px;
     }
 
     &::-webkit-scrollbar-track {
@@ -61,7 +62,7 @@ const DropdownWrapper = styled.div`
       border-radius: 4px;
     }
 
-    &::-webkit-scrollbar-thumb {
+    &::-webkit-scrollbar-thumb { 
       background: #3a3a3a;
       border-radius: 4px;
       box-shadow: inset 2px 2px 4px #1a1a1a,
@@ -88,7 +89,7 @@ const SearchWrapper = styled.div`
   top: 0;
   z-index: 1;
   width: 100%;
-  background-color: #2a2a2a;
+  background-color: #1a1a1a;
   padding: 12px 0;
 `;
 
