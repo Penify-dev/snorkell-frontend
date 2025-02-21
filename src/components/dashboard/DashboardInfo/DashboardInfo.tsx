@@ -26,13 +26,13 @@ export const DashboardInfo: React.FC<DashboardInfoProps> = ({ isModal = true }) 
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: 0.4 }}
     >
       <Carousel
         ref={carouselRef}
         arrows={true}
         dots={true}
-        infinite={true}
+        infinite={false}
         beforeChange={handleSlideChange}
         className="feature-carousel"
       >
@@ -40,21 +40,40 @@ export const DashboardInfo: React.FC<DashboardInfoProps> = ({ isModal = true }) 
           <motion.div
             className="content"
             key={index}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.4 }}
           >
-            <div className="title-section">
+            <motion.div 
+              className="title-section"
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+            >
               <h3 className="feature-title">{item.title}</h3>
-            </div>
+            </motion.div>
             
-            <div className="description-section">
+            <motion.div 
+              className="description-section"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+            >
               <div className="description" dangerouslySetInnerHTML={{ __html: item.description }} />
-            </div>
+            </motion.div>
             
-            <div className="image-section">
-              <Image src={item.image} alt={`${item.title} illustration`} />
-            </div>
+            <motion.div 
+              className="image-section"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.4 }}
+            >
+              <Image 
+                src={item.image} 
+                alt={`${item.title} illustration`}
+                preview={false}
+              />
+            </motion.div>
           </motion.div>
         ))}
       </Carousel>
@@ -69,17 +88,29 @@ export const DashboardInfo: React.FC<DashboardInfoProps> = ({ isModal = true }) 
     <StyledBaseModal
       title={
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           className="modal-header"
         >
-          {t('dashboard.welcomeTitle')}
-          <Progress percent={((currentSlide+1) / (featureList.length)) * 100} showInfo={false} className="progress-bar" />
+          <div className="header-content">
+            <h2>{t('dashboard.welcomeTitle')}</h2>
+            <span className="progress-text">
+              {currentSlide + 1} of {featureList.length}
+            </span>
+          </div>
+          <Progress 
+            percent={((currentSlide + 1) / featureList.length) * 100} 
+            showInfo={false} 
+            className="progress-bar"
+            strokeColor="#1890ff"
+            trailColor="#e5e7eb"
+          />
         </motion.div>
       }
       open={isModalOpen}
       footer={null}
       onCancel={() => setIsModalOpen(false)}
+      width={720}
     >
       {content}
     </StyledBaseModal>

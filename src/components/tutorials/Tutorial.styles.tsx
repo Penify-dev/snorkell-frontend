@@ -2,130 +2,155 @@ import styled from 'styled-components';
 
 export const TutorialWrapper = styled.div`
   .react-joyride__tooltip {
-    background: #1a1a1a !important;
-    border-radius: 12px !important;
-    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3),
-                -5px -5px 15px rgba(255, 255, 255, 0.05) !important;
+    background: #ffffff !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
   }
 
   .react-joyride__button {
-    background: #2a2a2a !important;
-    border-radius: 8px !important;
-    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2),
-                -3px -3px 8px rgba(255, 255, 255, 0.05) !important;
+    background: #1890ff !important;
+    border-radius: 4px !important;
+    border: none !important;
+    color: white !important;
+    padding: 8px 16px !important;
+    transition: all 0.2s !important;
+
     &:hover {
-      background: #333 !important;
+      background: #40a9ff !important;
+      transform: translateY(-1px) !important;
     }
   }
 `;
 
 export const LargeTutorialContent = styled.div`
-  color: #fff;
-  padding: 20px;
+  color: #111827;
+  max-width: 800px;
+  margin: 0 auto;
   
   .feature-carousel {
-    background: #1a1a1a;
-    border-radius: 16px;
-    padding: 30px;
-    box-shadow: 8px 8px 16px rgba(0, 0, 0, 0.4),
-                -8px -8px 16px rgba(255, 255, 255, 0.05);
+    background: #ffffff;
+    border-radius: 12px;
     
     .content {
-      display: flex;
-      flex-direction: column;
+      padding: 14px;
+      display: grid;
       gap: 24px;
+      grid-template-rows: auto auto 1fr;
     }
 
     .title-section {
-      background: #212121;
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.2),
-                  inset -3px -3px 6px rgba(255, 255, 255, 0.05);
+      text-align: center;
+      margin-bottom: 8px;
     }
 
     .feature-title {
-      color: #fff;
-      font-size: 28px;
+      color: #111827;
+      font-size: 24px;
       font-weight: 600;
       margin: 0;
-      text-align: center;
-      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      letter-spacing: -0.02em;
     }
 
     .description-section {
-      background: #242424;
-      border-radius: 12px;
-      padding: 24px;
-      margin: 0;
-      box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.2),
-                  inset -3px -3px 6px rgba(255, 255, 255, 0.05);
+      background: #f3f4f6;
+      border-radius: 8px;
+      padding: 16px;
     }
 
     .description {
-      color: #e0e0e0;
+      color: #4b5563;
       font-size: 16px;
       line-height: 1.6;
       margin: 0;
-      text-align: center;
 
       a {
         color: #1890ff;
         text-decoration: none;
-        position: relative;
-        padding: 2px 4px;
-        border-radius: 4px;
-        background: rgba(24, 144, 255, 0.1);
-        transition: all 0.3s ease;
-
+        font-weight: 500;
+        
         &:hover {
-          background: rgba(24, 144, 255, 0.2);
+          text-decoration: underline;
         }
       }
     }
 
     .image-section {
-      background: #1e1e1e;
-      border-radius: 12px;
-      padding: 20px;
-      margin: 0;
-      box-shadow: 8px 8px 16px rgba(0, 0, 0, 0.2),
-                  -8px -8px 16px rgba(255, 255, 255, 0.05);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      background: #f9fafb;
+      border-radius: 8px;
     }
 
     .ant-image {
       width: 100%;
       img {
-        max-height: 45vh;
+        max-height: 40vh;
         object-fit: contain;
-        border-radius: 8px;
-        box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+        border: 1px solid #e5e7eb;
       }
     }
 
     .ant-carousel {
       .slick-dots {
-        bottom: -30px;
+        bottom: -24px;
         
         li {
-          margin: 0 6px;
+          margin: 0 4px;
           
           button {
-            width: 8px;
-            height: 8px;
-            border-radius: 4px;
-            background: #333;
+            width: 6px;
+            height: 6px;
+            border-radius: 3px;
+            background: #d1d5db;
             transition: all 0.3s ease;
-            box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.3),
-                        inset -2px -2px 4px rgba(255, 255, 255, 0.05);
           }
 
           &.slick-active button {
-            width: 24px;
+            width: 20px;
             background: #1890ff;
-            box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.2);
           }
+        }
+      }
+
+      .slick-prev, .slick-next {
+        z-index: 1;
+        width: 40px;
+        height: 40px;
+        background: rgba(0, 0, 0, 0.5) !important;
+        border-radius: 50%;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        transition: all 0.2s;
+        opacity: 0.7;
+
+        &:hover {
+          background: rgba(0, 0, 0, 0.8) !important;
+          opacity: 1;
+          transform: scale(1.1);
+        }
+
+        &::before {
+          color: white;
+          font-size: 18px;
+          line-height: 1;
+          opacity: 1;
+          font-family: 'Arial';
+        }
+      }
+
+      .slick-prev {
+        left: 10px;
+        &::before {
+          content: '‹';
+        }
+      }
+
+      .slick-next {
+        right: 10px;
+        &::before {
+          content: '›';
         }
       }
     }
@@ -133,10 +158,10 @@ export const LargeTutorialContent = styled.div`
 `;
 
 export const SmallTutorialContent = styled.div`
-  color: #fff;
-  font-size: 16px;
-  padding: 16px;
-  background: #1a1a1a;
-  border-radius: 8px;
-  box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.2);
+  color: #111827;
+  font-size: 14px;
+  padding: 12px 16px;
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 `;
