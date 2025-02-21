@@ -51,19 +51,30 @@ export const MainBreadcrumb = styled(Breadcrumb)`
     }
   }
 
+  // Default styles for mobile
+  padding: 12px 20px;
+  margin: 16px 24px;
+
+  // Tablet and medium screens
   @media only screen and (${media('md')}) {
     padding: 14px 24px;
-    margin: 24px 32px;
+    margin: 24px 24px 24px 80px; // Increased left margin to account for collapsed sidebar
   }
 
+  // Desktop and larger screens
   @media only screen and (${media('xl')}) {
-    margin: 24px 48px;
+    margin: 24px 48px 24px 48px; // Equal margins on desktop
   }
 `;
 
 export const MainBreadcrumbWrapper = styled.div`
   position: relative;
   z-index: 2;
+  padding: 0 24px;
+
+  @media only screen and (${media('xl')}) {
+    margin: 0rem 0rem 0rem 0rem;
+  }
 
   &::before {
     content: '';
