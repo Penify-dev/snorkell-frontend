@@ -58,7 +58,7 @@ export const MainBreadcrumb = styled(Breadcrumb)`
   // Tablet and medium screens
   @media only screen and (${media('md')}) {
     padding: 14px 24px;
-    margin: 24px 24px 24px 80px; // Increased left margin to account for collapsed sidebar
+    margin: 24px 24px 24px 65px; // Increased left margin to account for collapsed sidebar
   }
 
   // Desktop and larger screens
@@ -74,6 +74,7 @@ export const MainBreadcrumbWrapper = styled.div`
 
   @media only screen and (${media('xl')}) {
     margin: 0rem 0rem 0rem 0rem;
+    padding: 0px;
   }
 
   &::before {

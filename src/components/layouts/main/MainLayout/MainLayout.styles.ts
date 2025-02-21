@@ -46,6 +46,11 @@ export const MainContent = styled.div`
 
   @media only screen and (${media('md')}) {
     margin: 24px;
+    padding: 0px 32px 32px 65px;
+  }
+
+  @media only screen and (${media('xl')}) {
+    margin: 24px;
     padding: 0px 32px 32px 32px;
   }
 `;
