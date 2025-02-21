@@ -1,19 +1,6 @@
 import React from 'react';
 import { DashboardInfo } from '../dashboard/DashboardInfo/DashboardInfo';
-import styled from 'styled-components';
-
-const LargeTutorialContent = styled.div`
-  min-height: 40vh;
-  .feature-carousel {
-    .ant-image {
-      width: 100%;
-      img {
-        max-height: 50vh;
-        object-fit: contain;
-      }
-    }
-  }
-`;
+import { LargeTutorialContent, SmallTutorialContent } from './Tutorial.styles';
 
 interface TutorialContentProps {
   step: number;
@@ -28,9 +15,17 @@ export const TutorialContent: React.FC<TutorialContentProps> = ({ step }) => {
         </LargeTutorialContent>
       );
     case 1:
-      return <div>Here you can find all the navigation options.</div>;
+      return (
+        <SmallTutorialContent>
+          Here you can find all the navigation options.
+        </SmallTutorialContent>
+      );
     case 2:
-      return <div>Click here to collapse or expand the menu.</div>;
+      return (
+        <SmallTutorialContent>
+          Click here to collapse or expand the menu.
+        </SmallTutorialContent>
+      );
     default:
       return null;
   }

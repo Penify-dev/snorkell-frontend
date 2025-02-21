@@ -5,32 +5,32 @@ import apiDocs from '@app/assets/images/preview/apiDocs.png';
 
 export const featureList = [
   {
-    title: '1. Pull Request Documentation',
+    title: 'Pull Request Documentation',
     description: 'Creates a summary of the Pull Request and Code review.',
     image: prReview,
   },
   {
-    title: '2. Updated Code - Documentation Generation',
+    title: 'Updated Code - Documentation Generation',
     description:
-      'Whenever the pull request is merged to the "main/master" branch, it will generate a new pull request with a code documentation of the modified code.',
+      'Merging a pull request into "main" triggers a request to update the code documentation for the changes.',
     image: diffDoc,
   },
   {
-    title: '3. Full Repository Documentation',
+    title: 'Full Repository Documentation',
     description:
       'It will generate code documentation of the entire Git repository. Here is a <a href="https://github.com/Snorkell-ai/crewAI/pull/1/files" target="_blank">Sample PR</a> for the same.',
     image: diffDoc,
   },
   {
-    title: '4. Architecture Documentation',
+    title: 'Architecture Documentation',
     description:
-      'It will generate an architecture diagram of your repository, creating an HTML page (<a href="https://xeno-rat-snorkell-ai-6.netlify.app/" target="_blank">Sample Architecture Documentation</a>) hosted at a URL which shows how each module in your repo interacts with others.',
+      'It generates an architecture diagram of your repository and creates an HTML page (<a href="https://xeno-rat-snorkell-ai-6.netlify.app/" target="_blank">Sample Architecture Documentation</a>) showcasing how each module interacts with others.',
     image: archDoc,
   },
   {
-    title: '5. API Documentation',
+    title: 'API Documentation',
     description:
-      'It will generate an HTML page of your hosted Open APIs. Here is a sample <a href="https://snorkell.apidocumentation.com/reference#tag/github_app/post/api/app/github/webhook" target="_blank"> API Documentation</a> for the same.',
+      'It will generate an HTML page of your APIs endpoints. Here is a sample <a href="https://snorkell.apidocumentation.com/reference#tag/github_app/post/api/app/github/webhook" target="_blank"> API Documentation</a> for the same.',
     image: apiDocs,
   },
 ];

@@ -1,6 +1,7 @@
 import React from 'react';
 import Joyride, { Step } from 'react-joyride';
 import { TutorialContent } from './TutorialContent';
+import { TutorialWrapper } from './Tutorial.styles';
 
 interface SiderTutorialProps {
   run: boolean;
@@ -16,7 +17,11 @@ export const SiderTutorial: React.FC<SiderTutorialProps> = ({ run, setRun }) => 
       styles: {
         tooltip: {
           width: '80vw',
-          maxWidth: '1000px'
+          maxWidth: '1000px',
+          backgroundColor: '#1a1a1a'
+        },
+        options: {
+          arrowColor: '#1a1a1a'
         }
       }
     },
@@ -26,7 +31,11 @@ export const SiderTutorial: React.FC<SiderTutorialProps> = ({ run, setRun }) => 
       placement: 'right',
       styles: {
         tooltip: {
-          width: '300px'
+          width: '300px',
+          backgroundColor: '#1a1a1a'
+        },
+        options: {
+          arrowColor: '#1a1a1a'
         }
       }
     },
@@ -36,7 +45,11 @@ export const SiderTutorial: React.FC<SiderTutorialProps> = ({ run, setRun }) => 
       placement: 'right',
       styles: {
         tooltip: {
-          width: '300px'
+          width: '300px',
+          backgroundColor: '#1a1a1a'
+        },
+        options: {
+          arrowColor: '#1a1a1a'
         }
       }
     },
@@ -51,18 +64,23 @@ export const SiderTutorial: React.FC<SiderTutorialProps> = ({ run, setRun }) => 
   };
 
   return (
-    <Joyride
-      steps={steps}
-      run={run}
-      continuous
-      showSkipButton
-      showProgress
-      callback={handleTourCallback}
-      styles={{
-        options: {
-          primaryColor: '#1890ff',
-        },
-      }}
-    />
+    <TutorialWrapper>
+      <Joyride
+        steps={steps}
+        run={run}
+        continuous
+        showSkipButton
+        showProgress
+        callback={handleTourCallback}
+        styles={{
+          options: {
+            primaryColor: '#1890ff',
+            backgroundColor: '#1a1a1a',
+            textColor: '#fff',
+            overlayColor: 'rgba(0, 0, 0, 0.85)',
+          },
+        }}
+      />
+    </TutorialWrapper>
   );
 };
