@@ -24,7 +24,7 @@ export const ListAllRepos: React.FC = () => {
   const [selectedVendor, setSelectedVendor] = useState('all');
   const [vendorOptions, setVendorOptions] = useState<string[]>([]);
   const watchedOnce = localStorage.getItem('watchedOnce');
-  console.log('watchedOnce', watchedOnce);
+  
 
 
   useEffect(() => {

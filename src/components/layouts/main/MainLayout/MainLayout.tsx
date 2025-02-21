@@ -18,7 +18,6 @@ const MainLayout: React.FC = () => {
   const user = useAppSelector(state => state.user.user);
   
   useEffect(() => {
-    console.log('user', user);
     dispatch(fetchUserProfile(user));
   }, [user, dispatch]);
 

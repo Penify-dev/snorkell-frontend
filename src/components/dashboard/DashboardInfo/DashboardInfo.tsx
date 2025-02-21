@@ -10,6 +10,7 @@ export const DashboardInfo: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(true);
   const [currentSlide, setCurrentSlide] = useState(0);
   const carouselRef = useRef<any>(null);
+  localStorage.setItem('watchedOnce', 'true');
 
   const handleSlideChange = (prev: number, current: number) => {
     console.log("prev",prev, "next: ",current);
