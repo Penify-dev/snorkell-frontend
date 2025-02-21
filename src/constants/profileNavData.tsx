@@ -18,7 +18,7 @@ export const profileNavData: ProfileNavItem[] = [
     href: 'personal-info',
   },
   {
-    id: 3,
+    id: 2,
     name: 'profilePage.nav.payment',
     icon: <DollarOutlined />,
     color: 'warning',
