@@ -11,14 +11,9 @@ export const DashboardInfo: React.FC = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const carouselRef = useRef<any>(null);
 
-  const handleSlideChange = (current: number, next: number) => {
-    console.log("slide-chanet to ",current, "next: ",next);
-    if(current < next){
-    setCurrentSlide(current+1);
-    }
-    else{
-      setCurrentSlide(current-1);
-    }
+  const handleSlideChange = (prev: number, current: number) => {
+    console.log("prev",prev, "next: ",current);
+    setCurrentSlide(current);
   };
 
   return (
@@ -30,7 +25,7 @@ export const DashboardInfo: React.FC = () => {
           className="modal-header"
         >
           {t('dashboard.welcomeTitle')}
-          <Progress percent={((currentSlide + 1) / (featureList.length)) * 100} showInfo={false} className="progress-bar" />
+          <Progress percent={((currentSlide+1) / (featureList.length)) * 100} showInfo={false} className="progress-bar" />
         </motion.div>
       }
       open={isModalOpen}
@@ -45,9 +40,9 @@ export const DashboardInfo: React.FC = () => {
 
         <Carousel
           ref={carouselRef}
-          arrows
+          arrows = {true}
           dots={true}
-          infinite={false}
+          infinite={true}
           beforeChange={handleSlideChange}
           className="feature-carousel"
         >
