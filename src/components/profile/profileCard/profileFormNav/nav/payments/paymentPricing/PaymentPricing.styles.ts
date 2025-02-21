@@ -228,6 +228,10 @@ export const RadioGroupStyled = styled(Radio.Group)`
     border: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: 3px 3px 6px #131315, -3px -3px 6px #25252a;
     
+    &:not(:first-child)::before {
+      width: 0 !important;
+    }
+    
     &:hover {
       transform: translateY(-1px);
     }

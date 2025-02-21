@@ -120,12 +120,12 @@ export const PlanCheckoutModal: React.FC = () => {
             </span>
           </div>
           <div className="info-row">
-            <span className="label" style={{ fontSize: '1.1rem', fontWeight: 600 }}>
+            <span className="label" style={{ fontSize: '1rem', fontWeight: 600 }}>
               {t('checkout.total')}
             </span>
-            <span className="value" style={{ fontSize: '1.2rem', fontWeight: 600 }}>
+            <span className="value" style={{ fontSize: '1rem', fontWeight: 600 }}>
               {getCurrencySymbol(currency)}
-              {(convertPrices(priceAmount) * (checkedItems.length > 1 ? checkedItems.length : 1)).toFixed(0)}{' '}
+              {(convertPrices(priceAmount) * (checkedItems.length > 1 ? checkedItems.length : 0)).toFixed(0)}{' '}
               {currency}
             </span>
           </div>
