@@ -1,6 +1,5 @@
 import React, { useContext, useEffect, useState } from 'react';
-import { CheckoutModal } from '../../PaymentPricing.styles';
-import Title from 'antd/es/typography/Title';
+import { CheckoutModal, RadioGroupStyled } from '../../PaymentPricing.styles';
 import { useTranslation } from 'react-i18next';
 import { SelectReposDropdown } from './selectReposDropdown/SelectReposDropdown';
 import { useFeedback } from '@app/hooks/useFeedback';
@@ -79,85 +78,63 @@ export const PlanCheckoutModal: React.FC = () => {
       )}
 
       <CheckoutModal
-        title="Checkout"
+        title="Complete Your Purchase"
         open={isCheckoutModelOpen}
         onOk={confirmPurchase}
         onCancel={() => setIsCheckoutModalOpen(false)}
         okText="Confirm Purchase"
         okButtonProps={{ disabled: checkedItems.length <= 0 }}
       >
-        <Title level={4}>{t('checkout.orderSummary')}</Title>
+        <div className="checkout-section">
+          <h3 className="section-title">Plan Details</h3>
+          <div className="info-row">
+            <span className="label">{t('checkout.planName')}</span>
+            <span className="value">{planName}</span>
+          </div>
+          <div className="info-row">
+            <span className="label">{t('checkout.price')}</span>
+            <span className="value">
+              {getCurrencySymbol(currency)}
+              {convertPrices(priceAmount)} {currency}
+              {checkedItems.length > 1 ? ` x ${checkedItems.length}` : ''}
+            </span>
+          </div>
+        </div>
 
-        <table>
-          <tbody>
-            <tr>
-              <td>{t('checkout.planName')}</td>
-              <td>{planName}</td>
-            </tr>
-            <tr>
-              <td>{t('checkout.price')}</td>
-              <td>
-                {getCurrencySymbol(currency)}
-                {convertPrices(priceAmount, )} {currency}
-                {checkedItems.length > 1 ? ` x ${checkedItems.length} ` : ''}
-              </td>
-            </tr>
-            {/* 
-            <tr>
-              <td>{t('checkout.recurring')}</td>
-              <td>
-                <BaseCheckbox
-                  checked={isSubscriptionEnabled}
-                  onChange={({ target }) => setIsSubscriptionEnabled(target.checked)}
-                >
-                  {isSubscriptionEnabled ? 'Enabled' : 'Disabled'}
-                </BaseCheckbox>
-              </td>
-            </tr>
+        <div className="checkout-section">
+          <h3 className="section-title">Payment Options</h3>
+          <div className="info-row">
+            <span className="label">{t('checkout.paymentType')}</span>
+            <RadioGroupStyled onChange={onPaymentTypeChange} value={paymentType}>
+              <BaseRadio.Button value="monthly">{t('checkout.monthly')}</BaseRadio.Button>
+              <BaseRadio.Button value="yearly">{t('checkout.yearly')}</BaseRadio.Button>
+            </RadioGroupStyled>
+          </div>
+          <div className="info-row">
+            <span className="label">{t('checkout.select')}</span>
+            <SelectReposDropdown />
+          </div>
+        </div>
 
-            <tr>
-              <td>{t('checkout.billing')}</td>
-              <td>{switchState ? 'Yearly' : 'Monthly'}</td>
-            </tr>
-            */}
-
-            <tr>
-              <td>{t('checkout.paymentType')}</td>
-              <td>
-                <BaseRadio.Group onChange={onPaymentTypeChange} value={paymentType}>
-                  <BaseRadio value="monthly">{t('checkout.monthly')}</BaseRadio>
-                  <BaseRadio value="yearly">{t('checkout.yearly')}</BaseRadio>
-                </BaseRadio.Group>
-              </td>
-            </tr>
-
-            <tr>
-              <td>{t('checkout.select')}</td>
-              <td>
-                <SelectReposDropdown />
-              </td>
-            </tr>
-
-            <tr>
-              <td>{t('checkout.tax')}</td>
-              <td>
-                {getCurrencySymbol(currency)}
-                {(convertPrices(priceAmount) * 0.0).toFixed(0)} {currency}
-              </td>
-            </tr>
-          </tbody>
-
-          <tfoot>
-            <tr>
-              <th>{t('checkout.total')}</th>
-              <th>
-                {getCurrencySymbol(currency)}
-                {(convertPrices(priceAmount) * (checkedItems.length > 1 ? checkedItems.length : 1)).toFixed(0)}{' '}
-                {currency}
-              </th>
-            </tr>
-          </tfoot>
-        </table>
+        <div className="total-section">
+          <div className="info-row">
+            <span className="label">{t('checkout.tax')}</span>
+            <span className="value">
+              {getCurrencySymbol(currency)}
+              {(convertPrices(priceAmount) * 0.0).toFixed(0)} {currency}
+            </span>
+          </div>
+          <div className="info-row">
+            <span className="label" style={{ fontSize: '1.1rem', fontWeight: 600 }}>
+              {t('checkout.total')}
+            </span>
+            <span className="value" style={{ fontSize: '1.2rem', fontWeight: 600 }}>
+              {getCurrencySymbol(currency)}
+              {(convertPrices(priceAmount) * (checkedItems.length > 1 ? checkedItems.length : 1)).toFixed(0)}{' '}
+              {currency}
+            </span>
+          </div>
+        </div>
 
         <DashboardFooter placement="Payment" />
       </CheckoutModal>

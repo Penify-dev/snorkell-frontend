@@ -1,5 +1,5 @@
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
-import { Modal } from 'antd';
+import { Modal, Radio } from 'antd';
 import styled from 'styled-components';
 
 export const PaymentSwitcher = styled.div`
@@ -110,122 +110,132 @@ export const PricingCard = styled(BaseCard)`
 `;
 
 export const CheckoutModal = styled(Modal)`
-  // Positioning
-
   .ant-modal-content {
     background: linear-gradient(145deg, #1f1f24, #18181d);
-    border-radius: 16px;
+    border-radius: 24px;
     border: 1px solid rgba(255, 255, 255, 0.05);
-    box-shadow: 
-      20px 20px 60px rgba(0, 0, 0, 0.8),
-      -8px -8px 40px rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(10px);
-    
-    @media (min-width: 768px) {
-      width: 600px !important;
-    }
+    box-shadow: 20px 20px 60px #141417, -20px -20px 60px #24242b;
   }
 
   .ant-modal-header {
-    background: linear-gradient(145deg, #2a2a32, #1f1f24);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    padding: 16px 24px;
-    border-radius: 16px 16px 0 0;
+    background: transparent;
+    border: none;
+    padding: 24px 32px 0;
   }
 
   .ant-modal-title {
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 1.25rem;
-    font-weight: 500;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 1.75rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 1rem;
   }
 
   .ant-modal-body {
-    padding: 24px;
-    color: rgba(255, 255, 255, 0.85);
-    background: linear-gradient(145deg, #1f1f24, #18181d);
+    padding: 24px 32px;
+  }
 
-    table {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      margin: 16px 0;
+  .checkout-section {
+    background: linear-gradient(145deg, #1a1a1f, #15151a);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: inset 5px 5px 10px #111113, inset -5px -5px 10px #1f1f24;
+  }
 
-      td, th {
-        padding: 12px;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        background: rgba(255, 255, 255, 0.02);
-        color: rgba(255, 255, 255, 0.85);
-        transition: background 0.3s ease;
+  .section-title {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
 
-        &:first-child {
-          font-weight: 500;
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    margin: 8px 0;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #1d1d22, #18181d);
+    box-shadow: 3px 3px 6px #131315, -3px -3px 6px #25252a;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 4px 4px 8px #131315, -4px -4px 8px #25252a;
+    }
+  }
+
+  .label {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+  }
+
+  .value {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+  }
+
+  .total-section {
+    margin-top: 24px;
+    padding: 20px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #2a2a32, #1f1f24);
+    box-shadow: 5px 5px 10px #141417, -5px -5px 10px #2a2a31;
+  }
+
+  .ant-modal-footer {
+    background: transparent;
+    border: none;
+    padding: 0 32px 24px;
+
+    .ant-btn {
+      border-radius: 12px;
+      height: 48px;
+      font-size: 1rem;
+      padding: 0 32px;
+      transition: all 0.3s ease;
+
+      &.ant-btn-primary {
+        background: linear-gradient(145deg, #3a7bc7, #4a90e2);
+        border: none;
+        box-shadow: 4px 4px 8px #131315, -4px -4px 8px #25252a;
+
+        &:hover {
+          transform: translateY(-2px);
+          background: linear-gradient(145deg, #4a90e2, #5aa0f2);
+          box-shadow: 6px 6px 12px #131315, -6px -6px 12px #25252a;
         }
-      }
 
-      tfoot {
-        th {
-          background: rgba(255, 255, 255, 0.05);
-          font-weight: 600;
+        &:active {
+          transform: translateY(1px);
         }
       }
     }
   }
+`;
 
-  .ant-modal-footer {
-    background: linear-gradient(145deg, #1a1a1f, #15151a);
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-    padding: 16px 24px;
-    border-radius: 0 0 16px 16px;
-    display: flex;
-    justify-content: flex-end;
-    gap: 12px;
-
-    .ant-btn {
-      background: linear-gradient(
-        225deg,
-        rgba(45, 45, 55, 1) 0%,
-        rgba(35, 35, 45, 1) 100%
-      );
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      box-shadow:
-        4px 4px 8px rgba(0, 0, 0, 0.4),
-        -2px -2px 6px rgba(255, 255, 255, 0.05);
-      color: rgba(255, 255, 255, 0.9);
-      transition: all 0.3s ease;
-
-      &:hover {
-        transform: translateY(-2px);
-        background: linear-gradient(
-          225deg,
-          rgba(50, 50, 60, 1) 0%,
-          rgba(40, 40, 50, 1) 100%
-        );
-        box-shadow:
-          6px 6px 12px rgba(0, 0, 0, 0.5),
-          -3px -3px 8px rgba(255, 255, 255, 0.07);
-      }
-
-      &:active {
-        transform: translateY(1px);
-      }
-
-      &.ant-btn-primary {
-        background: linear-gradient(
-          225deg,
-          rgba(74, 144, 226, 1) 0%,
-          rgba(58, 123, 199, 1) 100%
-        );
-        border: none;
-
-        &:hover {
-          background: linear-gradient(
-            225deg,
-            rgba(90, 158, 232, 1) 0%,
-            rgba(65, 133, 209, 1) 100%
-          );
-        }
-      }
+export const RadioGroupStyled = styled(Radio.Group)`
+  display: flex;
+  gap: 12px;
+  
+  .ant-radio-button-wrapper {
+    border-radius: 10px;
+    height: 40px;
+    line-height: 38px;
+    background: linear-gradient(145deg, #1d1d22, #18181d);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 3px 3px 6px #131315, -3px -3px 6px #25252a;
+    
+    &:hover {
+      transform: translateY(-1px);
+    }
+    
+    &.ant-radio-button-wrapper-checked {
+      background: linear-gradient(145deg, #2a2a32, #1f1f24);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #4a90e2;
     }
   }
 `;
