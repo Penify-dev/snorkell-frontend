@@ -1,50 +1,67 @@
-import Paragraph from 'antd/es/typography/Paragraph';
-import Title from 'antd/es/typography/Title';
 import { useTranslation } from 'react-i18next';
-import { Carousel, Image } from 'antd';
+import { Carousel, Image, Progress } from 'antd';
 import { StyledBaseModal } from './DashboardInfo.Styles';
 import { featureList } from './DashboardInfoList/DashboardInfoList';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
+import { motion } from 'framer-motion';
 
 export const DashboardInfo: React.FC = () => {
   const { t } = useTranslation();
-
   const [isModalOpen, setIsModalOpen] = useState(true);
-  // localStorage.setItem('watchedOnce', 'true');
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const carouselRef = useRef<any>(null);
+
+  const handleSlideChange = (current: number) => {
+    setCurrentSlide(current);
+  };
+
+  const progress = ((currentSlide + 1) / (featureList.length)) * 100;
 
   return (
     <StyledBaseModal
-      title={t('dashboard.welcomeTitle')}
+      title={
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="modal-header"
+        >
+          {t('dashboard.welcomeTitle')}
+          <Progress percent={progress} showInfo={false} className="progress-bar" />
+        </motion.div>
+      }
       open={isModalOpen}
       footer={null}
       onCancel={() => setIsModalOpen(false)}
     >
-      <>
-        <Paragraph>{t('dashboard.welcomeDescStart')}</Paragraph>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5 }}
+      >
 
-        <Paragraph>
-          If you haven't already installed our{' '}
-          <a href="https://github.com/apps/penify-dev" target="_blank" rel="noopener noreferrer">
-            {t('Github App')}
-          </a>
-          , now is a great time to start. Our app is packed with features that will make your life as a developer easier
-          and more productive
-        </Paragraph>
-        <hr />
-        <br></br>
-
-        <Title level={4}>Features</Title>
-
-        <Carousel arrows dots={false} infinite={false}>
+        <Carousel
+          ref={carouselRef}
+          arrows
+          dots={true}
+          infinite={false}
+          beforeChange={handleSlideChange}
+          className="feature-carousel"
+        >
           {featureList.map((item, index) => (
-            <div className="content" key={index}>
-              <Title level={5}>{item.title}</Title>
+            <motion.div
+              className="content"
+              key={index}
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.2 }}
+            >
+              <h3 className="feature-title">{item.title}</h3>
               <div className="description" dangerouslySetInnerHTML={{ __html: item.description }} />
-              <Image src={item.image} alt={`${item.title} illustration`} />
-            </div>
+                <Image src={item.image} alt={`${item.title} illustration`} />
+            </motion.div>
           ))}
         </Carousel>
-      </>
+      </motion.div>
     </StyledBaseModal>
   );
 };
