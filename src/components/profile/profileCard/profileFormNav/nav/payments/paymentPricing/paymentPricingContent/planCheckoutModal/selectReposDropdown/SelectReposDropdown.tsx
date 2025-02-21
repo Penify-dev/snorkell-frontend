@@ -12,15 +12,74 @@ import { Dropdown as AntDropdown } from 'antd';
 
 const StyledBaseButton = styled(BaseButton)<{ selected: boolean }>`
   font-weight: bold;
-  border: ${({ selected }) =>
-    selected ? '2px solid #01509a !important' : '1px solid rgba(0, 0, 0, 0.15)'};
-  color: ${({ selected }) => (selected ? '#01509a' : 'rgba(0, 0, 0, 0.85)')};
+  padding: 12px 20px;
+  border-radius: 15px;
+  background: #2a2a2a;
+  border: none !important;
+  color: ${({ selected }) => (selected ? '#ffffff' : '#808080')};
+  box-shadow: 6px 6px 12px #1a1a1a,
+              -6px -6px 12px #3a3a3a;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 8px 8px 15px #1a1a1a,
+                -8px -8px 15px #3a3a3a;
+  }
+
+  &:active {
+    transform: translateY(1px);
+    box-shadow: inset 4px 4px 8px #1a1a1a,
+                inset -4px -4px 8px #3a3a3a;
+  }
+
+  .anticon {
+    transition: transform 0.3s ease;
+  }
+
+  &:hover .anticon {
+    transform: rotate(180deg);
+  }
 `;
 
 const DropdownWrapper = styled.div`
   .ant-dropdown-menu {
-    max-height: 300px;
+    max-height: 400px;
     overflow-y: auto;
+    background: #2a2a2a;
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 10px 10px 20px #1a1a1a,
+                -10px -10px 20px #3a3a3a;
+
+    &::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #2a2a2a;
+      border-radius: 4px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #3a3a3a;
+      border-radius: 4px;
+      box-shadow: inset 2px 2px 4px #1a1a1a,
+                  inset -2px -2px 4px #3a3a3a;
+    }
+
+    .ant-dropdown-menu-item {
+      background: transparent;
+      border-radius: 12px;
+      margin: 8px 0;
+      padding: 0px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: #353535;
+        transform: translateX(5px);
+      }
+    }
   }
 `;
 
@@ -30,24 +89,26 @@ const SearchWrapper = styled.div`
   z-index: 1;
   width: 100%;
   background-color: #2a2a2a;
+  padding: 12px 0;
 `;
 
-const SearchFinder = styled.div`
-  border: 1px solid #3a3a3a;
+const SearchFinder = styled.div<{ isActive: boolean }>`
   background-color: #2a2a2a;
-  border-radius: 10px;
+  border-radius: 15px;
   padding: 4px;
   width: 100%;
-  box-shadow: 9px 9px 16px rgba(0, 0, 0, 0.4),
-    -9px -9px 16px rgba(60, 60, 60, 0.4);
+  box-shadow: ${({ isActive }) => isActive 
+    ? 'inset 8px 8px 16px #1a1a1a, inset -8px -8px 16px #3a3a3a'
+    : '6px 6px 12px #1a1a1a, -6px -6px 12px #3a3a3a'};
+  transition: all 0.3s ease;
 `;
 
 const SearchInner = styled.div`
   display: flex;
   align-items: center;
-  border-radius: 10px;
-  box-shadow: inset 10px 10px 15px -10px #1a1a1a,
-    inset -10px -10px 15px -10px #3a3a3a;
+  border-radius: 12px;
+  padding: 8px 16px;
+  background: ${({ isActive }) => isActive ? '#2a2a2a' : 'transparent'};
 `;
 
 const SearchInput = styled.input`
@@ -62,6 +123,42 @@ const SearchInput = styled.input`
 
   &::placeholder {
     color: #808080;
+    transition: opacity 0.3s ease;
+  }
+
+  &:focus::placeholder {
+    opacity: 0.5;
+  }
+`;
+
+const StyledCheckbox = styled(BaseCheckbox)`
+  .ant-checkbox {
+    background: #2a2a2a;
+    border-radius: 6px;
+    border: none;
+    box-shadow: inset 2px 2px 4px #1a1a1a,
+                inset -2px -2px 4px #3a3a3a;
+  }
+
+  .ant-checkbox-checked {
+    background: #01509a;
+    box-shadow: 2px 2px 4px #1a1a1a,
+                -2px -2px 4px #3a3a3a;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(1, 80, 154, 0.2);
+      filter: blur(8px);
+      border-radius: 6px;
+    }
+  }
+
+  .ant-checkbox-inner {
+    background: transparent;
+    border: none;
   }
 `;
 
@@ -101,11 +198,11 @@ export const SelectReposDropdown: React.FC = () => {
       key: 'search',
       label: (
         <SearchWrapper onClick={e => e.stopPropagation()}>
-          <SearchFinder className={isSearchActive ? 'active' : ''}>
-            <SearchInner>
+          <SearchFinder isActive={isSearchActive}>
+            <SearchInner isActive={isSearchActive}>
               <SearchInput
                 ref={searchInputRef}
-                placeholder="Search repositories..."
+                placeholder="✨ Search magical repositories..."
                 value={searchText}
                 onChange={e => setSearchText(e.target.value)}
                 onFocus={() => setIsSearchActive(true)}
@@ -119,12 +216,12 @@ export const SelectReposDropdown: React.FC = () => {
     ...filteredRepoList.map((option) => ({
       key: option.id?.toString() || '',
       label: (
-        <BaseCheckbox
+        <StyledCheckbox
           onChange={(e) => onCheckboxChange(e, option.id?.toString() || '')}
           checked={checkedItems.includes(option.id?.toString() || '')}
         >
           {option.organization_name}/{option.repo_name}
-        </BaseCheckbox>
+        </StyledCheckbox>
       ),
     }))
   ];
