@@ -10,13 +10,33 @@ import styled from 'styled-components';
 import { PaymentContext } from '../../../paymentContext/PaymentContext';
 import { Dropdown as AntDropdown } from 'antd';
 
-
-// Styled version of BaseButton that makes the border thicker if items are selected.
 const StyledBaseButton = styled(BaseButton)<{ selected: boolean }>`
   font-weight: bold;
   border: ${({ selected }) =>
     selected ? '2px solid #01509a !important' : '1px solid rgba(0, 0, 0, 0.15)'};
   color: ${({ selected }) => (selected ? '#01509a' : 'rgba(0, 0, 0, 0.85)')};
+`;
+
+const DropdownWrapper = styled.div`
+  .ant-dropdown-menu {
+    max-height: 300px;
+    overflow-y: auto;
+  }
+`;
+
+const SearchWrapper = styled.div`
+  position: sticky;
+  top: 0;
+  padding: 8px;
+  background: white;
+  z-index: 1;
+  
+  input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+  }
 `;
 
 export const SelectReposDropdown: React.FC = () => {
@@ -52,13 +72,13 @@ export const SelectReposDropdown: React.FC = () => {
     {
       key: 'search',
       label: (
-        <div className="search-container" onClick={e => e.stopPropagation()}>
+        <SearchWrapper onClick={e => e.stopPropagation()}>
           <input
             placeholder="Search repositories..."
             value={searchText}
             onChange={e => setSearchText(e.target.value)}
           />
-        </div>
+        </SearchWrapper>
       )
     },
     ...filteredRepoList.map((option) => ({
@@ -102,6 +122,11 @@ export const SelectReposDropdown: React.FC = () => {
       placement="bottomLeft"
       open={isDropdownVisible}
       onOpenChange={onDropdownVisible}
+      dropdownRender={(menu) => (
+        <DropdownWrapper>
+          {menu}
+        </DropdownWrapper>
+      )}
     >
       <StyledBaseButton selected={checkedItems.length > 0}>
         {checkedItems.length > 0 ? `Selected ${checkedItems.length} Repo` : 'Please select'} <DownOutlined />
