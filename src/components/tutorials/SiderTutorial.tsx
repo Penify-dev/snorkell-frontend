@@ -1,5 +1,6 @@
 import React from 'react';
 import Joyride, { Step } from 'react-joyride';
+import { TutorialContent } from './TutorialContent';
 
 interface SiderTutorialProps {
   run: boolean;
@@ -9,18 +10,18 @@ interface SiderTutorialProps {
 export const SiderTutorial: React.FC<SiderTutorialProps> = ({ run, setRun }) => {
   const steps: Step[] = [
     {
-      target: '.sider-logo',
-      content: 'Welcome to the application! This is your navigation menu.',
-      placement: 'right',
+      target: '#root',
+      content: <TutorialContent step={0} />,
+      placement: 'center',
     },
     {
       target: '.menu-items',
-      content: 'Here you can find all the navigation options.',
+      content: <TutorialContent step={1} />,
       placement: 'right',
     },
     {
       target: '.toggle-button',
-      content: 'Click here to collapse or expand the menu.',
+      content: <TutorialContent step={2} />,
       placement: 'right',
     },
   ];

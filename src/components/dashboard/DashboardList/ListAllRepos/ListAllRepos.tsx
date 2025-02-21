@@ -87,10 +87,6 @@ export const ListAllRepos: React.FC = () => {
     );
   }
 
-  if (!isLoading && !watchedOnce) {
-    return <DashboardInfo />;
-  }
-
   return (
     <>
       <Flex align="center" justify="space-between" wrap="wrap" gap="14px">
