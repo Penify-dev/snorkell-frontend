@@ -2,7 +2,6 @@ import { DownOutlined } from '@ant-design/icons';
 import { GitAppUsageType, getGitAppUsage } from '@app/api/analytics.api';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseCheckbox } from '@app/components/common/BaseCheckbox/BaseCheckbox';
-import { BaseDropdown } from '@app/components/common/BaseDropdown/BaseDropdown';
 import { DropdownProps, MenuProps } from 'antd';
 import { CheckboxChangeEvent } from 'antd/lib/checkbox';
 import { useContext, useEffect, useState } from 'react';
@@ -10,17 +9,19 @@ import { useSearchParams } from 'react-router-dom';
 import { media } from '@app/utils/utils';
 import styled from 'styled-components';
 import { PaymentContext } from '../../../paymentContext/PaymentContext';
+import { Dropdown as AntDropdown } from 'antd';
+
 
 type SelectReposDropdownTypes = {
   checkedItems: string[];
   setCheckedItems: React.Dispatch<React.SetStateAction<string[]>>;
 };
 
-const CustomizedBaseDropdown = styled(BaseDropdown)`
-  .drop-down-overflow {
+const CustomizedBaseDropdown = styled(AntDropdown)`
+  .ant-dropdown-menu {
     padding: 12px;
     overflow-y: auto;
-    max-height: 200px;
+    max-height: 300px;
     background: #f0f0f0;
     border-radius: 16px;
     box-shadow: inset 5px 5px 10px #d1d1d1,
@@ -53,11 +54,11 @@ const CustomizedBaseDropdown = styled(BaseDropdown)`
     }
 
     @media only screen and (${media('lg')}) {
-      max-height: 400px;
+      max-height: 300px;
     }
 
     @media only screen and (${media('xxl')}) {
-      max-height: 500px;
+      max-height: 300px;
     }
   }
 
@@ -173,7 +174,6 @@ export const SelectReposDropdown: React.FC = () => {
       placement="bottomLeft"
       open={isDropdownVisible}
       onOpenChange={onDropdownVisible}
-      className='drop-down-overflow'
     >
       <StyledBaseButton selected={checkedItems.length > 0}>
         {checkedItems.length > 0 ? `Selected ${checkedItems.length} Repo` : 'Please select'} <DownOutlined />
