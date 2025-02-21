@@ -86,23 +86,10 @@ export const PlanCheckoutModal: React.FC = () => {
         okButtonProps={{ disabled: checkedItems.length <= 0 }}
       >
         <div className="checkout-section">
-          <h3 className="section-title">Plan Details</h3>
           <div className="info-row">
             <span className="label">{t('checkout.planName')}</span>
             <span className="value">{planName}</span>
           </div>
-          <div className="info-row">
-            <span className="label">{t('checkout.price')}</span>
-            <span className="value">
-              {getCurrencySymbol(currency)}
-              {convertPrices(priceAmount)} {currency}
-              {checkedItems.length > 1 ? ` x ${checkedItems.length}` : ''}
-            </span>
-          </div>
-        </div>
-
-        <div className="checkout-section">
-          <h3 className="section-title">Payment Options</h3>
           <div className="info-row">
             <span className="label">{t('checkout.paymentType')}</span>
             <RadioGroupStyled onChange={onPaymentTypeChange} value={paymentType}>
@@ -117,6 +104,14 @@ export const PlanCheckoutModal: React.FC = () => {
         </div>
 
         <div className="total-section">
+        <div className="info-row">
+            <span className="label">{t('checkout.price')}</span>
+            <span className="value">
+              {getCurrencySymbol(currency)}
+              {convertPrices(priceAmount)} {currency}
+              {checkedItems.length > 1 ? ` x ${checkedItems.length}` : ''}
+            </span>
+          </div>
           <div className="info-row">
             <span className="label">{t('checkout.tax')}</span>
             <span className="value">
