@@ -10,13 +10,11 @@ import 'typeface-lato';
 import { AppRouter } from './components/router/AppRouter';
 import { useLanguage } from './hooks/useLanguage';
 import { useThemeWatcher } from './hooks/useThemeWatcher';
-import { useAppDispatch, useAppSelector } from './hooks/reduxHooks';
+import { useAppSelector } from './hooks/reduxHooks';
 import { themeObject } from './styles/themes/themeVariables';
 import { getThemeConfig } from './styles/themeConfig';
 import { trackClicks } from './config/mixpanel';
 import { trackGAClicks } from './config/ga';
-import { reloadUserProfile } from './api/user.api';
-import { fetchUserProfile, setUser } from './store/slices/userSlice';
 
 const App: React.FC = () => {
   const { language } = useLanguage();
