@@ -17,10 +17,10 @@ type SelectReposDropdownTypes = {
 };
 
 const CustomizedBaseDropdown = styled(BaseDropdown)`
-  .ant-dropdown-menu {
+  .drop-down-overflow {
     padding: 12px;
     overflow-y: auto;
-    max-height: 300px;
+    max-height: 200px;
     background: #f0f0f0;
     border-radius: 16px;
     box-shadow: inset 5px 5px 10px #d1d1d1,
@@ -173,6 +173,7 @@ export const SelectReposDropdown: React.FC = () => {
       placement="bottomLeft"
       open={isDropdownVisible}
       onOpenChange={onDropdownVisible}
+      className='drop-down-overflow'
     >
       <StyledBaseButton selected={checkedItems.length > 0}>
         {checkedItems.length > 0 ? `Selected ${checkedItems.length} Repo` : 'Please select'} <DownOutlined />
