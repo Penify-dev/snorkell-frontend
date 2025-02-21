@@ -23,6 +23,9 @@ export const setUser = createAction<PrepareAction<UserModel>>('user/setUser', (n
 
 export const fetchUserProfile = (user: UserModel | null) => async (dispatch: AppDispatch) => {
   try {
+    if (!user) {
+      return;
+    }
     const data = await reloadUserProfile();
     if (data && JSON.stringify(data) !== JSON.stringify(user)) {
       dispatch(setUser(data));

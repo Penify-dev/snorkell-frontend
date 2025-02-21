@@ -15,12 +15,12 @@ const MainLayout: React.FC = () => {
   const userIsVerified = useAppSelector((state) => state.user.user?.isVerified);
 
   const dispatch = useAppDispatch();
-  // const user = useAppSelector(state => state.user.user);
+  const user = useAppSelector(state => state.user.user);
   
-  // useEffect(() => {
-  //   console.log('user', user);
-  //   dispatch(fetchUserProfile(user));
-  // }, [user, dispatch]);
+  useEffect(() => {
+    console.log('user', user);
+    dispatch(fetchUserProfile(user));
+  }, [user, dispatch]);
 
 
   const toggleSider = () => setSiderCollapsed(!siderCollapsed);
