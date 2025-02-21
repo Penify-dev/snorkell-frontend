@@ -17,7 +17,7 @@ export const SiderTutorial: React.FC<SiderTutorialProps> = ({ run, setRun }) => 
       styles: {
         tooltip: {
           width: '80vw',
-          maxWidth: '500px',
+          maxWidth: '600px',
           backgroundColor: '#1a1a1a'
         },
         options: {

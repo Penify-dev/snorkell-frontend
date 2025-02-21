@@ -23,16 +23,19 @@ export const TutorialWrapper = styled.div`
 `;
 
 export const LargeTutorialContent = styled.div`
-  color: #111827;
+  color: white;
   max-width: 800px;
   margin: 0 auto;
   
   .feature-carousel {
-    background: #ffffff;
+    background: #1a1a1a;
     border-radius: 12px;
     
     .content {
-      padding: 14px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+      padding-left: 5px;
+      padding-right: 5px;
       display: grid;
       gap: 24px;
       grid-template-rows: auto auto 1fr;
@@ -44,7 +47,7 @@ export const LargeTutorialContent = styled.div`
     }
 
     .feature-title {
-      color: #111827;
+      color: #f3f4f6;
       font-size: 24px;
       font-weight: 600;
       margin: 0;
@@ -78,7 +81,7 @@ export const LargeTutorialContent = styled.div`
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 16px;
+      margin-top: 16px;
       background: #f9fafb;
       border-radius: 8px;
     }
