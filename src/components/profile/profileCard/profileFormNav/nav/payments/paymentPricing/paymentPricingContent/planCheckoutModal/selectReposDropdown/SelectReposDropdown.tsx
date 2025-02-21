@@ -18,8 +18,28 @@ type SelectReposDropdownTypes = {
 
 const CustomizedBaseDropdown = styled(BaseDropdown)`
   .ant-dropdown-menu {
-    overflow-y: scroll !important;
-    max-height: 170px !important;
+    overflow-y: auto;
+    max-height: 170px;
+    scrollbar-width: thin;  /* For Firefox */
+    scrollbar-color: #888 #f0f0f0;  /* For Firefox */
+
+    /* WebKit Scrollbar Styling */
+    &::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #f0f0f0;
+      border-radius: 4px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #888;
+      border-radius: 4px;
+      &:hover {
+        background: #555;
+      }
+    }
 
     @media only screen and (${media('lg')}) {
       max-height: 238px;
@@ -79,7 +99,7 @@ export const SelectReposDropdown: React.FC = () => {
 
   useEffect(() => {
     getGitAppUsage()
-      .then((resp) => setRepoList(resp.filter((data) => data.plan_type === 'FREE')))
+      .then((resp) => setRepoList(resp.filter((data) => true || data.plan_type === 'FREE')))
       .catch((err) => {
         console.error(err);
       });
