@@ -17,6 +17,7 @@ export const Sider = styled(BaseLayout.Sider)`
   @media only screen and (${media('md')}) {
     right: unset;
     left: 0;
+    height: 100%;
   }
 
   &.ant-layout-sider {
