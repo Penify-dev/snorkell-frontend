@@ -40,13 +40,21 @@ export const DashboardInfo: React.FC<DashboardInfoProps> = ({ isModal = true }) 
           <motion.div
             className="content"
             key={index}
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
           >
-            <h3 className="feature-title">{item.title}</h3>
-            <div className="description" dangerouslySetInnerHTML={{ __html: item.description }} />
-            <Image src={item.image} alt={`${item.title} illustration`} />
+            <div className="title-section">
+              <h3 className="feature-title">{item.title}</h3>
+            </div>
+            
+            <div className="description-section">
+              <div className="description" dangerouslySetInnerHTML={{ __html: item.description }} />
+            </div>
+            
+            <div className="image-section">
+              <Image src={item.image} alt={`${item.title} illustration`} />
+            </div>
           </motion.div>
         ))}
       </Carousel>
