@@ -18,8 +18,8 @@ type SelectReposDropdownTypes = {
 
 const CustomizedBaseDropdown = styled(BaseDropdown)`
   .ant-dropdown-menu {
-    overflow-y: auto;
-    max-height: 170px;
+    overflow-y: scroll !important;
+    max-height: 170px !important;
 
     @media only screen and (${media('lg')}) {
       max-height: 238px;
@@ -66,7 +66,7 @@ export const SelectReposDropdown: React.FC = () => {
   };
 
   const menuItems: MenuProps['items'] = repoList.map((option) => ({
-    key: option.repo_name,
+    key: option.id?.toString() || '',
     label: (
       <BaseCheckbox
         onChange={(e) => onCheckboxChange(e, option.id?.toString() || '')}
