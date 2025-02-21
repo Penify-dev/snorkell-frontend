@@ -1,5 +1,5 @@
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
-import { BaseModal } from '@app/components/common/BaseModal/BaseModal';
+import { Modal } from 'antd';
 import styled from 'styled-components';
 
 export const PaymentSwitcher = styled.div`
@@ -109,9 +109,8 @@ export const PricingCard = styled(BaseCard)`
   }
 `;
 
-export const CheckoutModal = styled(BaseModal)`
+export const CheckoutModal = styled(Modal)`
   // Positioning
-  position: fixed !important;
   top: 50% !important;
   left: 50% !important;
   transform: translate(-50%, -50%) !important;
@@ -124,6 +123,12 @@ export const CheckoutModal = styled(BaseModal)`
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   z-index: 1000;
+
+  @media (min-width: 768px) {
+    top: 50vh;
+    left: 50vw;
+    transform: translate(-50%, -50%);
+  }
 
   .ant-modal-content {
     background: linear-gradient(145deg, #1f1f24, #18181d);
@@ -240,22 +245,5 @@ export const CheckoutModal = styled(BaseModal)`
         }
       }
     }
-  }
-
-  // Animation keyframes for smooth entry
-  @keyframes modalEnter {
-    from {
-      opacity: 0;
-      transform: translate(-50%, -48%) scale(0.96);
-    }
-    to {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
-    }
-  }
-
-  // Apply animation
-  &.ant-modal-wrap {
-    animation: modalEnter 0.3s ease-out;
   }
 `;
