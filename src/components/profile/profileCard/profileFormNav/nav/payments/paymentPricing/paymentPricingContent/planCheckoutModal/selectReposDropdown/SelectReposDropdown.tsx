@@ -11,12 +11,6 @@ import { PaymentContext } from '../../../paymentContext/PaymentContext';
 import { Dropdown as AntDropdown } from 'antd';
 
 
-type SelectReposDropdownTypes = {
-  checkedItems: string[];
-  setCheckedItems: React.Dispatch<React.SetStateAction<string[]>>;
-};
-
-
 // Styled version of BaseButton that makes the border thicker if items are selected.
 const StyledBaseButton = styled(BaseButton)<{ selected: boolean }>`
   font-weight: bold;
