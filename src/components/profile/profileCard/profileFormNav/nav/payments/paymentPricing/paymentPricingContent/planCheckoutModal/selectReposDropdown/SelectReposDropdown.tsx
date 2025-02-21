@@ -4,7 +4,7 @@ import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseCheckbox } from '@app/components/common/BaseCheckbox/BaseCheckbox';
 import { DropdownProps, MenuProps } from 'antd';
 import { CheckboxChangeEvent } from 'antd/lib/checkbox';
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useState, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import styled from 'styled-components';
 import { PaymentContext } from '../../../paymentContext/PaymentContext';
@@ -27,15 +27,41 @@ const DropdownWrapper = styled.div`
 const SearchWrapper = styled.div`
   position: sticky;
   top: 0;
-  padding: 8px;
-  background: white;
   z-index: 1;
-  
-  input {
-    width: 100%;
-    padding: 8px;
-    border: 1px solid #d9d9d9;
-    border-radius: 4px;
+  width: 100%;
+  background-color: #2a2a2a;
+`;
+
+const SearchFinder = styled.div`
+  border: 1px solid #3a3a3a;
+  background-color: #2a2a2a;
+  border-radius: 10px;
+  padding: 4px;
+  width: 100%;
+  box-shadow: 9px 9px 16px rgba(0, 0, 0, 0.4),
+    -9px -9px 16px rgba(60, 60, 60, 0.4);
+`;
+
+const SearchInner = styled.div`
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+  box-shadow: inset 10px 10px 15px -10px #1a1a1a,
+    inset -10px -10px 15px -10px #3a3a3a;
+`;
+
+const SearchInput = styled.input`
+  width: 100%;
+  border: none;
+  background-color: transparent;
+  outline: none;
+  font-size: 1rem;
+  letter-spacing: 0.75px;
+  color: #ffffff;
+  padding: 8px;
+
+  &::placeholder {
+    color: #808080;
   }
 `;
 
@@ -44,6 +70,8 @@ export const SelectReposDropdown: React.FC = () => {
   const [repoList, setRepoList] = useState<GitAppUsageType[]>([]);
   const [isDropdownVisible, setIsDropdownVisible] = useState(false);
   const [searchText, setSearchText] = useState('');
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const [isSearchActive, setIsSearchActive] = useState(false);
 
   const [params] = useSearchParams();
   const selectedRepo = params.get('accept_payment');
@@ -73,11 +101,18 @@ export const SelectReposDropdown: React.FC = () => {
       key: 'search',
       label: (
         <SearchWrapper onClick={e => e.stopPropagation()}>
-          <input
-            placeholder="Search repositories..."
-            value={searchText}
-            onChange={e => setSearchText(e.target.value)}
-          />
+          <SearchFinder className={isSearchActive ? 'active' : ''}>
+            <SearchInner>
+              <SearchInput
+                ref={searchInputRef}
+                placeholder="Search repositories..."
+                value={searchText}
+                onChange={e => setSearchText(e.target.value)}
+                onFocus={() => setIsSearchActive(true)}
+                onBlur={() => setIsSearchActive(searchText.length > 0)}
+              />
+            </SearchInner>
+          </SearchFinder>
         </SearchWrapper>
       )
     },
