@@ -6,7 +6,6 @@ import { DropdownProps, MenuProps } from 'antd';
 import { CheckboxChangeEvent } from 'antd/lib/checkbox';
 import { useContext, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { media } from '@app/utils/utils';
 import styled from 'styled-components';
 import { PaymentContext } from '../../../paymentContext/PaymentContext';
 import { Dropdown as AntDropdown } from 'antd';
@@ -17,71 +16,6 @@ type SelectReposDropdownTypes = {
   setCheckedItems: React.Dispatch<React.SetStateAction<string[]>>;
 };
 
-const CustomizedBaseDropdown = styled(AntDropdown)`
-  .ant-dropdown-menu {
-    padding: 12px;
-    overflow-y: auto;
-    max-height: 300px;
-    background: #f0f0f0;
-    border-radius: 16px;
-    box-shadow: inset 5px 5px 10px #d1d1d1,
-                inset -5px -5px 10px #ffffff;
-
-    .search-container {
-      position: sticky;
-      top: 0;
-      padding: 8px 0;
-      background: #f0f0f0;
-      margin-bottom: 8px;
-      z-index: 1;
-
-      input {
-        width: 100%;
-        padding: 8px 12px;
-        border: none;
-        border-radius: 8px;
-        background: #f0f0f0;
-        box-shadow: inset 3px 3px 6px #d1d1d1,
-                    inset -3px -3px 6px #ffffff;
-        transition: all 0.3s ease;
-
-        &:focus {
-          outline: none;
-          box-shadow: inset 4px 4px 8px #d1d1d1,
-                      inset -4px -4px 8px #ffffff;
-        }
-      }
-    }
-
-    @media only screen and (${media('lg')}) {
-      max-height: 300px;
-    }
-
-    @media only screen and (${media('xxl')}) {
-      max-height: 300px;
-    }
-  }
-
-  .ant-dropdown-menu-item {
-    padding: 8px 12px;
-    margin: 4px 0;
-    border-radius: 8px;
-    transition: all 0.3s ease;
-    background: #f0f0f0;
-    box-shadow: 3px 3px 6px #d1d1d1,
-               -3px -3px 6px #ffffff;
-
-    &:hover {
-      transform: translateY(-1px);
-      box-shadow: 4px 4px 8px #d1d1d1,
-                 -4px -4px 8px #ffffff;
-    }
-  }
-
-  .ant-dropdown-menu-title-content {
-    flex: 0 !important;
-  }
-`;
 
 // Styled version of BaseButton that makes the border thicker if items are selected.
 const StyledBaseButton = styled(BaseButton)<{ selected: boolean }>`
@@ -168,7 +102,7 @@ export const SelectReposDropdown: React.FC = () => {
   }, [repoList, selectedRepo, setCheckedItems]);
 
   return (
-    <CustomizedBaseDropdown
+    <AntDropdown
       menu={{ items: menuItems }}
       trigger={['click']}
       placement="bottomLeft"
@@ -178,6 +112,6 @@ export const SelectReposDropdown: React.FC = () => {
       <StyledBaseButton selected={checkedItems.length > 0}>
         {checkedItems.length > 0 ? `Selected ${checkedItems.length} Repo` : 'Please select'} <DownOutlined />
       </StyledBaseButton>
-    </CustomizedBaseDropdown>
+    </AntDropdown>
   );
 };
