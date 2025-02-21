@@ -32,6 +32,7 @@ const SiderMenu: React.FC<SiderContentProps> = ({ setCollapsed }) => {
       defaultSelectedKeys={defaultSelectedKeys}
       defaultOpenKeys={defaultOpenKeys}
       onClick={() => setCollapsed(true)}
+      className="menu-items"
       items={sidebarNavigation.map((nav) => {
         const isSubMenu = nav.children?.length;
 
