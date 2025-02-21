@@ -70,13 +70,70 @@ export const StyledBaseModal = styled(BaseModal)`
     }
 
     .slick-dots {
+      bottom: -30px;
+
       li {
+        margin: 0 6px;
+        
         button {
-          background: #333333;
-          box-shadow: 2px 2px 4px #161616, -2px -2px 4px #242424;
+          width: 12px !important;
+          height: 12px !important;
+          border-radius: 50%;
+          background: rgb(221, 233, 235) !important;
+          transition: all 0.3s ease;
+
+          &:before {
+            display: none; // Remove default dot styling
+          }
         }
-        &.slick-active button {
-          background: #2196f3;
+
+        &.slick-active {
+          button {
+            width: 24px !important;
+            border-radius: 6px;
+            background: #1890ff !important;
+          }
+        }
+
+        &:hover button {
+          background: rgba(255, 255, 255, 0.5) !important;
+        }
+      }
+    }
+
+    :where(.css-dev-only-do-not-override-5ktdta).ant-carousel .slick-dots,
+    .ant-carousel .slick-dots {
+      bottom: -24px !important;
+      
+      li {
+        margin: 0 4px !important;
+        width: auto !important;
+        height: auto !important;
+        
+        button {
+          width: 6px !important;
+          height: 6px !important;
+          border-radius: 3px !important;
+          background: #d1d5db !important;
+          transition: all 0.3s ease !important;
+          opacity: 1 !important;
+
+          &:before {
+            display: none !important;
+          }
+        }
+
+        &.slick-active {
+          width: auto !important;
+          
+          button {
+            width: 20px !important;
+            background: #1890ff !important;
+          }
+        }
+
+        &:hover button {
+          opacity: 0.8 !important;
         }
       }
     }

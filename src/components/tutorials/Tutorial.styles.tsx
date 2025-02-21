@@ -113,7 +113,7 @@ export const LargeTutorialContent = styled.div`
 
           &.slick-active button {
             width: 20px;
-            background: #1890ff;
+            background: #1890ff !important;
           }
         }
       }
