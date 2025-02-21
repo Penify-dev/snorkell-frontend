@@ -14,6 +14,11 @@ const initialState: UserState = {
 };
 
 export const setUser = createAction<PrepareAction<UserModel>>('user/setUser', (newUser) => {
+  if (!newUser) {
+    return {
+      payload: null,
+    };
+  }
   persistUser(newUser);
 
   return {
