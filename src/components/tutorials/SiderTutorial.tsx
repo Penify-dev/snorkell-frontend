@@ -13,16 +13,32 @@ export const SiderTutorial: React.FC<SiderTutorialProps> = ({ run, setRun }) => 
       target: '#root',
       content: <TutorialContent step={0} />,
       placement: 'center',
+      styles: {
+        tooltip: {
+          width: '80vw',
+          maxWidth: '1000px'
+        }
+      }
     },
     {
       target: '.menu-items',
       content: <TutorialContent step={1} />,
       placement: 'right',
+      styles: {
+        tooltip: {
+          width: '300px'
+        }
+      }
     },
     {
       target: '.toggle-button',
       content: <TutorialContent step={2} />,
       placement: 'right',
+      styles: {
+        tooltip: {
+          width: '300px'
+        }
+      }
     },
   ];
 
