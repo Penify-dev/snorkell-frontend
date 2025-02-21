@@ -13,11 +13,11 @@ export const Sider = styled(BaseLayout.Sider)`
   border-right: none !important;
   box-shadow: 10px 10px 20px #1f1f1f, 
              -10px -10px 20px #353535;
+  height: 100vh; // Set fixed viewport height
 
   @media only screen and (${media('md')}) {
     right: unset;
     left: 0;
-    height: 100%;
   }
 
   &.ant-layout-sider {
@@ -25,6 +25,7 @@ export const Sider = styled(BaseLayout.Sider)`
 
     @media only screen and (${media('xl')}) {
       position: unset;
+      height: unset; // Reset to 100% for desktop as it will follow container height
     }
   }
 `;
