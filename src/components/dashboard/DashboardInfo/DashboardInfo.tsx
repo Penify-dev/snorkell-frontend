@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Carousel, Image, Progress } from 'antd';
+import { LeftOutlined, RightOutlined } from '@ant-design/icons';
 import { StyledBaseModal } from './DashboardInfo.Styles';
 import { featureList } from './DashboardInfoList/DashboardInfoList';
 import { useState, useRef } from 'react';
@@ -9,6 +10,50 @@ import { motion } from 'framer-motion';
 interface DashboardInfoProps {
   isModal?: boolean;
 }
+
+const CustomArrow = ({ 
+  type, 
+  onClick 
+}: { 
+  type: 'prev' | 'next';
+  onClick?: React.MouseEventHandler<Element>;
+}) => (
+  <div
+    className={`custom-arrow ${type}-arrow`}
+    onClick={onClick}
+    style={{
+      position: 'absolute',
+      top: '50%',
+      transform: 'translateY(-50%)',
+      [type === 'prev' ? 'left' : 'right']: '10px',
+      width: '40px',
+      height: '40px',
+      background: 'rgba(255, 255, 255, 0.9)',
+      borderRadius: '50%',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      cursor: 'pointer',
+      zIndex: 2,
+      boxShadow: '0 2px 8px rgba(0, 0, 0, 0.15)',
+      transition: 'all 0.3s ease'
+    }}
+    onMouseEnter={e => {
+      e.currentTarget.style.background = 'rgba(255, 255, 255, 1)';
+      e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.2)';
+    }}
+    onMouseLeave={e => {
+      e.currentTarget.style.background = 'rgba(255, 255, 255, 0.9)';
+      e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.15)';
+    }}
+  >
+    {type === 'prev' ? (
+      <LeftOutlined style={{ fontSize: '16px', color: '#1890ff' }} />
+    ) : (
+      <RightOutlined style={{ fontSize: '16px', color: '#1890ff' }} />
+    )}
+  </div>
+);
 
 export const DashboardInfo: React.FC<DashboardInfoProps> = ({ isModal = true }) => {
   const { t } = useTranslation();
@@ -35,6 +80,8 @@ export const DashboardInfo: React.FC<DashboardInfoProps> = ({ isModal = true }) 
         infinite={false}
         beforeChange={handleSlideChange}
         className="feature-carousel"
+        prevArrow={<CustomArrow type="prev" />}
+        nextArrow={<CustomArrow type="next" />}
       >
         {featureList.map((item, index) => (
           <motion.div

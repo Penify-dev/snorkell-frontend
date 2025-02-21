@@ -54,6 +54,7 @@ export const StyledBaseModal = styled(BaseModal)`
     background: #1d1d1d;
     border-radius: 16px;
     box-shadow: -18px 17px 16px #161616, inset -8px -8px 16px #161616;
+    position: relative;
 
     .slick-arrow {
       width: 40px;
@@ -78,6 +79,21 @@ export const StyledBaseModal = styled(BaseModal)`
           background: #2196f3;
         }
       }
+    }
+
+    .custom-arrow {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    &:hover {
+      .custom-arrow {
+        opacity: 1;
+      }
+    }
+
+    .content {
+      padding: 0 40px; // Add padding to prevent content overlap with arrows
     }
   }
 
