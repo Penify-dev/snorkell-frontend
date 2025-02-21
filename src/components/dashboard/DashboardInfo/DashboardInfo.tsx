@@ -11,11 +11,15 @@ export const DashboardInfo: React.FC = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const carouselRef = useRef<any>(null);
 
-  const handleSlideChange = (current: number) => {
-    setCurrentSlide(current);
+  const handleSlideChange = (current: number, next: number) => {
+    console.log("slide-chanet to ",current, "next: ",next);
+    if(current < next){
+    setCurrentSlide(current+1);
+    }
+    else{
+      setCurrentSlide(current-1);
+    }
   };
-
-  const progress = ((currentSlide + 1) / (featureList.length)) * 100;
 
   return (
     <StyledBaseModal
@@ -26,7 +30,7 @@ export const DashboardInfo: React.FC = () => {
           className="modal-header"
         >
           {t('dashboard.welcomeTitle')}
-          <Progress percent={progress} showInfo={false} className="progress-bar" />
+          <Progress percent={((currentSlide + 1) / (featureList.length)) * 100} showInfo={false} className="progress-bar" />
         </motion.div>
       }
       open={isModalOpen}
