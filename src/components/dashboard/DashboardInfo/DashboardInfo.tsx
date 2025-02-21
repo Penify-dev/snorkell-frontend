@@ -118,7 +118,7 @@ export const DashboardInfo: React.FC<DashboardInfoProps> = ({ isModal = true }) 
               <Image 
                 src={item.image} 
                 alt={`${item.title} illustration`}
-                preview={false}
+                preview={true}
               />
             </motion.div>
           </motion.div>
