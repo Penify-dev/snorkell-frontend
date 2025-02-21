@@ -10,7 +10,7 @@ export const DashboardInfo: React.FC = () => {
   const { t } = useTranslation();
 
   const [isModalOpen, setIsModalOpen] = useState(true);
-  localStorage.setItem('watchedOnce', 'true');
+  // localStorage.setItem('watchedOnce', 'true');
 
   return (
     <StyledBaseModal
@@ -36,8 +36,8 @@ export const DashboardInfo: React.FC = () => {
         <Title level={4}>Features</Title>
 
         <Carousel arrows dots={false} infinite={false}>
-          {featureList.map((item) => (
-            <div className="content">
+          {featureList.map((item, index) => (
+            <div className="content" key={index}>
               <Title level={5}>{item.title}</Title>
               <div className="description" dangerouslySetInnerHTML={{ __html: item.description }} />
               <Image src={item.image} alt={`${item.title} illustration`} />
