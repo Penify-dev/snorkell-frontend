@@ -18,35 +18,62 @@ type SelectReposDropdownTypes = {
 
 const CustomizedBaseDropdown = styled(BaseDropdown)`
   .ant-dropdown-menu {
+    padding: 12px;
     overflow-y: auto;
-    max-height: 170px;
-    scrollbar-width: thin;  /* For Firefox */
-    scrollbar-color: #888 #f0f0f0;  /* For Firefox */
+    max-height: 300px;
+    background: #f0f0f0;
+    border-radius: 16px;
+    box-shadow: inset 5px 5px 10px #d1d1d1,
+                inset -5px -5px 10px #ffffff;
 
-    /* WebKit Scrollbar Styling */
-    &::-webkit-scrollbar {
-      width: 8px;
-    }
-
-    &::-webkit-scrollbar-track {
+    .search-container {
+      position: sticky;
+      top: 0;
+      padding: 8px 0;
       background: #f0f0f0;
-      border-radius: 4px;
-    }
+      margin-bottom: 8px;
+      z-index: 1;
 
-    &::-webkit-scrollbar-thumb {
-      background: #888;
-      border-radius: 4px;
-      &:hover {
-        background: #555;
+      input {
+        width: 100%;
+        padding: 8px 12px;
+        border: none;
+        border-radius: 8px;
+        background: #f0f0f0;
+        box-shadow: inset 3px 3px 6px #d1d1d1,
+                    inset -3px -3px 6px #ffffff;
+        transition: all 0.3s ease;
+
+        &:focus {
+          outline: none;
+          box-shadow: inset 4px 4px 8px #d1d1d1,
+                      inset -4px -4px 8px #ffffff;
+        }
       }
     }
 
     @media only screen and (${media('lg')}) {
-      max-height: 238px;
+      max-height: 400px;
     }
 
     @media only screen and (${media('xxl')}) {
-      max-height: 340px;
+      max-height: 500px;
+    }
+  }
+
+  .ant-dropdown-menu-item {
+    padding: 8px 12px;
+    margin: 4px 0;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    background: #f0f0f0;
+    box-shadow: 3px 3px 6px #d1d1d1,
+               -3px -3px 6px #ffffff;
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 4px 4px 8px #d1d1d1,
+                 -4px -4px 8px #ffffff;
     }
   }
 
@@ -67,6 +94,7 @@ export const SelectReposDropdown: React.FC = () => {
   const { checkedItems, setCheckedItems } = useContext(PaymentContext);
   const [repoList, setRepoList] = useState<GitAppUsageType[]>([]);
   const [isDropdownVisible, setIsDropdownVisible] = useState(false);
+  const [searchText, setSearchText] = useState('');
 
   const [params] = useSearchParams();
   const selectedRepo = params.get('accept_payment');
@@ -85,17 +113,37 @@ export const SelectReposDropdown: React.FC = () => {
     }
   };
 
-  const menuItems: MenuProps['items'] = repoList.map((option) => ({
-    key: option.id?.toString() || '',
-    label: (
-      <BaseCheckbox
-        onChange={(e) => onCheckboxChange(e, option.id?.toString() || '')}
-        checked={checkedItems.includes(option.id?.toString() || '')}
-      >
-        {option.organization_name}/{option.repo_name}
-      </BaseCheckbox>
-    ),
-  }));
+  const filteredRepoList = repoList.filter(option => 
+    `${option.organization_name}/${option.repo_name}`
+      .toLowerCase()
+      .includes(searchText.toLowerCase())
+  );
+
+  const menuItems: MenuProps['items'] = [
+    {
+      key: 'search',
+      label: (
+        <div className="search-container" onClick={e => e.stopPropagation()}>
+          <input
+            placeholder="Search repositories..."
+            value={searchText}
+            onChange={e => setSearchText(e.target.value)}
+          />
+        </div>
+      )
+    },
+    ...filteredRepoList.map((option) => ({
+      key: option.id?.toString() || '',
+      label: (
+        <BaseCheckbox
+          onChange={(e) => onCheckboxChange(e, option.id?.toString() || '')}
+          checked={checkedItems.includes(option.id?.toString() || '')}
+        >
+          {option.organization_name}/{option.repo_name}
+        </BaseCheckbox>
+      ),
+    }))
+  ];
 
   useEffect(() => {
     getGitAppUsage()
