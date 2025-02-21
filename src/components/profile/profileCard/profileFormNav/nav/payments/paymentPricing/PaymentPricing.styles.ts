@@ -111,24 +111,6 @@ export const PricingCard = styled(BaseCard)`
 
 export const CheckoutModal = styled(Modal)`
   // Positioning
-  top: 50% !important;
-  left: 50% !important;
-  transform: translate(-50%, -50%) !important;
-  margin: 0;
-  padding: 0;
-  max-width: 90vw;
-  width: auto !important;
-
-  // Prevent flickering and ensure smooth transitions
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  z-index: 1000;
-
-  @media (min-width: 768px) {
-    top: 50vh;
-    left: 50vw;
-    transform: translate(-50%, -50%);
-  }
 
   .ant-modal-content {
     background: linear-gradient(145deg, #1f1f24, #18181d);
