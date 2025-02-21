@@ -47,7 +47,7 @@ const DropdownWrapper = styled.div`
     max-height: 400px;
     overflow-y: auto;
     background: #1a1a1a;
-    border-radius: 20px;
+    border-radius: 20px 0px 0px 20px;
     padding: 16px;
     box-shadow: 5px 5px 10px #1a1a1a,
                 -5px -5px 10px #3a3a3a;
