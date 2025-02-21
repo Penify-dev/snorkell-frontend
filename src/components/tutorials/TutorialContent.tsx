@@ -17,13 +17,13 @@ export const TutorialContent: React.FC<TutorialContentProps> = ({ step }) => {
     case 1:
       return (
         <SmallTutorialContent>
-          Here you can find all the navigation options.
+          Here you will find list of all Git Repositories be GitHub, BitBucket, GitLab, AzureDevops.
         </SmallTutorialContent>
       );
     case 2:
       return (
         <SmallTutorialContent>
-          Click here to collapse or expand the menu.
+          If you ever plan to leverage Penify-CLI, this page will help you.
         </SmallTutorialContent>
       );
     default:

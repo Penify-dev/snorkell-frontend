@@ -26,7 +26,7 @@ export const SiderTutorial: React.FC<SiderTutorialProps> = ({ run, setRun }) => 
       }
     },
     {
-      target: '.menu-items',
+      target: '.penify-dashboard-class',
       content: <TutorialContent step={1} />,
       placement: 'right',
       styles: {
@@ -40,19 +40,19 @@ export const SiderTutorial: React.FC<SiderTutorialProps> = ({ run, setRun }) => 
       }
     },
     {
-      target: '.toggle-button',
-      content: <TutorialContent step={2} />,
-      placement: 'right',
-      styles: {
-        tooltip: {
-          width: '300px',
-          backgroundColor: '#1a1a1a'
-        },
-        options: {
-          arrowColor: '#1a1a1a'
+        target: '.penify-api-keys-class',
+        content: <TutorialContent step={2} />,
+        placement: 'right',
+        styles: {
+          tooltip: {
+            width: '300px',
+            backgroundColor: '#1a1a1a'
+          },
+          options: {
+            arrowColor: '#1a1a1a'
+          }
         }
-      }
-    },
+      },
   ];
 
   const handleTourCallback = (data: any) => {
@@ -64,7 +64,7 @@ export const SiderTutorial: React.FC<SiderTutorialProps> = ({ run, setRun }) => 
   };
 
   return (
-    <TutorialWrapper>
+    <TutorialWrapper style={{ padding: "10px" }}>
       <Joyride
         steps={steps}
         run={run}

@@ -163,7 +163,7 @@ export const LargeTutorialContent = styled.div`
 export const SmallTutorialContent = styled.div`
   color: #111827;
   font-size: 14px;
-  padding: 12px 16px;
+  padding: 10px 10px;
   background: #ffffff;
   border-radius: 6px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
