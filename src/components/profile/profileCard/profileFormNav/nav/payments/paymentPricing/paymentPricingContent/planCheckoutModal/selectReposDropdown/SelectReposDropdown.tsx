@@ -203,7 +203,7 @@ export const SelectReposDropdown: React.FC = () => {
             <SearchInner isActive={isSearchActive}>
               <SearchInput
                 ref={searchInputRef}
-                placeholder="✨ Search magical repositories..."
+                placeholder="✨ Search repositories..."
                 value={searchText}
                 onChange={e => setSearchText(e.target.value)}
                 onFocus={() => setIsSearchActive(true)}
