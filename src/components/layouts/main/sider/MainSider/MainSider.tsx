@@ -13,7 +13,7 @@ interface MainSiderProps {
 
 const MainSider: React.FC<MainSiderProps> = ({ isCollapsed, setCollapsed, ...props }) => {
   const { isDesktop, mobileOnly, tabletOnly } = useResponsive();
-  const [runTutorial, setRunTutorial] = useState(true);
+  const [runTutorial, setRunTutorial] = useState(false);
 
   useEffect(() => {
     const tutorialComplete = localStorage.getItem('tutorialComplete');
