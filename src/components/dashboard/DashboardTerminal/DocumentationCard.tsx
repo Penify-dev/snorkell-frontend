@@ -24,6 +24,7 @@ import { paypalStandardCheckout } from '@app/api/paypal.api';
 import { cashfreeStandardCheckout } from '@app/api/cashfree.api';
 import { convertPrices } from '@app/utils/utils';
 import { getPlanPrice, PlanTypes } from '@app/api/payment.api';
+import { Loading } from '@app/components/common/Loading/Loading';
 
 interface DocumentationCardProps {
   title: string;
@@ -161,6 +162,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   const { repoName, orgName } = useParams();
   const navigate = useNavigate();
   const [params] = useSearchParams();
+  const [isLoading, setLoading] = useState(false);
   const id: number = parseInt(params.get('id') as string);
   const [exchangeRateUSDToINR, setExchangeRateUSDToINR] = useState(83);
 
@@ -293,6 +295,8 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     }, []);
 
   const handleBuyFullRepo = () => {
+    // loading screen
+    setLoading(true);
     const priceID = "price_full_repo_26_feb_2024";
     const repoId = repoDetails.id.toString();
     if (currency === "INR") {
@@ -356,12 +360,12 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
         </div>
       )}
 
-      {/* Premium required modal */}
       <StyledModal
         title="Pro Feature Required"
         visible={premiumModalVisible}
         onCancel={() => setPremiumModalVisible(false)}
-        footer={[
+        footer={ isLoading ? (
+            <Loading />):( [
           <Button 
             key="pro" 
             type="primary" 
@@ -403,7 +407,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
           >
             Try Free ({maxFilesForFreeRepo} files)
           </Button>,
-        ]}
+        ])}
       >
         <div style={{ textAlign: 'center', marginBottom: '16px' }}>
           <ExclamationCircleOutlined style={{ fontSize: '48px', color: '#faad14' }} />

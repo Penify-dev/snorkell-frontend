@@ -38,7 +38,8 @@ export async function cashfreeSubscriptionCheckout(productId: string, repoId: st
     const { data } = await httpApi.get<CashfreeSubscriptionResponse>(
       `${SUBSCRIPTION_CHECKOUT_URL}?product_id=${productId}&repo_ids=${repoId}`
     );
-    window.location.href = data.redirect_link;
+    // redirect to new tab
+    window.open(data.redirect_link, '_blank');
   } catch (error) {
     console.error('Error initiating subscription checkout:', error);
   }
