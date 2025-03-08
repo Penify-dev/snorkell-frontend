@@ -30,6 +30,7 @@ interface DocumentationCardProps {
   title: string;
   docType: string;
   repoDetails: GitAppUsageType;
+  additionalMessage?: string;
   docBackendFn: (
     org_name: string,
     installation_id: number,
@@ -39,6 +40,7 @@ interface DocumentationCardProps {
     org_name: string,
     installation_id: number,
     repo_name: string,
+    
   ) => Promise<DocGenReponse>;
   className?: string;
   // Indicates that the user must be premium or buy doc generation
@@ -155,6 +157,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   docBackendFnStatus,
   className,
   requiresPremiumAccess,
+  additionalMessage = '',
 }) => {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -320,11 +323,10 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
       maxFilesForFreeRepo = 10;
     }
   }
-
   // Title changes if doc generation is in progress
   const cardTitle = isStarted.inProgress
     ? `${t('dashboard.generateDocStatus')}.....(${isStarted.percentage}%)`
-    : t(`dashboard.${docType}DocBtn`);
+    : `${t(`dashboard.${docType}DocBtn`)} ${additionalMessage}`;
 
   return (
     <StyledBaseCard className={className}>

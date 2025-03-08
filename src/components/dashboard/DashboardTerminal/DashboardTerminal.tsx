@@ -80,7 +80,26 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
   let shouldShowPremium = [PlanType.PREMIUM, PlanType.PRO].includes(repoDetails.plan_type);
   shouldShowPremium = shouldShowPremium || user.countRepoGen > 0;
 
-  
+  let maxFilesForFreeRepo = 3;
+    if(repoDetails.plan_type === PlanType.FREE) {
+      if(repoDetails.is_private) {
+        maxFilesForFreeRepo = 3;
+      }
+      else {
+        maxFilesForFreeRepo = 10;
+      }
+    }
+
+  let additionalMessage = `(Max of ${maxFilesForFreeRepo} files can be documented for ${repoDetails.is_private?"'private' repo":"'public'"} repo)`;
+
+  if(repoDetails.plan_type != PlanType.FREE) {
+    additionalMessage = ``;
+  } else if(user.countRepoGen > 0) {
+    additionalMessage = `FullRepo Documentation limit: ${user.countRepoGen}`;
+  }
+
+  additionalMessage = `[${additionalMessage}]`
+
 
   return (
     <BaseRow gutter={[16, 16]}>
@@ -93,6 +112,7 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
             docBackendFnStatus={getDocStringForEntireRepositoryStatus}
             requiresPremiumAccess={true}
             repoDetails={repoDetails}
+            additionalMessage={additionalMessage}
           />
         ) : (
           <DocumentationCard
@@ -101,6 +121,7 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
             docBackendFn={triggerDocStringForEntireRepository}
             docBackendFnStatus={getDocStringForEntireRepositoryStatus}
             repoDetails={repoDetails}
+            additionalMessage={additionalMessage}
           />
         )}
       </BaseCol>
