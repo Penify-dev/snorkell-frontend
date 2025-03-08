@@ -300,7 +300,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     const priceID = "price_full_repo_26_feb_2024";
     const repoId = repoDetails.id.toString();
     if (currency === "INR") {
-      cashfreeStandardCheckout(docModelPricingData["price_full_repo_8_march_2025"], repoId)
+      cashfreeStandardCheckout(priceID, repoId)
     } else {
       paypalStandardCheckout(priceID, repoId)
     }
