@@ -51,19 +51,15 @@ export const PaymentPricing = () => {
     
       getPlanPrice()
       .then((data: PlanTypes) => {
-        console.log('data', data);
         pricingData.forEach((item) => {
           
           const monthKey = item.productPaymentPerMonth.price_id_monthly;
           const yearKey = item.productPaymentPerYear.price_id_yearly;
-          console.log('monthKey', monthKey);
-          console.log('yearKey', yearKey);
           if (!monthKey || !yearKey) {
             return;
           }
           item.productPaymentPerMonth.planAmountPerMonth = data[monthKey].amount + "";
           item.productPaymentPerYear.planAmountPerYear = data[yearKey].amount+"";
-          console.log('item', item);
         }
         );
       })
