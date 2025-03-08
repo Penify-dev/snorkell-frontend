@@ -361,7 +361,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
               boxShadow: '0 2px 0 rgba(0,0,0,0.045)'
             }}
           >
-            Buy Pro ($25)
+            Buy Pro ({getCurrencySymbol(currency)}{convertPrices("25",currency, exchangeRateUSDToINR)})
           </Button>,
           <Button 
             key="fullrepo" 
@@ -376,7 +376,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
               borderColor: '#137ddd'
             }}
           >
-            Document Full Repo ({getCurrencySymbol(currency)}{convertPrices("1",currency, exchangeRateUSDToINR)})
+            Full Repo Doc({getCurrencySymbol(currency)}{convertPrices("1",currency, exchangeRateUSDToINR)})
           </Button>,
           <Button 
             key="free" 
