@@ -69,6 +69,9 @@ const StyledBaseCard = styled(BaseCard)`
  * - Button row in footer
  */
 const StyledModal = styled(Modal)`
+  width: auto !important;
+  max-width: 600px;
+  
   .ant-modal-content {
     border-radius: 12px;
     overflow: hidden;
@@ -113,6 +116,7 @@ const StyledModal = styled(Modal)`
     display: flex;
     justify-content: center;
     gap: 12px;
+    flex-wrap: wrap;
   }
 
   /* Button styling */
@@ -122,6 +126,17 @@ const StyledModal = styled(Modal)`
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    margin-bottom: 8px;
+  }
+  
+  @media (max-width: 576px) {
+    max-width: 95%;
+    
+    .ant-modal-footer {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
   }
 `;
 
@@ -334,13 +349,13 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
         visible={premiumModalVisible}
         onCancel={() => setPremiumModalVisible(false)}
         footer={[
-          <Button key="pro" type="primary" onClick={handleBuyPro} style={{ fontSize: '0.8rem' }}>
+          <Button key="pro" type="primary" onClick={handleBuyPro} style={{ fontSize: '1rem' }}>
             Buy Pro(25$)
           </Button>,
-          <Button key="fullrepo" type="primary" onClick={handleBuyFullRepo} style={{ fontSize: '0.8rem' }}>
+          <Button key="fullrepo" type="primary" onClick={handleBuyFullRepo} style={{ fontSize: '1rem' }}>
             Document Full Repo ({getCurrencySymbol(currency)}{convertPrices("1",currency, exchangeRateUSDToINR)})
           </Button>,
-          <Button key="free" onClick={handleTryFree} style={{ fontSize: '0.8rem' }} >
+          <Button key="free" type="dashed"  onClick={handleTryFree} style={{ fontSize: '0.8rem' }} >
             Try Free({maxFilesForFreeRepo} files)
           </Button>,
         ]}
