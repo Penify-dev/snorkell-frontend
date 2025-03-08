@@ -349,14 +349,46 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
         visible={premiumModalVisible}
         onCancel={() => setPremiumModalVisible(false)}
         footer={[
-          <Button key="pro" type="primary" onClick={handleBuyPro} style={{ fontSize: '1rem' }}>
-            Buy Pro(25$)
+          <Button 
+            key="pro" 
+            type="primary" 
+            onClick={handleBuyPro} 
+            style={{ 
+              fontSize: '0.95rem',
+              fontWeight: 600,
+              padding: '6px 16px',
+              height: 'auto',
+              boxShadow: '0 2px 0 rgba(0,0,0,0.045)'
+            }}
+          >
+            Buy Pro ($25)
           </Button>,
-          <Button key="fullrepo" type="primary" onClick={handleBuyFullRepo} style={{ fontSize: '1rem' }}>
+          <Button 
+            key="fullrepo" 
+            type="primary" 
+            onClick={handleBuyFullRepo} 
+            style={{ 
+              fontSize: '0.95rem',
+              fontWeight: 600,
+              padding: '6px 16px',
+              height: 'auto',
+              background: '#4e9fe8',
+              borderColor: '#137ddd'
+            }}
+          >
             Document Full Repo ({getCurrencySymbol(currency)}{convertPrices("1",currency, exchangeRateUSDToINR)})
           </Button>,
-          <Button key="free" type="dashed"  onClick={handleTryFree} style={{ fontSize: '0.8rem' }} >
-            Try Free({maxFilesForFreeRepo} files)
+          <Button 
+            key="free" 
+            type="dashed"  
+            onClick={handleTryFree} 
+            style={{ 
+              fontSize: '0.8rem',
+              padding: '6px 16px',
+              height: 'auto'
+            }}
+          >
+            Try Free ({maxFilesForFreeRepo} files)
           </Button>,
         ]}
       >
