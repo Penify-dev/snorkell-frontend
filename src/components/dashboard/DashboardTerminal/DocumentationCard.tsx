@@ -23,6 +23,7 @@ import { exchangeRateApi, getLocationApi, GitAppUsageType, PlanType } from '@app
 import { paypalStandardCheckout } from '@app/api/paypal.api';
 import { cashfreeStandardCheckout } from '@app/api/cashfree.api';
 import { convertPrices } from '@app/utils/utils';
+import { getPlanPrice, PlanTypes } from '@app/api/payment.api';
 
 interface DocumentationCardProps {
   title: string;
@@ -140,6 +141,11 @@ const StyledModal = styled(Modal)`
   }
 `;
 
+const docModelPricingData = {
+  "price_full_repo_8_march_2025": "0",
+  "price_pro_monthly_8_march_2025": "0",
+}
+
 const DocumentationCard: React.FC<DocumentationCardProps> = ({
   title,
   docType,
@@ -251,6 +257,13 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
         setExchangeRateUSDToINR(83);
         console.error('Unable to find exchange rate: ', err);
       });
+
+
+      getPlanPrice()
+      .then((data: PlanTypes) => {
+        docModelPricingData["price_full_repo_8_march_2025"] = data["price_full_repo_8_march_2025"].amount +"";
+        docModelPricingData["price_pro_monthly_8_march_2025"] = data["price_pro_monthly_8_march_2025"].amount +"";
+              })
   }, []);
 
   // Toggle the terminal UI
@@ -283,7 +296,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     const priceID = "price_full_repo_26_feb_2024";
     const repoId = repoDetails.id.toString();
     if (currency === "INR") {
-      cashfreeStandardCheckout(priceID, repoId)
+      cashfreeStandardCheckout(docModelPricingData["price_full_repo_8_march_2025"], repoId)
     } else {
       paypalStandardCheckout(priceID, repoId)
     }
@@ -361,7 +374,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
               boxShadow: '0 2px 0 rgba(0,0,0,0.045)'
             }}
           >
-            Buy Pro ({getCurrencySymbol(currency)}{convertPrices("25",currency, exchangeRateUSDToINR)})
+            Buy Pro ({getCurrencySymbol(currency)}{convertPrices(docModelPricingData["price_pro_monthly_8_march_2025"],currency, exchangeRateUSDToINR)})
           </Button>,
           <Button 
             key="fullrepo" 
@@ -376,7 +389,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
               borderColor: '#137ddd'
             }}
           >
-            Full Repo Doc({getCurrencySymbol(currency)}{convertPrices("1",currency, exchangeRateUSDToINR)})
+            Full Repo Doc({getCurrencySymbol(currency)}{convertPrices(docModelPricingData["price_full_repo_8_march_2025"],currency, exchangeRateUSDToINR)})
           </Button>,
           <Button 
             key="free" 
@@ -396,7 +409,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
           <ExclamationCircleOutlined style={{ fontSize: '48px', color: '#faad14' }} />
         </div>
         <p style={{ marginBottom: '0', textAlign: 'left' }}>
-          Your repository is on a <b>Free</b> plan.<br></br><br></br>You will be able to generate 'Code Documentation' for up to <b>3 files in Private</b> or <b>10 files in Public </b>Repo.<br/><br/>You can either pay for a <b>Pro</b> plan or generate documentation for the entire repository for a one-time fee of <b>{getCurrencySymbol(currency)}{convertPrices("1",currency, exchangeRateUSDToINR)}</b>.<br/><br/>If you have any questions, please reach out to us from the "Chat" box in the bottom right corner.
+          Your repository is on a <b>Free</b> plan.<br></br><br></br>You will be able to generate 'Code Documentation' for up to <b>3 files in Private</b> or <b>10 files in Public </b>Repo.<br/><br/>You can either pay for a <b>Pro</b> plan or generate documentation for the entire repository for a one-time fee of <b>{getCurrencySymbol(currency)}{convertPrices(docModelPricingData["price_full_repo_8_march_2025"] ,currency, exchangeRateUSDToINR)}</b>.<br/><br/>If you have any questions, please reach out to us from the "Chat" box in the bottom right corner.
         </p>
       </StyledModal>
     </StyledBaseCard>

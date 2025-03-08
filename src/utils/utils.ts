@@ -210,11 +210,11 @@ export const isEmailValid = (email: string): boolean => emailRegex.test(email);
 
 
 export const convertPrices = (priceInUSDStr: string, currency: string, exchangeRateUSDToINR: number): number => {
-  const priceInUSD = parseInt(priceInUSDStr);
+  const priceInUSD = parseFloat(priceInUSDStr);
   const priceInINR = priceInUSD * exchangeRateUSDToINR;
 
   const value = currency === 'USD' ? priceInUSD : priceInINR;
-  return parseInt(value.toFixed(0));
+  return parseFloat(value.toFixed(1));
 };
 
 export const getCurrencySymbol = (currency: string) => (currency === 'USD' ? '$' : '₹');
