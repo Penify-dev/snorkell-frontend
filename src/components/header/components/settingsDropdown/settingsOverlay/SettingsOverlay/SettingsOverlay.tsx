@@ -4,6 +4,7 @@ import { DropdownCollapse } from '@app/components/header/Header.styles';
 import { useTranslation } from 'react-i18next';
 import { ThemePicker } from '../ThemePicker/ThemePicker';
 import * as S from './SettingsOverlay.styles';
+import { CurrencyPicker } from '../ThemePicker/CurrencyPicker';
 
 export const SettingsOverlay: React.FC = ({ ...props }) => {
   const { t } = useTranslation();
@@ -14,6 +15,11 @@ export const SettingsOverlay: React.FC = ({ ...props }) => {
         label: t('header.changeTheme'),
         key: 'themePicker',
         children: <ThemePicker />,
+      },
+      {
+        label: t('header.changeCurrency'),
+        key: 'currencyPicker',
+        children: <CurrencyPicker />,
       },
     ],
     [t],

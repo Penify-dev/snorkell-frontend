@@ -317,6 +317,7 @@
   "header": {
     "changeLanguage": "Change language",
     "changeTheme": "Change theme",
+    "changeCurrency": "Change Currency",
     "profileLogout": "Logout",
     "profileTitle": "Profile"
   },
