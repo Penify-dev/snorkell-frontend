@@ -213,8 +213,8 @@ export const convertPrices = (priceInUSDStr: string, currency: string, exchangeR
   const priceInUSD = parseFloat(priceInUSDStr);
   const priceInINR = priceInUSD * exchangeRateUSDToINR;
 
-  const value = currency === 'USD' ? priceInUSD : priceInINR;
-  return parseFloat(value.toFixed(1));
+  const value = currency === 'USD' ? priceInUSD.toFixed(1) : parseInt(priceInINR+"");
+  return value;
 };
 
 export const getCurrencySymbol = (currency: string) => (currency === 'USD' ? '$' : '₹');
