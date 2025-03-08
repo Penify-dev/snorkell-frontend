@@ -334,13 +334,13 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
         visible={premiumModalVisible}
         onCancel={() => setPremiumModalVisible(false)}
         footer={[
-          <Button key="pro" type="primary" onClick={handleBuyPro} style={{ fontSize: '0.9rem' }}>
-            Buy Pro
+          <Button key="pro" type="primary" onClick={handleBuyPro} style={{ fontSize: '0.8rem' }}>
+            Buy Pro(25$)
           </Button>,
-          <Button key="fullrepo" type="primary" onClick={handleBuyFullRepo} style={{ fontSize: '0.9rem' }}>
+          <Button key="fullrepo" type="primary" onClick={handleBuyFullRepo} style={{ fontSize: '0.8rem' }}>
             Document Full Repo ({getCurrencySymbol(currency)}{convertPrices("1",currency, exchangeRateUSDToINR)})
           </Button>,
-          <Button key="free" onClick={handleTryFree} style={{ fontSize: '0.9rem' }} >
+          <Button key="free" onClick={handleTryFree} style={{ fontSize: '0.8rem' }} >
             Try Free({maxFilesForFreeRepo} files)
           </Button>,
         ]}
