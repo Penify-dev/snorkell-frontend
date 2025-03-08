@@ -1,6 +1,5 @@
 import { CrownOutlined, GithubOutlined, LinkOutlined } from '@ant-design/icons';
 import { GitAppUsageType, PlanType, getGitApp } from '@app/api/analytics.api';
-import { useFeedback } from '@app/hooks/useFeedback';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseSpace } from '@app/components/common/BaseSpace/BaseSpace';
 import { BaseSpin } from '@app/components/common/BaseSpin/BaseSpin';
@@ -12,17 +11,29 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import styled, { useTheme } from 'styled-components';
 import { DashboardTabs } from '../DashboardTabs/DashboardTabs';
+import { DashboardTerminal } from '../DashboardTerminal/DashboardTerminal';
 
-// A container to give a subtle, premium background and some padding.
-const PremiumContainer = styled.div`
-  background: linear-gradient(to bottom, #f7f7f7, #eeeeee);
-  border-radius: 8px;
+export const PremiumContainer = styled.div`
+  /* A subtle gradient with low-opacity whites for a dreamy effect */
+  background: #2a2a2a;
+
+  /* Neumorphic rounding */
+  border-radius: 16px;
+
+  /* Spacing inside the container */
   padding: 1.5rem;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+
+  /* Smooth animation when hovering */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      12px 12px 30px rgba(0, 0, 0, 0.25),
+      -12px -12px 30px rgba(255, 255, 255, 0.12);
+  }
 `;
 
-// A container for the header (title + buttons).
-// Add a subtle border or bottom separation, which can help with a premium separation of sections.
 const HeaderContainer = styled(Flex)`
   padding-bottom: 1rem;
   border-bottom: 1px solid #d9d9d9;
@@ -32,12 +43,11 @@ const HeaderContainer = styled(Flex)`
 const StyledBaseSpace = styled(BaseSpace)`
   .dashboard-crown-icon {
     font-size: 30px !important;
-    /* Metallic silver or gold accent. You can swap #c0c0c0 (silver) with #FFD700 (gold) */
-    color: #c0c0c0;
+    color: #ffa500; /* Revert to your original orange color */
     transition: color 0.3s, transform 0.3s;
 
     &:hover {
-      color: #a8a8a8;
+      color: #cc8400; /* Slightly darker orange on hover */
       transform: scale(1.1);
     }
   }
@@ -81,6 +91,7 @@ export const DashboardContent: React.FC = () => {
   const [premiumType, setPremiumType] = useState<Boolean>(params.has('premium'));
   const [repo, setRepo] = useState<GitAppUsageType>();
   const [isLoading, setIsLoading] = useState(true);
+  
 
   useEffect(() => {
     getGitApp(orgName || '', repoName || '', 'GITHUB')
@@ -107,14 +118,13 @@ export const DashboardContent: React.FC = () => {
   }
 
   return (
-    <PremiumContainer>
+    <PremiumContainer style={{ "boxShadow": premiumType ? "8px 8px 20px rgb(192 160 14 / 20%)": "8px 8px 20px rgba(0, 0, 0, 0.2), -8px -8px 20px rgba(255, 255, 255, 0.08)"}}>
       <HeaderContainer justify="space-between" align="center" wrap="wrap" gap=".75rem">
-        <Title level={4} style={{ marginBottom: '0' }}>
+        <Title level={4} style={{ marginBottom: '0', color: '#fff' }}>
           {orgName}/{repoName}
         </Title>
 
         <StyledBaseSpace size="middle">
-          {/* Show the premium crown if the user is not premium */}
           {!premiumType && (
             <BaseTooltip
               placement="topRight"
@@ -130,7 +140,6 @@ export const DashboardContent: React.FC = () => {
             </BaseTooltip>
           )}
 
-          {/* Netlify link (if available) */}
           <BaseTooltip
             placement="topRight"
             title={repo?.netlify?.site_url ? t('dashboard.archUrl') : t('dashboard.archUrlUnavailable')}
@@ -148,7 +157,6 @@ export const DashboardContent: React.FC = () => {
             />
           </BaseTooltip>
 
-          {/* GitHub link */}
           <BaseTooltip placement="topRight" title={t('dashboard.gitUrl')} color={theme.primary6}>
             <BaseButton
               type="link"
@@ -161,9 +169,7 @@ export const DashboardContent: React.FC = () => {
           </BaseTooltip>
         </StyledBaseSpace>
       </HeaderContainer>
-
-      {/* The rest of your Dashboard content */}
-      {repo && <DashboardTabs repoDetails={repo} />}
+      <DashboardTerminal repoDetails={repo}/>
     </PremiumContainer>
   );
 };

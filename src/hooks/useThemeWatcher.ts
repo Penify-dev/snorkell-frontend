@@ -1,9 +1,13 @@
 import { useEffect, useRef } from 'react';
-import { useAppSelector } from './reduxHooks';
+import { useAppDispatch, useAppSelector } from './reduxHooks';
+import { setTheme } from '@app/store/slices/themeSlice';
 
 export const useThemeWatcher = (): void => {
+  const dispatch = useAppDispatch();
+  dispatch(setTheme('light'));
   const theme = useAppSelector((state) => state.theme.theme);
   const root = useRef(document.querySelector(':root'));
+  
 
   useEffect(() => {
     const html = root.current;

@@ -1,6 +1,7 @@
-import { useMemo } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { Overlay } from '@app/components/common/Overlay/Overlay';
 import { useResponsive } from '@app/hooks/useResponsive';
+import { SiderTutorial } from '@app/components/tutorials/SiderTutorial';
 import * as S from './MainSider.styles';
 import { SiderLogo } from '../SiderLogo';
 import SiderMenu from '../SiderMenu/SiderMenu';
@@ -12,6 +13,14 @@ interface MainSiderProps {
 
 const MainSider: React.FC<MainSiderProps> = ({ isCollapsed, setCollapsed, ...props }) => {
   const { isDesktop, mobileOnly, tabletOnly } = useResponsive();
+  const [runTutorial, setRunTutorial] = useState(false);
+
+  useEffect(() => {
+    const tutorialComplete = localStorage.getItem('tutorialComplete');
+    if (!tutorialComplete) {
+      setRunTutorial(true);
+    }
+  }, []);
 
   const isCollapsible = useMemo(() => mobileOnly && tabletOnly, [mobileOnly, tabletOnly]);
 
@@ -19,6 +28,7 @@ const MainSider: React.FC<MainSiderProps> = ({ isCollapsed, setCollapsed, ...pro
 
   return (
     <>
+      <SiderTutorial run={runTutorial} setRun={setRunTutorial} />
       <S.Sider
         trigger={null}
         collapsed={!isDesktop && isCollapsed}

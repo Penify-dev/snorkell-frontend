@@ -76,27 +76,7 @@ export const TwoFactorAuth: React.FC = () => {
         }
         onFinish={onClickVerify}
       >
-        <Row>
-          <Col span={24}>
-            <TwoFactorSwitch isEnabled={isEnabled} setEnabled={setEnabled} />
-          </Col>
-
-          {isEnabled && (
-            <Col span={24}>
-              <TwoFactorOptions selectedOption={selectedOption} setSelectedOption={setSelectedOption} />
-            </Col>
-          )}
-        </Row>
       </BaseButtonsForm>
-      <S.AuthModal
-        destroyOnClose
-        open={isClickedVerify}
-        footer={false}
-        closable={false}
-        onCancel={() => setClickedVerify(false)}
-      >
-        <SecurityCodeForm onBack={() => setClickedVerify(false)} onFinish={onVerify} />
-      </S.AuthModal>
     </>
   );
 };

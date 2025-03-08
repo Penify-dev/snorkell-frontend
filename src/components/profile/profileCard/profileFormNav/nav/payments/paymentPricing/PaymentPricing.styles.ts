@@ -1,5 +1,5 @@
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
-import { BaseModal } from '@app/components/common/BaseModal/BaseModal';
+import { Modal, Radio } from 'antd';
 import styled from 'styled-components';
 
 export const PaymentSwitcher = styled.div`
@@ -31,8 +31,6 @@ export const PaymentSwitcher = styled.div`
 `;
 
 export const PricingCard = styled(BaseCard)`
-  background: ${({ theme }) => theme.priceBg};
-
   .ant-card-body {
     padding: 1.75rem;
 
@@ -111,16 +109,137 @@ export const PricingCard = styled(BaseCard)`
   }
 `;
 
-export const CheckoutModal = styled(BaseModal)`
-  table {
-    width: 100%;
-    border-collapse: collapse;
+export const CheckoutModal = styled(Modal)`
+  .ant-modal-content {
+    background: linear-gradient(145deg, #1f1f24, #18181d);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 20px 20px 60px #141417, -20px -20px 60px #24242b;
+  }
 
-    td,
-    th {
-      border: 1px solid ${({ theme }) => theme.priceLine};
-      padding: 8px 14px;
-      text-align: start;
+  .ant-modal-header {
+    background: transparent;
+    border: none;
+    padding: 24px 32px 0;
+  }
+
+  .ant-modal-title {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 1.75rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .ant-modal-body {
+    padding: 24px 32px;
+  }
+
+  .checkout-section {
+    background: linear-gradient(145deg, #1a1a1f, #15151a);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: inset 5px 5px 10px #111113, inset -5px -5px 10px #1f1f24;
+  }
+
+  .section-title {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    margin: 8px 0;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #1d1d22, #18181d);
+    box-shadow: 3px 3px 6px #131315, -3px -3px 6px #25252a;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 4px 4px 8px #131315, -4px -4px 8px #25252a;
+    }
+  }
+
+  .label {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+  }
+
+  .value {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+  }
+
+  .total-section {
+    margin-top: 24px;
+    padding: 20px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #2a2a32, #1f1f24);
+    box-shadow: 5px 5px 10px #141417, -5px -5px 10px #2a2a31;
+  }
+
+  .ant-modal-footer {
+    background: transparent;
+    border: none;
+    padding: 0 32px 24px;
+
+    .ant-btn {
+      border-radius: 12px;
+      height: 48px;
+      font-size: 1rem;
+      padding: 0 32px;
+      transition: all 0.3s ease;
+
+      &.ant-btn-primary {
+        background: linear-gradient(145deg, #3a7bc7, #4a90e2);
+        border: none;
+        box-shadow: 4px 4px 8px #131315, -4px -4px 8px #25252a;
+
+        &:hover {
+          transform: translateY(-2px);
+          background: linear-gradient(145deg, #4a90e2, #5aa0f2);
+          box-shadow: 6px 6px 12px #131315, -6px -6px 12px #25252a;
+        }
+
+        &:active {
+          transform: translateY(1px);
+        }
+      }
+    }
+  }
+`;
+
+export const RadioGroupStyled = styled(Radio.Group)`
+  display: flex;
+  gap: 12px;
+  
+  .ant-radio-button-wrapper {
+    border-radius: 10px;
+    height: 40px;
+    line-height: 38px;
+    background: linear-gradient(145deg, #1d1d22, #18181d);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 3px 3px 6px #131315, -3px -3px 6px #25252a;
+    
+    &:not(:first-child)::before {
+      width: 0 !important;
+    }
+    
+    &:hover {
+      transform: translateY(-1px);
+    }
+    
+    &.ant-radio-button-wrapper-checked {
+      background: linear-gradient(145deg, #2a2a32, #1f1f24);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #4a90e2;
     }
   }
 `;

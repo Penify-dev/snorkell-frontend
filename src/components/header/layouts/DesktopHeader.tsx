@@ -15,25 +15,30 @@ export const DesktopHeader: React.FC = () => {
   return (
     <BaseRow justify="space-between" align="middle">
       <S.TitleColumn xl={16} xxl={17}>
-        <BaseRow justify="space-between">
-          <BaseCol xl={15} xxl={12}>
-            <Title style={{ fontSize: '1.5rem' }}>{pageId}</Title>
-          </BaseCol>
+        <BaseRow align="middle">
+          <Title style={{ 
+            fontSize: '1.5rem',
+            color: '#e0e0e0',
+            margin: 0,
+            textShadow: '2px 2px 4px rgba(0, 0, 0, 0.3), -1px -1px 0 rgba(255, 255, 255, 0.1)'
+          }}>
+            {pageId}
+          </Title>
         </BaseRow>
       </S.TitleColumn>
 
       <S.ProfileColumn xl={8} xxl={7}>
-        <BaseRow align="middle" justify="end" gutter={[5, 5]}>
+        <BaseRow align="middle" justify="end" gutter={[16, 0]}>
           <BaseCol>
-            <BaseRow gutter={[{ xxl: 5 }, { xxl: 5 }]}>
-              <BaseCol>
-                <SettingsDropdown />
-              </BaseCol>
-            </BaseRow>
+            <S.HeaderAction>
+              <SettingsDropdown />
+            </S.HeaderAction>
           </BaseCol>
-
+          
           <BaseCol>
-            <ProfileDropdown />
+            <S.HeaderAction>
+              <ProfileDropdown />
+            </S.HeaderAction>
           </BaseCol>
         </BaseRow>
       </S.ProfileColumn>

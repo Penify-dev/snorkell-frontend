@@ -3,7 +3,7 @@ import { LeftOutlined } from '@ant-design/icons';
 import { BaseForm } from '@app/components/common/forms/BaseForm/BaseForm';
 import { BaseInput as CommonInput } from '@app/components/common/inputs/BaseInput/BaseInput';
 import { InputPassword as CommonInputPassword } from '@app/components/common/inputs/InputPassword/InputPassword';
-import loginBackground from '@app/assets/images/login-bg.webp';
+import loginBackground from '@app/assets/images/login.webp';
 import { media } from '@app/utils/utils';
 import { BaseCheckbox } from '@app/components/common/BaseCheckbox/BaseCheckbox';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
@@ -83,11 +83,11 @@ export const FormCheckbox = styled(BaseCheckbox)`
 
   & .ant-checkbox-inner {
     border-radius: 3px;
-    transform: scale(1.375);
+    transform: scale(0.775);
   }
 
   & .ant-checkbox-input {
-    transform: scale(1.375);
+    transform: scale(0.775);
   }
 `;
 
@@ -154,16 +154,50 @@ export const SubmitButton = styled(BaseButton)`
 `;
 
 export const SocialButton = styled(BaseButton)`
-  font-size: ${({ theme }) => theme.fontSizes.md};
-  font-weight: ${({ theme }) => theme.fontWeights.semibold};
-  color: ${({ theme }) => theme.primary};
-  border: 1px solid ${({ theme }) => theme.primary};
   width: 100%;
   margin-top: 1rem;
   display: flex;
-  justify-content: center;
   align-items: center;
-  background: transparent;
+  justify-content: center;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  border-radius: 50px; /* More rounded corners */
+
+  /* Font styling */
+  font-size: ${({ theme }) => theme.fontSizes.md};
+  font-weight: ${({ theme }) => theme.fontWeights.semibold};
+  color: #fff;
+  text-align: center; /* Ensure text is centered */
+
+  /* Neumorphic background */
+  background: linear-gradient(-45deg, rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.25));
+  background-color: #333; /* Base color */
+
+  /* Neumorphic shadows */
+  box-shadow: 
+    12px 12px 16px rgba(0, 0, 0, 0.25),  /* Darker shadow */
+    -8px -8px 12px rgba(255, 255, 255, 0.3); /* Lighter highlight */
+
+  transition: all 0.3s ease-in-out;
+
+  &:hover {
+    box-shadow: 
+      14px 14px 18px rgba(0, 0, 0, 0.3),
+      -10px -10px 14px rgba(255, 255, 255, 0.35);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    box-shadow: 
+      inset 12px 12px 16px rgba(0, 0, 0, 0.25),
+      inset -8px -8px 12px rgba(255, 255, 255, 0.3);
+    transform: translateY(0px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #666;
+  }
 `;
 
 export const FooterWrapper = styled.div`

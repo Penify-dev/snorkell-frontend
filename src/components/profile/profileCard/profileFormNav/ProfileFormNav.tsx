@@ -2,6 +2,7 @@ import React from 'react';
 import { Payments } from './nav/payments/Payments';
 import { PersonalInfo } from './nav/PersonalInfo/PersonalInfo';
 import { SecuritySettings } from './nav/SecuritySettings/SecuritySettings';
+import { PaymentHistory } from './nav/payments/paymentHistory/PaymentHistory/PaymentHistory';
 
 interface ProfileFormNavProps {
   menu: string;
@@ -23,6 +24,11 @@ export const ProfileFormNav: React.FC<ProfileFormNavProps> = ({ menu }) => {
 
     case 'payments': {
       currentMenu = <Payments />;
+      break;
+    }
+
+    case 'paymentsHistory': {
+      currentMenu = <PaymentHistory />;
       break;
     }
 

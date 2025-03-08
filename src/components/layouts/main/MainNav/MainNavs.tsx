@@ -53,7 +53,25 @@ export const MainNavs = () => {
 
   return (
     <MainBreadcrumbWrapper>
-      <MainBreadcrumb items={breadcrumbItems} />
+      <MainBreadcrumb
+        items={breadcrumbItems}
+        itemRender={(item, params, items) => {
+          const isLast = params.index === items.length - 1;
+          return (
+            <span style={{ display: 'flex', alignItems: 'center' }}>
+              {item.icon}
+              {isLast ? (
+                <span style={{ 
+                  fontWeight: 600,
+                  letterSpacing: '0.5px'
+                }}>
+                  {item.title}
+                </span>
+              ) : item.title}
+            </span>
+          );
+        }}
+      />
     </MainBreadcrumbWrapper>
   );
 };

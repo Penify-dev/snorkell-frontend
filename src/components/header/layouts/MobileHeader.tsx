@@ -10,17 +10,20 @@ interface MobileHeaderProps {
   isSiderOpened: boolean;
 }
 
+// MobileHeader.tsx
 export const MobileHeader: React.FC<MobileHeaderProps> = ({ toggleSider, isSiderOpened }) => {
   return (
     <BaseRow justify="space-between" align="middle">
       <BaseCol>
-        <ProfileDropdown />
+        <S.HeaderAction>
+          <ProfileDropdown />
+        </S.HeaderAction>
       </BaseCol>
 
       <BaseCol>
-        <BaseRow align="middle">
+        <S.HeaderAction>
           <SettingsDropdown />
-        </BaseRow>
+        </S.HeaderAction>
       </BaseCol>
 
       <S.BurgerCol>

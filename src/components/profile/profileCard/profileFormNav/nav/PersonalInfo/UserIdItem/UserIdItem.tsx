@@ -7,7 +7,7 @@ export const UserIdItem: React.FC = () => {
   const { t } = useTranslation();
 
   return (
-    <BaseButtonsForm.Item name="id" label={t('profilePage.heading.userID')}>
+    <BaseButtonsForm.Item name="id" label={t('profilePage.heading.userID')} $isSuccess={true}>
       <BaseInput disabled={true} />
     </BaseButtonsForm.Item>
   );

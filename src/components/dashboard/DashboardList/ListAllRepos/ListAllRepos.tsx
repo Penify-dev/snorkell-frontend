@@ -3,7 +3,6 @@ import { BaseSpin } from '@app/components/common/BaseSpin/BaseSpin';
 import { Flex } from 'antd';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { DashboardInfo } from '../../DashboardInfo/DashboardInfo';
 import { VendorDropdown, VendorIconKey, vendorIcon } from '../../common/VendorDropdown/VendorDropdown';
 import { InnerBaseCard, OuterBaseCard, TransparentCard } from './ListAllRepos.Styles';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
@@ -24,6 +23,8 @@ export const ListAllRepos: React.FC = () => {
   const [selectedVendor, setSelectedVendor] = useState('all');
   const [vendorOptions, setVendorOptions] = useState<string[]>([]);
   const watchedOnce = localStorage.getItem('watchedOnce');
+  
+
 
   useEffect(() => {
     getGitAppUsage()
@@ -83,10 +84,6 @@ export const ListAllRepos: React.FC = () => {
         <BaseSpin size="large" />
       </Flex>
     );
-  }
-
-  if (!isLoading && !watchedOnce) {
-    return <DashboardInfo />;
   }
 
   return (

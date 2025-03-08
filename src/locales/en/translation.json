@@ -4,6 +4,7 @@
     "activate": "Activate",
     "create": "Create",
     "createdAt": "Created At",
+    "lastUsed": "Last Used",
     "createMessage": "{{key}} created successfully",
     "createMessageErr": "Failed to create API Key. Please try again later!",
     "deactivate": "Deactivate",
@@ -13,7 +14,7 @@
     "deleteTempMessage": "The key has been deleted successfully",
     "key": "Key",
     "toggleMessage": "{{key}} updated successfully",
-    "toggleMessageErr": "Failed tp update API Key. Please try again later!"
+    "toggleMessageErr": "Failed to update API Key. Please try again later!"
   },
   "auth": {
     "common": {
@@ -67,8 +68,8 @@
     },
     "resetPassword": "Reset password",
     "securityCodeNoCode": "Didn't get a verification code?",
-    "securityCodeTitle": "Check your mail",
-    "sendInstructions": "Send instructions",
+    "securityCodeTitle": "Check your Email",
+    "sendInstructions": "Send Instructions",
     "signup": {
       "agree": "I agree to the",
       "alreadyHaveAccount": "Already have an account? Log in",
@@ -171,7 +172,7 @@
     "archUrl": "Click here to go to Architecture Documentation",
     "archUrlUnavailable": "Architecture Documentation is not available, please generate it.",
     "docGenLink": "Automated Documentation Generator",
-    "docstringsDocBtn": "Generate Repository Documentation",
+    "docstringsDocBtn": "Generate Full Repository Documentation",
     "featureList": {
       "list01": {
         "desc": "Easily generate docs directly from your GitHub repositories.",
@@ -339,21 +340,22 @@
       "gender": "Gender",
       "lang": "Language",
       "paymentDate": "Date",
-      "paymentHistory": "Payment History",
+      "paymentHistory": "Transactions History",
       "paymentHistoryErr": "No data available",
       "paymentStatus": "Status",
       "personalInfo": "Personal Info",
       "planType": "Plan Type",
       "referral": "Referral",
-      "referredBy": "Referrer ID (Add the User ID of the user who referred you).",
+      "referredBy": "Referrer ID (User ID of the user who referred you).",
       "userID": "User ID",
       "verified": "Verified",
       "zipcode": "Zipcode"
     },
     "nav": {
-      "payment": "Payments",
+      "payment": "Subscriptions",
       "personalInfo": "Personal Info",
-      "security": "Security Settings"
+      "security": "Security Settings",
+      "paymentsHistory": "Transactions History"
     },
     "success": "Success",
     "title": "Profile"
@@ -361,7 +363,7 @@
   "sidebar": {
     "apiKeys": "API Keys",
     "coupons": "Coupons",
-    "dashboard": "Dashboard",
+    "dashboard": "Git Repository",
     "dashboardMenu": "Documentation Generator",
     "payments": "Payments",
     "profilePage": "Profile Page",

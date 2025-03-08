@@ -12,37 +12,25 @@ export interface SidebarNavigationItem {
 export const sidebarNavigation: SidebarNavigationItem[] = [
   {
     title: 'sidebar.dashboard',
-    key: 'penify-dashboard',
+    key: 'penify-dashboard-class',
+    url: '/documentation-generator-dashboard',
     icon: <DashboardOutlined />,
-    children: [
-      {
-        title: 'sidebar.dashboardMenu',
-        key: 'documentation-generator-dashboard',
-        url: '/documentation-generator-dashboard',
-      },
-    ],
   },
   {
     title: 'sidebar.apiKeys',
-    key: 'penify-api-keys',
+    key: 'penify-api-keys-class',
     url: '/penify-api-keys',
     icon: <KeyOutlined />,
   },
   {
     title: 'sidebar.profilePage',
-    key: 'profile',
+    key: 'profile-page-class',
     url: '/profile',
     icon: <UserOutlined />,
   },
   {
-    title: 'sidebar.coupons',
-    key: 'redeem-coupon',
-    url: '/redeem-coupon',
-    icon: <GiftOutlined />,
-  },
-  {
     title: 'sidebar.payments',
-    key: 'payments',
+    key: 'payments-page-class',
     url: '/profile/payments',
     icon: <DollarOutlined />,
   },

@@ -6,9 +6,12 @@ interface BaseDropdownProps extends DropdownProps {
   children?: ReactNode;
 }
 
-export const BaseDropdown: React.FC = ({ children, ...props }: BaseDropdownProps) => {
+export const BaseDropdown: React.FC<BaseDropdownProps> = ({ children, ...props }) => {
   return (
-    <S.Dropdown getPopupContainer={(triggerNode) => triggerNode} {...props}>
+    <S.Dropdown 
+      getPopupContainer={() => document.body} 
+      {...props}
+    >
       {children}
     </S.Dropdown>
   );

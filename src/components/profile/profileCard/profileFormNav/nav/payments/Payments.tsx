@@ -1,5 +1,4 @@
 import React, { useMemo } from 'react';
-import { PaymentHistory } from './paymentHistory/PaymentHistory/PaymentHistory';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 import { useResponsive } from '@app/hooks/useResponsive';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
@@ -14,9 +13,6 @@ export const Payments: React.FC = () => {
       <BaseRow gutter={[0, 30]}>
         <BaseCol span={24}>
           <PaymentPricing />
-        </BaseCol>
-        <BaseCol span={24}>
-          <PaymentHistory />
         </BaseCol>
       </BaseRow>
     ),

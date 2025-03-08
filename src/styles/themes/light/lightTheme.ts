@@ -14,7 +14,7 @@ import {
 import type { ChartColors, ColorType, ITheme, IndexedPrimaries } from '../types';
 
 const colorTypes = {
-  primary: '#01509A',
+  primary: '#e0e0e0',
   success: '#30AF5B',
   warning: '#FFB155',
   error: '#FF5252',
@@ -46,7 +46,7 @@ const chartColors = {
   chartColor5Tint: '#FFC1C1',
 } as const satisfies ChartColors;
 
-const background = BASE_COLORS.white;
+const background = BASE_COLORS.gray;
 
 const rgb = Object.fromEntries(
   Object.entries({ ...colorTypes, ...indexedPrimaries, ...chartColors, background } satisfies ITheme['rgb']).map(
@@ -74,16 +74,16 @@ export const lightColorsTheme = {
   spinnerBase: '#f42f25',
   scroll: '#c5d3e0',
   border: '#cce1f4',
-  textMain: '#404040',
+  textMain: 'rgba(255, 255, 255, 0.85)',
   textLight: '#9A9B9F',
   textSuperLight: '#BEC0C6',
-  textSecondary: BASE_COLORS.white,
+  textSecondary: 'rgba(255, 255, 255, 0.65)',
   textDark: '#404040',
   textSiderPrimary: '#FFB765',
   textSiderSecondary: '#ffffff',
   subText: 'rgba(0, 0, 0, 0.45)',
   shadow: 'rgba(0, 0, 0, 0.07)',
-  boxShadow: '0 2px 8px 0 rgba(0, 0, 0, 0.07)',
+  boxShadow: '4px 4px 8px #1c1c1c,-4px -4px 8px #444444',
   boxShadowHover: '0 4px 16px 0 rgba(0, 0, 0, 0.2)',
   ...colorTypes,
   rgb,
@@ -103,15 +103,15 @@ export const lightColorsTheme = {
     warning: '#FFF4E7',
     error: '#FFE2E2',
   },
-  heading: '#13264d',
+  heading: '#f5f5f5',
   borderBase: '#bec0c6',
   disabled: 'rgba(0, 0, 0, 0.25)',
-  disabledBg: '#c5d3e0',
+  disabledBg: '#4f4f4f',
   layoutBodyBg: '#f8fbff',
   layoutHeaderBg: 'transparent',
   layoutSiderBg: 'linear-gradient(261.31deg, #006ccf -29.57%, #00509a 121.11%)',
   inputPlaceholder: '#404040',
-  itemHoverBg: '#f5f5f5',
+  itemHoverBg: 'black',
   backgroundColorBase: '#F5F5F5',
   avatarBg: '#ccc',
   alertTextColor: BASE_COLORS.white,

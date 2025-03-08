@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { UserModel } from '@app/domain/UserModel';
 import * as S from './ProfileInfo.styles';
 import { BaseAvatar } from '@app/components/common/BaseAvatar/BaseAvatar';
+import { fetchUserProfile } from '@app/store/slices/userSlice';
+import { useAppDispatch } from '@app/hooks/reduxHooks';
 
 interface ProfileInfoProps {
   profileData: UserModel | null;
@@ -36,8 +38,8 @@ const countKeys = (obj: { [key: string]: any }): KeyCountResult => {
 
 export const ProfileInfo: React.FC<ProfileInfoProps> = ({ profileData }) => {
   const { t } = useTranslation();
-
   const [fullness, setFullness] = useState(0);
+  // dispatch(fetchUserProfile());
 
   useEffect(() => {
     if (profileData) {
@@ -61,7 +63,6 @@ export const ProfileInfo: React.FC<ProfileInfoProps> = ({ profileData }) => {
       <S.FullnessWrapper>
         <S.FullnessLine width={fullness}>{fullness}%</S.FullnessLine>
       </S.FullnessWrapper>
-      <S.Text>{t('profilePage.fullness')}</S.Text>
     </S.Wrapper>
   ) : null;
 };

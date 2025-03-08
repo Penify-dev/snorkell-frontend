@@ -107,7 +107,6 @@ export const EmailItem: React.FC<EmailItemProps> = ({ emailId }) => {
         destroyOnClose
         open={isVerifyModalOpen}
         footer={false}
-        closable={false}
         onCancel={() => setIsVerifyModalOpen(false)}
       >
         <SecurityCodeForm

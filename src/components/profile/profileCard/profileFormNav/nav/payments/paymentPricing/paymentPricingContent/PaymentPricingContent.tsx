@@ -115,8 +115,9 @@ export const PaymentPricingContent: React.FC<PaymentContentProps> = ({
 
   return (
     <PaymentContext.Provider value={{ ...providerValues }}>
+      <PlanCheckoutModal />
       <BaseCol span={24} md={12} xxl={8}>
-        <PlanCheckoutModal />
+        
         <PlanPricingCard />
       </BaseCol>
     </PaymentContext.Provider>

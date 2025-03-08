@@ -62,3 +62,27 @@ export const ProfileColumn = styled(BaseCol)`
     padding: ${({ theme }) => `${theme.paddings.md} ${theme.paddings.xl}`};
   }
 `;
+
+export const HeaderAction = styled.div`
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0.5rem;
+  background: #2a2a2a;
+  box-shadow: 5px 5px 10px #1f1f1f,
+             -5px -5px 10px #353535;
+  transition: all 0.2s ease;
+
+  &:hover {
+    box-shadow: inset 5px 5px 10px #1f1f1f,
+               inset -5px -5px 10px #353535;
+  }
+
+  svg {
+    color: #e0e0e0;
+    font-size: 1.25rem;
+  }
+`;
