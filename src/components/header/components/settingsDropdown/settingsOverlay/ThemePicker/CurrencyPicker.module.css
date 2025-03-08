@@ -1,0 +1,26 @@
+.currencyPicker {
+  padding: 16px;
+  border-radius: 8px;
+  background-color: var(--background-color);
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  color: var(--text-main-color);
+}
+
+.switchContainer {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.currencyIcon {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

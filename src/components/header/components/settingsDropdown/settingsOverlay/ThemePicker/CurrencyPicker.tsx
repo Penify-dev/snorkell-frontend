@@ -1,9 +1,10 @@
 import React from 'react';
 import { ToggleSwitch } from '@app/components/common/ToggleSwitch/ToggleSwitch';
 import { useAppDispatch, useAppSelector } from '@app/hooks/reduxHooks';
-import { USDIcon } from '@app/components/common/icons/USDIcon';
-import { INRIcon } from '@app/components/common/icons/INRIcon';
 import { setCurrency } from '@app/store/slices/currencySlice';
+import { DollarOutlined } from '@ant-design/icons';
+import styles from './CurrencyPicker.module.css';
+import { RupeeIcon } from '@app/components/common/icons/RupeeIcon';
 
 export const CurrencyPicker: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -14,17 +15,19 @@ export const CurrencyPicker: React.FC = () => {
   };
 
   return (
-    <div className="currency-picker">
-      <h4>Currency</h4>
-      <ToggleSwitch
-        isFirstActive={currency === 'USD'}
-        firstIcon={<USDIcon />}
-        secondIcon={<INRIcon />}
-        onClickFirst={() => handleCurrencyChange('USD')}
-        onClickSecond={() => handleCurrencyChange('INR')}
-        firstTooltip="US Dollar"
-        secondTooltip="Indian Rupee"
-      />
+    <div className={styles.currencyPicker}>
+      <h4 className={styles.title}>Currency</h4>
+      <div className={styles.switchContainer}>
+        <ToggleSwitch
+          isFirstActive={currency === 'USD'}
+          firstIcon={<DollarOutlined className={styles.currencyIcon} />}
+          secondIcon={<RupeeIcon className={styles.currencyIcon} />}
+          onClickFirst={() => handleCurrencyChange('USD')}
+          onClickSecond={() => handleCurrencyChange('INR')}
+          firstTooltip="US Dollar"
+          secondTooltip="Indian Rupee"
+        />
+      </div>
     </div>
   );
 };
