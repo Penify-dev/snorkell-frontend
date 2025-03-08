@@ -4,6 +4,7 @@
     "activate": "Activate",
     "create": "Create",
     "createdAt": "Created At",
+    "lastUsed": "Last Used",
     "createMessage": "{{key}} created successfully",
     "createMessageErr": "Failed to create API Key. Please try again later!",
     "deactivate": "Deactivate",

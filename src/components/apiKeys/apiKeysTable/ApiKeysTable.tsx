@@ -133,7 +133,13 @@ export const ApiKeyTable: React.FC = () => {
       title: t('apiTable.createdAt'),
       dataIndex: 'createdAt',
       render: (text: string, record: ApiTableRow) =>
-        record.id !== -1 ? <span>{dayjs(text).format('DD-MM-YYYY HH:mm:ss')}</span> : <span></span>,
+        record.id !== -1 ? <span>{dayjs(text).format('DD-MM-YYYY HH:mm')}</span> : <span></span>,
+    },
+    {
+      title: t('apiTable.lastUsed'),
+      dataIndex: 'updatedAt',
+      render: (text: string, record: ApiTableRow) =>
+        record.id !== -1 ? <span>{dayjs(text).format('DD-MM-YYYY HH:mm')}</span> : <span></span>,
     },
     {
       title: t('apiTable.actions'),
