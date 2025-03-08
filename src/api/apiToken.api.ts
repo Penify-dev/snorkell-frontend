@@ -69,7 +69,10 @@ export const getApiTableData = (pagination: Pagination): Promise<ApiTableData> =
         if (resp.length === 0) {
           resp.push(noPrevData);
         } else {
-          resp.push(addLastEntry);
+          // resp.push(addLastEntry);
+          // add in the beginning
+          resp.unshift(addLastEntry);
+
         }
 
         res({
