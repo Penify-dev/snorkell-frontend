@@ -349,7 +349,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
           <ExclamationCircleOutlined style={{ fontSize: '48px', color: '#faad14' }} />
         </div>
         <p style={{ marginBottom: '0', textAlign: 'left' }}>
-          Your repository is on a <b>Free</b> plan.<br></br><br></br>You will be able to generate Documentation for up to <b>3 files in Private</b> or <b>10 files in Public </b>Repo.<br/><br/>Upgrade to unlock advanced features, or choose an alternative option:
+          Your repository is on a <b>Free</b> plan.<br></br><br></br>You will be able to generate 'Code Documentation' for up to <b>3 files in Private</b> or <b>10 files in Public </b>Repo.<br/><br/>You can either pay for a <b>Pro</b> plan or generate documentation for the entire repository for a one-time fee of <b>{getCurrencySymbol(currency)}{convertPrices("1",currency, exchangeRateUSDToINR)}</b>.<br/><br/>If you have any questions, please reach out to us from the "Chat" box in the bottom right corner.
         </p>
       </StyledModal>
     </StyledBaseCard>
