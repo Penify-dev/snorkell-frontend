@@ -11,8 +11,21 @@ export interface PaymentHistoryTypes {
   status: string;
 }
 
+export interface PlanOption {
+  amount: number;
+}
+
+export interface PlanTypes {
+  [key: string]: PlanOption; // For any additional plans that might be added in the future
+}
+
 export const getPaymentHistory = (): Promise<PaymentHistoryTypes[]> =>
   httpApi.get<PaymentHistoryTypes[]>(`/transactions`).then(({ data }) => data);
+
+
+export const getPlanPrice = (): Promise<PlanTypes> =>
+  httpApi.get<PlanTypes>(`/v1/analytics/pricePlan`).then(({ data }) => data);
+
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const getPaymentCards = (id: number): Promise<PaymentCard[]> =>

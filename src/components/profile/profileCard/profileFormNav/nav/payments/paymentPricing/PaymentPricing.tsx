@@ -15,6 +15,7 @@ import { DownOutlined } from '@ant-design/icons';
 import { Flex } from 'antd';
 import pricingData from './payment.json';
 import { PaymentPricingContent } from './paymentPricingContent/PaymentPricingContent';
+import { getPlanPrice, PlanTypes } from '@app/api/payment.api';
 
 export const PaymentPricing = () => {
   const location = useLocation();
@@ -47,6 +48,25 @@ export const PaymentPricing = () => {
         setExchangeRateUSDToINR(83);
         console.error('Unable to find exchange rate: ', err);
       });
+    
+      getPlanPrice()
+      .then((data: PlanTypes) => {
+        console.log('data', data);
+        pricingData.forEach((item) => {
+          
+          const monthKey = item.productPaymentPerMonth.price_id_monthly;
+          const yearKey = item.productPaymentPerYear.price_id_yearly;
+          console.log('monthKey', monthKey);
+          console.log('yearKey', yearKey);
+          if (!monthKey || !yearKey) {
+            return;
+          }
+          item.productPaymentPerMonth.planAmountPerMonth = data[monthKey].amount + "";
+          item.productPaymentPerYear.planAmountPerYear = data[yearKey].amount+"";
+          console.log('item', item);
+        }
+        );
+      })
   }, []);
 
   useEffect(() => {
