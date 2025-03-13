@@ -245,10 +245,6 @@ const DocumentationTools: React.FC<DocumentationToolsProps> = ({ repoDetails }) 
  *   - avg: Average (mean) value
  *   - min: Minimum value in the dataset
  *   - max: Maximum value in the dataset
- * 
- * @example
- * const stats = calculateMetrics([1, 2, 3, 4, 5]);
- * console.log(stats); // { total: 15, avg: 3, min: 1, max: 5 }
  */
 function calculateMetrics(data) {
   const total = data.reduce((sum, val) => sum + val, 0);

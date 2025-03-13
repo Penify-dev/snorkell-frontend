@@ -30,7 +30,7 @@ import { Loading } from '@app/components/common/Loading/Loading';
 import { StyledBaseCard, StyledModal } from './DocumentationCard.style';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 
-const { Text, Title } = Typography;
+const { Text } = Typography;
 
 // Enhanced styled components for better visual appeal
 const EnhancedCard = styled(BaseCard)`
@@ -39,14 +39,7 @@ const EnhancedCard = styled(BaseCard)`
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   transition: all 0.3s ease;
   border: none;
-  
-  .ant-card-body {
-    padding: 24px;
-    
-    @media only screen and (${media('sm')}) {
-      padding: 24px;
-    }
-  }
+
 `;
 
 const CardHeader = styled.div`
@@ -56,6 +49,7 @@ const CardHeader = styled.div`
   margin-bottom: 16px;
   flex-wrap: wrap;
   gap: 16px;
+  margin: 15px;
 `;
 
 const InfoSection = styled.div`

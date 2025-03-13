@@ -161,7 +161,7 @@ const DividerHandle = styled.div`
     color: #1e1e2e;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -60%);
     z-index: 1;
   }
 `;
