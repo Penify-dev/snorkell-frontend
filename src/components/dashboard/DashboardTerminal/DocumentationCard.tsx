@@ -219,10 +219,24 @@ const ProgressStatus = styled.div`
 `;
 
 const TerminalWrapper = styled.div`
-  margin-top: 20px;
   border-radius: 8px;
   overflow: hidden;
   transition: all 0.3s ease;
+`;
+
+const ButtonContainer = styled(Flex)`
+  justify-content: flex-end;
+  padding-top: 5px;
+  padding-right: 16px;
+  background-color: rgba(250, 250, 250, 0.5);
+`;
+
+const ActionButtonWrapper = styled.div`
+  margin-right: 12px;
+  
+  @media (max-width: 576px) {
+    margin-right: 8px;
+  }
 `;
 
 interface DocumentationCardProps {
@@ -549,9 +563,9 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
           {additionalMessage && getLimitInfo()}
         </InfoSection>
     <EnhancedCard className={className}>
-        
-        
-        <Flex align="center" gap={12} style={{ marginTop: 16 }}>
+      
+      <ButtonContainer align="center" gap={12}>
+        <ActionButtonWrapper>
           <ActionButton
             type="primary"
             icon={isStarted.inProgress ? <LoadingOutlined spin /> : <ThunderboltOutlined />}
@@ -560,21 +574,22 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
           >
             {getButtonLabel()}
           </ActionButton>
-          
-          {(terminalMessages.length > 1) && (
-            <BaseTooltip 
-              title={isTerminalOpen ? "Hide Terminal" : "Show Terminal"}
-              placement="top"
-              color={theme.primary6}
-            >
-              <SecondaryButton
-                type="default"
-                onClick={handlePopupClick}
-                icon={isTerminalOpen ? <EyeInvisibleOutlined /> : <EyeOutlined />}
-              />
-            </BaseTooltip>
-          )}
-        </Flex>
+        </ActionButtonWrapper>
+        
+        {(terminalMessages.length > 1) && (
+          <BaseTooltip 
+            title={isTerminalOpen ? "Hide Terminal" : "Show Terminal"}
+            placement="top"
+            color={theme.primary6}
+          >
+            <SecondaryButton
+              type="default"
+              onClick={handlePopupClick}
+              icon={isTerminalOpen ? <EyeInvisibleOutlined /> : <EyeOutlined />}
+            />
+          </BaseTooltip>
+        )}
+      </ButtonContainer>
       
       {/* Progress visualization */}
       {isStarted.inProgress && (
@@ -598,7 +613,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
           <CustomTerminal
             messages={terminalMessages}
             title={`${docType.charAt(0).toUpperCase() + docType.slice(1)} Documentation Logs`}
-            height="350px"
+            height="500px"
             onClear={handleClearTerminal}
           />
         </TerminalWrapper>

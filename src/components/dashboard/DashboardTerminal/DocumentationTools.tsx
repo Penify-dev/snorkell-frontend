@@ -70,10 +70,6 @@ const StyledTabs = styled(Tabs)`
     border-radius: 0 0 8px 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   }
-  
-  .ant-tabs-content {
-    padding: 20px;
-  }
 `;
 
 const EnhancedCard = styled(Card)`
