@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
-import { Card, Typography, Badge, Space, Tooltip, Modal, Dropdown } from 'antd';
+import { Card, Typography, Badge, Tooltip, Modal, Divider } from 'antd';
 import { 
   CopyOutlined, 
   DeleteOutlined, 
-  MoreOutlined, 
   EyeOutlined, 
   EyeInvisibleOutlined,
   KeyOutlined,
-  CheckCircleFilled,
   ClockCircleOutlined,
-  ExclamationCircleOutlined
+  ExclamationCircleOutlined,
+  CheckOutlined,
+  StopOutlined
 } from '@ant-design/icons';
 import { ApiTableRow, deleteApiToken, toggleApiToken } from '@app/api/apiToken.api';
 import { useTranslation } from 'react-i18next';
@@ -21,7 +21,7 @@ import styled from 'styled-components';
 
 dayjs.extend(relativeTime);
 
-const { Text, Paragraph } = Typography;
+const { Text } = Typography;
 const { confirm } = Modal;
 
 interface ApiKeyCardProps {
@@ -30,38 +30,84 @@ interface ApiKeyCardProps {
 }
 
 const StyledCard = styled(Card)`
-  border-radius: 10px;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  
+  .ant-card-body {
+    padding: 16px;
+  }
   
   &:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  }
+  
+  ${props => !props.data?.isActive && `
+    background-color: #fafafa;
+    opacity: 0.85;
+  `}
+`;
+
+const KeyDisplay = styled.div`
+  font-family: monospace;
+  font-size: 15px;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+  padding: 8px 12px;
+  margin: 12px 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  
+  .key-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .key-action {
+    margin-left: 8px;
+    flex-shrink: 0;
   }
 `;
 
-const KeyDisplay = styled(Text)`
-  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
-  letter-spacing: 1px;
-`;
-
-const TimeInfo = styled(Text)`
+const TimeInfo = styled.div`
   display: flex;
   align-items: center;
-  gap: 5px;
+  color: #8c8c8c;
+  font-size: 12px;
+  margin-bottom: 4px;
+  
+  svg {
+    margin-right: 6px;
+  }
+`;
+
+const ActionButton = styled(BaseButton)`
+  margin-right: 8px;
+  
+  &:last-child {
+    margin-right: 0;
+  }
 `;
 
 export const ApiKeyCard: React.FC<ApiKeyCardProps> = ({ apiKey, onUpdate }) => {
   const { t } = useTranslation();
   const { notification } = useFeedback();
   const [showFullKey, setShowFullKey] = useState(false);
+  const [copySuccess, setCopySuccess] = useState(false);
   
   const copyToClipboard = () => {
     navigator.clipboard.writeText(apiKey.key).then(
       () => {
+        setCopySuccess(true);
         notification.success({
           message: t('apiKeys.copied'),
-          description: t('apiKeys.copiedDesc'),
         });
+        
+        setTimeout(() => {
+          setCopySuccess(false);
+        }, 2000);
       },
       () => {
         notification.error({
@@ -120,85 +166,60 @@ export const ApiKeyCard: React.FC<ApiKeyCardProps> = ({ apiKey, onUpdate }) => {
     });
   };
 
-  const items = [
-    {
-      key: 'copy',
-      label: t('apiKeys.copy'),
-      icon: <CopyOutlined />,
-      onClick: copyToClipboard
-    },
-    {
-      key: 'toggle',
-      label: apiKey.isActive ? t('apiKeys.deactivate') : t('apiKeys.activate'),
-      icon: apiKey.isActive ? <EyeInvisibleOutlined /> : <EyeOutlined />,
-      onClick: handleToggle
-    },
-    {
-      key: 'delete',
-      label: t('apiKeys.delete'),
-      icon: <DeleteOutlined />,
-      danger: true,
-      onClick: handleDelete
-    }
-  ];
+  const statusBadge = apiKey.isActive 
+    ? <Badge status="success" text={t('apiKeys.active')} /> 
+    : <Badge status="default" text={t('apiKeys.inactive')} />;
   
   const keyDisplay = showFullKey 
     ? apiKey.key 
-    : `${apiKey.key.substring(0, 10)}...${apiKey.key.substring(apiKey.key.length - 4)}`;
-    
-  const statusBadge = apiKey.isActive 
-    ? <Badge status="success" text={<Text strong>{t('apiKeys.active')}</Text>} /> 
-    : <Badge status="default" text={<Text type="secondary">{t('apiKeys.inactive')}</Text>} />;
+    : `${apiKey.key.substring(0, 8)}...${apiKey.key.substring(apiKey.key.length - 4)}`;
 
   return (
-    <StyledCard
-      bodyStyle={{ padding: '16px' }}
-      bordered={false}
-      actions={[
-        <Tooltip title={showFullKey ? t('apiKeys.hideKey') : t('apiKeys.showKey')}>
-          <BaseButton 
-            type="text" 
-            icon={showFullKey ? <EyeInvisibleOutlined /> : <EyeOutlined />} 
-            onClick={() => setShowFullKey(!showFullKey)}
-          />
-        </Tooltip>,
-        <Tooltip title={t('apiKeys.copy')}>
-          <BaseButton type="text" icon={<CopyOutlined />} onClick={copyToClipboard} />
-        </Tooltip>,
-        <Dropdown menu={{ items }} placement="bottomRight" trigger={['click']}>
-          <BaseButton type="text" icon={<MoreOutlined />} />
-        </Dropdown>
-      ]}
+    <StyledCard 
+      size="small" 
+      bordered
+      data={{ isActive: apiKey.isActive }}
     >
-      <Space direction="vertical" size="small" style={{ width: '100%' }}>
-        <Space size="middle" style={{ width: '100%', justifyContent: 'space-between' }}>
-          <Space>
-            <KeyOutlined style={{ color: '#8c8c8c' }} />
-            {statusBadge}
-          </Space>
-          {apiKey.isActive && <CheckCircleFilled style={{ color: '#52c41a' }} />}
-        </Space>
-        
-        <KeyDisplay 
-          copyable={false} 
-          style={{ fontSize: '16px', cursor: 'pointer' }}
-          onClick={() => setShowFullKey(!showFullKey)}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', alignItems: 'center' }}>
+          <KeyOutlined style={{ marginRight: 8, color: '#8c8c8c' }} />
+          {statusBadge}
+        </div>
+      </div>
+      
+      <KeyDisplay>
+        <div className="key-text">{keyDisplay}</div>
+      </KeyDisplay>
+      
+      <div style={{ marginBottom: 12 }}>
+        <TimeInfo>
+          <ClockCircleOutlined /> {t('apiKeys.created')}: {dayjs(apiKey.createdAt).format('MMM D, YYYY')}
+        </TimeInfo>
+        <TimeInfo>
+          <ClockCircleOutlined /> {t('apiKeys.lastUsed')}: {dayjs(apiKey.updatedAt).fromNow()}
+        </TimeInfo>
+      </div>
+      
+      <Divider style={{ margin: '12px 0' }} />
+      
+      <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: 4 }}>
+        <ActionButton 
+          size="small" 
+          onClick={handleToggle}
+          icon={apiKey.isActive ? <StopOutlined /> : <CheckOutlined />}
         >
-          {keyDisplay}
-        </KeyDisplay>
+          {apiKey.isActive ? t('apiKeys.deactivate') : t('apiKeys.activate')}
+        </ActionButton>
         
-        <Space direction="vertical" size={0} style={{ marginTop: '8px' }}>
-          <TimeInfo type="secondary">
-            <ClockCircleOutlined />
-            {t('apiKeys.created')}: {dayjs(apiKey.createdAt).format('MMM D, YYYY')}
-          </TimeInfo>
-          
-          <TimeInfo type="secondary">
-            <ClockCircleOutlined />
-            {t('apiKeys.lastUsed')}: {dayjs(apiKey.updatedAt).fromNow()}
-          </TimeInfo>
-        </Space>
-      </Space>
+        <ActionButton 
+          danger 
+          size="small"
+          onClick={handleDelete}
+          icon={<DeleteOutlined />}
+        >
+          {t('apiKeys.delete')}
+        </ActionButton>
+      </div>
     </StyledCard>
   );
 };

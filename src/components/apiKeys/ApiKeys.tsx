@@ -103,9 +103,9 @@ export const ApiKeys: React.FC<ApiKeysProps> = ({ searchTerm = '', onCreateClick
 
   return (
     <BaseRow gutter={[20, 20]} style={{ marginTop: '1rem' }}>
-      <BaseCol xs={24} lg={16}>
+      <BaseCol xs={24} lg={17}>
         <BaseRow gutter={[0, 16]}>
-          <BaseCol span={24} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <BaseCol span={24} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
             <Title level={5} style={{ margin: 0 }}>
               <KeyOutlined style={{ marginRight: '8px' }} />
               {t('apiKeys.yourKeys')}
@@ -125,7 +125,7 @@ export const ApiKeys: React.FC<ApiKeysProps> = ({ searchTerm = '', onCreateClick
             {apiKeys.loading ? (
               <BaseRow gutter={[16, 16]}>
                 {[...Array(3)].map((_, i) => (
-                  <BaseCol key={i} xs={24} md={isTablet ? 12 : 24} lg={24}>
+                  <BaseCol key={i} xs={24} md={isTablet ? 12 : 24} lg={8}>
                     <Skeleton active paragraph={{ rows: 2 }} />
                   </BaseCol>
                 ))}
@@ -143,7 +143,7 @@ export const ApiKeys: React.FC<ApiKeysProps> = ({ searchTerm = '', onCreateClick
       </BaseCol>
       
       {isDesktop && (
-        <BaseCol xs={24} lg={8}>
+        <BaseCol xs={24} lg={7}>
           <SecurityTips />
         </BaseCol>
       )}

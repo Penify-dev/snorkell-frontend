@@ -12,7 +12,7 @@ interface ApiKeyListProps {
 }
 
 export const ApiKeyList: React.FC<ApiKeyListProps> = ({ apiKeys, onUpdate }) => {
-  const { isTablet } = useResponsive();
+  const { isTablet, isDesktop } = useResponsive();
   
   // Animation variants for list items
   const container = {
@@ -20,14 +20,25 @@ export const ApiKeyList: React.FC<ApiKeyListProps> = ({ apiKeys, onUpdate }) => 
     show: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1
+        staggerChildren: 0.08
       }
     }
   };
   
   const item = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0 }
+    hidden: { opacity: 0, y: 15 },
+    show: { 
+      opacity: 1, 
+      y: 0, 
+      transition: { duration: 0.3 } 
+    }
+  };
+  
+  // Determine column width based on responsive state
+  const getColumnWidth = () => {
+    if (isDesktop) return 8; // 3 cards per row
+    if (isTablet) return 12; // 2 cards per row
+    return 24; // 1 card per row on mobile
   };
   
   return (
@@ -38,7 +49,7 @@ export const ApiKeyList: React.FC<ApiKeyListProps> = ({ apiKeys, onUpdate }) => 
     >
       <BaseRow gutter={[16, 16]}>
         {apiKeys.map((apiKey) => (
-          <BaseCol key={apiKey.id} xs={24} md={isTablet ? 12 : 24}>
+          <BaseCol key={apiKey.id} xs={24} md={getColumnWidth()}>
             <motion.div variants={item}>
               <ApiKeyCard apiKey={apiKey} onUpdate={onUpdate} />
             </motion.div>
