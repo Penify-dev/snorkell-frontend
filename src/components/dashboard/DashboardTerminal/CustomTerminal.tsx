@@ -8,7 +8,9 @@ import {
   CloseCircleFilled,
   InfoCircleFilled,
   WarningFilled,
-  CodeFilled
+  CodeFilled,
+  FullscreenOutlined,
+  FullscreenExitOutlined
 } from '@ant-design/icons';
 import { Button, Tooltip, Typography, message } from 'antd';
 import styled from 'styled-components';
@@ -37,17 +39,24 @@ interface CustomTerminalProps {
   onClear?: () => void;
 }
 
-const TerminalWrapper = styled.div<{ height?: string }>`
+const TerminalWrapper = styled.div<{ height?: string; fullScreen?: boolean }>`
   font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
   background-color: #1e1e1e;
-  border-radius: 8px;
+  border-radius: ${props => props.fullScreen ? '0' : '8px'};
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  height: ${props => props.height || '300px'};
-  margin: 16px;
+  height: ${props => props.fullScreen ? '100vh' : props.height || '300px'};
+  margin: ${props => props.fullScreen ? '0' : '16px'};
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   border: 1px solid #333;
+  position: ${props => props.fullScreen ? 'fixed' : 'relative'};
+  top: ${props => props.fullScreen ? '0' : 'auto'};
+  left: ${props => props.fullScreen ? '0' : 'auto'};
+  right: ${props => props.fullScreen ? '0' : 'auto'};
+  bottom: ${props => props.fullScreen ? '0' : 'auto'};
+  z-index: ${props => props.fullScreen ? '9999' : 'auto'};
+  width: ${props => props.fullScreen ? '100%' : 'auto'};
 `;
 
 const TerminalHeader = styled.div`
@@ -187,12 +196,27 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
 }) => {
   const contentRef = useRef<HTMLDivElement>(null);
   const [isAutoScroll, setIsAutoScroll] = useState(true);
+  const [isFullScreen, setIsFullScreen] = useState(false);
 
   useEffect(() => {
     if (contentRef.current && isAutoScroll) {
       contentRef.current.scrollTop = contentRef.current.scrollHeight;
     }
   }, [messages, isAutoScroll]);
+
+  // Add event listener for ESC key to exit full screen
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && isFullScreen) {
+        setIsFullScreen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isFullScreen]);
 
   const handleCopy = () => {
     const text = messages.map(msg => `[${msg.timestamp.toLocaleTimeString()}] [${msg.type.toUpperCase()}] ${msg.content}`).join('\n');
@@ -209,6 +233,10 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
 
   const toggleAutoScroll = () => {
     setIsAutoScroll(!isAutoScroll);
+  };
+
+  const toggleFullScreen = () => {
+    setIsFullScreen(!isFullScreen);
   };
 
   const getMessageIcon = (type: MessageType) => {
@@ -256,7 +284,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
   };
 
   return (
-    <TerminalWrapper height={height}>
+    <TerminalWrapper height={height} fullScreen={isFullScreen}>
       <TerminalHeader>
         <TerminalTitle>{title}</TerminalTitle>
         <HeaderButtons>
@@ -276,6 +304,15 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
               size="small"
               onClick={toggleAutoScroll}
               style={{ color: isAutoScroll ? '#1890ff' : '#e0e0e0' }}
+            />
+          </Tooltip>
+          <Tooltip title={isFullScreen ? 'Exit full screen' : 'Full screen mode'}>
+            <Button 
+              type="text" 
+              icon={isFullScreen ? <FullscreenExitOutlined /> : <FullscreenOutlined />} 
+              size="small"
+              onClick={toggleFullScreen}
+              style={{ color: '#e0e0e0' }}
             />
           </Tooltip>
           <Tooltip title="Clear terminal">
