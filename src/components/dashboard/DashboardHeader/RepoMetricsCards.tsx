@@ -1,6 +1,6 @@
 import React from 'react';
-import { Card, Row, Col, Typography, Tooltip, Progress, Button, Space } from 'antd';
-import { FileOutlined, CheckCircleOutlined, WarningOutlined, BookOutlined, BranchesOutlined, InfoCircleOutlined } from '@ant-design/icons';
+import { Card, Row, Col, Typography, Tooltip, Progress } from 'antd';
+import { FileOutlined, CheckCircleOutlined, WarningOutlined, BookOutlined, BranchesOutlined } from '@ant-design/icons';
 import styled from 'styled-components';
 import { GitAppUsageType } from '@app/api/analytics.api';
 
@@ -15,7 +15,6 @@ interface RepoMetricsCardsProps {
     readmeScore: number;
     codeCoverage: number;
   };
-  analysisComplete?: boolean;
 }
 
 const MetricCard = styled(Card)`
@@ -58,28 +57,7 @@ const MetricLabel = styled(Text)`
   margin-bottom: 8px;
 `;
 
-const PlaceholderOverlay = styled.div`
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(255, 255, 255, 0.85);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 16px;
-  z-index: 5;
-  border-radius: 10px;
-`;
-
-const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ 
-  repoDetails, 
-  documentationStats, 
-  analysisComplete = false 
-}) => {
+const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, documentationStats }) => {
   // Default values if stats are not provided
   const {
     totalFiles = 100,
@@ -103,14 +81,6 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({
           <Tooltip title={`${documentationPercentage}% of files have documentation`}>
             <Progress percent={documentationPercentage} size="small" strokeColor="#1890ff" />
           </Tooltip>
-          
-          {!analysisComplete && (
-            <PlaceholderOverlay>
-              <InfoCircleOutlined style={{ fontSize: 24, color: '#1890ff', marginBottom: 8 }} />
-              <Text strong>Waiting for Analysis</Text>
-              <Text type="secondary" style={{ fontSize: '12px' }}>Run documentation analysis to see metrics</Text>
-            </PlaceholderOverlay>
-          )}
         </MetricCard>
       </Col>
       
@@ -128,14 +98,6 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({
               strokeColor="#f5222d" 
             />
           </Tooltip>
-          
-          {!analysisComplete && (
-            <PlaceholderOverlay>
-              <InfoCircleOutlined style={{ fontSize: 24, color: '#f5222d', marginBottom: 8 }} />
-              <Text strong>Waiting for Analysis</Text>
-              <Text type="secondary" style={{ fontSize: '12px' }}>Run documentation analysis to see metrics</Text>
-            </PlaceholderOverlay>
-          )}
         </MetricCard>
       </Col>
       
@@ -153,13 +115,27 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({
               strokeColor={readmeScore > 70 ? '#52c41a' : readmeScore > 40 ? '#faad14' : '#f5222d'} 
             />
           </Tooltip>
-          
-          {!analysisComplete && (
-            <PlaceholderOverlay>
-              <InfoCircleOutlined style={{ fontSize: 24, color: '#52c41a', marginBottom: 8 }} />
-              <Text strong>Waiting for Analysis</Text>
-              <Text type="secondary" style={{ fontSize: '12px' }}>Run documentation analysis to see metrics</Text>
-            </PlaceholderOverlay>
-          )}
         </MetricCard>
       </Col>
+      
+      <Col xs={24} sm={12} md={8} lg={6}>
+        <MetricCard>
+          <IconWrapper style={{ color: '#722ed1' }}>
+            <BranchesOutlined />
+          </IconWrapper>
+          <MetricValue level={3}>{codeCoverage}%</MetricValue>
+          <MetricLabel>Code Documentation Coverage</MetricLabel>
+          <Tooltip title="Percentage of functions with documentation">
+            <Progress 
+              percent={codeCoverage} 
+              size="small" 
+              strokeColor={codeCoverage > 70 ? '#52c41a' : codeCoverage > 40 ? '#faad14' : '#f5222d'} 
+            />
+          </Tooltip>
+        </MetricCard>
+      </Col>
+    </Row>
+  );
+};
+
+export default RepoMetricsCards;

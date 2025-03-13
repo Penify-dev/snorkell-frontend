@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Row, Col, Typography, Space, Divider, Card } from 'antd';
+import React from 'react';
+import { Row, Col, Typography, Space, Divider } from 'antd';
 import styled from 'styled-components';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
@@ -8,6 +8,7 @@ import { useAppSelector } from '@app/hooks/reduxHooks';
 import DocumentationTools from './DocumentationTools';
 import RepoMetricsCards from '../DashboardHeader/RepoMetricsCards';
 import CodeCoverageChart from '../CodeCoverageChart/CodeCoverageChart';
+import ReadmeAnalysisCard from './ReadmeAnalysisCard';
 import { useTranslation } from 'react-i18next';
 
 const { Title } = Typography;
@@ -39,13 +40,6 @@ interface DashboardTerminalProps {
 export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetails }) => {
   const user = useAppSelector((state) => state.user.user);
   const { t } = useTranslation();
-  const [analysisComplete, setAnalysisComplete] = useState(false);
-  
-  // Event handler to update analysis status when CodeCoverageChart completes analysis
-  const handleAnalysisComplete = () => {
-    setAnalysisComplete(true);
-  };
-  
   if (!user) return null;
   
   // Mock data - in a real implementation this would come from your API
@@ -64,32 +58,24 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
         <BaseRow gutter={[0, 24]}>
           <BaseCol span={24}>
             <RepoMetricsCards 
-              repoDetails={repoDetails}
-              documentationStats={documentationStats}
-              analysisComplete={analysisComplete}
+              repoDetails={repoDetails} 
+              documentationStats={documentationStats} 
             />
+          </BaseCol>
+        </BaseRow>
+        
+        <StyledDivider />
+        
+        {/* Documentation Tools Section */}
+        <BaseRow gutter={[24, 24]}>
+          <BaseCol xs={24} lg={16}>
             <DocumentationTools repoDetails={repoDetails} />
           </BaseCol>
           
           <BaseCol xs={24} lg={8}>
             <Space direction="vertical" style={{ width: '100%' }} size={24}>
               <CodeCoverageChart />
-              
-              <Card
-                title={<Title level={4} style={{ margin: 0 }}>README Analysis</Title>}
-                style={{ borderRadius: '10px', boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)' }}
-              >
-                <ul style={{ paddingLeft: 20 }}>
-                  <li>Has project introduction</li>
-                  <li>Includes installation guide</li>
-                  <li style={{ color: 'red' }}>Missing API documentation</li>
-                  <li style={{ color: 'red' }}>Missing examples</li>
-                  <li>Has license information</li>
-                </ul>
-                <Typography.Paragraph type="secondary" style={{ marginTop: 16 }}>
-                  Score: <Typography.Text strong>3/5</Typography.Text>
-                </Typography.Paragraph>
-              </Card>
+              <ReadmeAnalysisCard repoName={repoDetails.repo_name} />
             </Space>
           </BaseCol>
         </BaseRow>
