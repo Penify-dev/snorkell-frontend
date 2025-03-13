@@ -50,31 +50,8 @@ export const toggleApiToken = (id: number): Promise<Record<string, string>> =>
 
 export const getApiTableData = (pagination: Pagination): Promise<ApiTableData> => {
   return new Promise((res) => {
-    const noPrevData = {
-      id: -1,
-      key: "No API key found, please click an 'Create' button to generate one.",
-      createdAt: new Date(),
-      isActive: false,
-    };
-
-    const addLastEntry = {
-      id: -1,
-      key: "Please click an 'Create' button to generate one.",
-      createdAt: new Date(),
-      isActive: false,
-    };
-
     getAllApiToken()
       .then((resp) => {
-        if (resp.length === 0) {
-          resp.push(noPrevData);
-        } else {
-          // resp.push(addLastEntry);
-          // add in the beginning
-          resp.unshift(addLastEntry);
-
-        }
-
         res({
           data: resp,
           pagination: { ...pagination, total: resp.length },
