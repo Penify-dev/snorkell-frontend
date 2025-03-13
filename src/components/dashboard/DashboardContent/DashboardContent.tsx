@@ -1,6 +1,5 @@
 import { CrownOutlined, GithubOutlined, LinkOutlined } from '@ant-design/icons';
 import { GitAppUsageType, PlanType, getGitApp } from '@app/api/analytics.api';
-import { useFeedback } from '@app/hooks/useFeedback';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseSpace } from '@app/components/common/BaseSpace/BaseSpace';
 import { BaseSpin } from '@app/components/common/BaseSpin/BaseSpin';
@@ -11,7 +10,6 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import styled, { useTheme } from 'styled-components';
-import { DashboardTabs } from '../DashboardTabs/DashboardTabs';
 import { DashboardTerminal } from '../DashboardTerminal/DashboardTerminal';
 
 // A container to give a subtle, premium background and some padding.
@@ -79,7 +77,7 @@ export const DashboardContent: React.FC = () => {
   const { repoName, orgName } = useParams();
   const [params] = useSearchParams();
 
-  const [premiumType, setPremiumType] = useState<Boolean>(params.has('premium'));
+  const [premiumType, setPremiumType] = useState<boolean>(params.has('premium'));
   const [repo, setRepo] = useState<GitAppUsageType>();
   const [isLoading, setIsLoading] = useState(true);
 
