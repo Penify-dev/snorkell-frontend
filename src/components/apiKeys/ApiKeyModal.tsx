@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { Modal, Steps, Typography, Input, Alert, Space, Result } from 'antd';
+import { Modal, Steps, Typography, Input, Alert, Space } from 'antd';
 import { 
   CopyOutlined, 
   KeyOutlined, 
   SafetyOutlined, 
   CheckCircleOutlined, 
-  LoadingOutlined 
+  LoadingOutlined,
+  CheckOutlined
 } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import { createApiToken } from '@app/api/apiToken.api';
@@ -14,33 +15,48 @@ import { useFeedback } from '@app/hooks/useFeedback';
 import styled from 'styled-components';
 
 const { Text, Paragraph, Title } = Typography;
-const { Step } = Steps;
 
 interface ApiKeyModalProps {
   visible: boolean;
   onClose: () => void;
 }
 
+const StepContent = styled.div`
+  padding: 16px 0;
+`;
+
 const KeyBox = styled.div`
-  background-color: rgba(24, 144, 255, 0.05);
-  border: 1px solid rgba(24, 144, 255, 0.3);
-  border-radius: 8px;
-  padding: 16px;
-  margin: 16px 0;
+  background-color: #f5f5f5;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  padding: 12px;
   position: relative;
+  display: flex;
+  align-items: center;
+  margin: 16px 0;
 `;
 
 const KeyText = styled(Input)`
-  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
-  font-size: 16px;
-  letter-spacing: 1px;
-  text-align: center;
+  font-family: monospace;
+  font-size: 14px;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  
+  .ant-input {
+    font-family: monospace;
+  }
 `;
 
-const CheckIcon = styled(CheckCircleOutlined)`
+const SuccessContainer = styled.div`
+  text-align: center;
+  padding: 24px 0;
+`;
+
+const SuccessIcon = styled(CheckCircleOutlined)`
+  font-size: 48px;
   color: #52c41a;
-  font-size: 18px;
-  margin-left: 8px;
+  margin-bottom: 16px;
 `;
 
 export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({ visible, onClose }) => {
@@ -85,7 +101,6 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({ visible, onClose }) =>
           setCopied(true);
           notification.success({
             message: t('apiKeys.copied'),
-            description: t('apiKeys.copiedDesc'),
           });
         },
         () => {
@@ -97,105 +112,115 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({ visible, onClose }) =>
     }
   };
 
-  const steps = [
-    {
-      title: t('apiKeys.generateStep'),
-      content: (
-        <Space direction="vertical" size="large" style={{ width: '100%', textAlign: 'center', padding: '20px 0' }}>
-          <KeyOutlined style={{ fontSize: '48px', color: '#1890ff' }} />
-          
-          <Title level={4}>{t('apiKeys.readyToGenerate')}</Title>
-          
-          <Paragraph>
-            {t('apiKeys.generateDescription')}
+  const renderStep1 = () => (
+    <StepContent>
+      <Space direction="vertical" size="middle" style={{ width: '100%' }}>
+        <div style={{ textAlign: 'center', marginBottom: '8px' }}>
+          <KeyOutlined style={{ fontSize: '36px', color: '#1890ff' }} />
+          <Title level={4} style={{ marginTop: '12px', marginBottom: '8px' }}>
+            {t('apiKeys.readyToGenerate', 'Generate New API Key')}
+          </Title>
+          <Paragraph style={{ maxWidth: '450px', margin: '0 auto' }}>
+            {t('apiKeys.generateDescription', 'Create an API key to access our services programmatically.')}
           </Paragraph>
-          
-          <Alert
-            message={t('apiKeys.securityNote')}
-            description={t('apiKeys.securityNoteDesc')}
-            type="warning"
-            showIcon
-            style={{ textAlign: 'left', marginTop: '16px' }}
-          />
-          
+        </div>
+        
+        <Alert
+          message={t('apiKeys.securityNote', 'Security Note')}
+          description={t('apiKeys.securityNoteDesc', 'Keep your API key secure. Anyone with your key has the same access as you.')}
+          type="warning"
+          showIcon
+          style={{ marginBottom: '16px' }}
+        />
+        
+        <div style={{ textAlign: 'center' }}>
           <BaseButton 
-            type="primary" 
-            size="large"
+            type="primary"
             onClick={handleGenerateKey}
             loading={loading}
-            style={{ marginTop: '16px' }}
           >
-            {t('apiKeys.generateButton')}
+            {t('apiKeys.generateButton', 'Generate Key')}
           </BaseButton>
-        </Space>
-      ),
-    },
-    {
-      title: t('apiKeys.secureStep'),
-      content: (
-        <Space direction="vertical" size="large" style={{ width: '100%', padding: '20px 0' }}>
-          <Alert
-            message={t('apiKeys.importantNote')}
-            description={t('apiKeys.showOnce')}
-            type="warning"
-            showIcon
-            style={{ marginBottom: '20px' }}
-          />
-          
-          <Title level={5}>{t('apiKeys.yourNewKey')}</Title>
-          
+        </div>
+      </Space>
+    </StepContent>
+  );
+
+  const renderStep2 = () => (
+    <StepContent>
+      <Space direction="vertical" size="middle" style={{ width: '100%' }}>
+        <Alert
+          message={t('apiKeys.importantNote', 'Important')}
+          description={t('apiKeys.showOnce', 'This API key will only be shown once. Copy it now and store it securely.')}
+          type="warning"
+          showIcon
+        />
+        
+        <div>
+          <Text type="secondary">{t('apiKeys.yourNewKey', 'Your new API key:')}</Text>
           <KeyBox>
             <KeyText
               value={apiKey}
               readOnly
-              bordered={false}
-              style={{ backgroundColor: 'transparent' }}
+              onClick={() => copyToClipboard()}
             />
             <BaseButton
+              size="small"
               type="primary"
-              icon={copied ? <CheckIcon /> : <CopyOutlined />}
+              icon={copied ? <CheckOutlined /> : <CopyOutlined />}
               onClick={copyToClipboard}
-              style={{ 
-                position: 'absolute', 
-                right: '8px', 
-                top: '50%', 
-                transform: 'translateY(-50%)'
-              }}
+              style={{ marginLeft: '8px' }}
             >
-              {copied ? t('apiKeys.copied') : t('apiKeys.copy')}
+              {copied ? t('apiKeys.copied', 'Copied') : t('apiKeys.copy', 'Copy')}
             </BaseButton>
           </KeyBox>
           
-          <Paragraph type="secondary">
-            {t('apiKeys.copyPrompt')}
-          </Paragraph>
-          
+          <Text type="secondary">
+            {t('apiKeys.copyPrompt', 'Please copy this key now as you won\'t be able to see it again.')}
+          </Text>
+        </div>
+        
+        <div style={{ textAlign: 'center', marginTop: '8px' }}>
           <BaseButton 
             type="primary"
             onClick={() => setCurrentStep(2)}
             disabled={!copied}
-            style={{ marginTop: '16px' }}
           >
-            {t('apiKeys.nextStep')}
+            {t('apiKeys.nextStep', 'I\'ve Copied My Key')}
           </BaseButton>
-        </Space>
-      ),
+        </div>
+      </Space>
+    </StepContent>
+  );
+
+  const renderStep3 = () => (
+    <SuccessContainer>
+      <SuccessIcon />
+      <Title level={4} style={{ marginBottom: '8px' }}>
+        {t('apiKeys.success', 'API Key Created Successfully')}
+      </Title>
+      <Paragraph>
+        {t('apiKeys.successDesc', 'Your new API key has been created and is ready to use.')}
+      </Paragraph>
+      <BaseButton type="primary" onClick={handleClose} style={{ marginTop: '16px' }}>
+        {t('apiKeys.done', 'Done')}
+      </BaseButton>
+    </SuccessContainer>
+  );
+
+  const steps = [
+    {
+      title: t('apiKeys.generateStep', 'Generate'),
+      content: renderStep1()
     },
     {
-      title: t('apiKeys.completeStep'),
-      content: (
-        <Result
-          status="success"
-          title={t('apiKeys.success')}
-          subTitle={t('apiKeys.successDesc')}
-          extra={
-            <BaseButton type="primary" onClick={handleClose}>
-              {t('apiKeys.done')}
-            </BaseButton>
-          }
-        />
-      ),
+      title: t('apiKeys.secureStep', 'Secure'),
+      content: renderStep2()
     },
+    {
+      title: t('apiKeys.completeStep', 'Complete'),
+      content: renderStep3()
+    }
   ];
 
   return (
@@ -203,21 +228,22 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({ visible, onClose }) =>
       title={
         <Space>
           <SafetyOutlined />
-          {t('apiKeys.modalTitle')}
+          {t('apiKeys.modalTitle', 'API Key Management')}
         </Space>
       }
       open={visible}
       onCancel={handleClose}
       footer={null}
-      width={600}
+      width={520}
       maskClosable={currentStep === 2}
-      closable={currentStep === 2}
+      closable={true}
       destroyOnClose
     >
       <Steps 
         current={currentStep} 
         items={steps.map(item => ({ title: item.title }))}
-        style={{ marginBottom: '24px' }}
+        size="small"
+        style={{ marginBottom: '16px', padding: '0 12px' }}
       />
       
       <div className="steps-content">
@@ -225,9 +251,9 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({ visible, onClose }) =>
       </div>
       
       {currentStep === 0 && (
-        <div style={{ marginTop: '24px', textAlign: 'right' }}>
+        <div style={{ marginTop: '16px', textAlign: 'right' }}>
           <BaseButton onClick={handleClose}>
-            {t('common.cancel')}
+            {t('common.cancel', 'Cancel')}
           </BaseButton>
         </div>
       )}

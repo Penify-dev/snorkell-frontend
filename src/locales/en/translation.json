@@ -50,6 +50,7 @@
     "success": "Success",
     "successDesc": "Your APIkey has been generated successfully. You can now use it to authenticate your requests.",
     "done": "Done",
+    "activate":"Activate",
     "tips": {
       "secure": "Secure your API keys",
       "secureDesc": "API keys are sensitive credentials that should be treated like passwords. Never expose them in public repositories or client-side code.",
@@ -69,8 +70,6 @@
       "audit": "Regularly audit your API keys to ensure they are still needed and have the correct permissions.",
       "documentation": "Refer to the API documentation for best practices on using API keys."
     }
-
-
   },
   "auth": {
     "common": {
