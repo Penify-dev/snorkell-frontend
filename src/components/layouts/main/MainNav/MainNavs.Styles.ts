@@ -23,6 +23,7 @@ export const MainBreadcrumbWrapper = styled.div`
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  background: ${({ theme }) => theme.background};
 
   @media only screen and (${media('md')}) {
     padding: ${({ theme }) => `4px ${theme.paddings.xl}`};
@@ -33,10 +34,8 @@ export const RepoActionsContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 8px;
-  background: ${({ theme }) => theme.background};
   padding: 6px 14px;
   border-radius: 8px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   transition: box-shadow 0.2s ease;
   
   &:hover {
