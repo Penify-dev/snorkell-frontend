@@ -7,9 +7,7 @@ import { GitAppUsageType, PlanType, getGitApp } from '@app/api/analytics.api';
 import { useTheme } from 'styled-components';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { StyledNavContainer, RepoInfoContainer, RepoTitle, MainBreadcrumbWrapper, MainBreadcrumb } from './MainNavs.Styles';
-import { Divider, Flex } from 'antd';
-import styled from 'styled-components';
+import { MainBreadcrumb, MainBreadcrumbWrapper, RepoActionsContainer } from './MainNavs.Styles';
 import { useTranslation } from 'react-i18next';
 
 const pathToBreadcrumbMap: Record<string, string> = {
@@ -21,52 +19,6 @@ const pathToBreadcrumbMap: Record<string, string> = {
   '/profile/payments': 'Payments',
   '/redeem-coupon': 'Coupons',
 };
-
-const StyledDivider = styled(Divider)`
-  height: 20px;
-  margin: 0 12px;
-  opacity: 0.7;
-`;
-
-const StyledBaseSpace = styled(BaseSpace)`
-  .repo-crown-icon {
-    font-size: 18px !important;
-    color: #c0c0c0;
-    transition: color 0.3s, transform 0.3s;
-
-    &:hover {
-      color: #a8a8a8;
-      transform: scale(1.1);
-    }
-  }
-
-  .repo-link-icon {
-    font-size: 16px !important;
-    color: ${(props) => props.theme.text || props.theme.text};
-    transition: color 0.3s, transform 0.3s;
-
-    &:hover {
-      color: ${(props) => props.theme.primary};
-      transform: scale(1.05);
-    }
-  }
-
-  .repo-git-icon {
-    font-size: 16px !important;
-    color: ${(props) => props.theme.text || props.theme.text};
-    transition: color 0.3s, transform 0.3s;
-
-    &:hover {
-      color: ${(props) => props.theme.primary};
-      transform: scale(1.05);
-    }
-  }
-
-  .ant-btn-disabled .repo-link-icon {
-    color: ${(props) => props.theme.disabled};
-    transform: none;
-  }
-`;
 
 export const MainNavs: React.FC = () => {
   const location = useLocation();
@@ -141,6 +93,54 @@ export const MainNavs: React.FC = () => {
   return (
     <MainBreadcrumbWrapper>
       <MainBreadcrumb items={breadcrumbItems} />
+      
+      {showRepoNav && (
+        <RepoActionsContainer>
+          {!premiumType && (
+            <BaseTooltip
+              placement="bottom"
+              title={t('dashboard.premiumBtnInfo')}
+              color={theme.primary}
+            >
+              <BaseButton
+                type="text"
+                size="middle"
+                icon={<CrownOutlined className="repo-action-icon premium-icon" />}
+                onClick={handleRouteChange}
+              />
+            </BaseTooltip>
+          )}
+
+          {repo && repo.netlify && (
+            <BaseTooltip
+              placement="bottom"
+              title={repo.netlify.site_url ? t('dashboard.archUrl') : t('dashboard.archUrlUnavailable')}
+              color={theme.primary}
+            >
+              <BaseButton
+                type="text"
+                href={repo.netlify.site_url || '#'}
+                target={repo.netlify.site_url ? '_blank' : '_self'}
+                rel={repo.netlify.site_url ? 'noopener noreferrer' : ''}
+                size="middle"
+                icon={<LinkOutlined className="repo-action-icon link-icon" />}
+                disabled={!repo.netlify.site_url}
+              />
+            </BaseTooltip>
+          )}
+
+          <BaseTooltip placement="bottom" title={t('dashboard.gitUrl')} color={theme.primary}>
+            <BaseButton
+              type="text"
+              href={`https://github.com/${orgName}/${repoName}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              size="middle"
+              icon={<GithubOutlined className="repo-action-icon git-icon" />}
+            />
+          </BaseTooltip>
+        </RepoActionsContainer>
+      )}
     </MainBreadcrumbWrapper>
   );
 };
