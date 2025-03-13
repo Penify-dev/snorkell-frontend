@@ -294,10 +294,8 @@ function calculateMetrics(data) {
         >
           <div style={{ padding: '0 20px 24px' }}>
             <TabDescription>
-              <div className="title">Generate Complete Code Documentation</div>
               <div className="description">
                 Create comprehensive docstrings for functions and classes throughout your codebase.
-                Makes code more readable and maintainable while following established documentation formats.
                 {shouldShowPremium && (
                   <StyledTag color="purple">Pro Feature</StyledTag>
                 )}
@@ -318,9 +316,6 @@ function calculateMetrics(data) {
             />
             
             <div style={{ marginTop: 24, marginBottom: 24 }}>
-              <Typography.Title level={5} style={{ marginBottom: 16 }}>
-                See the Impact of Documentation
-              </Typography.Title>
               <BeforeAfterDocSlider 
                 beforeCode={beforeCode}
                 afterCode={afterCode}
@@ -359,18 +354,7 @@ function calculateMetrics(data) {
                 </Col>
               </Row>
             </ValueProposition>
-            
-            <Alert
-              message={
-                <Space align="center">
-                  <ClockCircleOutlined />
-                  <span>Documentation typically takes 1-5 minutes depending on repository size</span>
-                </Space>
-              }
-              type="info"
-              style={{ marginTop: 16, borderRadius: 6 }}
-              showIcon={false}
-            />
+          
           </div>
         </TabPane>
         
