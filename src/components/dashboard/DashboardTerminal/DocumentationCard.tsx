@@ -14,7 +14,6 @@ import { BaseTooltip } from '@app/components/common/BaseTooltip/BaseTooltip';
 import { useFeedback } from '@app/hooks/useFeedback';
 import { Flex, Progress, Badge, Tooltip, Divider, Alert } from 'antd';
 import { Typography } from 'antd';
-import Terminal, { ColorMode, TerminalOutput } from 'react-terminal-ui';
 import { useTranslation } from 'react-i18next';
 import styled, { useTheme } from 'styled-components';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
@@ -29,6 +28,8 @@ import { getPlanPrice, PlanTypes } from '@app/api/payment.api';
 import { Loading } from '@app/components/common/Loading/Loading';
 import { StyledBaseCard, StyledModal } from './DocumentationCard.style';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
+import CustomTerminal, { MessageType, TerminalMessage } from './CustomTerminal';
+import { v4 as uuidv4 } from 'uuid';
 
 const { Text } = Typography;
 
@@ -221,7 +222,7 @@ const TerminalWrapper = styled.div`
   margin-top: 20px;
   border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
 `;
 
 interface DocumentationCardProps {
@@ -272,7 +273,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
 
 
   // Terminal and progress states
-  const [terminalData, setTerminalData] = useState<string[]>([]);
+  const [terminalMessages, setTerminalMessages] = useState<TerminalMessage[]>([]);
   const [isStarted, setIsStarted] = useState({ message: '', inProgress: false, percentage: 0 });
   const [isTerminalOpen, setIsTerminalOpen] = useState(true);
 
@@ -287,12 +288,41 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
 
   // Load any existing logs from localStorage
   useEffect(() => {
-    const storedLogs = localStorage.getItem(`terminalLogs-${orgName}/${repoName}-${docType}`) || '[]';
-    setTerminalData(storedLogs ? JSON.parse(storedLogs) : [`Welcome to ${docType} Documentation Generator`]);
+    const storageKey = `terminalMessages-${orgName}/${repoName}-${docType}`;
+    const storedMessages = localStorage.getItem(storageKey);
+    
+    if (storedMessages) {
+      try {
+        setTerminalMessages(JSON.parse(storedMessages));
+      } catch (e) {
+        console.error('Failed to parse stored terminal messages', e);
+        initializeTerminalWithWelcomeMessage();
+      }
+    } else {
+      initializeTerminalWithWelcomeMessage();
+    }
+    
     const shouldShowTerminal = !(analysisDashboardHelperValue === null);
     setIsTerminalOpen(shouldShowTerminal);
   }, [orgName, repoName, docType]);
 
+  const initializeTerminalWithWelcomeMessage = () => {
+    const welcomeMessage = {
+      content: `Welcome to ${docType} Documentation Generator`,
+      type: MessageType.SYSTEM,
+      timestamp: new Date(),
+      id: uuidv4()
+    };
+    
+    setTerminalMessages([welcomeMessage]);
+    saveMessagesToLocalStorage([welcomeMessage]);
+  };
+
+  // Save terminal messages to localStorage
+  const saveMessagesToLocalStorage = (messages: TerminalMessage[]) => {
+    const storageKey = `terminalMessages-${orgName}/${repoName}-${docType}`;
+    localStorage.setItem(storageKey, JSON.stringify(messages));
+  };
 
   // The actual doc generation call
   const startDocGeneration = () => {
@@ -307,12 +337,18 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
         setIsTerminalOpen(true);
         initTerminalData();
         
-        updateTerminalData(['Started....']);
+        // Add first message to terminal
+        addMessage('Starting documentation generation...', MessageType.SYSTEM);
+        addMessage(`Repository: ${orgName}/${repoName}`, MessageType.INFO);
+        addMessage(`Documentation type: ${docType}`, MessageType.INFO);
+        addMessage('Initializing...', MessageType.COMMAND);
+        
         setIsStarted({ message: '', inProgress: true, percentage: 0 });
       })
       .catch((err) => {
         notification.error({ message: err });
         setIsStarted({ message: '', inProgress: false, percentage: 0 });
+        addMessage(`Error: ${err}`, MessageType.ERROR);
       });
   };
 
@@ -333,14 +369,30 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
           const resp = await docBackendFnStatus(orgName || '', id, repoName || '');
           if (resp.message === 'COMPLETE') {
             setIsStarted((prev) => ({ ...prev, inProgress: false, percentage: 100 }));
-            updateTerminalData(['Documentation generation complete!']);
+            addMessage('Documentation generation complete!', MessageType.SUCCESS);
           } else {
             setIsStarted((prev) => ({ ...prev, message: resp.message, percentage: resp.percentage }));
-            updateTerminalData([`$ ${resp.message}`]);
+            
+            // Determine message type based on content
+            let messageType = MessageType.COMMAND;
+            if (resp.message.includes('error') || resp.message.includes('failed')) {
+              messageType = MessageType.ERROR;
+            } else if (resp.message.includes('processing') || resp.message.includes('scanning')) {
+              messageType = MessageType.SYSTEM;
+            } else if (resp.message.includes('success') || resp.message.includes('complete')) {
+              messageType = MessageType.SUCCESS;
+            } else if (resp.message.includes('warning')) {
+              messageType = MessageType.WARNING;
+            } else if (resp.message.match(/\{.*\}/) || resp.message.includes('import') || resp.message.includes('function')) {
+              messageType = MessageType.CODE;
+            }
+            
+            addMessage(resp.message, messageType);
           }
         } catch (err) {
           console.error(err);
           setIsStarted((prev) => ({ ...prev, inProgress: false, percentage: 0 }));
+          addMessage(`Error checking status: ${err}`, MessageType.ERROR);
         }
       };
 
@@ -349,22 +401,26 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     }
   }, [isStarted.inProgress, orgName, id, repoName, docBackendFnStatus]);
 
-  // Helper to append new lines to the terminal
-  const updateTerminalData = (newMessages: string[]) => {
-    setTerminalData((prev) => {
-      const updatedLogs = [...prev, ...newMessages];
-      localStorage.setItem(`terminalLogs-${orgName}/${repoName}-${docType}`, JSON.stringify(updatedLogs));
-      return updatedLogs;
+  // Helper to add new messages to the terminal
+  const addMessage = (content: string, type: MessageType = MessageType.INFO) => {
+    const newMessage: TerminalMessage = {
+      content,
+      type,
+      timestamp: new Date(),
+      id: uuidv4()
+    };
+    
+    setTerminalMessages(prev => {
+      const updatedMessages = [...prev, newMessage];
+      saveMessagesToLocalStorage(updatedMessages);
+      return updatedMessages;
     });
   };
 
   // Helper to clear the terminal
   const initTerminalData = () => {
-    setTerminalData(() => {
-      const updatedLogs: string[] = [];
-      localStorage.setItem(`terminalLogs-${orgName}/${repoName}-${docType}`, JSON.stringify(updatedLogs));
-      return updatedLogs;
-    });
+    setTerminalMessages([]);
+    saveMessagesToLocalStorage([]);
   };
   
   useEffect(() => {
@@ -388,6 +444,11 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   // Toggle the terminal UI
   const handlePopupClick = () => {
     setIsTerminalOpen((prevState) => !prevState);
+  };
+
+  // Handle clearing terminal messages
+  const handleClearTerminal = () => {
+    initTerminalData();
   };
 
   // Modal button handlers
@@ -499,7 +560,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
             {getButtonLabel()}
           </ActionButton>
           
-          {(terminalData.length > 1) && (
+          {(terminalMessages.length > 1) && (
             <BaseTooltip 
               title={isTerminalOpen ? "Hide Terminal" : "Show Terminal"}
               placement="top"
@@ -531,18 +592,15 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
         </ProgressContainer>
       )}
 
-      {/* Terminal output with enhanced styling */}
+      {/* Enhanced Terminal output */}
       {isTerminalOpen && (
         <TerminalWrapper>
-          <Terminal 
-            name="Documentation Generation Logs" 
-            colorMode={ColorMode.Dark} 
+          <CustomTerminal
+            messages={terminalMessages}
+            title={`${docType.charAt(0).toUpperCase() + docType.slice(1)} Documentation Logs`}
             height="350px"
-          >
-            {terminalData.map((line, index) => (
-              <TerminalOutput key={`line-${index}`}>{line}</TerminalOutput>
-            ))}
-          </Terminal>
+            onClear={handleClearTerminal}
+          />
         </TerminalWrapper>
       )}
 
