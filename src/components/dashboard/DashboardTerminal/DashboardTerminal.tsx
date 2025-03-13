@@ -1,5 +1,5 @@
-import React from 'react';
-import { Row, Col, Typography, Space, Divider } from 'antd';
+import React, { useState } from 'react';
+import { Row, Col, Typography, Space, Divider, Button } from 'antd';
 import styled from 'styled-components';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
@@ -9,6 +9,7 @@ import DocumentationTools from './DocumentationTools';
 import RepoMetricsCards from '../DashboardHeader/RepoMetricsCards';
 import CodeCoverageChart from '../CodeCoverageChart/CodeCoverageChart';
 import ReadmeAnalysisCard from './ReadmeAnalysisCard';
+import { ScanOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 
 const { Title } = Typography;
@@ -33,6 +34,25 @@ const TerminalContainer = styled.div`
   /* Add any additional styling here */
 `;
 
+const AnalysisPrompt = styled.div`
+  text-align: center;
+  padding: 24px;
+  margin-bottom: 24px;
+  background-color: #f9f9ff;
+  border-radius: 8px;
+  border: 1px dashed #d9d9d9;
+  
+  .title {
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  
+  .description {
+    color: rgba(0, 0, 0, 0.45);
+    margin-bottom: 16px;
+  }
+`;
+
 interface DashboardTerminalProps {
   repoDetails: GitAppUsageType;
 }
@@ -40,6 +60,8 @@ interface DashboardTerminalProps {
 export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetails }) => {
   const user = useAppSelector((state) => state.user.user);
   const { t } = useTranslation();
+  const [hasRunAnalysis, setHasRunAnalysis] = useState(false);
+  
   if (!user) return null;
   
   // Mock data - in a real implementation this would come from your API
@@ -51,9 +73,32 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
     codeCoverage: 45
   };
 
+  // Function to trigger the overall analysis
+  const runFullAnalysis = () => {
+    setHasRunAnalysis(true);
+  };
+
   return (
     <TerminalContainer>
       <DashboardContainer>
+        {!hasRunAnalysis && (
+          <AnalysisPrompt>
+            <Typography.Text className="title">
+              Repository Documentation Analysis
+            </Typography.Text>
+            <div className="description">
+              Run an analysis to see detailed documentation metrics for your repository
+            </div>
+            <Button 
+              type="primary" 
+              icon={<ScanOutlined />}
+              onClick={runFullAnalysis}
+            >
+              Run Full Documentation Analysis
+            </Button>
+          </AnalysisPrompt>
+        )}
+      
         {/* Repository Metrics Overview */}
         <BaseRow gutter={[0, 24]}>
           <BaseCol span={24}>
