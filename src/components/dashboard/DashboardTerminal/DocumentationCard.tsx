@@ -3,19 +3,22 @@ import {
   EyeInvisibleOutlined,
   EyeOutlined,
   LoadingOutlined,
-  PoweroffOutlined,
-  ExclamationCircleOutlined,
+  RocketOutlined,
+  FileTextOutlined,
+  ThunderboltOutlined,
+  InfoCircleOutlined,
+  ExclamationCircleOutlined
 } from '@ant-design/icons';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseTooltip } from '@app/components/common/BaseTooltip/BaseTooltip';
 import { useFeedback } from '@app/hooks/useFeedback';
-import { Flex } from 'antd';
-import Text from 'antd/es/typography/Text';
+import { Flex, Progress, Badge, Tooltip, Divider, Alert } from 'antd';
+import { Typography } from 'antd';
 import Terminal, { ColorMode, TerminalOutput } from 'react-terminal-ui';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from 'styled-components';
+import styled, { useTheme } from 'styled-components';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { getCurrencySymbol } from '@app/utils/utils';
+import { getCurrencySymbol, media } from '@app/utils/utils';
 import { DocGenReponse } from '@app/api/docgen.api';
 import { Button } from 'antd';
 import { exchangeRateApi, getLocationApi, GitAppUsageType, PlanType } from '@app/api/analytics.api';
@@ -25,6 +28,163 @@ import { convertPrices } from '@app/utils/utils';
 import { getPlanPrice, PlanTypes } from '@app/api/payment.api';
 import { Loading } from '@app/components/common/Loading/Loading';
 import { StyledBaseCard, StyledModal } from './DocumentationCard.style';
+import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
+
+const { Text, Title } = Typography;
+
+// Enhanced styled components for better visual appeal
+const EnhancedCard = styled(BaseCard)`
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  border: none;
+  
+  .ant-card-body {
+    padding: 24px;
+    
+    @media only screen and (${media('sm')}) {
+      padding: 24px;
+    }
+  }
+`;
+
+const CardHeader = styled.div`
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 16px;
+`;
+
+const InfoSection = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+`;
+
+const TitleWrapper = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+`;
+
+const LimitInfo = styled.div`
+  display: flex;
+  align-items: center;
+  background-color: rgba(24, 144, 255, 0.06);
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(24, 144, 255, 0.15);
+  margin-bottom: 20px;
+`;
+
+const LimitIcon = styled.div`
+  color: #1890ff;
+  font-size: 20px;
+  margin-right: 12px;
+`;
+
+const ActionButton = styled(BaseButton)`
+  min-width: 160px;
+  height: 42px;
+  border-radius: 8px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 2px 6px rgba(24, 144, 255, 0.2);
+  
+  &.ant-btn-primary {
+    background: #1890ff;
+    border: none;
+    
+    &:hover, &:focus {
+      background: #40a9ff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(24, 144, 255, 0.3);
+    }
+    
+    &:disabled {
+      background: #bfbfbf;
+      color: rgba(0, 0, 0, 0.25);
+      transform: none;
+      box-shadow: none;
+    }
+  }
+`;
+
+const SecondaryButton = styled(BaseButton)`
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  .anticon {
+    font-size: 16px;
+  }
+`;
+
+const InfoBadge = styled(Badge)`
+  .ant-badge-count {
+    background: ${props => props.color || '#1890ff'};
+    box-shadow: none;
+    padding: 0 8px;
+    border-radius: 10px;
+    height: 20px;
+    line-height: 20px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+`;
+
+const ProgressContainer = styled.div`
+  margin-top: 20px;
+  background: #f6f9fd;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid #e6f7ff;
+`;
+
+const ProgressBarOuter = styled.div`
+  height: 8px;
+  background: #f0f0f0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 12px;
+`;
+
+const ProgressBarInner = styled.div<{ percent: number }>`
+  height: 100%;
+  width: ${props => props.percent}%;
+  background: ${props => 
+    props.percent < 30 ? '#1890ff' : 
+    props.percent < 70 ? 'linear-gradient(90deg, #1890ff, #52c41a)' : 
+    '#52c41a'
+  };
+  border-radius: 4px;
+  transition: width 0.3s ease, background 0.3s ease;
+`;
+
+const ProgressStatus = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+`;
+
+const TerminalWrapper = styled.div`
+  margin-top: 20px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+`;
 
 interface DocumentationCardProps {
   title: string;
@@ -231,38 +391,104 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     ? `${t('dashboard.generateDocStatus')}.....(${isStarted.percentage}%)`
     : `${t(`dashboard.${docType}DocBtn`)} ${additionalMessage}`;
 
-  return (
-    <StyledBaseCard className={className}>
-      <Flex align="center" justify="space-between" wrap="wrap" gap={16}>
-        <Text>{cardTitle}</Text>
-        <Flex align="center" justify="flex-end" wrap="wrap" gap={16}>
-          <BaseTooltip placement="topRight" title={t(`dashboard.${docType}DocBtn`)} color={theme.primary6}>
-            <BaseButton
-              type="primary"
-              icon={isStarted.inProgress ? <LoadingOutlined /> : <PoweroffOutlined />}
-              onClick={triggerDocStringGen}
-              disabled={isStarted.inProgress}
-            />
-          </BaseTooltip>
-          <BaseTooltip placement="topRight" title={t('dashboard.toggleTerminal')} color={theme.primary6}>
-            <BaseButton
-              type="default"
-              onClick={handlePopupClick}
-              icon={isTerminalOpen ? <EyeInvisibleOutlined /> : <EyeOutlined />}
-            />
-          </BaseTooltip>
-        </Flex>
-      </Flex>
+  // New helper function for button label
+  const getButtonLabel = () => {
+    if (isStarted.inProgress) return "Generating...";
+    
+    switch(docType) {
+      case 'docstrings': return "Generate Documentation";
+      case 'api': return "Generate API Docs";
+      case 'architecture': return "Generate Architecture";
+      default: return "Generate";
+    }
+  };
 
-      {/* Terminal output */}
+  // Format the info message in a cleaner way
+  const getLimitInfo = () => {
+    if (!additionalMessage) return null;
+    
+    const isPublic = !repoDetails.is_private;
+    const fileLimit = isPublic ? 10 : 3;
+    
+    return (
+      <LimitInfo>
+        <LimitIcon>
+          <InfoCircleOutlined />
+        </LimitIcon>
+        <div>
+          <Text strong>Free Plan Limit:</Text> You can document up to <Text strong>{fileLimit} files</Text> in this {isPublic ? 'public' : 'private'} repository.
+          {requiresPremiumAccess && (
+            <div style={{ marginTop: 4 }}>
+              <Text type="secondary">Upgrade to Pro or buy a documentation package for Full Repository Docs.</Text>
+            </div>
+          )}
+        </div>
+      </LimitInfo>
+    );
+  };
+
+  return (
+    <EnhancedCard className={className}>
+      <CardHeader>
+        <InfoSection>
+          {additionalMessage && getLimitInfo()}
+        </InfoSection>
+        
+        <Flex align="center" gap={12}>
+          <ActionButton
+            type="primary"
+            icon={isStarted.inProgress ? <LoadingOutlined spin /> : <ThunderboltOutlined />}
+            onClick={triggerDocStringGen}
+            disabled={isStarted.inProgress}
+          >
+            {getButtonLabel()}
+          </ActionButton>
+          
+          {(terminalData.length > 1) && (
+            <BaseTooltip 
+              title={isTerminalOpen ? "Hide Terminal" : "Show Terminal"}
+              placement="top"
+              color={theme.primary6}
+            >
+              <SecondaryButton
+                type="default"
+                onClick={handlePopupClick}
+                icon={isTerminalOpen ? <EyeInvisibleOutlined /> : <EyeOutlined />}
+              />
+            </BaseTooltip>
+          )}
+        </Flex>
+      </CardHeader>
+      
+      {/* Progress visualization */}
+      {isStarted.inProgress && (
+        <ProgressContainer>
+          <ProgressBarOuter>
+            <ProgressBarInner percent={isStarted.percentage} />
+          </ProgressBarOuter>
+          <ProgressStatus>
+            <Text type="secondary">
+              <LoadingOutlined spin style={{ marginRight: 8 }} />
+              {isStarted.message || 'Processing your codebase...'}
+            </Text>
+            <Text strong>{isStarted.percentage}%</Text>
+          </ProgressStatus>
+        </ProgressContainer>
+      )}
+
+      {/* Terminal output with enhanced styling */}
       {isTerminalOpen && (
-        <div style={{ marginTop: '1rem' }}>
-          <Terminal name={t('common.generatedLogs')} colorMode={ColorMode.Dark} height="400px">
+        <TerminalWrapper>
+          <Terminal 
+            name="Documentation Generation Logs" 
+            colorMode={ColorMode.Dark} 
+            height="350px"
+          >
             {terminalData.map((line, index) => (
               <TerminalOutput key={`line-${index}`}>{line}</TerminalOutput>
             ))}
           </Terminal>
-        </div>
+        </TerminalWrapper>
       )}
 
       <StyledModal
@@ -321,7 +547,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
           Your repository is on a <b>Free</b> plan.<br></br><br></br>You will be able to generate 'Code Documentation' for up to <b>3 files in Private</b> or <b>10 files in Public </b>Repo.<br/><br/>You can either pay for a <b>Pro</b> plan or generate documentation for the entire repository for a one-time fee of <b>{getCurrencySymbol(currency)}{convertPrices(docModelPricingData["price_full_repo_8_march_2025"] ,currency, exchangeRateUSDToINR)}</b>.<br/><br/>If you have any questions, please reach out to us from the "Chat" box in the bottom right corner.
         </p>
       </StyledModal>
-    </StyledBaseCard>
+    </EnhancedCard>
   );
 };
 

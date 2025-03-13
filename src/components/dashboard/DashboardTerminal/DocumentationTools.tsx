@@ -296,9 +296,6 @@ function calculateMetrics(data) {
             <TabDescription>
               <div className="description">
                 Create comprehensive docstrings for functions and classes throughout your codebase.
-                {shouldShowPremium && (
-                  <StyledTag color="purple">Pro Feature</StyledTag>
-                )}
                 {user.countRepoGen > 0 && (
                   <StyledTag color="green">{user.countRepoGen} full repo generation{user.countRepoGen > 1 ? 's' : ''} left</StyledTag>
                 )}
@@ -316,9 +313,6 @@ function calculateMetrics(data) {
             />
             
             <div style={{ marginTop: 24, marginBottom: 24 }}>
-              <Typography.Title level={5} style={{ marginBottom: 16 }}>
-                See the Impact of Documentation
-              </Typography.Title>
               <BeforeAfterDocSlider 
                 beforeCode={beforeCode}
                 afterCode={afterCode}
