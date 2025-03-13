@@ -7,7 +7,7 @@ import { GitAppUsageType, PlanType, getGitApp } from '@app/api/analytics.api';
 import { useTheme } from 'styled-components';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { StyledNavContainer, RepoInfoContainer, RepoTitle } from './MainNavs.Styles';
+import { StyledNavContainer, RepoInfoContainer, RepoTitle, MainBreadcrumbWrapper, MainBreadcrumb } from './MainNavs.Styles';
 import { Divider, Flex } from 'antd';
 import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
@@ -139,72 +139,8 @@ export const MainNavs: React.FC = () => {
   }
 
   return (
-    <StyledNavContainer justify="space-between" align="center">
-      <Flex align="center" style={{ overflow: 'hidden' }}>
-        <BaseBreadcrumb 
-          items={breadcrumbItems}
-          separator={<span style={{ margin: '0 8px', color: theme.text || '#8c8c8c' }}>›</span>}
-        />
-      </Flex>
-      
-      {showRepoNav && (
-        <RepoInfoContainer align="center">
-          <RepoTitle>
-            {orgName}/{repoName}
-          </RepoTitle>
-          
-          <StyledDivider type="vertical" />
-          
-          <StyledBaseSpace size="middle">
-            {/* Show premium crown if user is not premium */}
-            {!premiumType && (
-              <BaseTooltip
-                placement="bottom"
-                title={t('dashboard.premiumBtnInfo')}
-                color={theme.primary6 || theme.primary}
-              >
-                <BaseButton
-                  type="text"
-                  size="small"
-                  icon={<CrownOutlined className="repo-crown-icon" />}
-                  onClick={handleRouteChange}
-                />
-              </BaseTooltip>
-            )}
-
-            {/* Netlify link (if available) */}
-            {repo && repo.netlify && (
-              <BaseTooltip
-                placement="bottom"
-                title={repo.netlify.site_url ? t('dashboard.archUrl') : t('dashboard.archUrlUnavailable')}
-                color={theme.primary6 || theme.primary}
-              >
-                <BaseButton
-                  type="text"
-                  href={repo.netlify.site_url || '#'}
-                  target={repo.netlify.site_url ? '_blank' : '_self'}
-                  rel={repo.netlify.site_url ? 'noopener noreferrer' : ''}
-                  size="small"
-                  icon={<LinkOutlined className="repo-link-icon" />}
-                  disabled={!repo.netlify.site_url}
-                />
-              </BaseTooltip>
-            )}
-
-            {/* GitHub link */}
-            <BaseTooltip placement="bottom" title={t('dashboard.gitUrl')} color={theme.primary6 || theme.primary}>
-              <BaseButton
-                type="text"
-                href={`https://github.com/${orgName}/${repoName}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                size="small"
-                icon={<GithubOutlined className="repo-git-icon" />}
-              />
-            </BaseTooltip>
-          </StyledBaseSpace>
-        </RepoInfoContainer>
-      )}
-    </StyledNavContainer>
+    <MainBreadcrumbWrapper>
+      <MainBreadcrumb items={breadcrumbItems} />
+    </MainBreadcrumbWrapper>
   );
 };
