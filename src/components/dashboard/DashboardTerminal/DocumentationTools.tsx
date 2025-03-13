@@ -323,7 +323,7 @@ function calculateMetrics(data) {
               <>
                 <div style={{ marginTop: 24, marginBottom: 24 }}>
                   <Typography.Title level={5} style={{ marginBottom: 16 }}>
-                    See the Impact of Documentation
+                    How it looks like?
                   </Typography.Title>
                   <BeforeAfterDocSlider 
                     beforeCode={beforeCode}
