@@ -91,6 +91,8 @@ const EnhancedCard = styled(Card)`
 
 const TabDescription = styled(Paragraph)`
   margin-bottom: 20px;
+  margin-left: 16px;
+  margin-right: 16px;
   padding: 16px;
   background-color: #f6f9fe;
   border-radius: 8px;
@@ -294,7 +296,7 @@ function calculateMetrics(data) {
           } 
           key="code"
         >
-          <div style={{ padding: '0 20px 24px' }}>
+          <div>
             <TabDescription>
               <div className="description">
                 Create comprehensive docstrings for functions and classes throughout your codebase.
@@ -376,7 +378,7 @@ function calculateMetrics(data) {
           } 
           key="architecture"
         >
-          <div style={{ padding: '0 20px 24px' }}>
+          <div>
             <TabDescription>
               <div className="title">Generate Architecture Documentation</div>
               <div className="description">
@@ -403,7 +405,7 @@ function calculateMetrics(data) {
           } 
           key="api"
         >
-          <div style={{ padding: '0 20px 24px' }}>
+          <div>
             <TabDescription>
               <div className="title">Generate API Documentation</div>
               <div className="description">

@@ -560,8 +560,8 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   return (
     <>
     <InfoSection>
-          {additionalMessage && getLimitInfo()}
-        </InfoSection>
+      {additionalMessage && getLimitInfo()}
+    </InfoSection>
     <EnhancedCard className={className}>
       
       <ButtonContainer align="center" gap={12}>
