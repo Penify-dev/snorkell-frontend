@@ -1,4 +1,4 @@
-import { CrownOutlined, GithubOutlined, HomeOutlined, LinkOutlined } from '@ant-design/icons';
+import { CrownOutlined, GithubOutlined, HomeOutlined, LinkOutlined, RightOutlined } from '@ant-design/icons';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseSpace } from '@app/components/common/BaseSpace/BaseSpace';
 import { BaseBreadcrumb } from '@app/components/common/BaseBreadcrumb/BaseBreadcrumb';
@@ -92,7 +92,10 @@ export const MainNavs: React.FC = () => {
 
   return (
     <MainBreadcrumbWrapper>
-      <MainBreadcrumb items={breadcrumbItems} />
+      <MainBreadcrumb 
+        items={breadcrumbItems} 
+        separator={<RightOutlined style={{ fontSize: '10px' }} />}
+      />
       
       {showRepoNav && (
         <RepoActionsContainer>
