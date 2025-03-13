@@ -21,6 +21,7 @@ import {
 } from '@app/api/docgen.api';
 import { GitAppUsageType, PlanType } from '@app/api/analytics.api';
 import { useAppSelector } from '@app/hooks/reduxHooks';
+import BeforeAfterDocSlider from './BeforeAfterDocSlider';
 
 const { Title, Paragraph, Text } = Typography;
 const { TabPane } = Tabs;
@@ -316,20 +317,15 @@ function calculateMetrics(data) {
               additionalMessage={additionalMessage}
             />
             
-            <Row gutter={[20, 20]} style={{ marginTop: 24 }}>
-              <Col xs={24} lg={12}>
-                <BeforeAfterPanel>
-                  <CodeBlockHeader>Before Documentation</CodeBlockHeader>
-                  <CodeBlock>{beforeCode}</CodeBlock>
-                </BeforeAfterPanel>
-              </Col>
-              <Col xs={24} lg={12}>
-                <BeforeAfterPanel>
-                  <CodeBlockHeader>After Documentation</CodeBlockHeader>
-                  <CodeBlock className="highlight">{afterCode}</CodeBlock>
-                </BeforeAfterPanel>
-              </Col>
-            </Row>
+            <div style={{ marginTop: 24, marginBottom: 24 }}>
+              <Typography.Title level={5} style={{ marginBottom: 16 }}>
+                See the Impact of Documentation
+              </Typography.Title>
+              <BeforeAfterDocSlider 
+                beforeCode={beforeCode}
+                afterCode={afterCode}
+              />
+            </div>
             
             <ValueProposition>
               <Title level={5} style={{ marginTop: 0, marginBottom: 16 }}>Why document your code?</Title>
