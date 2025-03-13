@@ -544,11 +544,13 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   };
 
   return (
-    <EnhancedCard className={className}>
-      <CardHeader>
-        <InfoSection>
+    <>
+    <InfoSection>
           {additionalMessage && getLimitInfo()}
         </InfoSection>
+    <EnhancedCard className={className}>
+      <>
+        
         
         <Flex align="center" gap={12}>
           <ActionButton
@@ -574,7 +576,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
             </BaseTooltip>
           )}
         </Flex>
-      </CardHeader>
+      </>
       
       {/* Progress visualization */}
       {isStarted.inProgress && (
@@ -661,6 +663,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
         </p>
       </StyledModal>
     </EnhancedCard>
+    </>
   );
 };
 
