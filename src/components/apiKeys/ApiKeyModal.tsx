@@ -50,13 +50,20 @@ const KeyText = styled(Input)`
 
 const SuccessContainer = styled.div`
   text-align: center;
-  padding: 24px 0;
+  padding: 20px 0;
 `;
 
 const SuccessIcon = styled(CheckCircleOutlined)`
   font-size: 48px;
   color: #52c41a;
   margin-bottom: 16px;
+`;
+
+const ButtonsContainer = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+  gap: 8px;
 `;
 
 export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({ visible, onClose }) => {
@@ -132,16 +139,6 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({ visible, onClose }) =>
           showIcon
           style={{ marginBottom: '16px' }}
         />
-        
-        <div style={{ textAlign: 'center' }}>
-          <BaseButton 
-            type="primary"
-            onClick={handleGenerateKey}
-            loading={loading}
-          >
-            {t('apiKeys.generateButton', 'Generate Key')}
-          </BaseButton>
-        </div>
       </Space>
     </StepContent>
   );
@@ -179,16 +176,6 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({ visible, onClose }) =>
             {t('apiKeys.copyPrompt', 'Please copy this key now as you won\'t be able to see it again.')}
           </Text>
         </div>
-        
-        <div style={{ textAlign: 'center', marginTop: '8px' }}>
-          <BaseButton 
-            type="primary"
-            onClick={() => setCurrentStep(2)}
-            disabled={!copied}
-          >
-            {t('apiKeys.nextStep', 'I\'ve Copied My Key')}
-          </BaseButton>
-        </div>
       </Space>
     </StepContent>
   );
@@ -202,11 +189,54 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({ visible, onClose }) =>
       <Paragraph>
         {t('apiKeys.successDesc', 'Your new API key has been created and is ready to use.')}
       </Paragraph>
-      <BaseButton type="primary" onClick={handleClose} style={{ marginTop: '16px' }}>
-        {t('apiKeys.done', 'Done')}
-      </BaseButton>
     </SuccessContainer>
   );
+
+  const getFooterButtons = () => {
+    switch (currentStep) {
+      case 0:
+        return (
+          <ButtonsContainer>
+            <BaseButton onClick={handleClose}>
+              {t('common.cancel', 'Cancel')}
+            </BaseButton>
+            <BaseButton 
+              type="primary"
+              onClick={handleGenerateKey}
+              loading={loading}
+              icon={<KeyOutlined />}
+            >
+              {t('apiKeys.generateButton', 'Generate Key')}
+            </BaseButton>
+          </ButtonsContainer>
+        );
+      case 1:
+        return (
+          <ButtonsContainer>
+            <BaseButton onClick={handleClose}>
+              {t('common.cancel', 'Cancel')}
+            </BaseButton>
+            <BaseButton 
+              type="primary"
+              onClick={() => setCurrentStep(2)}
+              disabled={!copied}
+            >
+              {t('apiKeys.nextStep', 'I\'ve Copied My Key')}
+            </BaseButton>
+          </ButtonsContainer>
+        );
+      case 2:
+        return (
+          <ButtonsContainer style={{ justifyContent: 'center' }}>
+            <BaseButton type="primary" onClick={handleClose}>
+              {t('apiKeys.done', 'Done')}
+            </BaseButton>
+          </ButtonsContainer>
+        );
+      default:
+        return null;
+    }
+  };
 
   const steps = [
     {
@@ -233,7 +263,7 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({ visible, onClose }) =>
       }
       open={visible}
       onCancel={handleClose}
-      footer={null}
+      footer={getFooterButtons()}
       width={520}
       maskClosable={currentStep === 2}
       closable={true}
@@ -249,14 +279,6 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({ visible, onClose }) =>
       <div className="steps-content">
         {steps[currentStep].content}
       </div>
-      
-      {currentStep === 0 && (
-        <div style={{ marginTop: '16px', textAlign: 'right' }}>
-          <BaseButton onClick={handleClose}>
-            {t('common.cancel', 'Cancel')}
-          </BaseButton>
-        </div>
-      )}
     </Modal>
   );
 };
