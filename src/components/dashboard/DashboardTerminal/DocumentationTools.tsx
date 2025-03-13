@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Tabs, Card, Typography, Space, Badge, Alert, Row, Col, Tag, Tooltip } from 'antd';
 import { 
   CodeOutlined, 
@@ -22,6 +22,7 @@ import {
 import { GitAppUsageType, PlanType } from '@app/api/analytics.api';
 import { useAppSelector } from '@app/hooks/reduxHooks';
 import BeforeAfterDocSlider from './BeforeAfterDocSlider';
+import { useParams } from 'react-router-dom';
 
 const { Title, Paragraph, Text } = Typography;
 const { TabPane } = Tabs;
@@ -212,12 +213,21 @@ interface DocumentationToolsProps {
 const DocumentationTools: React.FC<DocumentationToolsProps> = ({ repoDetails }) => {
   const user = useAppSelector((state) => state.user.user);
   const [activeTab, setActiveTab] = useState('code');
+  const [showDocumentationHelper, setShowDocumentationHelper] = useState(true);
+  const { repoName, orgName } = useParams();
+  
+  useEffect(() => {
+    const analysisDashboardHelperKey = `hideAnalysisDashboardHelper.docgen.${repoName}.${orgName}`;
+    const helperHidden = localStorage.getItem(analysisDashboardHelperKey) === 'true';
+    setShowDocumentationHelper(!helperHidden);
+  }, [repoName, orgName]);
   
   if (!user) return null;
   
   const shouldShowPremium = !([PlanType.PREMIUM, PlanType.PRO].includes(repoDetails.plan_type) || user.countRepoGen > 0);
 
   let maxFilesForFreeRepo = repoDetails.is_private ? 3 : 10;
+  
   
   let additionalMessage = '';
   
@@ -307,50 +317,57 @@ function calculateMetrics(data) {
               repoDetails={repoDetails}
               additionalMessage={additionalMessage}
             />
+
             
-            <div style={{ marginTop: 24, marginBottom: 24 }}>
-              <BeforeAfterDocSlider 
-                beforeCode={beforeCode}
-                afterCode={afterCode}
-                language="javascript"
-                beforeLabel="Without Documentation"
-                afterLabel="With Documentation"
-              />
-            </div>
-            
-            <ValueProposition>
-              <Title level={5} style={{ marginTop: 0, marginBottom: 16 }}>Why document your code?</Title>
-              <Row gutter={[16, 16]}>
-                <Col xs={24} md={8}>
-                  <ValuePoint>
-                    <CheckCircleOutlined className="icon" />
-                    <div className="content">
-                      <div className="title">Easier Onboarding</div>
-                      <div className="description">New team members can understand your code 3x faster</div>
-                    </div>
-                  </ValuePoint>
-                </Col>
-                <Col xs={24} md={8}>
-                  <ValuePoint>
-                    <CheckCircleOutlined className="icon" />
-                    <div className="content">
-                      <div className="title">Reduce Technical Debt</div>
-                      <div className="description">Avoid time-consuming reverse engineering</div>
-                    </div>
-                  </ValuePoint>
-                </Col>
-                <Col xs={24} md={8}>
-                  <ValuePoint>
-                    <CheckCircleOutlined className="icon" />
-                    <div className="content">
-                      <div className="title">Improve Collaboration</div>
-                      <div className="description">Clear interfaces for better team coordination</div>
-                    </div>
-                  </ValuePoint>
-                </Col>
-              </Row>
-            </ValueProposition>
-          
+            {showDocumentationHelper && (
+              <>
+                <div style={{ marginTop: 24, marginBottom: 24 }}>
+                  <Typography.Title level={5} style={{ marginBottom: 16 }}>
+                    See the Impact of Documentation
+                  </Typography.Title>
+                  <BeforeAfterDocSlider 
+                    beforeCode={beforeCode}
+                    afterCode={afterCode}
+                    language="javascript"
+                    beforeLabel="Without Documentation"
+                    afterLabel="With Documentation"
+                  />
+                </div>
+                
+                <ValueProposition>
+                  <Title level={5} style={{ marginTop: 0, marginBottom: 16 }}>Why document your code?</Title>
+                  <Row gutter={[16, 16]}>
+                    <Col xs={24} md={8}>
+                      <ValuePoint>
+                        <CheckCircleOutlined className="icon" />
+                        <div className="content">
+                          <div className="title">Easier Onboarding</div>
+                          <div className="description">New team members can understand your code 3x faster</div>
+                        </div>
+                      </ValuePoint>
+                    </Col>
+                    <Col xs={24} md={8}>
+                      <ValuePoint>
+                        <CheckCircleOutlined className="icon" />
+                        <div className="content">
+                          <div className="title">Reduce Technical Debt</div>
+                          <div className="description">Avoid time-consuming reverse engineering</div>
+                        </div>
+                      </ValuePoint>
+                    </Col>
+                    <Col xs={24} md={8}>
+                      <ValuePoint>
+                        <CheckCircleOutlined className="icon" />
+                        <div className="content">
+                          <div className="title">Improve Collaboration</div>
+                          <div className="description">Clear interfaces for better team coordination</div>
+                        </div>
+                      </ValuePoint>
+                    </Col>
+                  </Row>
+                </ValueProposition>
+              </>
+            )}
           </div>
         </TabPane>
         

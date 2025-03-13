@@ -280,20 +280,28 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   const [premiumModalVisible, setPremiumModalVisible] = useState(false);
   const [currency, setCurrency] = useState('USD');
 
+  const analysisDashboardHelperKey = `showAnalysisDashboardHelper.docgen.${repoName}.${orgName}`;
+
   // Load any existing logs from localStorage
   useEffect(() => {
     const storedLogs = localStorage.getItem(`terminalLogs-${orgName}/${repoName}-${docType}`) || '[]';
     setTerminalData(storedLogs ? JSON.parse(storedLogs) : [`Welcome to ${docType} Documentation Generator`]);
   }, [orgName, repoName, docType]);
 
+
   // The actual doc generation call
   const startDocGeneration = () => {
+    // Set the localStorage flag to hide the documentation helper
+    const analysisDashboardHelperKey = `hideAnalysisDashboardHelper.docgen.${repoName}.${orgName}`;
+    localStorage.setItem(analysisDashboardHelperKey, 'true');
+    
     docBackendFn(orgName || '', id, repoName || '')
       .then((response) => {
         notification.success({ message: response.message });
         setIsStarted({ message: response.message, inProgress: response.in_progress, percentage: 0 });
         setIsTerminalOpen(true);
         initTerminalData();
+        localStorage.setItem(analysisDashboardHelperKey, 'true');
         updateTerminalData(['Started....']);
         setIsStarted({ message: '', inProgress: true, percentage: 0 });
       })
@@ -411,6 +419,10 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   };
 
   const handleTryFree = () => {
+    // Set the localStorage flag to hide the documentation helper
+    const analysisDashboardHelperKey = `hideAnalysisDashboardHelper.docgen.${repoName}.${orgName}`;
+    localStorage.setItem(analysisDashboardHelperKey, 'true');
+    
     setPremiumModalVisible(false);
     startDocGeneration();
   };
