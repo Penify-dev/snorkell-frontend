@@ -23,7 +23,7 @@ export const Breadcrumb = styled(AntBreadcrumb)`
   // Make the current/active item bold and different color
   li:last-child {
     .ant-breadcrumb-link {
-      color: ${({ theme }) => theme.text?.main || '#262626'};
+      color: ${({ theme }) => theme.text || '#262626'};
       font-weight: 500;
     }
   }
