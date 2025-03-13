@@ -51,7 +51,7 @@
     "successDesc": "Your API key has been generated successfully. You can now use it to authenticate your requests.",
     "done": "Done",
     "tips": {
-      "secure": "Secure your API keys",
+      "secure": "Secure",
       "secureDesc": "API keys are sensitive credentials that should be treated like passwords. Never expose them in public repositories or client-side code.",
       "rotation": "Rotate",
       "rotationDesc": "Regularly rotate your API keys to minimize the risk of unauthorized access.",

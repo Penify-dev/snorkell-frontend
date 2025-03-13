@@ -156,7 +156,8 @@ export const ApiKeyCard: React.FC<ApiKeyCardProps> = ({ apiKey, onUpdate }) => {
             notification.success({ message: t('apiKeys.deleted') });
             onUpdate();
           })
-          .catch(() => {
+          .catch((msg) => {
+            console.error(msg);
             notification.error({ message: t('apiKeys.deleteError') });
           })
           .finally(() => {
