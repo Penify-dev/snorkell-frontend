@@ -274,34 +274,39 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   // Terminal and progress states
   const [terminalData, setTerminalData] = useState<string[]>([]);
   const [isStarted, setIsStarted] = useState({ message: '', inProgress: false, percentage: 0 });
-  const [isTerminalOpen, setIsTerminalOpen] = useState(false);
+  const [isTerminalOpen, setIsTerminalOpen] = useState(true);
 
   // Controls the “premium required” modal
   const [premiumModalVisible, setPremiumModalVisible] = useState(false);
   const [currency, setCurrency] = useState('USD');
 
-  const analysisDashboardHelperKey = `showAnalysisDashboardHelper.docgen.${repoName}.${orgName}`;
+  const analysisDashboardHelperKey = `hideAnalysisDashboardHelper.docgen.${repoName}.${orgName}`;
+  const analysisDashboardHelperValue = localStorage.getItem(analysisDashboardHelperKey);
+  console.log('analysisDashboardHelperValue', analysisDashboardHelperValue);
+  
 
   // Load any existing logs from localStorage
   useEffect(() => {
     const storedLogs = localStorage.getItem(`terminalLogs-${orgName}/${repoName}-${docType}`) || '[]';
     setTerminalData(storedLogs ? JSON.parse(storedLogs) : [`Welcome to ${docType} Documentation Generator`]);
+    const shouldShowTerminal = !(analysisDashboardHelperValue === null);
+    setIsTerminalOpen(shouldShowTerminal);
   }, [orgName, repoName, docType]);
 
 
   // The actual doc generation call
   const startDocGeneration = () => {
     // Set the localStorage flag to hide the documentation helper
-    const analysisDashboardHelperKey = `hideAnalysisDashboardHelper.docgen.${repoName}.${orgName}`;
-    localStorage.setItem(analysisDashboardHelperKey, 'true');
     
+    localStorage.setItem(analysisDashboardHelperKey, 'true');
+    console.log('analysisDashboardHelperKey11', localStorage.getItem(analysisDashboardHelperKey));
     docBackendFn(orgName || '', id, repoName || '')
       .then((response) => {
         notification.success({ message: response.message });
         setIsStarted({ message: response.message, inProgress: response.in_progress, percentage: 0 });
         setIsTerminalOpen(true);
         initTerminalData();
-        localStorage.setItem(analysisDashboardHelperKey, 'true');
+        
         updateTerminalData(['Started....']);
         setIsStarted({ message: '', inProgress: true, percentage: 0 });
       })
@@ -420,9 +425,6 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
 
   const handleTryFree = () => {
     // Set the localStorage flag to hide the documentation helper
-    const analysisDashboardHelperKey = `hideAnalysisDashboardHelper.docgen.${repoName}.${orgName}`;
-    localStorage.setItem(analysisDashboardHelperKey, 'true');
-    
     setPremiumModalVisible(false);
     startDocGeneration();
   };
