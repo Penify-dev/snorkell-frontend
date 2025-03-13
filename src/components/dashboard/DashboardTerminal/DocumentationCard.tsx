@@ -3,9 +3,10 @@ import {
   EyeInvisibleOutlined,
   EyeOutlined,
   LoadingOutlined,
-  PoweroffOutlined,
+  RocketOutlined,
   ExclamationCircleOutlined,
-  FileTextOutlined,
+  CodeOutlined,
+  FileTextOutlined
 } from '@ant-design/icons';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseTooltip } from '@app/components/common/BaseTooltip/BaseTooltip';
@@ -19,7 +20,7 @@ import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 import { getCurrencySymbol, media } from '@app/utils/utils';
 import { DocGenReponse } from '@app/api/docgen.api';
-import { Modal, Button, Tooltip } from 'antd';
+import { Modal, Button } from 'antd';
 import { exchangeRateApi, getLocationApi, GitAppUsageType, PlanType } from '@app/api/analytics.api';
 import { paypalStandardCheckout } from '@app/api/paypal.api';
 import { cashfreeStandardCheckout } from '@app/api/cashfree.api';
@@ -32,7 +33,6 @@ interface DocumentationCardProps {
   docType: string;
   repoDetails: GitAppUsageType;
   additionalMessage?: string;
-  remainingFullRepoGens?: number;
   docBackendFn: (
     org_name: string,
     installation_id: number,
@@ -49,31 +49,77 @@ interface DocumentationCardProps {
   requiresPremiumAccess?: boolean;
 }
 
-const StyledBaseCard = styled(BaseCard)`
+const EnhancedCard = styled(BaseCard)`
+  border-radius: 8px;
+  border: 1px solid #f0f0f0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  
   .ant-card-body {
     padding: 1.25rem;
+  }
+`;
 
-    @media only screen and (${media('sm')}) {
-      padding: 1.5rem;
-    }
-
-    @media only screen and (${media('md')}) {
-      padding: 1.75rem;
-    }
-
-    @media only screen and (${media('xl')}) {
-      padding: 2.25rem;
+const ActionButton = styled(BaseButton)`
+  min-width: 120px;
+  height: 38px;
+  font-weight: 500;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 6px;
+  transition: all 0.2s;
+  
+  &.ant-btn-primary {
+    background: #1890ff;
+    border: none;
+    box-shadow: 0 2px 6px rgba(24, 144, 255, 0.25);
+    
+    &:hover {
+      background: #40a9ff;
+      box-shadow: 0 4px 8px rgba(24, 144, 255, 0.3);
+      transform: translateY(-1px);
     }
   }
 `;
 
-/**
- * Styled Modal for a clean “premium” feel:
- * - Gradient header
- * - White body with subtle text
- * - Centered icon and text
- * - Button row in footer
- */
+const ProgressWrapper = styled.div`
+  margin-top: 16px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  padding: 16px;
+  border: 1px solid #f0f0f0;
+`;
+
+const ProgressBarOuter = styled.div`
+  height: 8px;
+  background: #f0f0f0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 12px;
+`;
+
+const ProgressBarInner = styled.div<{ percent: number }>`
+  height: 100%;
+  width: ${props => props.percent}%;
+  background: ${props => 
+    props.percent < 30 ? '#1890ff' : 
+    props.percent < 70 ? 'linear-gradient(90deg, #1890ff, #52c41a)' : 
+    '#52c41a'
+  };
+  border-radius: 4px;
+  transition: width 0.3s ease, background 0.3s ease;
+`;
+
+const ProgressStatus = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: rgba(0, 0, 0, 0.65);
+`;
+
 const StyledModal = styled(Modal)`
   width: auto !important;
   max-width: 600px;
@@ -146,28 +192,6 @@ const StyledModal = styled(Modal)`
   }
 `;
 
-const FullRepoLimitBadge = styled.div`
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background-color: #f6ffed;
-  border: 1px solid #b7eb8f;
-  border-radius: 12px;
-  padding: 4px 10px;
-  margin-left: 12px;
-  
-  .icon {
-    color: #52c41a;
-    font-size: 14px;
-  }
-  
-  .count {
-    color: #52c41a;
-    font-weight: 600;
-    font-size: 14px;
-  }
-`;
-
 const docModelPricingData = {
   "price_full_repo_8_march_2025": "0",
   "price_pro_monthly_8_march_2025": "0",
@@ -182,7 +206,6 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   className,
   requiresPremiumAccess,
   additionalMessage = '',
-  remainingFullRepoGens = 0,
 }) => {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -353,43 +376,77 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     ? `${t('dashboard.generateDocStatus')}.....(${isStarted.percentage}%)`
     : `${t(`dashboard.${docType}DocBtn`)} ${additionalMessage}`;
 
+  const getButtonLabel = () => {
+    if (isStarted.inProgress) return "Generating...";
+    
+    switch(docType) {
+      case 'docstrings': return "Generate Documentation";
+      case 'api': return "Generate API Docs";
+      case 'architecture': return "Generate Architecture";
+      default: return "Generate";
+    }
+  };
+
   return (
-    <StyledBaseCard className={className}>
+    <EnhancedCard className={className}>
       <Flex align="center" justify="space-between" wrap="wrap" gap={16}>
-        <Flex align="center">
-          <Text>{cardTitle}</Text>
-          {remainingFullRepoGens > 0 && docType === 'docstrings' && (
-            <Tooltip title={`You can generate full repository documentation ${remainingFullRepoGens} more time${remainingFullRepoGens !== 1 ? 's' : ''}`}>
-              <FullRepoLimitBadge>
-                <FileTextOutlined className="icon" />
-                <span className="count">{remainingFullRepoGens}</span>
-              </FullRepoLimitBadge>
-            </Tooltip>
+        <Flex align="center" gap={12}>
+          <div>
+            <Text strong style={{ fontSize: 15 }}>{title}</Text>
+            {additionalMessage && (
+              <Text type="secondary" style={{ display: 'block', fontSize: 13, marginTop: 4 }}>
+                {additionalMessage}
+              </Text>
+            )}
+          </div>
+        </Flex>
+        
+        <Flex align="center" justify="flex-end" wrap="wrap" gap={12}>
+          <ActionButton
+            type="primary"
+            icon={isStarted.inProgress ? <LoadingOutlined /> : <RocketOutlined />}
+            onClick={triggerDocStringGen}
+            disabled={isStarted.inProgress}
+          >
+            {getButtonLabel()}
+          </ActionButton>
+          
+          {(terminalData.length > 1) && (
+            <BaseTooltip placement="top" title={isTerminalOpen ? "Hide logs" : "Show logs"}>
+              <BaseButton
+                type="default"
+                onClick={handlePopupClick}
+                icon={isTerminalOpen ? <EyeInvisibleOutlined /> : <EyeOutlined />}
+              />
+            </BaseTooltip>
           )}
         </Flex>
-        <Flex align="center" justify="flex-end" wrap="wrap" gap={16}>
-          <BaseTooltip placement="topRight" title={t(`dashboard.${docType}DocBtn`)} color={theme.primary6}>
-            <BaseButton
-              type="primary"
-              icon={isStarted.inProgress ? <LoadingOutlined /> : <PoweroffOutlined />}
-              onClick={triggerDocStringGen}
-              disabled={isStarted.inProgress}
-            />
-          </BaseTooltip>
-          <BaseTooltip placement="topRight" title={t('dashboard.toggleTerminal')} color={theme.primary6}>
-            <BaseButton
-              type="default"
-              onClick={handlePopupClick}
-              icon={isTerminalOpen ? <EyeInvisibleOutlined /> : <EyeOutlined />}
-            />
-          </BaseTooltip>
-        </Flex>
       </Flex>
+
+      {isStarted.inProgress && (
+        <ProgressWrapper>
+          <ProgressBarOuter>
+            <ProgressBarInner percent={isStarted.percentage} />
+          </ProgressBarOuter>
+          <ProgressStatus>
+            <Text type="secondary">
+              <LoadingOutlined spin style={{ marginRight: 8 }} />
+              {isStarted.message || 'Processing your codebase...'}
+            </Text>
+            <Text strong>{isStarted.percentage}%</Text>
+          </ProgressStatus>
+        </ProgressWrapper>
+      )}
 
       {/* Terminal output */}
       {isTerminalOpen && (
         <div style={{ marginTop: '1rem' }}>
-          <Terminal name={t('common.generatedLogs')} colorMode={ColorMode.Dark} height="400px">
+          <Terminal 
+            name="Documentation Generation Logs" 
+            colorMode={ColorMode.Dark} 
+            height="350px"
+            style={{ borderRadius: '6px', overflow: 'hidden' }}
+          >
             {terminalData.map((line, index) => (
               <TerminalOutput key={`line-${index}`}>{line}</TerminalOutput>
             ))}
@@ -453,7 +510,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
           Your repository is on a <b>Free</b> plan.<br></br><br></br>You will be able to generate 'Code Documentation' for up to <b>3 files in Private</b> or <b>10 files in Public </b>Repo.<br/><br/>You can either pay for a <b>Pro</b> plan or generate documentation for the entire repository for a one-time fee of <b>{getCurrencySymbol(currency)}{convertPrices(docModelPricingData["price_full_repo_8_march_2025"] ,currency, exchangeRateUSDToINR)}</b>.<br/><br/>If you have any questions, please reach out to us from the "Chat" box in the bottom right corner.
         </p>
       </StyledModal>
-    </StyledBaseCard>
+    </EnhancedCard>
   );
 };
 
