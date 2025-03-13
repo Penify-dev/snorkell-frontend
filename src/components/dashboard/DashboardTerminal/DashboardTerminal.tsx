@@ -1,160 +1,98 @@
 import React from 'react';
+import { Row, Col, Typography, Space, Divider, Card } from 'antd';
 import styled from 'styled-components';
-import DocumentationCard from './DocumentationCard'; // Import the reusable component
-import {
-  getAPIDocStatus,
-  getArchDocStatus,
-  getDocStringForEntireRepositoryStatus,
-  triggerAPIDoc,
-  triggerArchDoc,
-  triggerDocStringForEntireRepository,
-} from '@app/api/docgen.api';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
-import { GitAppUsageType, PlanType } from '@app/api/analytics.api';
+import { GitAppUsageType } from '@app/api/analytics.api';
 import { useAppSelector } from '@app/hooks/reduxHooks';
+import DocumentationTools from './DocumentationTools';
+import RepoMetricsCards from '../DashboardHeader/RepoMetricsCards';
+import CodeCoverageChart from '../CodeCoverageChart/CodeCoverageChart';
 
-const PremiumDocCard = styled(DocumentationCard)`
-  /* Background gradient and subtle rounded corners */
-  background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
-  border: none;
-  border-radius: 12px;
-  overflow: hidden;
-  position: relative;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+const { Title } = Typography;
 
-  /* Shadow and hover effect */
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  &:hover {
-    transform: scale(1.02);
-    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.15);
-  }
+const PageHeader = styled.div`
+  margin-bottom: 24px;
+`;
 
-  /* Style the card header for a premium look */
-  .ant-card-head {
-    background-color: rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(5px);
-    padding: 1rem;
-  }
+const SectionTitle = styled(Title)`
+  margin-bottom: 16px !important;
+`;
 
-  .ant-card-head-title {
-    color: #fff;
-    font-size: 1.5rem;
-    font-weight: bold;
-  }
+const DashboardContainer = styled.div`
+  margin-bottom: 40px;
+`;
 
-  /* Style the card body */
-  .ant-card-body {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    padding: 1.5rem;
-  }
-
-  /* Add a diagonal 'PREMIUM' badge */
-  &::after {
-    content: 'PREMIUM';
-    position: absolute;
-    top: 15px;
-    right: -25px;
-    background: rgba(0, 0, 0, 0.3);
-    color: #fff;
-    padding: 0px 20px;
-    transform: rotate(45deg);
-    font-weight: bold;
-    letter-spacing: 1px;
-    font-size: 0.5rem;
-  }
+const StyledDivider = styled(Divider)`
+  margin: 32px 0;
 `;
 
 interface DashboardTerminalProps {
-
   repoDetails: GitAppUsageType;
-
 }
-
-
 
 export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetails }) => {
   const user = useAppSelector((state) => state.user.user);
   if (!user) return null;
-  let shouldShowPremium = [PlanType.PREMIUM, PlanType.PRO].includes(repoDetails.plan_type);
-  shouldShowPremium = shouldShowPremium || user.countRepoGen > 0;
-
-  let maxFilesForFreeRepo = 3;
-    if(repoDetails.plan_type === PlanType.FREE) {
-      if(repoDetails.is_private) {
-        maxFilesForFreeRepo = 3;
-      }
-      else {
-        maxFilesForFreeRepo = 10;
-      }
-    }
-
-  let additionalMessage = `(Max of ${maxFilesForFreeRepo} files can be documented for ${repoDetails.is_private?"'private' repo":"'public'"} repo)`;
-
-  if(repoDetails.plan_type != PlanType.FREE) {
-    additionalMessage = ``;
-  } else if(user.countRepoGen > 0) {
-    additionalMessage = `FullRepo Documentation limit: ${user.countRepoGen}`;
-  }
-
-  additionalMessage = `[${additionalMessage}]`
-
+  
+  // Mock data - in a real implementation this would come from your API
+  const documentationStats = {
+    totalFiles: repoDetails.file_count || 100,
+    documentedFiles: Math.floor((repoDetails.file_count || 100) * 0.45),
+    outdatedDocs: Math.floor((repoDetails.file_count || 100) * 0.12),
+    readmeScore: 78,
+    codeCoverage: 45
+  };
 
   return (
-    <BaseRow gutter={[16, 16]}>
-      <BaseCol span={24}>
-        {!shouldShowPremium ? (
-          <PremiumDocCard
-            title="Generate Docstrings"
-            docType="docstrings"
-            docBackendFn={triggerDocStringForEntireRepository}
-            docBackendFnStatus={getDocStringForEntireRepositoryStatus}
-            requiresPremiumAccess={true}
-            repoDetails={repoDetails}
-            additionalMessage={additionalMessage}
+    <DashboardContainer>
+      <PageHeader>
+        <SectionTitle level={2}>Repository Analysis Dashboard</SectionTitle>
+        <Typography.Paragraph>
+          Analyze your codebase, track documentation coverage, and generate comprehensive documentation.
+        </Typography.Paragraph>
+      </PageHeader>
+      
+      {/* Repository Metrics Overview */}
+      <BaseRow gutter={[0, 24]}>
+        <BaseCol span={24}>
+          <RepoMetricsCards 
+            repoDetails={repoDetails} 
+            documentationStats={documentationStats} 
           />
-        ) : (
-          <DocumentationCard
-            title="Generate Docstrings"
-            docType="docstrings"
-            docBackendFn={triggerDocStringForEntireRepository}
-            docBackendFnStatus={getDocStringForEntireRepositoryStatus}
-            repoDetails={repoDetails}
-            additionalMessage={additionalMessage}
-          />
-        )}
-      </BaseCol>
-
-      <BaseCol span={24}>
-        <DocumentationCard
-          title="Generate Architecture Documentation"
-          docType="architecture"
-          docBackendFn={triggerArchDoc}
-          docBackendFnStatus={getArchDocStatus}
-          repoDetails={repoDetails}
-        />
-      </BaseCol>
-      <BaseCol span={24}>
-        <DocumentationCard
-          title="Generate API Documentation"
-          docType="api"
-          docBackendFn={triggerAPIDoc}
-          docBackendFnStatus={getAPIDocStatus}
-          repoDetails={repoDetails}
-        />
-      </BaseCol>
-
-      {/* 
-          <BaseCol>
-            <DocumentationCard
-              title="Generate API Documentation"
-              docType="api"
-              docBackendFn={triggerDocStringForEntireRepository}
-              docBackendFnStatus={getDocStringForEntireRepositoryStatus}
-            />
-          </BaseCol>
-        */}
-    </BaseRow>
+        </BaseCol>
+      </BaseRow>
+      
+      <StyledDivider />
+      
+      {/* Documentation Tools Section */}
+      <BaseRow gutter={[24, 24]}>
+        <BaseCol xs={24} lg={16}>
+          <DocumentationTools repoDetails={repoDetails} />
+        </BaseCol>
+        
+        <BaseCol xs={24} lg={8}>
+          <Space direction="vertical" style={{ width: '100%' }} size={24}>
+            <CodeCoverageChart />
+            
+            <Card
+              title={<Title level={4} style={{ margin: 0 }}>README Analysis</Title>}
+              style={{ borderRadius: '10px', boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)' }}
+            >
+              <ul style={{ paddingLeft: 20 }}>
+                <li>Has project introduction</li>
+                <li>Includes installation guide</li>
+                <li style={{ color: 'red' }}>Missing API documentation</li>
+                <li style={{ color: 'red' }}>Missing examples</li>
+                <li>Has license information</li>
+              </ul>
+              <Typography.Paragraph type="secondary" style={{ marginTop: 16 }}>
+                Score: <Typography.Text strong>3/5</Typography.Text>
+              </Typography.Paragraph>
+            </Card>
+          </Space>
+        </BaseCol>
+      </BaseRow>
+    </DashboardContainer>
   );
 };

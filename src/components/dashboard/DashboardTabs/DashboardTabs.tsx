@@ -22,7 +22,7 @@ export const DashboardTabs: React.FC<DashboardTabsProps> = ({ repoDetails }) => 
     },
     {
       key: '2',
-      label: t('dashboard.tabs.usageChart'),
+      label: t('dashboard.tabs.analysis'),
       children: <DashboardChart />,
     },
   ];
