@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { Tabs, Card, Typography, Space, Badge, Alert } from 'antd';
+import { Tabs, Card, Typography, Space, Badge, Alert, Tag, Tooltip } from 'antd';
 import { 
   CodeOutlined, 
   ClusterOutlined, 
   ApiOutlined,
-  InfoCircleOutlined
+  InfoCircleOutlined,
+  FileTextOutlined
 } from '@ant-design/icons';
 import styled from 'styled-components';
 import DocumentationCard from './DocumentationCard';
@@ -19,7 +20,7 @@ import {
 import { GitAppUsageType, PlanType } from '@app/api/analytics.api';
 import { useAppSelector } from '@app/hooks/reduxHooks';
 
-const { Title, Paragraph } = Typography;
+const { Title, Paragraph, Text } = Typography;
 const { TabPane } = Tabs;
 
 const StyledTabs = styled(Tabs)`
@@ -79,6 +80,28 @@ const TabDescription = styled(Paragraph)`
   border-left: 4px solid #1890ff;
 `;
 
+const DocLimitIndicator = styled.div`
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  background-color: #f6ffed;
+  border: 1px solid #b7eb8f;
+  border-radius: 12px;
+  margin-left: 12px;
+`;
+
+const DocLimitText = styled(Text)`
+  color: #52c41a;
+  font-size: 13px;
+  font-weight: 500;
+  margin-left: 4px;
+`;
+
+const DocLimitIcon = styled(FileTextOutlined)`
+  color: #52c41a;
+  font-size: 14px;
+`;
+
 interface DocumentationToolsProps {
   repoDetails: GitAppUsageType;
 }
@@ -93,13 +116,16 @@ const DocumentationTools: React.FC<DocumentationToolsProps> = ({ repoDetails }) 
 
   let maxFilesForFreeRepo = repoDetails.is_private ? 3 : 10;
   
-  let additionalMessage = repoDetails.plan_type !== PlanType.FREE 
-    ? `` 
-    : user.countRepoGen > 0
-      ? `FullRepo Documentation limit: ${user.countRepoGen}`
-      : `(Max of ${maxFilesForFreeRepo} files can be documented for ${repoDetails.is_private ? "'private'" : "'public'"} repo)`;
-      
-  additionalMessage = additionalMessage ? `[${additionalMessage}]` : '';
+  let additionalMessage = '';
+  let showDocLimit = false;
+  
+  if (repoDetails.plan_type === PlanType.FREE) {
+    if (user.countRepoGen <= 0) {
+      additionalMessage = `(Max of ${maxFilesForFreeRepo} files can be documented for ${repoDetails.is_private ? "'private'" : "'public'"} repo)`;
+    } else {
+      showDocLimit = true;
+    }
+  }
 
   return (
     <Card
@@ -126,6 +152,14 @@ const DocumentationTools: React.FC<DocumentationToolsProps> = ({ repoDetails }) 
           <TabDescription>
             <InfoCircleOutlined style={{ marginRight: 8 }} />
             Generate comprehensive docstrings for functions and classes throughout your codebase to improve code readability and maintainability.
+            {showDocLimit && (
+              <Tooltip title="Number of times you can generate full repository documentation">
+                <DocLimitIndicator>
+                  <DocLimitIcon />
+                  <DocLimitText>FullRepo limit: {user.countRepoGen}</DocLimitText>
+                </DocLimitIndicator>
+              </Tooltip>
+            )}
           </TabDescription>
           
           <DocumentationCard
@@ -136,6 +170,7 @@ const DocumentationTools: React.FC<DocumentationToolsProps> = ({ repoDetails }) 
             requiresPremiumAccess={shouldShowPremium}
             repoDetails={repoDetails}
             additionalMessage={additionalMessage}
+            remainingFullRepoGens={user.countRepoGen}
           />
         </TabPane>
         

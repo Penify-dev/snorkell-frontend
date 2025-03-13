@@ -5,6 +5,7 @@ import {
   LoadingOutlined,
   PoweroffOutlined,
   ExclamationCircleOutlined,
+  FileTextOutlined,
 } from '@ant-design/icons';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseTooltip } from '@app/components/common/BaseTooltip/BaseTooltip';
@@ -18,7 +19,7 @@ import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 import { getCurrencySymbol, media } from '@app/utils/utils';
 import { DocGenReponse } from '@app/api/docgen.api';
-import { Modal, Button } from 'antd';
+import { Modal, Button, Tooltip } from 'antd';
 import { exchangeRateApi, getLocationApi, GitAppUsageType, PlanType } from '@app/api/analytics.api';
 import { paypalStandardCheckout } from '@app/api/paypal.api';
 import { cashfreeStandardCheckout } from '@app/api/cashfree.api';
@@ -31,6 +32,7 @@ interface DocumentationCardProps {
   docType: string;
   repoDetails: GitAppUsageType;
   additionalMessage?: string;
+  remainingFullRepoGens?: number;
   docBackendFn: (
     org_name: string,
     installation_id: number,
@@ -144,6 +146,28 @@ const StyledModal = styled(Modal)`
   }
 `;
 
+const FullRepoLimitBadge = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #f6ffed;
+  border: 1px solid #b7eb8f;
+  border-radius: 12px;
+  padding: 4px 10px;
+  margin-left: 12px;
+  
+  .icon {
+    color: #52c41a;
+    font-size: 14px;
+  }
+  
+  .count {
+    color: #52c41a;
+    font-weight: 600;
+    font-size: 14px;
+  }
+`;
+
 const docModelPricingData = {
   "price_full_repo_8_march_2025": "0",
   "price_pro_monthly_8_march_2025": "0",
@@ -158,6 +182,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   className,
   requiresPremiumAccess,
   additionalMessage = '',
+  remainingFullRepoGens = 0,
 }) => {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -331,7 +356,17 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   return (
     <StyledBaseCard className={className}>
       <Flex align="center" justify="space-between" wrap="wrap" gap={16}>
-        <Text>{cardTitle}</Text>
+        <Flex align="center">
+          <Text>{cardTitle}</Text>
+          {remainingFullRepoGens > 0 && docType === 'docstrings' && (
+            <Tooltip title={`You can generate full repository documentation ${remainingFullRepoGens} more time${remainingFullRepoGens !== 1 ? 's' : ''}`}>
+              <FullRepoLimitBadge>
+                <FileTextOutlined className="icon" />
+                <span className="count">{remainingFullRepoGens}</span>
+              </FullRepoLimitBadge>
+            </Tooltip>
+          )}
+        </Flex>
         <Flex align="center" justify="flex-end" wrap="wrap" gap={16}>
           <BaseTooltip placement="topRight" title={t(`dashboard.${docType}DocBtn`)} color={theme.primary6}>
             <BaseButton
