@@ -1,17 +1,16 @@
 import { CrownOutlined, GithubOutlined, HomeOutlined, LinkOutlined } from '@ant-design/icons';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseSpace } from '@app/components/common/BaseSpace/BaseSpace';
+import { BaseBreadcrumb } from '@app/components/common/BaseBreadcrumb/BaseBreadcrumb';
 import { BaseTooltip } from '@app/components/common/BaseTooltip/BaseTooltip';
 import { GitAppUsageType, PlanType, getGitApp } from '@app/api/analytics.api';
 import { useTheme } from 'styled-components';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { MainBreadcrumb, MainBreadcrumbWrapper } from './MainNavs.Styles';
-import { Divider, Flex, Typography } from 'antd';
+import { StyledNavContainer, RepoInfoContainer, RepoTitle } from './MainNavs.Styles';
+import { Divider, Flex } from 'antd';
 import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
-
-const { Text } = Typography;
 
 const pathToBreadcrumbMap: Record<string, string> = {
   '/repositores': 'Repositories',
@@ -23,26 +22,10 @@ const pathToBreadcrumbMap: Record<string, string> = {
   '/redeem-coupon': 'Coupons',
 };
 
-const NavContainer = styled(Flex)`
-  padding: 0 1rem;
-  height: 40px;
-  border-bottom: 1px solid ${(props) => props.theme.borderBase};
-  background-color: ${(props) => props.theme.background};
-`;
-
-const RepoTitle = styled(Text)`
-  font-weight: 500;
-  color: ${(props) => props.theme.text};
-  margin-right: 12px;
-  
-  @media (max-width: 576px) {
-    display: none;
-  }
-`;
-
 const StyledDivider = styled(Divider)`
   height: 20px;
-  margin: 0 8px;
+  margin: 0 12px;
+  opacity: 0.7;
 `;
 
 const StyledBaseSpace = styled(BaseSpace)`
@@ -59,22 +42,22 @@ const StyledBaseSpace = styled(BaseSpace)`
 
   .repo-link-icon {
     font-size: 16px !important;
-    color: ${(props) => props.theme.text};
+    color: ${(props) => props.theme.text || props.theme.text};
     transition: color 0.3s, transform 0.3s;
 
     &:hover {
-      color: ${(props) => props.theme.text};
+      color: ${(props) => props.theme.primary};
       transform: scale(1.05);
     }
   }
 
   .repo-git-icon {
     font-size: 16px !important;
-    color: ${(props) => props.theme.text};
+    color: ${(props) => props.theme.text || props.theme.text};
     transition: color 0.3s, transform 0.3s;
 
     &:hover {
-      color: ${(props) => props.theme.text};
+      color: ${(props) => props.theme.primary};
       transform: scale(1.05);
     }
   }
@@ -156,20 +139,29 @@ export const MainNavs: React.FC = () => {
   }
 
   return (
-    <NavContainer justify="space-between" align="center">
-      <MainBreadcrumbWrapper>
-        <MainBreadcrumb items={breadcrumbItems} />
-      </MainBreadcrumbWrapper>
+    <StyledNavContainer justify="space-between" align="center">
+      <Flex align="center" style={{ overflow: 'hidden' }}>
+        <BaseBreadcrumb 
+          items={breadcrumbItems}
+          separator={<span style={{ margin: '0 8px', color: theme.text || '#8c8c8c' }}>›</span>}
+        />
+      </Flex>
       
       {showRepoNav && (
-        <Flex align="center">          
-          <StyledBaseSpace size="small">
-            {/* Show the premium crown if the user is not premium */}
+        <RepoInfoContainer align="center">
+          <RepoTitle>
+            {orgName}/{repoName}
+          </RepoTitle>
+          
+          <StyledDivider type="vertical" />
+          
+          <StyledBaseSpace size="middle">
+            {/* Show premium crown if user is not premium */}
             {!premiumType && (
               <BaseTooltip
                 placement="bottom"
                 title={t('dashboard.premiumBtnInfo')}
-                color={theme.primary6}
+                color={theme.primary6 || theme.primary}
               >
                 <BaseButton
                   type="text"
@@ -185,7 +177,7 @@ export const MainNavs: React.FC = () => {
               <BaseTooltip
                 placement="bottom"
                 title={repo.netlify.site_url ? t('dashboard.archUrl') : t('dashboard.archUrlUnavailable')}
-                color={theme.primary6}
+                color={theme.primary6 || theme.primary}
               >
                 <BaseButton
                   type="text"
@@ -200,7 +192,7 @@ export const MainNavs: React.FC = () => {
             )}
 
             {/* GitHub link */}
-            <BaseTooltip placement="bottom" title={t('dashboard.gitUrl')} color={theme.primary6}>
+            <BaseTooltip placement="bottom" title={t('dashboard.gitUrl')} color={theme.primary6 || theme.primary}>
               <BaseButton
                 type="text"
                 href={`https://github.com/${orgName}/${repoName}`}
@@ -211,8 +203,8 @@ export const MainNavs: React.FC = () => {
               />
             </BaseTooltip>
           </StyledBaseSpace>
-        </Flex>
+        </RepoInfoContainer>
       )}
-    </NavContainer>
+    </StyledNavContainer>
   );
 };
