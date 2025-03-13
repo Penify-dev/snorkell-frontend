@@ -13,18 +13,18 @@ import { Flex } from 'antd';
 import Text from 'antd/es/typography/Text';
 import Terminal, { ColorMode, TerminalOutput } from 'react-terminal-ui';
 import { useTranslation } from 'react-i18next';
-import styled, { useTheme } from 'styled-components';
+import { useTheme } from 'styled-components';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
-import { getCurrencySymbol, media } from '@app/utils/utils';
+import { getCurrencySymbol } from '@app/utils/utils';
 import { DocGenReponse } from '@app/api/docgen.api';
-import { Modal, Button } from 'antd';
+import { Button } from 'antd';
 import { exchangeRateApi, getLocationApi, GitAppUsageType, PlanType } from '@app/api/analytics.api';
 import { paypalStandardCheckout } from '@app/api/paypal.api';
 import { cashfreeStandardCheckout } from '@app/api/cashfree.api';
 import { convertPrices } from '@app/utils/utils';
 import { getPlanPrice, PlanTypes } from '@app/api/payment.api';
 import { Loading } from '@app/components/common/Loading/Loading';
+import { StyledBaseCard, StyledModal } from './DocumentationCard.style';
 
 interface DocumentationCardProps {
   title: string;
@@ -46,103 +46,6 @@ interface DocumentationCardProps {
   // Indicates that the user must be premium or buy doc generation
   requiresPremiumAccess?: boolean;
 }
-
-const StyledBaseCard = styled(BaseCard)`
-  .ant-card-body {
-    padding: 1.25rem;
-
-    @media only screen and (${media('sm')}) {
-      padding: 1.5rem;
-    }
-
-    @media only screen and (${media('md')}) {
-      padding: 1.75rem;
-    }
-
-    @media only screen and (${media('xl')}) {
-      padding: 2.25rem;
-    }
-  }
-`;
-
-/**
- * Styled Modal for a clean “premium” feel:
- * - Gradient header
- * - White body with subtle text
- * - Centered icon and text
- * - Button row in footer
- */
-const StyledModal = styled(Modal)`
-  width: auto !important;
-  max-width: 600px;
-  
-  .ant-modal-content {
-    border-radius: 12px;
-    overflow: hidden;
-    background: #fff;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
-  }
-
-  /* Header with gradient background */
-  .ant-modal-header {
-    background: linear-gradient(45deg, #4a90e2, #5ac8fa);
-    border-bottom: none;
-    padding: 24px;
-  }
-
-  .ant-modal-title {
-    color: #fff;
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin: 0;
-  }
-
-  /* Close icon in the header */
-  .ant-modal-close-x {
-    line-height: 1;
-    color: #fff;
-    font-size: 16px;
-  }
-
-  /* Body styling */
-  .ant-modal-body {
-    color: #444;
-    font-size: 1rem;
-    padding: 24px;
-    text-align: center;
-  }
-
-  /* Footer with button layout */
-  .ant-modal-footer {
-    border-top: none;
-    padding: 16px 24px;
-    background: #fafafa;
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  /* Button styling */
-  .ant-modal-footer button {
-    border-radius: 6px;
-    font-weight: 500;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 8px;
-  }
-  
-  @media (max-width: 576px) {
-    max-width: 95%;
-    
-    .ant-modal-footer {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 8px;
-    }
-  }
-`;
 
 const docModelPricingData = {
   "price_full_repo_8_march_2025": "0",
