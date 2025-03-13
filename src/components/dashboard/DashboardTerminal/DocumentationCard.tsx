@@ -72,18 +72,62 @@ const TitleWrapper = styled.div`
 
 const LimitInfo = styled.div`
   display: flex;
-  align-items: center;
-  background-color: rgba(24, 144, 255, 0.06);
-  padding: 12px 16px;
-  border-radius: 8px;
-  border: 1px solid rgba(24, 144, 255, 0.15);
+  align-items: flex-start;
+  background-color: #F8FAFF;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid #E5EDFF;
   margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, #1890ff, #69c0ff);
+  }
 `;
 
 const LimitIcon = styled.div`
-  color: #1890ff;
-  font-size: 20px;
-  margin-right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  margin-right: 16px;
+  background-color: #1890ff;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(24, 144, 255, 0.2);
+  font-size: 18px;
+  flex-shrink: 0;
+`;
+
+const LimitContent = styled.div`
+  flex: 1;
+`;
+
+const LimitTitle = styled(Text)`
+  display: block;
+  font-size: 14px;
+  margin-bottom: 4px;
+`;
+
+const LimitValue = styled(Text)`
+  font-size: 14px;
+`;
+
+const LimitDescription = styled(Text)`
+  display: block;
+  margin-top: 6px;
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 13px;
 `;
 
 const ActionButton = styled(BaseButton)`
@@ -415,14 +459,17 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
         <LimitIcon>
           <InfoCircleOutlined />
         </LimitIcon>
-        <div>
-          <Text strong>Free Plan Limit:</Text> You can document up to <Text strong>{fileLimit} files</Text> in this {isPublic ? 'public' : 'private'} repository.
+        <LimitContent>
+          <LimitTitle strong>Free Plan Limit</LimitTitle>
+          <LimitValue>
+            You can document up to <Text strong>{fileLimit} files</Text> in this {isPublic ? 'public' : 'private'} repository.
+          </LimitValue>
           {requiresPremiumAccess && (
-            <div style={{ marginTop: 4 }}>
-              <Text type="secondary">Upgrade to Pro or buy a documentation package for Full Repository Docs.</Text>
-            </div>
+            <LimitDescription type="secondary">
+              Upgrade to Pro or buy a documentation package for full repository coverage.
+            </LimitDescription>
           )}
-        </div>
+        </LimitContent>
       </LimitInfo>
     );
   };
