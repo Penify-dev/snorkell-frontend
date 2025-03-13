@@ -549,10 +549,9 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
           {additionalMessage && getLimitInfo()}
         </InfoSection>
     <EnhancedCard className={className}>
-      <>
         
         
-        <Flex align="center" gap={12}>
+        <Flex align="center" gap={12} style={{ marginTop: 16 }}>
           <ActionButton
             type="primary"
             icon={isStarted.inProgress ? <LoadingOutlined spin /> : <ThunderboltOutlined />}
@@ -576,7 +575,6 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
             </BaseTooltip>
           )}
         </Flex>
-      </>
       
       {/* Progress visualization */}
       {isStarted.inProgress && (
