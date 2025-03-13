@@ -68,13 +68,14 @@ const TitleWrapper = styled.div`
 const LimitInfo = styled.div`
   display: flex;
   align-items: flex-start;
+  margin-left: 16px;
+  margin-right: 16px;
   background-color: #F8FAFF;
   padding: 16px;
   border-radius: 10px;
   border: 1px solid #E5EDFF;
   margin-bottom: 20px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-  width: 100%;
   position: relative;
   overflow: hidden;
   
