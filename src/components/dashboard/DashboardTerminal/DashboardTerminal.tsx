@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Row, Col, Typography, Space, Divider, Card } from 'antd';
 import styled from 'styled-components';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
@@ -39,6 +39,13 @@ interface DashboardTerminalProps {
 export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetails }) => {
   const user = useAppSelector((state) => state.user.user);
   const { t } = useTranslation();
+  const [analysisComplete, setAnalysisComplete] = useState(false);
+  
+  // Event handler to update analysis status when CodeCoverageChart completes analysis
+  const handleAnalysisComplete = () => {
+    setAnalysisComplete(true);
+  };
+  
   if (!user) return null;
   
   // Mock data - in a real implementation this would come from your API
@@ -57,17 +64,10 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
         <BaseRow gutter={[0, 24]}>
           <BaseCol span={24}>
             <RepoMetricsCards 
-              repoDetails={repoDetails} 
-              documentationStats={documentationStats} 
+              repoDetails={repoDetails}
+              documentationStats={documentationStats}
+              analysisComplete={analysisComplete}
             />
-          </BaseCol>
-        </BaseRow>
-        
-        <StyledDivider />
-        
-        {/* Documentation Tools Section */}
-        <BaseRow gutter={[24, 24]}>
-          <BaseCol xs={24} lg={16}>
             <DocumentationTools repoDetails={repoDetails} />
           </BaseCol>
           
