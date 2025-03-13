@@ -47,7 +47,6 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
   return (
     <DashboardContainer>
       <PageHeader>
-        <SectionTitle level={2}>Repository Analysis Dashboard</SectionTitle>
         <Typography.Paragraph>
           Analyze your codebase, track documentation coverage, and generate comprehensive documentation.
         </Typography.Paragraph>

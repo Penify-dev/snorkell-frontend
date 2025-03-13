@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import styled, { useTheme } from 'styled-components';
 import { DashboardTabs } from '../DashboardTabs/DashboardTabs';
+import { DashboardTerminal } from '../DashboardTerminal/DashboardTerminal';
 
 // A container to give a subtle, premium background and some padding.
 const PremiumContainer = styled.div`
@@ -163,7 +164,7 @@ export const DashboardContent: React.FC = () => {
       </HeaderContainer>
 
       {/* The rest of your Dashboard content */}
-      {repo && <DashboardTabs repoDetails={repo} />}
+      {repo && <DashboardTerminal repoDetails={repo}/>}
     </PremiumContainer>
   );
 };

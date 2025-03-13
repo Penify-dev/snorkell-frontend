@@ -17,8 +17,8 @@ export const sidebarNavigation: SidebarNavigationItem[] = [
     children: [
       {
         title: 'sidebar.dashboardMenu',
-        key: 'documentation-generator-dashboard',
-        url: '/documentation-generator-dashboard',
+        key: 'repositores',
+        url: '/repositores',
       },
     ],
   },

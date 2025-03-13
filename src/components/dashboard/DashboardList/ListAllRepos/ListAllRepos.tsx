@@ -71,7 +71,7 @@ export const ListAllRepos: React.FC = () => {
       });
 
       navigate(
-        `/documentation-generator-dashboard/${repoDetails.organization_name}/${repoDetails.repo_name}?${queryParams.toString()}`,
+        `/repositores/${repoDetails.organization_name}/${repoDetails.repo_name}?${queryParams.toString()}`,
       );
     },
     [navigate],

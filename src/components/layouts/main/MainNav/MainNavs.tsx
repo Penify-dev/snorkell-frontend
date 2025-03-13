@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { MainBreadcrumb, MainBreadcrumbWrapper } from './MainNavs.Styles';
 
 const pathToBreadcrumbMap: Record<string, string> = {
-  '/documentation-generator-dashboard': 'Documentation Generator Dashboard',
+  '/repositores': 'Repositories',
   '/penify-api-keys': 'API Keys',
   '/profile': 'Profile',
   '/profile/personal-info': 'Account',
@@ -33,7 +33,7 @@ export const MainNavs = () => {
       const currentPath = `/${segments.slice(0, index + 1).join('/')}`;
       let breadcrumbName = pathToBreadcrumbMap[currentPath];
 
-      if (!breadcrumbName && currentPath.includes('/documentation-generator-dashboard')) {
+      if (!breadcrumbName && currentPath.includes('/repositores')) {
         breadcrumbName = segment;
       }
 

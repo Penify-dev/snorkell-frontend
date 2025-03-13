@@ -50,7 +50,7 @@ export const ListOrgs: React.FC = () => {
         ...(repoDetails.plan_type === 'PREMIUM' && { premium: '' }),
       });
 
-      navigate(`/documentation-generator-dashboard/${orgName}/${repoDetails.repo_name}?${queryParams.toString()}`);
+      navigate(`/repositores/${orgName}/${repoDetails.repo_name}?${queryParams.toString()}`);
     },
     [navigate, orgName],
   );

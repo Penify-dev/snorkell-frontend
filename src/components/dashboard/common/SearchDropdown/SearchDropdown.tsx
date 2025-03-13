@@ -35,7 +35,7 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({ repos }) => {
         dataSource={filteredRepos}
         renderItem={(item) => (
           <HashLink
-            to={`/documentation-generator-dashboard/${item.organization_name}/${item.repo_name}?id=${item.installation_id}`}
+            to={`/repositores/${item.organization_name}/${item.repo_name}?id=${item.installation_id}`}
           >
             <BaseList.Item>
               <BaseList.Item.Meta

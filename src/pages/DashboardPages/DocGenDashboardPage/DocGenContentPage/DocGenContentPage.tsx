@@ -10,7 +10,7 @@ const DocGenContentPage: React.FC = () => {
 
   return (
     <>
-      <PageTitle>{t('dashboard.title')}</PageTitle>
+      <PageTitle>Repository Analysis Dashboard</PageTitle>
 
       <DashboardWrapper>
         <DashboardContent />
