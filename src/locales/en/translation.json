@@ -60,6 +60,7 @@
     "deleted": "Deleted!",
     "deactivated": "Deactivated!",
     "activated": "Activated!",
+    "generateError": "Error",
     "tips": {
       "secure": "Secure",
       "secureDesc": "API keys are sensitive credentials that should be treated like passwords. Never expose them in public repositories or client-side code.",

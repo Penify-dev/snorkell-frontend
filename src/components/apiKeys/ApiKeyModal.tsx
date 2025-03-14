@@ -95,8 +95,8 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({ visible, onClose }) =>
         setLoading(false);
         setCurrentStep(1);
       })
-      .catch(() => {
-        notification.error({ message: t('apiKeys.generateError') });
+      .catch((message: string) => {
+        notification.error({ message: `${t('apiKeys.generateError')}: ${message}` });
         setLoading(false);
       });
   };
