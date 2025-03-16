@@ -9,6 +9,7 @@ import {
   InfoCircleFilled,
   WarningFilled,
   CodeFilled,
+  LinkOutlined,
   FullscreenOutlined,
   FullscreenExitOutlined
 } from '@ant-design/icons';
@@ -23,6 +24,7 @@ export enum MessageType {
   SYSTEM = 'system',
   COMMAND = 'command',
   CODE = 'code',
+  URL = 'url',
 }
 
 export interface TerminalMessage {
@@ -127,6 +129,7 @@ const MessageRow = styled.div<{ type: MessageType }>`
         case MessageType.SYSTEM: return '#722ed1';
         case MessageType.COMMAND: return '#eb2f96';
         case MessageType.CODE: return '#13c2c2';
+        // case MessageType.URL: return '#2f54eb';
         default: return 'transparent';
       }
     }};
@@ -158,6 +161,7 @@ const MessageContent = styled.div<{ type: MessageType }>`
       case MessageType.SYSTEM: return '#d3adf7';
       case MessageType.COMMAND: return '#ffadd2';
       case MessageType.CODE: return '#87e8de';
+      // case MessageType.URL: return '#2f54eb';
       default: return '#e0e0e0';
     }
   }};
@@ -253,6 +257,8 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
         return <InfoCircleFilled style={{ color: '#722ed1' }} />;
       case MessageType.CODE:
         return <CodeFilled style={{ color: '#13c2c2' }} />;
+      case MessageType.URL:
+          return <LinkOutlined style={{ color: '#13c2c2' }} />;
       default:
         return <InfoCircleFilled style={{ color: '#1890ff' }} />;
     }
@@ -334,9 +340,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
               <MessageIcon>
                 {getMessageIcon(msg.type)}
               </MessageIcon>
-              <MessageContent type={msg.type}>
-                {msg.content}
-              </MessageContent>
+              <MessageContent type={msg.type} dangerouslySetInnerHTML={{ __html: msg.content }} />
               <MessageTimestamp>
                 {formatTime(msg.timestamp)}
               </MessageTimestamp>

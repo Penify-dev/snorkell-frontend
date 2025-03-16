@@ -429,6 +429,12 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
               else if (messageType === 'COMMAND') {
                 addMessage(message, MessageType.COMMAND, timeS);
               }
+              else if (messageType === 'URL') {
+                // make url clickable
+                const urlRegex = /(https?:\/\/[^\s]+)/g;
+                const urlMessage = message.replace(urlRegex, (url) => `<a href="${url}" target="_blank">${url}</a>`);
+                addMessage(urlMessage, MessageType.URL, timeS);
+              }
               else {
                 if(!message) {
                   addMessage(msg, MessageType.INFO, timeS);
