@@ -426,7 +426,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
               }
               else {
                 if(!message) {
-                  addMessage(msg, MessageType.CODE, timeS);
+                  addMessage(msg, MessageType.INFO, timeS);
                 }
               }
             }); 
