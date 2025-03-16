@@ -387,22 +387,49 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
             addMessage('Documentation generation complete!', MessageType.SUCCESS);
           } else {
             setIsStarted((prev) => ({ ...prev, message: resp.message, percentage: resp.percentage }));
+            // if (resp.message.includes('error') || resp.message.includes('failed')) {
+            //   messageType = MessageType.ERROR;
+            // } else if (resp.message.includes('processing') || resp.message.includes('scanning')) {
+            //   messageType = MessageType.SYSTEM;
+            // } else if (resp.message.includes('success') || resp.message.includes('complete')) {
+            //   messageType = MessageType.SUCCESS;
+            // } else if (resp.message.includes('warning')) {
+            //   messageType = MessageType.WARNING;
+            // } else if (resp.message.match(/\{.*\}/) || resp.message.includes('import') || resp.message.includes('function')) {
+            //   messageType = MessageType.CODE;
+            // }
             
             // Determine message type based on content
-            let messageType = MessageType.COMMAND;
-            if (resp.message.includes('error') || resp.message.includes('failed')) {
-              messageType = MessageType.ERROR;
-            } else if (resp.message.includes('processing') || resp.message.includes('scanning')) {
-              messageType = MessageType.SYSTEM;
-            } else if (resp.message.includes('success') || resp.message.includes('complete')) {
-              messageType = MessageType.SUCCESS;
-            } else if (resp.message.includes('warning')) {
-              messageType = MessageType.WARNING;
-            } else if (resp.message.match(/\{.*\}/) || resp.message.includes('import') || resp.message.includes('function')) {
-              messageType = MessageType.CODE;
-            }
-            
-            addMessage(resp.message, messageType);
+            let allMessages = resp.message.split('\n');
+            allMessages = allMessages.filter((msg) => msg.trim() !== '');
+            console.log('allMessages', allMessages);
+            allMessages.forEach((msg) => {
+              const [messageType, ts, message] = msg.split('::');
+              let timeS = new Date();
+              try {
+                timeS = new Date(ts);
+              }
+              catch (e) {
+                console.error('Error parsing timestamp:', e);
+              }
+              if (messageType === 'ERROR') {
+                addMessage(message, MessageType.ERROR, timeS);
+              }
+              else if (messageType === 'WARNING') {
+                addMessage(message, MessageType.WARNING, timeS);
+              }
+              else if (messageType === 'INFO') {
+                addMessage(message, MessageType.INFO, timeS);
+              }
+              else if (messageType === 'SUCCESS') {
+                addMessage(message, MessageType.SUCCESS, timeS);
+              }
+              else {
+                if(!message) {
+                  addMessage(msg, MessageType.CODE, timeS);
+                }
+              }
+            }); 
           }
         } catch (err) {
           console.error(err);
@@ -417,11 +444,11 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   }, [isStarted.inProgress, orgName, id, repoName, docBackendFnStatus]);
 
   // Helper to add new messages to the terminal
-  const addMessage = (content: string, type: MessageType = MessageType.INFO) => {
+  const addMessage = (content: string, type: MessageType = MessageType.INFO, timeS: Date = new Date()) => {
     const newMessage: TerminalMessage = {
       content,
       type,
-      timestamp: new Date(),
+      timestamp: timeS,
       id: uuidv4()
     };
     
