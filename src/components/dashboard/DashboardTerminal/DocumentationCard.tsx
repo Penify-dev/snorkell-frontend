@@ -402,7 +402,6 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
             // Determine message type based on content
             let allMessages = resp.message.split('\n');
             allMessages = allMessages.filter((msg) => msg.trim() !== '');
-            console.log('allMessages', allMessages);
             allMessages.forEach((msg) => {
               const [messageType, ts, message] = msg.split('::');
               let timeS = new Date();
@@ -423,6 +422,12 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
               }
               else if (messageType === 'SUCCESS') {
                 addMessage(message, MessageType.SUCCESS, timeS);
+              }
+              else if (messageType === 'DEBUG') {
+                addMessage(message, MessageType.COMMAND, timeS);
+              }
+              else if (messageType === 'COMMAND') {
+                addMessage(message, MessageType.COMMAND, timeS);
               }
               else {
                 if(!message) {
