@@ -65,13 +65,8 @@ export const ListAllRepos: React.FC = () => {
 
   const handleViewUsageDetails = useCallback(
     (repoDetails: GitAppUsageType) => {
-      const queryParams = new URLSearchParams({
-        id: repoDetails.installation_id.toString(),
-        ...(repoDetails.plan_type === 'PREMIUM' && { premium: '' }),
-      });
-
       navigate(
-        `/repositores/${repoDetails.organization_name}/${repoDetails.repo_name}?${queryParams.toString()}`,
+        `/repositores/${repoDetails.organization_name}/${repoDetails.repo_name}`,
       );
     },
     [navigate],
