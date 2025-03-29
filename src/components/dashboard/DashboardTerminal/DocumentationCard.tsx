@@ -40,6 +40,7 @@ const EnhancedCard = styled(BaseCard)`
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   transition: all 0.3s ease;
   border: none;
+  padding-bottom: 15px;
 
 `;
 
