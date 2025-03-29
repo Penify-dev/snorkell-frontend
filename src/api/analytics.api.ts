@@ -2,6 +2,7 @@ import httpApi from './http.api';
 
 export type SiteUrls = {
   site_url: string;
+  analysis_report: Record<string, unknown>;
 };
 
 export enum PlanType {

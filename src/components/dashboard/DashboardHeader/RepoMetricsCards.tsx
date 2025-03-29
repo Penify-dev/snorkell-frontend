@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Card, Row, Col, Typography, Tooltip, Progress, Button, Space } from 'antd';
 import { 
   FileOutlined, 
@@ -11,6 +11,8 @@ import {
 } from '@ant-design/icons';
 import styled from 'styled-components';
 import { GitAppUsageType } from '@app/api/analytics.api';
+import { doc } from 'prettier';
+import { use } from 'echarts';
 
 const { Title, Text } = Typography;
 
@@ -88,14 +90,37 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
   const [progress, setProgress] = useState(0);
 
   // Default values if stats are not provided
-  const {
+  let {
     totalFiles = 100,
     documentedFiles = 45,
     outdatedDocs = 12,
     readmeScore = 78,
     codeCoverage = 45
   } = documentationStats;
-  
+
+  console.log('Repo Details:', repoDetails);
+  if(repoDetails && repoDetails.netlify && repoDetails.netlify.analysis_report) {
+    totalFiles = repoDetails.netlify.analysis_report["docstrings"]["total_functions"] || 0;
+    documentedFiles = repoDetails.netlify.analysis_report["docstrings"]["functions_with_docs"] || 0;
+    outdatedDocs = repoDetails.netlify.analysis_report["docstrings"]["outdated_docs"] || 0;
+    readmeScore = repoDetails.netlify.analysis_report["readme"]["quality_score"] || 0;
+    codeCoverage = repoDetails.netlify.analysis_report["docstrings"]["score"] || 0;
+
+    readmeScore = readmeScore*100 <= 0 ? 0 : readmeScore*100;
+    readmeScore = parseInt(readmeScore.toString());
+
+
+    documentedFiles = documentedFiles || 0;
+    
+    
+  }
+
+  useEffect(() => {
+    if(repoDetails && repoDetails.netlify && repoDetails.netlify.analysis_report) {
+      setHasAnalysis(true);
+    }
+  }, []);
+
   const documentationPercentage = Math.round((documentedFiles / totalFiles) * 100) || 0;
   
   const runAnalysis = () => {
@@ -145,7 +170,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
                 <FileOutlined />
               </IconWrapper>
               <MetricValue level={3}>{documentedFiles}/{totalFiles}</MetricValue>
-              <MetricLabel>Documented Files</MetricLabel>
+              <MetricLabel>Documented Functions</MetricLabel>
               <Tooltip title={`${documentationPercentage}% of files have documentation`}>
                 <Progress percent={documentationPercentage} size="small" strokeColor="#1890ff" />
               </Tooltip>
@@ -185,7 +210,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
               <MetricLabel>Outdated Documentation</MetricLabel>
               <Tooltip title="Files with outdated documentation">
                 <Progress 
-                  percent={(outdatedDocs / totalFiles) * 100} 
+                  percent={parseFloat(((outdatedDocs / totalFiles) * 100).toFixed(0))} 
                   size="small" 
                   strokeColor="#f5222d" 
                 />
