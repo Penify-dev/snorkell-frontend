@@ -1,7 +1,5 @@
 import { CrownOutlined, GithubOutlined, HomeOutlined, LinkOutlined, RightOutlined } from '@ant-design/icons';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
-import { BaseSpace } from '@app/components/common/BaseSpace/BaseSpace';
-import { BaseBreadcrumb } from '@app/components/common/BaseBreadcrumb/BaseBreadcrumb';
 import { BaseTooltip } from '@app/components/common/BaseTooltip/BaseTooltip';
 import { GitAppUsageType, PlanType, getGitApp } from '@app/api/analytics.api';
 import { useTheme } from 'styled-components';
