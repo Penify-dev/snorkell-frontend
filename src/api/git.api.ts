@@ -19,7 +19,7 @@ export type VisibilityCategorized = {
 }
 
 export type BasicFunctionDocAnalysis = {
-  comlexity: ComplexityCategorized;
+  complexity: ComplexityCategorized;
   visibility: VisibilityCategorized;
 }
 

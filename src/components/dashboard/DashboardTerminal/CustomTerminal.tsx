@@ -41,24 +41,24 @@ interface CustomTerminalProps {
   onClear?: () => void;
 }
 
-const TerminalWrapper = styled.div<{ height?: string; fullScreen?: boolean }>`
+const TerminalWrapper = styled.div<{ height?: string; fullscreen?: boolean }>`
   font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
   background-color: #1e1e1e;
-  border-radius: ${props => props.fullScreen ? '0' : '8px'};
+  border-radius: ${props => props.fullscreen ? '0' : '8px'};
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  height: ${props => props.fullScreen ? '100vh' : props.height || '300px'};
-  margin: ${props => props.fullScreen ? '0' : '16px'};
+  height: ${props => props.fullscreen ? '100vh' : props.height || '300px'};
+  margin: ${props => props.fullscreen ? '0' : '16px'};
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   border: 1px solid #333;
-  position: ${props => props.fullScreen ? 'fixed' : 'relative'};
-  top: ${props => props.fullScreen ? '0' : 'auto'};
-  left: ${props => props.fullScreen ? '0' : 'auto'};
-  right: ${props => props.fullScreen ? '0' : 'auto'};
-  bottom: ${props => props.fullScreen ? '0' : 'auto'};
-  z-index: ${props => props.fullScreen ? '9999' : 'auto'};
-  width: ${props => props.fullScreen ? '100%' : 'auto'};
+  position: ${props => props.fullscreen ? 'fixed' : 'relative'};
+  top: ${props => props.fullscreen ? '0' : 'auto'};
+  left: ${props => props.fullscreen ? '0' : 'auto'};
+  right: ${props => props.fullscreen ? '0' : 'auto'};
+  bottom: ${props => props.fullscreen ? '0' : 'auto'};
+  z-index: ${props => props.fullscreen ? '9999' : 'auto'};
+  width: ${props => props.fullscreen ? '100%' : 'auto'};
 `;
 
 const TerminalHeader = styled.div`
@@ -200,7 +200,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
 }) => {
   const contentRef = useRef<HTMLDivElement>(null);
   const [isAutoScroll, setIsAutoScroll] = useState(true);
-  const [isFullScreen, setIsFullScreen] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   useEffect(() => {
     if (contentRef.current && isAutoScroll) {
@@ -211,8 +211,8 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
   // Add event listener for ESC key to exit full screen
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && isFullScreen) {
-        setIsFullScreen(false);
+      if (event.key === 'Escape' && isFullscreen) {
+        setIsFullscreen(false);
       }
     };
 
@@ -220,7 +220,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isFullScreen]);
+  }, [isFullscreen]);
 
   const handleCopy = () => {
     const text = messages.map(msg => `[${msg.timestamp.toLocaleTimeString()}] [${msg.type.toUpperCase()}] ${msg.content}`).join('\n');
@@ -239,8 +239,8 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
     setIsAutoScroll(!isAutoScroll);
   };
 
-  const toggleFullScreen = () => {
-    setIsFullScreen(!isFullScreen);
+  const toggleFullscreen = () => {
+    setIsFullscreen(!isFullscreen);
   };
 
   const getMessageIcon = (type: MessageType) => {
@@ -290,7 +290,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
   };
 
   return (
-    <TerminalWrapper height={height} fullScreen={isFullScreen}>
+    <TerminalWrapper height={height} fullscreen={isFullscreen}>
       <TerminalHeader>
         <TerminalTitle>{title}</TerminalTitle>
         <HeaderButtons>
@@ -312,12 +312,12 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
               style={{ color: isAutoScroll ? '#1890ff' : '#e0e0e0' }}
             />
           </Tooltip>
-          <Tooltip title={isFullScreen ? 'Exit full screen' : 'Full screen mode'}>
+          <Tooltip title={isFullscreen ? 'Exit full screen' : 'Full screen mode'}>
             <Button 
               type="text" 
-              icon={isFullScreen ? <FullscreenExitOutlined /> : <FullscreenOutlined />} 
+              icon={isFullscreen ? <FullscreenExitOutlined /> : <FullscreenOutlined />} 
               size="small"
-              onClick={toggleFullScreen}
+              onClick={toggleFullscreen}
               style={{ color: '#e0e0e0' }}
             />
           </Tooltip>

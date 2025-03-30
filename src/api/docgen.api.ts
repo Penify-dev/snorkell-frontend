@@ -1,9 +1,10 @@
+import { AnalysisReport } from './git.api';
 import httpApi from './http.api';
 
 export type DocGenReponse = {
   message: string;
   percentage: number;
-  output: Record<string, unknown>;
+  output: Record<string, unknown> | AnalysisReport;
 };
 
 function buildDocGenData(accessKey: string, orgName: string, repoName: string) {

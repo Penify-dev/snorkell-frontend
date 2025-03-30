@@ -9,7 +9,7 @@ import {
   LoadingOutlined
 } from '@ant-design/icons';
 import styled from 'styled-components';
-import { GitAppUsageType } from '@app/api/git.api';
+import { BasicFunctionDocAnalysis, GitAppUsageType } from '@app/api/git.api';
 import { doc } from 'prettier';
 import { use } from 'echarts';
 import { DocGenReponse, getAnanlysisRepoStatus, triggerAnanlysisRepo } from '@app/api/docgen.api';
@@ -19,8 +19,8 @@ const { Title, Text } = Typography;
 interface RepoMetricsCardsProps {
   repoDetails: GitAppUsageType;
   documentationStats: {
-    totalFiles: number;
-    documentedFiles: number;
+    totalFunctions: number;
+    documentedFunctions: number;
     outdatedDocs: number;
     readmeScore: number;
     codeCoverage: number;
@@ -93,8 +93,8 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
 
   // Default values if stats are not provided
   let {
-    totalFiles = 100,
-    documentedFiles = 45,
+    totalFunctions = 100,
+    documentedFunctions = 45,
     outdatedDocs = 12,
     readmeScore = 78,
     codeCoverage = 45
@@ -102,19 +102,17 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
 
   console.log('Repo Details:', repoDetails);
   if(repoDetails && repoDetails.netlify && repoDetails.netlify.analysis_report) {
-    totalFiles = repoDetails.netlify.analysis_report["docstrings"]["total_functions"] || 0;
-    documentedFiles = repoDetails.netlify.analysis_report["docstrings"]["functions_with_docs"] || 0;
+    if(repoDetails.netlify.analysis_report.basicFuncDocAnalysis) {
+      const basicFuncDocAnalysis: BasicFunctionDocAnalysis = repoDetails.netlify.analysis_report.basicFuncDocAnalysis;
+      totalFunctions = basicFuncDocAnalysis.complexity.low.total + basicFuncDocAnalysis.complexity.medium.total + basicFuncDocAnalysis.complexity.high.total;
+      documentedFunctions = basicFuncDocAnalysis.complexity.low.documented + basicFuncDocAnalysis.complexity.medium.documented + basicFuncDocAnalysis.complexity.high.documented;
+    }
     outdatedDocs = repoDetails.netlify.analysis_report["docstrings"]["outdated_docs"] || 0;
     readmeScore = repoDetails.netlify.analysis_report["readme"]["quality_score"] || 0;
     codeCoverage = repoDetails.netlify.analysis_report["docstrings"]["score"] || 0;
 
     readmeScore = readmeScore*100 <= 0 ? 0 : readmeScore*100;
     readmeScore = parseInt(readmeScore.toString());
-
-
-    documentedFiles = documentedFiles || 0;
-    
-    
   }
 
   useEffect(() => {
@@ -123,7 +121,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
     }
   }, []);
 
-  const documentationPercentage = Math.round((documentedFiles / totalFiles) * 100) || 0;
+  const documentationPercentage = Math.round((documentedFunctions / totalFunctions) * 100) || 0;
   
   const runAnalysis = async (setIsAnalyzing: React.Dispatch<React.SetStateAction<boolean>>, analysisType?: string) => {
     setIsAnalyzing(true);
@@ -187,7 +185,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
               <IconWrapper style={{ color: '#1890ff' }}>
                 <FileOutlined />
               </IconWrapper>
-              <MetricValue level={3}>{documentedFiles}/{totalFiles}</MetricValue>
+              <MetricValue level={3}>{documentedFunctions}/{totalFunctions}</MetricValue>
               <MetricLabel>Documented Functions</MetricLabel>
               <Tooltip title={`${documentationPercentage}% of files have documentation`}>
                 <Progress percent={documentationPercentage} size="small" strokeColor="#1890ff" />
@@ -228,7 +226,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
               <MetricLabel>Outdated Documentation</MetricLabel>
               <Tooltip title="Files with outdated documentation">
                 <Progress 
-                  percent={parseFloat(((outdatedDocs / totalFiles) * 100).toFixed(0))} 
+                  percent={parseFloat(((outdatedDocs / totalFunctions) * 100).toFixed(0))} 
                   size="small" 
                   strokeColor="#f5222d" 
                 />
