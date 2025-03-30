@@ -41,24 +41,25 @@ interface CustomTerminalProps {
   onClear?: () => void;
 }
 
-const TerminalWrapper = styled.div<{ height?: string; fullscreen?: boolean }>`
+// Update the TerminalWrapper styled component to use a string or undefined instead of a boolean
+const TerminalWrapper = styled.div<{ height?: string; fullscreen?: string }>`
   font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
   background-color: #1e1e1e;
-  border-radius: ${props => props.fullscreen ? '0' : '8px'};
+  border-radius: ${props => props.fullscreen === 'true' ? '0' : '8px'};
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  height: ${props => props.fullscreen ? '100vh' : props.height || '300px'};
-  margin: ${props => props.fullscreen ? '0' : '16px'};
+  height: ${props => props.fullscreen === 'true' ? '100vh' : props.height || '300px'};
+  margin: ${props => props.fullscreen === 'true' ? '0' : '16px'};
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   border: 1px solid #333;
-  position: ${props => props.fullscreen ? 'fixed' : 'relative'};
-  top: ${props => props.fullscreen ? '0' : 'auto'};
-  left: ${props => props.fullscreen ? '0' : 'auto'};
-  right: ${props => props.fullscreen ? '0' : 'auto'};
-  bottom: ${props => props.fullscreen ? '0' : 'auto'};
-  z-index: ${props => props.fullscreen ? '9999' : 'auto'};
-  width: ${props => props.fullscreen ? '100%' : 'auto'};
+  position: ${props => props.fullscreen === 'true' ? 'fixed' : 'relative'};
+  top: ${props => props.fullscreen === 'true' ? '0' : 'auto'};
+  left: ${props => props.fullscreen === 'true' ? '0' : 'auto'};
+  right: ${props => props.fullscreen === 'true' ? '0' : 'auto'};
+  bottom: ${props => props.fullscreen === 'true' ? '0' : 'auto'};
+  z-index: ${props => props.fullscreen === 'true' ? '9999' : 'auto'};
+  width: ${props => props.fullscreen === 'true' ? '100%' : 'auto'};
 `;
 
 const TerminalHeader = styled.div`
@@ -290,7 +291,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
   };
 
   return (
-    <TerminalWrapper height={height} fullscreen={isFullscreen}>
+    <TerminalWrapper height={height} fullscreen={isFullscreen ? 'true' : 'false'}>
       <TerminalHeader>
         <TerminalTitle>{title}</TerminalTitle>
         <HeaderButtons>
