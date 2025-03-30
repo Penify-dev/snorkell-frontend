@@ -166,10 +166,10 @@ const DividerHandle = styled.div`
   }
 `;
 
-const Label = styled.div<{ isRight?: boolean }>`
+const Label = styled.div<{ $isRight?: boolean }>`
   position: absolute;
   top: 16px;
-  ${props => props.isRight ? 'right: 16px;' : 'left: 16px;'}
+  ${props => props.$isRight ? 'right: 16px;' : 'left: 16px;'}
   background-color: rgba(30, 30, 46, 0.85);
   color: #cdd6f4;
   padding: 6px 10px;
@@ -296,7 +296,7 @@ const BeforeAfterDocSlider: React.FC<BeforeAfterDocSliderProps> = ({
         />
         
         <Label>{beforeLabel}</Label>
-        <Label isRight>{afterLabel}</Label>
+        <Label $isRight>{afterLabel}</Label>
         
         <LanguageTag>{detectedLanguage}</LanguageTag>
       </CodeContainer>
