@@ -243,7 +243,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
                   case 'SUCCESS': type = MessageType.SUCCESS; break;
                   case 'COMMAND': type = MessageType.COMMAND; break;
                   case 'URL': type = MessageType.URL; break;
-                  case 'DEBUG': type = MessageType.CODE; break;
+                  case 'DEBUG': type = MessageType.DEBUG; break;
                 }
                 
                 addTerminalMessage(messageContent, type);
@@ -364,6 +364,59 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
             )}
           </MetricCard>
         </Col>
+
+        <Col xs={24} sm={12} md={8} lg={6}>
+          <MetricCard>
+            {hasRepoAnalysis && !isRepoAnalyzing && (
+              <RefreshButton 
+                type="text" 
+                size="small" 
+                icon={<ReloadOutlined />} 
+                onClick={(e) => { 
+                  e.stopPropagation(); 
+                  runAnalysis(setIsRepoAnalyzing, setHasRepoAnalysis, undefined);
+                }}
+              />
+            )}
+            
+            {!hasDetailedRepoAnalysis && !isRepoAnalyzing ? (
+              <NoAnalysisContent>
+                <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
+                  <BranchesOutlined />
+                </IconWrapper>
+                <AnalysisPlaceholder>Coverage not analyzed</AnalysisPlaceholder>
+                <Button 
+                  type="primary" 
+                  size="small"
+                  icon={<ScanOutlined />} 
+                  onClick={() =>{ runAnalysis(setIsRepoAnalyzing, setHasRepoAnalysis, undefined)}}
+                >
+                  Check Coverage
+                </Button>
+              </NoAnalysisContent>
+            ) : isRepoAnalyzing ? (
+              <NoAnalysisContent>
+                <LoadingOutlined style={{ fontSize: 24, color: '#722ed1', marginBottom: 16 }} spin />
+                <Text>Analyzing coverage: {progress}%</Text>
+              </NoAnalysisContent>
+            ) : (
+              <>
+                <IconWrapper style={{ color: '#722ed1' }}>
+                  <BranchesOutlined />
+                </IconWrapper>
+                <MetricValue level={3}>{codeCoverage}%</MetricValue>
+                <MetricLabel>Code Documentation Coverage</MetricLabel>
+                <Tooltip title="Percentage of functions with documentation">
+                  <Progress 
+                    percent={codeCoverage} 
+                    size="small" 
+                    strokeColor={codeCoverage > 70 ? '#52c41a' : codeCoverage > 40 ? '#faad14' : '#f5222d'} 
+                  />
+                </Tooltip>
+              </>
+            )}
+          </MetricCard>
+        </Col>
         
         <Col xs={24} sm={12} md={8} lg={6}>
           <MetricCard>
@@ -464,59 +517,6 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
                     percent={readmeScore} 
                     size="small" 
                     strokeColor={readmeScore > 70 ? '#52c41a' : readmeScore > 40 ? '#faad14' : '#f5222d'} 
-                  />
-                </Tooltip>
-              </>
-            )}
-          </MetricCard>
-        </Col>
-        
-        <Col xs={24} sm={12} md={8} lg={6}>
-          <MetricCard>
-            {hasDetailedRepoAnalysis && !isDetailedRepoAnalyzing && (
-              <RefreshButton 
-                type="text" 
-                size="small" 
-                icon={<ReloadOutlined />} 
-                onClick={(e) => { 
-                  e.stopPropagation(); 
-                  runAnalysis(setIsDetailedRepoAnalyzing, setHasDetailedRepoAnalysis, undefined);
-                }}
-              />
-            )}
-            
-            {!hasDetailedRepoAnalysis && !isRepoAnalyzing ? (
-              <NoAnalysisContent>
-                <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
-                  <BranchesOutlined />
-                </IconWrapper>
-                <AnalysisPlaceholder>Coverage not analyzed</AnalysisPlaceholder>
-                <Button 
-                  type="primary" 
-                  size="small"
-                  icon={<ScanOutlined />} 
-                  onClick={() =>{ runAnalysis(setIsDetailedRepoAnalyzing, setHasDetailedRepoAnalysis, undefined)}}
-                >
-                  Check Coverage
-                </Button>
-              </NoAnalysisContent>
-            ) : isRepoAnalyzing ? (
-              <NoAnalysisContent>
-                <LoadingOutlined style={{ fontSize: 24, color: '#722ed1', marginBottom: 16 }} spin />
-                <Text>Analyzing coverage: {progress}%</Text>
-              </NoAnalysisContent>
-            ) : (
-              <>
-                <IconWrapper style={{ color: '#722ed1' }}>
-                  <BranchesOutlined />
-                </IconWrapper>
-                <MetricValue level={3}>{codeCoverage}%</MetricValue>
-                <MetricLabel>Code Documentation Coverage</MetricLabel>
-                <Tooltip title="Percentage of functions with documentation">
-                  <Progress 
-                    percent={codeCoverage} 
-                    size="small" 
-                    strokeColor={codeCoverage > 70 ? '#52c41a' : codeCoverage > 40 ? '#faad14' : '#f5222d'} 
                   />
                 </Tooltip>
               </>

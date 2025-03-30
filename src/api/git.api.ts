@@ -27,6 +27,7 @@ export type BasicFunctionDocAnalysis = {
 
 export type AnalysisReport = {
   basicFuncDocAnalysis: BasicFunctionDocAnalysis;
+  programmingLanguages: Record<string, number>;
 }
 
 export type GitAppMetaData = {
