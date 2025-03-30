@@ -1,7 +1,7 @@
 import React from 'react';
 import { Modal, Typography, Row, Col, Card, Statistic } from 'antd';
 import { BasicFunctionDocAnalysis } from '@app/api/git.api';
-import { Column } from '@ant-design/plots';
+import ReactECharts from 'echarts-for-react';
 import styled from 'styled-components';
 import { CheckCircleOutlined, CloseCircleOutlined, CodeOutlined } from '@ant-design/icons';
 
@@ -69,42 +69,142 @@ const DocumentationMetricsModal: React.FC<DocumentationMetricsModalProps> = ({
     { category: 'Protected', type: 'Undocumented', value: basicFuncDocAnalysis.visibility.protected.total - basicFuncDocAnalysis.visibility.protected.documented },
   ];
 
-  // Complexity Bar chart config
-  const complexityConfig = {
-    data: complexityData,
-    isStack: true,
-    xField: 'category',
-    yField: 'value',
-    seriesField: 'type',
-    label: {
-      position: 'middle',
-      layout: [
-        { type: 'interval-adjust-position' },
-      ],
+  // Complexity Bar chart config for ECharts
+  const complexityChartOption = {
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: {
+        type: 'shadow'
+      }
     },
-    color: ['#52c41a', '#ff4d4f'],
     legend: {
-      position: 'top',
+      data: ['Documented', 'Undocumented'],
+      top: 'top'
     },
+    grid: {
+      left: '3%',
+      right: '4%',
+      bottom: '3%',
+      containLabel: true
+    },
+    xAxis: {
+      type: 'category',
+      data: ['High Complexity', 'Medium Complexity', 'Low Complexity']
+    },
+    yAxis: {
+      type: 'value'
+    },
+    series: [
+      {
+        name: 'Documented',
+        type: 'bar',
+        stack: 'total',
+        emphasis: {
+          focus: 'series'
+        },
+        data: [
+          basicFuncDocAnalysis.complexity.high.documented,
+          basicFuncDocAnalysis.complexity.medium.documented,
+          basicFuncDocAnalysis.complexity.low.documented
+        ],
+        itemStyle: {
+          color: '#52c41a'
+        },
+        label: {
+          show: true,
+          position: 'inside'
+        }
+      },
+      {
+        name: 'Undocumented',
+        type: 'bar',
+        stack: 'total',
+        emphasis: {
+          focus: 'series'
+        },
+        data: [
+          basicFuncDocAnalysis.complexity.high.total - basicFuncDocAnalysis.complexity.high.documented,
+          basicFuncDocAnalysis.complexity.medium.total - basicFuncDocAnalysis.complexity.medium.documented,
+          basicFuncDocAnalysis.complexity.low.total - basicFuncDocAnalysis.complexity.low.documented
+        ],
+        itemStyle: {
+          color: '#ff4d4f'
+        },
+        label: {
+          show: true,
+          position: 'inside'
+        }
+      }
+    ]
   };
 
-  // Visibility Bar chart config
-  const visibilityConfig = {
-    data: visibilityData,
-    isStack: true,
-    xField: 'category',
-    yField: 'value',
-    seriesField: 'type',
-    label: {
-      position: 'middle',
-      layout: [
-        { type: 'interval-adjust-position' },
-      ],
+  // Visibility Bar chart config for ECharts
+  const visibilityChartOption = {
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: {
+        type: 'shadow'
+      }
     },
-    color: ['#52c41a', '#ff4d4f'],
     legend: {
-      position: 'top',
+      data: ['Documented', 'Undocumented'],
+      top: 'top'
     },
+    grid: {
+      left: '3%',
+      right: '4%',
+      bottom: '3%',
+      containLabel: true
+    },
+    xAxis: {
+      type: 'category',
+      data: ['Public', 'Private', 'Protected']
+    },
+    yAxis: {
+      type: 'value'
+    },
+    series: [
+      {
+        name: 'Documented',
+        type: 'bar',
+        stack: 'total',
+        emphasis: {
+          focus: 'series'
+        },
+        data: [
+          basicFuncDocAnalysis.visibility.public.documented,
+          basicFuncDocAnalysis.visibility.private.documented,
+          basicFuncDocAnalysis.visibility.protected.documented
+        ],
+        itemStyle: {
+          color: '#52c41a'
+        },
+        label: {
+          show: true,
+          position: 'inside'
+        }
+      },
+      {
+        name: 'Undocumented',
+        type: 'bar',
+        stack: 'total',
+        emphasis: {
+          focus: 'series'
+        },
+        data: [
+          basicFuncDocAnalysis.visibility.public.total - basicFuncDocAnalysis.visibility.public.documented,
+          basicFuncDocAnalysis.visibility.private.total - basicFuncDocAnalysis.visibility.private.documented,
+          basicFuncDocAnalysis.visibility.protected.total - basicFuncDocAnalysis.visibility.protected.documented
+        ],
+        itemStyle: {
+          color: '#ff4d4f'
+        },
+        label: {
+          show: true,
+          position: 'inside'
+        }
+      }
+    ]
   };
 
   // Calculate percentages for the statistics
@@ -172,7 +272,7 @@ const DocumentationMetricsModal: React.FC<DocumentationMetricsModalProps> = ({
         <Col span={12}>
           <StyledCard>
             <ChartTitle level={4}>Documentation by Complexity</ChartTitle>
-            <Column {...complexityConfig} />
+            <ReactECharts option={complexityChartOption} style={{ height: '300px' }} />
             <Paragraph style={{ marginTop: '16px', textAlign: 'center' }}>
               <Text strong>High complexity functions: </Text> 
               <Text>{highComplexityPercentage}% documented</Text>
@@ -183,7 +283,7 @@ const DocumentationMetricsModal: React.FC<DocumentationMetricsModalProps> = ({
         <Col span={12}>
           <StyledCard>
             <ChartTitle level={4}>Documentation by Scope</ChartTitle>
-            <Column {...visibilityConfig} />
+            <ReactECharts option={visibilityChartOption} style={{ height: '300px' }} />
             <Paragraph style={{ marginTop: '16px', textAlign: 'center' }}>
               <Text strong>Critical functions: </Text> 
               <Text>{criticalFunctionsPercentage}% documented (high complexity + public)</Text>
