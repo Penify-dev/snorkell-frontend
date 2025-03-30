@@ -85,7 +85,10 @@ const AnalysisPlaceholder = styled(Text)`
 `;
 
 const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, documentationStats }) => {
-  const [hasAnalysis, setHasAnalysis] = useState(false);
+  const [hasRepoAnalysis, setHasRepoAnalysis] = useState(false);
+  const [hasDetailedRepoAnalysis, setHasDetailedRepoAnalysis] = useState(false);
+  const [hasReadMeAnalysis, setHasReadmeAnalysis] = useState(false);
+
   const [isRepoAnalyzing, setIsRepoAnalyzing] = useState(false);
   const [isDetailedRepoAnalyzing, setIsDetailedRepoAnalyzing] = useState(false);
   const [isReadMeAnalyzing, setIsReadMeAnalyzing] = useState(false);
@@ -104,8 +107,8 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
   if(repoDetails && repoDetails.gitAppMetaData && repoDetails.gitAppMetaData.analysisReport) {
     if(repoDetails.gitAppMetaData.analysisReport.basicFuncDocAnalysis) {
       const basicFuncDocAnalysis: BasicFunctionDocAnalysis = repoDetails.gitAppMetaData.analysisReport.basicFuncDocAnalysis;
-      totalFunctions = basicFuncDocAnalysis.complexity.low.total + basicFuncDocAnalysis.complexity.medium.total + basicFuncDocAnalysis.complexity.high.total;
-      documentedFunctions = basicFuncDocAnalysis.complexity.low.documented + basicFuncDocAnalysis.complexity.medium.documented + basicFuncDocAnalysis.complexity.high.documented;
+      totalFunctions = basicFuncDocAnalysis.totalFunctions;
+      documentedFunctions = basicFuncDocAnalysis.totalDocumented;
     }
     outdatedDocs = repoDetails.gitAppMetaData.analysisReport["docstrings"]["outdated_docs"] || 0;
     readmeScore = repoDetails.gitAppMetaData.analysisReport["readme"]["quality_score"] || 0;
@@ -117,14 +120,20 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
 
   useEffect(() => {
     if(repoDetails && repoDetails.gitAppMetaData && repoDetails.gitAppMetaData.analysisReport) {
-      setHasAnalysis(true);
+      if(repoDetails.gitAppMetaData.analysisReport.basicFuncDocAnalysis) {
+        const basicFuncDocAnalysis: BasicFunctionDocAnalysis = repoDetails.gitAppMetaData.analysisReport.basicFuncDocAnalysis;
+        if(basicFuncDocAnalysis.totalFunctions > 0) {
+          setHasRepoAnalysis(true);
+        }
+      }
     }
   }, []);
 
   const documentationPercentage = Math.round((documentedFunctions / totalFunctions) * 100) || 0;
   
-  const runAnalysis = async (setIsAnalyzing: React.Dispatch<React.SetStateAction<boolean>>, analysisType?: string) => {
+  const runAnalysis = async (setIsAnalyzing: React.Dispatch<React.SetStateAction<boolean>>, hasReportAnalysis: React.Dispatch<React.SetStateAction<boolean>>, analysisType?: string) => {
     setIsAnalyzing(true);
+    hasReportAnalysis(false);
     const orgName = repoDetails?.organizationName;
     const id = repoDetails?.installationId;
     const repoName = repoDetails?.repoName;
@@ -143,7 +152,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
       setProgress(resp.percentage);
       if (resp.message === 'COMPLETE') {
         setIsAnalyzing(false);
-        setHasAnalysis(true);
+        hasReportAnalysis(true);
         if (interval) {
           clearInterval(interval);
         }
@@ -160,7 +169,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
     <Row gutter={[16, 16]}>
       <Col xs={24} sm={12} md={8} lg={6}>
         <MetricCard>
-          {!hasAnalysis && !isRepoAnalyzing ? (
+          {!hasRepoAnalysis && !isRepoAnalyzing ? (
             <NoAnalysisContent>
               <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
                 <FileOutlined />
@@ -170,7 +179,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
                 type="primary" 
                 size="small"
                 icon={<ScanOutlined />} 
-                onClick={() =>{ runAnalysis(setIsRepoAnalyzing, "basicdoc")}}
+                onClick={() =>{ runAnalysis(setIsRepoAnalyzing, setHasRepoAnalysis,  "basicdoc")}}
               >
                 Analyze Repository
               </Button>
@@ -197,7 +206,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
       
       <Col xs={24} sm={12} md={8} lg={6}>
         <MetricCard>
-          {!hasAnalysis && !isDetailedRepoAnalyzing ? (
+          {!hasDetailedRepoAnalysis && !isDetailedRepoAnalyzing ? (
             <NoAnalysisContent>
               <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
                 <WarningOutlined />
@@ -207,7 +216,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
                 type="primary" 
                 size="small"
                 icon={<ScanOutlined />} 
-                onClick={() =>{ runAnalysis(setIsDetailedRepoAnalyzing)}}
+                onClick={() =>{ runAnalysis(setIsDetailedRepoAnalyzing, setHasDetailedRepoAnalysis, "detaildoc")}}
               >
                 Find Issues
               </Button>
@@ -238,7 +247,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
       
       <Col xs={24} sm={12} md={8} lg={6}>
         <MetricCard>
-          {!hasAnalysis && !isReadMeAnalyzing ? (
+          {!hasReadMeAnalysis && !isReadMeAnalyzing ? (
             <NoAnalysisContent>
               <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
                 <BookOutlined />
@@ -248,7 +257,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
                 type="primary" 
                 size="small"
                 icon={<ScanOutlined />} 
-                onClick={() =>{ runAnalysis(setIsReadMeAnalyzing)}}
+                onClick={() =>{ runAnalysis(setIsReadMeAnalyzing, setHasReadmeAnalysis, "readme")}}
               >
                 Score README
               </Button>
@@ -279,7 +288,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
       
       <Col xs={24} sm={12} md={8} lg={6}>
         <MetricCard>
-          {!hasAnalysis && !isRepoAnalyzing ? (
+          {!hasDetailedRepoAnalysis && !isRepoAnalyzing ? (
             <NoAnalysisContent>
               <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
                 <BranchesOutlined />
@@ -289,7 +298,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
                 type="primary" 
                 size="small"
                 icon={<ScanOutlined />} 
-                onClick={() =>{ runAnalysis(setIsDetailedRepoAnalyzing)}}
+                onClick={() =>{ runAnalysis(setIsDetailedRepoAnalyzing, setHasDetailedRepoAnalysis, undefined)}}
               >
                 Check Coverage
               </Button>
