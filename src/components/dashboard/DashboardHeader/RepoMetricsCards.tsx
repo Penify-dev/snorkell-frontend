@@ -13,6 +13,7 @@ import { BasicFunctionDocAnalysis, GitAppUsageType } from '@app/api/git.api';
 import { doc } from 'prettier';
 import { use } from 'echarts';
 import { DocGenReponse, getAnanlysisRepoStatus, triggerAnanlysisRepo } from '@app/api/docgen.api';
+import DocumentationMetricsModal from './DocumentationMetricsModal';
 
 const { Title, Text } = Typography;
 
@@ -93,6 +94,9 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
   const [isDetailedRepoAnalyzing, setIsDetailedRepoAnalyzing] = useState(false);
   const [isReadMeAnalyzing, setIsReadMeAnalyzing] = useState(false);
   const [progress, setProgress] = useState(0);
+  
+  // State for documentation metrics modal
+  const [isDocMetricsModalVisible, setIsDocMetricsModalVisible] = useState(false);
 
   // Default values if stats are not provided
   let {
@@ -103,20 +107,25 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
     codeCoverage = 45
   } = documentationStats;
 
-  console.log('Repo Details:', repoDetails);
-  if(repoDetails && repoDetails.gitAppMetaData && repoDetails.gitAppMetaData.analysisReport) {
-    if(repoDetails.gitAppMetaData.analysisReport.basicFuncDocAnalysis) {
-      const basicFuncDocAnalysis: BasicFunctionDocAnalysis = repoDetails.gitAppMetaData.analysisReport.basicFuncDocAnalysis;
-      totalFunctions = basicFuncDocAnalysis.totalFunctions;
-      documentedFunctions = basicFuncDocAnalysis.totalDocumented;
-    }
-    outdatedDocs = repoDetails.gitAppMetaData.analysisReport["docstrings"]["outdated_docs"] || 0;
-    readmeScore = repoDetails.gitAppMetaData.analysisReport["readme"]["quality_score"] || 0;
-    codeCoverage = repoDetails.gitAppMetaData.analysisReport["docstrings"]["score"] || 0;
+  // Basic function doc analysis from repo details
+  const [basicFuncDocAnalysis, setBasicFuncDocAnalysis] = useState<BasicFunctionDocAnalysis | undefined>(undefined);
 
-    readmeScore = readmeScore*100 <= 0 ? 0 : readmeScore*100;
-    readmeScore = parseInt(readmeScore.toString());
-  }
+  useEffect(() => {
+    if(repoDetails && repoDetails.gitAppMetaData && repoDetails.gitAppMetaData.analysisReport) {
+      if(repoDetails.gitAppMetaData.analysisReport.basicFuncDocAnalysis) {
+        const basicFuncDocAnalysis: BasicFunctionDocAnalysis = repoDetails.gitAppMetaData.analysisReport.basicFuncDocAnalysis;
+        setBasicFuncDocAnalysis(basicFuncDocAnalysis);
+        totalFunctions = basicFuncDocAnalysis.totalFunctions;
+        documentedFunctions = basicFuncDocAnalysis.totalDocumented;
+      }
+      outdatedDocs = repoDetails.gitAppMetaData.analysisReport["docstrings"]["outdated_docs"] || 0;
+      readmeScore = repoDetails.gitAppMetaData.analysisReport["readme"]["quality_score"] || 0;
+      codeCoverage = repoDetails.gitAppMetaData.analysisReport["docstrings"]["score"] || 0;
+
+      readmeScore = readmeScore*100 <= 0 ? 0 : readmeScore*100;
+      readmeScore = parseInt(readmeScore.toString());
+    }
+  }, [repoDetails]);
 
   useEffect(() => {
     if(repoDetails && repoDetails.gitAppMetaData && repoDetails.gitAppMetaData.analysisReport) {
@@ -164,175 +173,197 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
     // Simulate analysis progress
     interval = setInterval(checkProgress, 500);
   };
+
+  // Handler to open the documentation metrics modal
+  const handleDocMetricsClick = () => {
+    if (hasRepoAnalysis && !isRepoAnalyzing) {
+      setIsDocMetricsModalVisible(true);
+    }
+  };
   
   return (
-    <Row gutter={[16, 16]}>
-      <Col xs={24} sm={12} md={8} lg={6}>
-        <MetricCard>
-          {!hasRepoAnalysis && !isRepoAnalyzing ? (
-            <NoAnalysisContent>
-              <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
-                <FileOutlined />
-              </IconWrapper>
-              <AnalysisPlaceholder>No Repository Analysis Data</AnalysisPlaceholder>
-              <Button 
-                type="primary" 
-                size="small"
-                icon={<ScanOutlined />} 
-                onClick={() =>{ runAnalysis(setIsRepoAnalyzing, setHasRepoAnalysis,  "basicdoc")}}
-              >
-                Analyze Repository
-              </Button>
-            </NoAnalysisContent>
-          ) : isRepoAnalyzing ? (
-            <NoAnalysisContent>
-              <LoadingOutlined style={{ fontSize: 24, color: '#1890ff', marginBottom: 16 }} spin />
-              <Text>Analyzing files: {progress}%</Text>
-            </NoAnalysisContent>
-          ) : (
-            <>
-              <IconWrapper style={{ color: '#1890ff' }}>
-                <FileOutlined />
-              </IconWrapper>
-              <MetricValue level={3}>{documentedFunctions}/{totalFunctions}</MetricValue>
-              <MetricLabel>Documented Functions</MetricLabel>
-              <Tooltip title={`${documentationPercentage}% of files have documentation`}>
-                <Progress percent={documentationPercentage} size="small" strokeColor="#1890ff" />
-              </Tooltip>
-            </>
-          )}
-        </MetricCard>
-      </Col>
-      
-      <Col xs={24} sm={12} md={8} lg={6}>
-        <MetricCard>
-          {!hasDetailedRepoAnalysis && !isDetailedRepoAnalyzing ? (
-            <NoAnalysisContent>
-              <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
-                <WarningOutlined />
-              </IconWrapper>
-              <AnalysisPlaceholder>No outdated docs data</AnalysisPlaceholder>
-              <Button 
-                type="primary" 
-                size="small"
-                icon={<ScanOutlined />} 
-                onClick={() =>{ runAnalysis(setIsDetailedRepoAnalyzing, setHasDetailedRepoAnalysis, "detaildoc")}}
-              >
-                Find Issues
-              </Button>
-            </NoAnalysisContent>
-          ) : isDetailedRepoAnalyzing ? (
-            <NoAnalysisContent>
-              <LoadingOutlined style={{ fontSize: 24, color: '#f5222d', marginBottom: 16 }} spin />
-              <Text>Finding outdated docs: {progress}%</Text>
-            </NoAnalysisContent>
-          ) : (
-            <>
-              <IconWrapper style={{ color: '#f5222d' }}>
-                <WarningOutlined />
-              </IconWrapper>
-              <MetricValue level={3}>{outdatedDocs}</MetricValue>
-              <MetricLabel>Outdated Documentation</MetricLabel>
-              <Tooltip title="Files with outdated documentation">
-                <Progress 
-                  percent={parseFloat(((outdatedDocs / totalFunctions) * 100).toFixed(0))} 
-                  size="small" 
-                  strokeColor="#f5222d" 
-                />
-              </Tooltip>
-            </>
-          )}
-        </MetricCard>
-      </Col>
-      
-      <Col xs={24} sm={12} md={8} lg={6}>
-        <MetricCard>
-          {!hasReadMeAnalysis && !isReadMeAnalyzing ? (
-            <NoAnalysisContent>
-              <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
-                <BookOutlined />
-              </IconWrapper>
-              <AnalysisPlaceholder>README not analyzed</AnalysisPlaceholder>
-              <Button 
-                type="primary" 
-                size="small"
-                icon={<ScanOutlined />} 
-                onClick={() =>{ runAnalysis(setIsReadMeAnalyzing, setHasReadmeAnalysis, "readme")}}
-              >
-                Score README
-              </Button>
-            </NoAnalysisContent>
-          ) : isReadMeAnalyzing ? (
-            <NoAnalysisContent>
-              <LoadingOutlined style={{ fontSize: 24, color: '#52c41a', marginBottom: 16 }} spin />
-              <Text>Analyzing README: {progress}%</Text>
-            </NoAnalysisContent>
-          ) : (
-            <>
-              <IconWrapper style={{ color: '#52c41a' }}>
-                <BookOutlined />
-              </IconWrapper>
-              <MetricValue level={3}>{readmeScore}/100</MetricValue>
-              <MetricLabel>Readme Quality Score</MetricLabel>
-              <Tooltip title="Quality assessment of readme documentation">
-                <Progress 
-                  percent={readmeScore} 
-                  size="small" 
-                  strokeColor={readmeScore > 70 ? '#52c41a' : readmeScore > 40 ? '#faad14' : '#f5222d'} 
-                />
-              </Tooltip>
-            </>
-          )}
-        </MetricCard>
-      </Col>
-      
-      <Col xs={24} sm={12} md={8} lg={6}>
-        <MetricCard>
-          {!hasDetailedRepoAnalysis && !isRepoAnalyzing ? (
-            <NoAnalysisContent>
-              <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
-                <BranchesOutlined />
-              </IconWrapper>
-              <AnalysisPlaceholder>Coverage not analyzed</AnalysisPlaceholder>
-              <Button 
-                type="primary" 
-                size="small"
-                icon={<ScanOutlined />} 
-                onClick={() =>{ runAnalysis(setIsDetailedRepoAnalyzing, setHasDetailedRepoAnalysis, undefined)}}
-              >
-                Check Coverage
-              </Button>
-            </NoAnalysisContent>
-          ) : isRepoAnalyzing ? (
-            <NoAnalysisContent>
-              <LoadingOutlined style={{ fontSize: 24, color: '#722ed1', marginBottom: 16 }} spin />
-              <Text>Analyzing coverage: {progress}%</Text>
-            </NoAnalysisContent>
-          ) : (
-            <>
-              <IconWrapper style={{ color: '#722ed1' }}>
-                <BranchesOutlined />
-              </IconWrapper>
-              <MetricValue level={3}>{codeCoverage}%</MetricValue>
-              <MetricLabel>Code Documentation Coverage</MetricLabel>
-              <Tooltip title="Percentage of functions with documentation">
-                <Progress 
-                  percent={codeCoverage} 
-                  size="small" 
-                  strokeColor={codeCoverage > 70 ? '#52c41a' : codeCoverage > 40 ? '#faad14' : '#f5222d'} 
-                />
-              </Tooltip>
-            </>
-          )}
-        </MetricCard>
-      </Col>
-      
-      {isRepoAnalyzing && (
-        <Col span={24} style={{ textAlign: 'center', marginTop: 16 }}>
-          <Text type="secondary">Analyzing repository documentation... Please wait</Text>
+    <>
+      <Row gutter={[16, 16]}>
+        <Col xs={24} sm={12} md={8} lg={6}>
+          <MetricCard 
+            onClick={handleDocMetricsClick}
+            style={{ cursor: hasRepoAnalysis && !isRepoAnalyzing ? 'pointer' : 'default' }}
+          >
+            {!hasRepoAnalysis && !isRepoAnalyzing ? (
+              <NoAnalysisContent>
+                <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
+                  <FileOutlined />
+                </IconWrapper>
+                <AnalysisPlaceholder>No Repository Analysis Data</AnalysisPlaceholder>
+                <Button 
+                  type="primary" 
+                  size="small"
+                  icon={<ScanOutlined />} 
+                  onClick={(e) => { 
+                    e.stopPropagation(); // Prevent card click handler
+                    runAnalysis(setIsRepoAnalyzing, setHasRepoAnalysis, "basicdoc");
+                  }}
+                >
+                  Analyze Repository
+                </Button>
+              </NoAnalysisContent>
+            ) : isRepoAnalyzing ? (
+              <NoAnalysisContent>
+                <LoadingOutlined style={{ fontSize: 24, color: '#1890ff', marginBottom: 16 }} spin />
+                <Text>Analyzing files: {progress}%</Text>
+              </NoAnalysisContent>
+            ) : (
+              <>
+                <IconWrapper style={{ color: '#1890ff' }}>
+                  <FileOutlined />
+                </IconWrapper>
+                <MetricValue level={3}>{documentedFunctions}/{totalFunctions}</MetricValue>
+                <MetricLabel>Documented Functions</MetricLabel>
+                <Tooltip title={`${documentationPercentage}% of functions have documentation`}>
+                  <Progress percent={documentationPercentage} size="small" strokeColor="#1890ff" />
+                </Tooltip>
+              </>
+            )}
+          </MetricCard>
         </Col>
-      )}
-    </Row>
+        
+        <Col xs={24} sm={12} md={8} lg={6}>
+          <MetricCard>
+            {!hasDetailedRepoAnalysis && !isDetailedRepoAnalyzing ? (
+              <NoAnalysisContent>
+                <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
+                  <WarningOutlined />
+                </IconWrapper>
+                <AnalysisPlaceholder>No outdated docs data</AnalysisPlaceholder>
+                <Button 
+                  type="primary" 
+                  size="small"
+                  icon={<ScanOutlined />} 
+                  onClick={() =>{ runAnalysis(setIsDetailedRepoAnalyzing, setHasDetailedRepoAnalysis, "detaildoc")}}
+                >
+                  Find Issues
+                </Button>
+              </NoAnalysisContent>
+            ) : isDetailedRepoAnalyzing ? (
+              <NoAnalysisContent>
+                <LoadingOutlined style={{ fontSize: 24, color: '#f5222d', marginBottom: 16 }} spin />
+                <Text>Finding outdated docs: {progress}%</Text>
+              </NoAnalysisContent>
+            ) : (
+              <>
+                <IconWrapper style={{ color: '#f5222d' }}>
+                  <WarningOutlined />
+                </IconWrapper>
+                <MetricValue level={3}>{outdatedDocs}</MetricValue>
+                <MetricLabel>Outdated Documentation</MetricLabel>
+                <Tooltip title="Files with outdated documentation">
+                  <Progress 
+                    percent={parseFloat(((outdatedDocs / totalFunctions) * 100).toFixed(0))} 
+                    size="small" 
+                    strokeColor="#f5222d" 
+                  />
+                </Tooltip>
+              </>
+            )}
+          </MetricCard>
+        </Col>
+        
+        <Col xs={24} sm={12} md={8} lg={6}>
+          <MetricCard>
+            {!hasReadMeAnalysis && !isReadMeAnalyzing ? (
+              <NoAnalysisContent>
+                <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
+                  <BookOutlined />
+                </IconWrapper>
+                <AnalysisPlaceholder>README not analyzed</AnalysisPlaceholder>
+                <Button 
+                  type="primary" 
+                  size="small"
+                  icon={<ScanOutlined />} 
+                  onClick={() =>{ runAnalysis(setIsReadMeAnalyzing, setHasReadmeAnalysis, "readme")}}
+                >
+                  Score README
+                </Button>
+              </NoAnalysisContent>
+            ) : isReadMeAnalyzing ? (
+              <NoAnalysisContent>
+                <LoadingOutlined style={{ fontSize: 24, color: '#52c41a', marginBottom: 16 }} spin />
+                <Text>Analyzing README: {progress}%</Text>
+              </NoAnalysisContent>
+            ) : (
+              <>
+                <IconWrapper style={{ color: '#52c41a' }}>
+                  <BookOutlined />
+                </IconWrapper>
+                <MetricValue level={3}>{readmeScore}/100</MetricValue>
+                <MetricLabel>Readme Quality Score</MetricLabel>
+                <Tooltip title="Quality assessment of readme documentation">
+                  <Progress 
+                    percent={readmeScore} 
+                    size="small" 
+                    strokeColor={readmeScore > 70 ? '#52c41a' : readmeScore > 40 ? '#faad14' : '#f5222d'} 
+                  />
+                </Tooltip>
+              </>
+            )}
+          </MetricCard>
+        </Col>
+        
+        <Col xs={24} sm={12} md={8} lg={6}>
+          <MetricCard>
+            {!hasDetailedRepoAnalysis && !isRepoAnalyzing ? (
+              <NoAnalysisContent>
+                <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
+                  <BranchesOutlined />
+                </IconWrapper>
+                <AnalysisPlaceholder>Coverage not analyzed</AnalysisPlaceholder>
+                <Button 
+                  type="primary" 
+                  size="small"
+                  icon={<ScanOutlined />} 
+                  onClick={() =>{ runAnalysis(setIsDetailedRepoAnalyzing, setHasDetailedRepoAnalysis, undefined)}}
+                >
+                  Check Coverage
+                </Button>
+              </NoAnalysisContent>
+            ) : isRepoAnalyzing ? (
+              <NoAnalysisContent>
+                <LoadingOutlined style={{ fontSize: 24, color: '#722ed1', marginBottom: 16 }} spin />
+                <Text>Analyzing coverage: {progress}%</Text>
+              </NoAnalysisContent>
+            ) : (
+              <>
+                <IconWrapper style={{ color: '#722ed1' }}>
+                  <BranchesOutlined />
+                </IconWrapper>
+                <MetricValue level={3}>{codeCoverage}%</MetricValue>
+                <MetricLabel>Code Documentation Coverage</MetricLabel>
+                <Tooltip title="Percentage of functions with documentation">
+                  <Progress 
+                    percent={codeCoverage} 
+                    size="small" 
+                    strokeColor={codeCoverage > 70 ? '#52c41a' : codeCoverage > 40 ? '#faad14' : '#f5222d'} 
+                  />
+                </Tooltip>
+              </>
+            )}
+          </MetricCard>
+        </Col>
+        
+        {isRepoAnalyzing && (
+          <Col span={24} style={{ textAlign: 'center', marginTop: 16 }}>
+            <Text type="secondary">Analyzing repository documentation... Please wait</Text>
+          </Col>
+        )}
+      </Row>
+
+      {/* Documentation Metrics Modal */}
+      <DocumentationMetricsModal
+        visible={isDocMetricsModalVisible}
+        onClose={() => setIsDocMetricsModalVisible(false)}
+        basicFuncDocAnalysis={basicFuncDocAnalysis}
+      />
+    </>
   );
 };
 
