@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Card, Row, Col, Typography, Tooltip, Progress, Button, Space } from 'antd';
+import { Card, Row, Col, Typography, Tooltip, Progress, Button, Space, Modal } from 'antd';
 import { 
   FileOutlined, 
   WarningOutlined, 
@@ -7,12 +7,15 @@ import {
   BranchesOutlined,
   ScanOutlined,
   LoadingOutlined,
-  ReloadOutlined
+  ReloadOutlined,
+  CloseOutlined
 } from '@ant-design/icons';
 import styled from 'styled-components';
 import { AnalysisReport, BasicFunctionDocAnalysis, GitAppUsageType } from '@app/api/git.api';
 import { DocGenReponse, getAnanlysisRepoStatus, triggerAnanlysisRepo } from '@app/api/docgen.api';
 import DocumentationMetricsModal from './DocumentationMetricsModal';
+import CustomTerminal, { MessageType, TerminalMessage } from '../DashboardTerminal/CustomTerminal';
+import { v4 as uuidv4 } from 'uuid';
 
 const { Title, Text } = Typography;
 
@@ -97,6 +100,11 @@ const AnalysisPlaceholder = styled(Text)`
   margin-bottom: 10px;
 `;
 
+const TerminalModalContainer = styled.div`
+  width: 100%;
+  min-height: 400px;
+`;
+
 const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, documentationStats }) => {
   const [hasRepoAnalysis, setHasRepoAnalysis] = useState(false);
   const [hasDetailedRepoAnalysis, setHasDetailedRepoAnalysis] = useState(false);
@@ -109,6 +117,11 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
   
   // State for documentation metrics modal
   const [isDocMetricsModalVisible, setIsDocMetricsModalVisible] = useState(false);
+  
+  // State for terminal logs modal
+  const [isTerminalVisible, setIsTerminalVisible] = useState(false);
+  const [terminalMessages, setTerminalMessages] = useState<TerminalMessage[]>([]);
+  const [currentAnalysisType, setCurrentAnalysisType] = useState<string>("");
 
   // Use state for metrics instead of variables
   const [totalFunctions, setTotalFunctions] = useState(documentationStats?.totalFunctions || 100);
@@ -119,6 +132,23 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
 
   // Basic function doc analysis from repo details
   const [basicFuncDocAnalysis, setBasicFuncDocAnalysis] = useState<BasicFunctionDocAnalysis | undefined>(undefined);
+
+  // Add a message to the terminal
+  const addTerminalMessage = (content: string, type: MessageType = MessageType.INFO) => {
+    const newMessage: TerminalMessage = {
+      content,
+      type,
+      timestamp: new Date(),
+      id: uuidv4()
+    };
+    
+    setTerminalMessages(prev => [...prev, newMessage]);
+  };
+
+  // Clear terminal messages
+  const clearTerminalMessages = () => {
+    setTerminalMessages([]);
+  };
 
   // Function to update metrics from analysis report
   const updateMetricsFromReport = (report: AnalysisReport) => {
@@ -168,43 +198,107 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
     const orgName = repoDetails?.organizationName;
     const id = repoDetails?.installationId;
     const repoName = repoDetails?.repoName;
+    
+    // Set current analysis type and show terminal
+    setCurrentAnalysisType(analysisType || "coverage");
+    setIsTerminalVisible(true);
+    clearTerminalMessages();
+    
+    // Add initial messages
+    addTerminalMessage(`Starting ${analysisType || "coverage"} analysis for ${orgName}/${repoName}`, MessageType.SYSTEM);
+    addTerminalMessage(`Repository: ${orgName}/${repoName}`, MessageType.INFO);
+    addTerminalMessage(`Analysis Type: ${analysisType || "coverage"}`, MessageType.INFO);
 
     try {
+      addTerminalMessage(`Triggering analysis...`, MessageType.COMMAND);
       await triggerAnanlysisRepo(orgName || '', id, repoName || '', analysisType);
+      addTerminalMessage(`Analysis triggered successfully`, MessageType.SUCCESS);
     } catch (error) {
       console.error('Error triggering analysis:', error);
       setIsAnalyzing(false);
+      addTerminalMessage(`Error triggering analysis: ${error}`, MessageType.ERROR);
       return;
     }
+    
     let interval: NodeJS.Timeout | null = null;
 
     const checkProgress = async () => {
-      const resp: DocGenReponse = await getAnanlysisRepoStatus(orgName || '', id, repoName || '', analysisType);
-      setProgress(resp.percentage);
-      if (resp.message === 'COMPLETE') {
-        setIsAnalyzing(false);
-        hasReportAnalysis(true);
-        if (interval) {
-          clearInterval(interval);
-        }
-        setProgress(100);
+      try {
+        const resp: DocGenReponse = await getAnanlysisRepoStatus(orgName || '', id, repoName || '', analysisType);
+        setProgress(resp.percentage);
         
-        // Fetch updated analysis report after completion
-        try {
-          // This is a theoretical function - you may need to implement it or use an existing endpoint
-          // to fetch the latest analysis report for the repository
-          const updatedRepoDetails = await fetchLatestRepoDetails(orgName || '', id, repoName || '');
-          if (updatedRepoDetails?.gitAppMetaData?.analysisReport) {
-            updateMetricsFromReport(updatedRepoDetails.gitAppMetaData.analysisReport);
-          }
-        } catch (error) {
-          console.error('Error fetching updated repository details:', error);
+        // Log progress updates
+        addTerminalMessage(`Progress: ${resp.percentage}%`, MessageType.SYSTEM);
+        
+        if (resp.message && resp.message !== "COMPLETE") {
+          // Process multiple messages if they exist
+          const allMessages = resp.message.split('\n');
+          allMessages.forEach(msg => {
+            if (msg.trim()) {
+              // Try to parse message format if it uses our standard format
+              const parts = msg.split('::');
+              if (parts.length >= 3) {
+                const [messageType, timestamp, ...content] = parts;
+                const messageContent = content.join('::');
+                
+                let type = MessageType.INFO;
+                switch(messageType) {
+                  case 'ERROR': type = MessageType.ERROR; break;
+                  case 'WARNING': type = MessageType.WARNING; break;
+                  case 'SUCCESS': type = MessageType.SUCCESS; break;
+                  case 'COMMAND': type = MessageType.COMMAND; break;
+                  case 'URL': type = MessageType.URL; break;
+                  case 'DEBUG': type = MessageType.CODE; break;
+                }
+                
+                addTerminalMessage(messageContent, type);
+              } else {
+                // Otherwise just add as regular info
+                addTerminalMessage(msg, MessageType.INFO);
+              }
+            }
+          });
         }
+        
+        if (resp.message === 'COMPLETE') {
+          setIsAnalyzing(false);
+          hasReportAnalysis(true);
+          if (interval) {
+            clearInterval(interval);
+          }
+          setProgress(100);
+          addTerminalMessage(`Analysis completed successfully!`, MessageType.SUCCESS);
+          
+          // Fetch updated analysis report after completion
+          try {
+            addTerminalMessage(`Fetching updated report...`, MessageType.COMMAND);
+            // This is a theoretical function - you may need to implement it or use an existing endpoint
+            const updatedRepoDetails = await fetchLatestRepoDetails(orgName || '', id, repoName || '');
+            if (updatedRepoDetails?.gitAppMetaData?.analysisReport) {
+              updateMetricsFromReport(updatedRepoDetails.gitAppMetaData.analysisReport);
+              addTerminalMessage(`Updated metrics with latest analysis data`, MessageType.SUCCESS);
+            }
+          } catch (error) {
+            console.error('Error fetching updated repository details:', error);
+            addTerminalMessage(`Error fetching updated report: ${error}`, MessageType.ERROR);
+          }
+        }
+      } catch (err) {
+        console.error('Error checking status:', err);
+        addTerminalMessage(`Error checking status: ${err}`, MessageType.ERROR);
       }
     }
     
     // Check progress
-    interval = setInterval(checkProgress, 500);
+    addTerminalMessage(`Checking analysis progress...`, MessageType.COMMAND);
+    interval = setInterval(checkProgress, 3000);
+    
+    // Return cleanup function
+    return () => {
+      if (interval) {
+        clearInterval(interval);
+      }
+    }
   };
 
   // Handler to open the documentation metrics modal
@@ -212,6 +306,16 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
     if (hasRepoAnalysis && !isRepoAnalyzing) {
       setIsDocMetricsModalVisible(true);
     }
+  };
+
+  // Handle closing terminal modal
+  const handleCloseTerminal = () => {
+    setIsTerminalVisible(false);
+  };
+
+  // Handle clearing terminal
+  const handleClearTerminal = () => {
+    clearTerminalMessages();
   };
   
   return (
@@ -444,6 +548,25 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
         onClose={() => setIsDocMetricsModalVisible(false)}
         basicFuncDocAnalysis={basicFuncDocAnalysis}
       />
+
+      {/* Terminal Modal for Analysis Logs */}
+      <Modal
+        title={`${currentAnalysisType || 'Repository'} Analysis Logs`}
+        visible={isTerminalVisible}
+        onCancel={handleCloseTerminal}
+        footer={null}
+        width={800}
+        bodyStyle={{ padding: 0 }}
+      >
+        <TerminalModalContainer>
+          <CustomTerminal
+            messages={terminalMessages}
+            title={`${currentAnalysisType || 'Repository'} Analysis Progress`}
+            height="500px"
+            onClear={handleClearTerminal}
+          />
+        </TerminalModalContainer>
+      </Modal>
     </>
   );
 };
