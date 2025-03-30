@@ -7,23 +7,23 @@ import styled from 'styled-components';
 import { DashboardTerminal } from '../DashboardTerminal/DashboardTerminal';
 
 // A container with conditional background based on plan type
-const PremiumContainer = styled.div<{ planType: string }>`
-  background: ${({ planType }) => 
-    planType === 'PREMIUM' || planType === 'PRO' 
+const PremiumContainer = styled.div<{ $planType: string }>`
+  background: ${({ $planType }) => 
+    $planType === 'PREMIUM' || $planType === 'PRO' 
       ? '#faecd680'
       : 'linear-gradient(to bottom, #f7f7f7, #eeeeee)'};
   border-radius: 8px;
   padding: 1.5rem;
-  box-shadow: ${({ planType }) => 
-    planType === 'PREMIUM' || planType === 'PRO'
+  box-shadow: ${({ $planType }) => 
+    $planType === 'PREMIUM' || $planType === 'PRO'
       ? '0 8px 24px rgba(184, 160, 92, 0.15)'
       : '0 2px 10px rgba(0, 0, 0, 0.08)'};
   margin-top: 20px;
   position: relative;
   overflow: hidden;
   
-  ${({ planType }) => 
-    planType === 'PREMIUM' || planType === 'PRO' 
+  ${({ $planType }) => 
+    $planType === 'PREMIUM' || $planType === 'PRO' 
       ? `
         border: 1px solid rgba(212, 175, 55, 0.1);
         
@@ -76,7 +76,7 @@ export const DashboardContent: React.FC = () => {
   }
 
   return (
-    <PremiumContainer planType={repo?.plan_type || 'FREE'}>
+    <PremiumContainer $planType={repo?.plan_type || 'FREE'}>
       {repo && <DashboardTerminal repoDetails={repo}/>}
     </PremiumContainer>
   );
