@@ -11,12 +11,27 @@ import {
   CloseOutlined,
   CodeOutlined
 } from '@ant-design/icons';
-import styled from 'styled-components';
 import { AnalysisReport, BasicFunctionDocAnalysis, GitAppUsageType } from '@app/api/git.api';
 import { DocGenReponse, getAnanlysisRepoStatus, triggerAnanlysisRepo } from '@app/api/docgen.api';
 import DocumentationMetricsModal from './DocumentationMetricsModal';
 import CustomTerminal, { MessageType, TerminalMessage } from '../DashboardTerminal/CustomTerminal';
 import { v4 as uuidv4 } from 'uuid';
+import {
+  theme,
+  languageColors,
+  MetricCard,
+  NoAnalysisContent,
+  IconWrapper,
+  RefreshButton,
+  MetricValue,
+  MetricLabel,
+  AnalysisPlaceholder,
+  LanguageBar,
+  LanguageSegment,
+  LanguageList,
+  LanguageItem,
+  LanguageDot
+} from './RepoMetricsCards.styles';
 
 const { Title, Text } = Typography;
 
@@ -30,169 +45,6 @@ interface RepoMetricsCardsProps {
     codeCoverage: number;
   };
 }
-
-// Theme constants for consistent styling
-const theme = {
-  colors: {
-    primary: '#1890ff',
-    success: '#52c41a',
-    warning: '#faad14',
-    error: '#f5222d',
-    purple: '#722ed1',
-    inactive: '#d9d9d9',
-    textSecondary: 'rgba(0, 0, 0, 0.6)',
-    textMuted: 'rgba(0, 0, 0, 0.45)',
-  },
-  spacing: {
-    xs: '4px',
-    sm: '8px',
-    md: '16px',
-    lg: '20px',
-  },
-  borderRadius: {
-    default: '10px',
-    sm: '4px',
-  },
-  shadows: {
-    card: '0 2px 8px rgba(0, 0, 0, 0.08)',
-    cardHover: '0 4px 12px rgba(0, 0, 0, 0.12)',
-  },
-  transitions: {
-    default: 'all 0.3s',
-    fast: 'all 0.2s',
-  },
-};
-
-// Card components
-const MetricCard = styled(Card)`
-  height: 100%;
-  border-radius: ${theme.borderRadius.default};
-  box-shadow: ${theme.shadows.card};
-  transition: ${theme.transitions.default};
-  overflow: hidden;
-  position: relative;
-  
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: ${theme.shadows.cardHover};
-  }
-
-  .ant-card-body {
-    padding: ${theme.spacing.lg};
-  }
-`;
-
-const NoAnalysisContent = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  height: 100%;
-  padding: ${theme.spacing.lg} ${theme.spacing.sm};
-`;
-
-// Card element components
-const IconWrapper = styled.div`
-  font-size: 32px;
-  margin-bottom: ${theme.spacing.sm};
-  display: flex;
-  align-items: center;
-  
-  .anticon {
-    opacity: 0.8;
-  }
-`;
-
-const RefreshButton = styled(Button)`
-  position: absolute;
-  top: ${theme.spacing.sm};
-  right: ${theme.spacing.sm};
-  opacity: 0.6;
-  transition: ${theme.transitions.fast};
-  
-  &:hover {
-    opacity: 1;
-  }
-`;
-
-const MetricValue = styled(Title)`
-  margin: 0 !important;
-  line-height: 1.1 !important;
-`;
-
-const MetricLabel = styled(Text)`
-  color: ${theme.colors.textSecondary};
-  font-size: 14px;
-  display: block;
-  margin-bottom: ${theme.spacing.sm};
-`;
-
-const AnalysisPlaceholder = styled(Text)`
-  color: ${theme.colors.textMuted};
-  font-size: 12px;
-  margin-top: ${theme.spacing.sm};
-  margin-bottom: ${theme.spacing.sm};
-`;
-
-// Language visualization components
-const LanguageBar = styled.div`
-  display: flex;
-  height: 8px;
-  border-radius: ${theme.borderRadius.sm};
-  overflow: hidden;
-  margin-top: ${theme.spacing.sm};
-  margin-bottom: ${theme.spacing.md};
-`;
-
-const LanguageSegment = styled.div<{ color: string; width: string }>`
-  background-color: ${props => props.color};
-  width: ${props => props.width};
-  height: 100%;
-`;
-
-const LanguageList = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: ${theme.spacing.sm};
-  margin-top: ${theme.spacing.sm};
-`;
-
-const LanguageItem = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 6px;
-`;
-
-const LanguageDot = styled.div<{ color: string }>`
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: ${props => props.color};
-`;
-
-// Map of language to color - common GitHub language colors
-const languageColors: Record<string, string> = {
-  JavaScript: '#f1e05a',
-  TypeScript: '#3178c6',
-  Python: '#3572A5',
-  Java: '#b07219',
-  C: '#555555',
-  'C++': '#f34b7d',
-  'C#': '#178600',
-  PHP: '#4F5D95',
-  Ruby: '#701516',
-  Go: '#00ADD8',
-  Rust: '#dea584',
-  Swift: '#F05138',
-  Kotlin: '#A97BFF',
-  Dart: '#00B4AB',
-  HTML: '#e34c26',
-  CSS: '#563d7c',
-  Shell: '#89e051',
-  // Add more languages as needed
-  default: '#8257e5'
-};
 
 const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, documentationStats }) => {
   const [hasRepoAnalysis, setHasRepoAnalysis] = useState(false);
