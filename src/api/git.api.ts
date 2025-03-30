@@ -1,3 +1,4 @@
+import exp from 'constants';
 import httpApi from './http.api';
 
 
@@ -25,9 +26,15 @@ export type BasicFunctionDocAnalysis = {
   totalFunctions: number;
 }
 
+export type AdvancedFunctionDocAnalysis = {
+  outdatedDocCount: number;
+  urgentDocCount: number;
+}
+
 export type AnalysisReport = {
   basicFuncDocAnalysis: BasicFunctionDocAnalysis;
   programmingLanguages: Record<string, number>;
+  advancedFuncDocAnalysis: AdvancedFunctionDocAnalysis;
 }
 
 export type GitAppMetaData = {
