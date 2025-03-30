@@ -100,11 +100,6 @@ const AnalysisPlaceholder = styled(Text)`
   margin-bottom: 10px;
 `;
 
-const TerminalModalContainer = styled.div`
-  width: 100%;
-  min-height: 400px;
-`;
-
 const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, documentationStats }) => {
   const [hasRepoAnalysis, setHasRepoAnalysis] = useState(false);
   const [hasDetailedRepoAnalysis, setHasDetailedRepoAnalysis] = useState(false);
@@ -549,24 +544,16 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
         basicFuncDocAnalysis={basicFuncDocAnalysis}
       />
 
-      {/* Terminal Modal for Analysis Logs */}
-      <Modal
-        title={`${currentAnalysisType || 'Repository'} Analysis Logs`}
+      {/* Replace Modal with direct CustomTerminal */}
+      <CustomTerminal
+        messages={terminalMessages}
+        title={`${currentAnalysisType || 'Repository'} Analysis Progress`}
+        height="500px"
+        onClear={handleClearTerminal}
+        isModal={true}
         visible={isTerminalVisible}
-        onCancel={handleCloseTerminal}
-        footer={null}
-        width={800}
-        bodyStyle={{ padding: 0 }}
-      >
-        <TerminalModalContainer>
-          <CustomTerminal
-            messages={terminalMessages}
-            title={`${currentAnalysisType || 'Repository'} Analysis Progress`}
-            height="500px"
-            onClear={handleClearTerminal}
-          />
-        </TerminalModalContainer>
-      </Modal>
+        onClose={handleCloseTerminal}
+      />
     </>
   );
 };
