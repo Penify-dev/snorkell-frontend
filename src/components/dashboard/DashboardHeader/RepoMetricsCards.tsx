@@ -263,19 +263,13 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
           }
           setProgress(100);
           addTerminalMessage(`Analysis completed successfully!`, MessageType.SUCCESS);
-          
-          // Fetch updated analysis report after completion
-          try {
-            addTerminalMessage(`Fetching updated report...`, MessageType.COMMAND);
-            // This is a theoretical function - you may need to implement it or use an existing endpoint
-            const updatedRepoDetails = await fetchLatestRepoDetails(orgName || '', id, repoName || '');
-            if (updatedRepoDetails?.gitAppMetaData?.analysisReport) {
-              updateMetricsFromReport(updatedRepoDetails.gitAppMetaData.analysisReport);
-              addTerminalMessage(`Updated metrics with latest analysis data`, MessageType.SUCCESS);
-            }
-          } catch (error) {
-            console.error('Error fetching updated repository details:', error);
-            addTerminalMessage(`Error fetching updated report: ${error}`, MessageType.ERROR);
+          //type of resp.output is AnalysisReport
+          if (resp.output) {
+            addTerminalMessage(`Analysis report generated successfully`, MessageType.SUCCESS);
+            //typecast resp.output to AnalysisReport
+            const report = resp.output as AnalysisReport;
+            console.log('Analysis report:', report);
+            updateMetricsFromReport(report);
           }
         }
       } catch (err) {

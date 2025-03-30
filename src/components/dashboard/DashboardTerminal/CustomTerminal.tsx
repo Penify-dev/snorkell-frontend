@@ -12,7 +12,8 @@ import {
   LinkOutlined,
   FullscreenOutlined,
   FullscreenExitOutlined,
-  CloseOutlined
+  CloseOutlined,
+  BugOutlined
 } from '@ant-design/icons';
 import { Button, Tooltip, Typography, message } from 'antd';
 import styled from 'styled-components';
@@ -26,6 +27,7 @@ export enum MessageType {
   COMMAND = 'command',
   CODE = 'code',
   URL = 'url',
+  DEBUG = 'debug',
 }
 
 export interface TerminalMessage {
@@ -161,6 +163,7 @@ const MessageRow = styled.div<{ type: MessageType }>`
         case MessageType.SYSTEM: return '#722ed1';
         case MessageType.COMMAND: return '#eb2f96';
         case MessageType.CODE: return '#13c2c2';
+        case MessageType.DEBUG: return '#8c8c8c';
         // case MessageType.URL: return '#2f54eb';
         default: return 'transparent';
       }
@@ -193,6 +196,7 @@ const MessageContent = styled.div<{ type: MessageType }>`
       case MessageType.SYSTEM: return '#d3adf7';
       case MessageType.COMMAND: return '#ffadd2';
       case MessageType.CODE: return '#87e8de';
+      case MessageType.DEBUG: return '#a6a6a6';
       // case MessageType.URL: return '#2f54eb';
       default: return '#e0e0e0';
     }
@@ -298,6 +302,8 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
         return <CodeFilled style={{ color: '#13c2c2' }} />;
       case MessageType.URL:
           return <LinkOutlined style={{ color: '#13c2c2' }} />;
+      case MessageType.DEBUG:
+        return <BugOutlined style={{ color: '#8c8c8c' }} />;
       default:
         return <InfoCircleFilled style={{ color: '#1890ff' }} />;
     }
