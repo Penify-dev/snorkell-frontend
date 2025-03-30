@@ -8,7 +8,8 @@ import {
   ScanOutlined,
   LoadingOutlined,
   ReloadOutlined,
-  CloseOutlined
+  CloseOutlined,
+  CodeOutlined
 } from '@ant-design/icons';
 import styled from 'styled-components';
 import { AnalysisReport, BasicFunctionDocAnalysis, GitAppUsageType } from '@app/api/git.api';
@@ -100,6 +101,65 @@ const AnalysisPlaceholder = styled(Text)`
   margin-bottom: 10px;
 `;
 
+// Add this styled component for the language bar
+const LanguageBar = styled.div`
+  display: flex;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 8px;
+  margin-bottom: 12px;
+`;
+
+const LanguageSegment = styled.div<{ color: string; width: string }>`
+  background-color: ${props => props.color};
+  width: ${props => props.width};
+  height: 100%;
+`;
+
+const LanguageList = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+`;
+
+const LanguageItem = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 6px;
+`;
+
+const LanguageDot = styled.div<{ color: string }>`
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: ${props => props.color};
+`;
+
+// Map of language to color - common GitHub language colors
+const languageColors: Record<string, string> = {
+  JavaScript: '#f1e05a',
+  TypeScript: '#3178c6',
+  Python: '#3572A5',
+  Java: '#b07219',
+  C: '#555555',
+  'C++': '#f34b7d',
+  'C#': '#178600',
+  PHP: '#4F5D95',
+  Ruby: '#701516',
+  Go: '#00ADD8',
+  Rust: '#dea584',
+  Swift: '#F05138',
+  Kotlin: '#A97BFF',
+  Dart: '#00B4AB',
+  HTML: '#e34c26',
+  CSS: '#563d7c',
+  Shell: '#89e051',
+  // Add more languages as needed
+  default: '#8257e5'
+};
+
 const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, documentationStats }) => {
   const [hasRepoAnalysis, setHasRepoAnalysis] = useState(false);
   const [hasAdvancedRepoAnalysis, setHasAdvancedRepoAnalysis] = useState(false);
@@ -127,6 +187,9 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
 
   // Basic function doc analysis from repo details
   const [basicFuncDocAnalysis, setBasicFuncDocAnalysis] = useState<BasicFunctionDocAnalysis | undefined>(undefined);
+
+  // Add state for programming languages
+  const [programmingLanguages, setProgrammingLanguages] = useState<Record<string, number>>({});
 
   // Add a message to the terminal
   const addTerminalMessage = (content: string, type: MessageType = MessageType.INFO) => {
@@ -162,6 +225,10 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
       setReadmeScore(parseInt(score.toString()));
       
       setCodeCoverage(report["docstrings"]?.["score"] || 0);
+    }
+
+    if (report && report.programmingLanguages) {
+      setProgrammingLanguages(report.programmingLanguages);
     }
   };
 
@@ -307,6 +374,11 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
     clearTerminalMessages();
   };
   
+  // Function to get color for language
+  const getLanguageColor = (language: string): string => {
+    return languageColors[language] || languageColors.default;
+  };
+
   return (
     <>
       <Row gutter={[16, 16]}>
@@ -379,40 +451,65 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
               />
             )}
             
-            {!hasAdvancedRepoAnalysis && !isRepoAnalyzing ? (
+            {(!hasRepoAnalysis && !isRepoAnalyzing) || Object.keys(programmingLanguages).length === 0 ? (
               <NoAnalysisContent>
                 <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
-                  <BranchesOutlined />
+                  <CodeOutlined />
                 </IconWrapper>
-                <AnalysisPlaceholder>Coverage not analyzed</AnalysisPlaceholder>
+                <AnalysisPlaceholder>Languages not analyzed</AnalysisPlaceholder>
                 <Button 
                   type="primary" 
                   size="small"
                   icon={<ScanOutlined />} 
-                  onClick={() =>{ runAnalysis(setIsRepoAnalyzing, setHasRepoAnalysis, undefined)}}
+                  onClick={() =>{ runAnalysis(setIsRepoAnalyzing, setHasRepoAnalysis, 'basicdoc')}}
                 >
-                  Check Coverage
+                  Analyze Languages
                 </Button>
               </NoAnalysisContent>
             ) : isRepoAnalyzing ? (
               <NoAnalysisContent>
                 <LoadingOutlined style={{ fontSize: 24, color: '#722ed1', marginBottom: 16 }} spin />
-                <Text>Analyzing coverage: {progress}%</Text>
+                <Text>Analyzing repository: {progress}%</Text>
               </NoAnalysisContent>
             ) : (
               <>
                 <IconWrapper style={{ color: '#722ed1' }}>
-                  <BranchesOutlined />
+                  <CodeOutlined />
                 </IconWrapper>
-                <MetricValue level={3}>{codeCoverage}%</MetricValue>
-                <MetricLabel>Code Documentation Coverage</MetricLabel>
-                <Tooltip title="Percentage of functions with documentation">
-                  <Progress 
-                    percent={codeCoverage} 
-                    size="small" 
-                    strokeColor={codeCoverage > 70 ? '#52c41a' : codeCoverage > 40 ? '#faad14' : '#f5222d'} 
-                  />
-                </Tooltip>
+                <MetricLabel>Programming Languages</MetricLabel>
+                
+                {/* Language Bar - Horizontal stacked bar showing language proportions */}
+                <LanguageBar>
+                  {Object.entries(programmingLanguages)
+                    .sort(([, a], [, b]) => b - a)
+                    .map(([language, percentage]) => (
+                      <LanguageSegment 
+                        key={language} 
+                        color={getLanguageColor(language)} 
+                        width={`${percentage}%`}
+                      />
+                    ))
+                  }
+                </LanguageBar>
+                
+                {/* Language items with percentages */}
+                <LanguageList>
+                  {Object.entries(programmingLanguages)
+                    .sort(([, a], [, b]) => b - a)
+                    .slice(0, 4) // Show top 4 languages
+                    .map(([language, percentage]) => (
+                      <LanguageItem key={language}>
+                        <LanguageDot color={getLanguageColor(language)} />
+                        <Text>{language} {percentage.toFixed(1)}%</Text>
+                      </LanguageItem>
+                    ))
+                  }
+                  {Object.keys(programmingLanguages).length > 4 && (
+                    <LanguageItem>
+                      <Text type="secondary">+{Object.keys(programmingLanguages).length - 4} more</Text>
+                    </LanguageItem>
+                  )}
+                </LanguageList>
               </>
             )}
           </MetricCard>
@@ -550,15 +647,6 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
       />
     </>
   );
-};
-
-// You'll need to implement this function to fetch the latest repo details
-// This is just a placeholder - implement it based on your API
-const fetchLatestRepoDetails = async (orgName: string, installationId: number | string, repoName: string) => {
-  // Replace this with your actual API call to fetch the latest repo details
-  // For example:
-  // return await getRepository(orgName, installationId, repoName);
-  throw new Error('Not implemented');
 };
 
 export default RepoMetricsCards;
