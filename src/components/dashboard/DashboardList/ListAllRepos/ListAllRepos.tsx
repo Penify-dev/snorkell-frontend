@@ -51,7 +51,7 @@ export const ListAllRepos: React.FC = () => {
     const groupedRepos: GroupedReposType = {};
 
     filteredRepos.forEach((repo) => {
-      const { organization_name } = repo;
+      const { organizationName: organization_name } = repo;
 
       if (!groupedRepos[organization_name]) {
         groupedRepos[organization_name] = [];
@@ -66,7 +66,7 @@ export const ListAllRepos: React.FC = () => {
   const handleViewUsageDetails = useCallback(
     (repoDetails: GitAppUsageType) => {
       navigate(
-        `/repositores/${repoDetails.organization_name}/${repoDetails.repo_name}`,
+        `/repositores/${repoDetails.organizationName}/${repoDetails.repoName}`,
       );
     },
     [navigate],
@@ -107,9 +107,9 @@ export const ListAllRepos: React.FC = () => {
                 <BaseRow gutter={[16, 16]}>
                   {repos
                     .sort((a, b) => {
-                      if (a.plan_type === 'PREMIUM' && b.plan_type !== 'PREMIUM') return -1;
-                      else if (a.plan_type !== 'PREMIUM' && b.plan_type === 'PREMIUM') return 1;
-                      else return a.repo_name.localeCompare(b.repo_name);
+                      if (a.planType === 'PREMIUM' && b.planType !== 'PREMIUM') return -1;
+                      else if (a.planType !== 'PREMIUM' && b.planType === 'PREMIUM') return 1;
+                      else return a.repoName.localeCompare(b.repoName);
                     })
                     .map((repo) => (
                       <BaseCol span={24} sm={12} md={8} xl={6} xxl={4} key={repo.id}>
@@ -117,16 +117,16 @@ export const ListAllRepos: React.FC = () => {
                           type="inner"
                           bordered
                           onClick={() => handleViewUsageDetails(repo)}
-                          className={repo.plan_type === 'FREE' ? '' : 'premium-card'}
+                          className={repo.planType === 'FREE' ? '' : 'premium-card'}
                         >
                           <Flex align="center" gap="8px">
                             {vendorIcon[repo.vendor.toLowerCase() as VendorIconKey]}
                             <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                              {repo.repo_name}
+                              {repo.repoName}
                             </span>
                           </Flex>
 
-                          <TransparentCard className={repo.plan_type === 'FREE' ? '' : 'premium-card'}>
+                          <TransparentCard className={repo.planType === 'FREE' ? '' : 'premium-card'}>
                             <EyeOutlined style={{ fontSize: '28px', color: '#fff' }} />
                           </TransparentCard>
                         </InnerBaseCard>

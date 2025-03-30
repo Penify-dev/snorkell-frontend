@@ -99,11 +99,11 @@ export const RepoHeader: React.FC<RepoHeaderProps> = ({
   let planName = 'Free';
   let planColor = 'default';
   
-  if (repoDetails?.plan_type === PlanType.PRO) {
+  if (repoDetails?.planType === PlanType.PRO) {
     PlanTag = ProTag;
     planName = 'Pro';
     planColor = 'success';
-  } else if (repoDetails?.plan_type === PlanType.PREMIUM) {
+  } else if (repoDetails?.planType === PlanType.PREMIUM) {
     PlanTag = PremiumTag;
     planName = 'Premium';
     planColor = 'purple';
@@ -122,7 +122,7 @@ export const RepoHeader: React.FC<RepoHeaderProps> = ({
               <RepoTitle level={3}>
                 {orgName}/{repoName}
                 <PlanTag>{planName}</PlanTag>
-                {repoDetails?.is_private ? (
+                {repoDetails?.isPrivate ? (
                   <StyledTag>Private</StyledTag>
                 ) : (
                   <StyledTag color="green">Public</StyledTag>
@@ -206,11 +206,11 @@ export const RepoHeader: React.FC<RepoHeaderProps> = ({
                 View on GitHub
               </ActionButton>
               
-              {repoDetails?.netlify?.site_url && (
+              {repoDetails?.gitAppMetaData?.site_url && (
                 <ActionButton 
                   type="primary"
                   icon={<LinkOutlined />}
-                  href={repoDetails.netlify.site_url}
+                  href={repoDetails.gitAppMetaData.site_url}
                   target="_blank"
                 >
                   View Docs Site

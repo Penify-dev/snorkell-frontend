@@ -546,8 +546,8 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   };
 
   let maxFilesForFreeRepo = 3;
-  if(repoDetails.plan_type === PlanType.FREE) {
-    if(repoDetails.is_private) {
+  if(repoDetails.planType === PlanType.FREE) {
+    if(repoDetails.isPrivate) {
       maxFilesForFreeRepo = 3;
     }
     else {
@@ -575,7 +575,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   const getLimitInfo = () => {
     if (!additionalMessage) return null;
     
-    const isPublic = !repoDetails.is_private;
+    const isPublic = !repoDetails.isPrivate;
     const fileLimit = isPublic ? 10 : 3;
     
     return (

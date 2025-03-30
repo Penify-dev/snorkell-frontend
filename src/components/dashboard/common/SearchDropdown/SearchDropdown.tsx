@@ -22,7 +22,7 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({ repos }) => {
   const filteredRepos = useMemo(() => {
     if (!searchQuery) return [];
 
-    return repos.filter((repo) => repo.repo_name.toLowerCase().includes(searchQuery.trim().toLowerCase()));
+    return repos.filter((repo) => repo.repoName.toLowerCase().includes(searchQuery.trim().toLowerCase()));
   }, [searchQuery, repos]);
 
   const renderSearchResults = useMemo(() => {
@@ -35,14 +35,14 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({ repos }) => {
         dataSource={filteredRepos}
         renderItem={(item) => (
           <HashLink
-            to={`/repositores/${item.organization_name}/${item.repo_name}?id=${item.installation_id}`}
+            to={`/repositores/${item.organizationName}/${item.repoName}?id=${item.installationId}`}
           >
             <BaseList.Item>
               <BaseList.Item.Meta
                 avatar={vendorIcon[item.vendor.toLowerCase() as VendorIconKey]}
                 description={
                   <Text>
-                    {item.organization_name} / {item.repo_name}
+                    {item.organizationName} / {item.repoName}
                   </Text>
                 }
               />

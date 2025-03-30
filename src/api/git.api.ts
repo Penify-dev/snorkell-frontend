@@ -27,7 +27,7 @@ export type AnalysisReport = {
   basicFuncDocAnalysis: BasicFunctionDocAnalysis;
 }
 
-export type SiteUrls = {
+export type GitAppMetaData = {
   site_url: string;
   analysis_report: AnalysisReport;
 };
@@ -39,19 +39,18 @@ export enum PlanType {
 }
 
 export type GitAppUsageType = {
-  repo_name: string;
-  organization_name: string;
-  installation_id: number;
+  repoName: string;
+  organizationName: string;
+  installationId: number;
   id: number;
   vendor: string;
-  plan_type: PlanType;
-  netlify: SiteUrls;
-  is_active: boolean;
-  is_private: boolean;
-  is_installed: boolean;
-  user_id: number;
+  planType: PlanType;
+  gitAppMetaData: GitAppMetaData;
+  isActive: boolean;
+  isPrivate: boolean;
+  isInstalled: boolean;
+  userId: number;
   full_repo_count: number;
-  
 };
 
 export const getGitAppUsageForRepository = (

@@ -76,7 +76,7 @@ export const DashboardContent: React.FC = () => {
   }
 
   return (
-    <PremiumContainer $planType={repo?.plan_type || 'FREE'}>
+    <PremiumContainer $planType={repo?.planType || 'FREE'}>
       {repo && <DashboardTerminal repoDetails={repo}/>}
     </PremiumContainer>
   );

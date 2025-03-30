@@ -86,7 +86,7 @@ const DocumentationModal: React.FC<DocumentationModalProps> = ({
   proPrice,
   fullRepoPrice
 }) => {
-  const maxFiles = repoDetails.is_private ? 3 : 10;
+  const maxFiles = repoDetails.isPrivate ? 3 : 10;
 
   return (
     <StyledModal
@@ -114,7 +114,7 @@ const DocumentationModal: React.FC<DocumentationModalProps> = ({
           <ul style={{ paddingLeft: 20, marginBottom: 20 }}>
             <li>
               <Paragraph>
-                Generate documentation for up to <Text strong>{maxFiles} files</Text> in your {repoDetails.is_private ? 'private' : 'public'} repository
+                Generate documentation for up to <Text strong>{maxFiles} files</Text> in your {repoDetails.isPrivate ? 'private' : 'public'} repository
               </Paragraph>
             </li>
             <li>

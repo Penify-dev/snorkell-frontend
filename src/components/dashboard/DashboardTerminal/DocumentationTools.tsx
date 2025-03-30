@@ -222,16 +222,16 @@ const DocumentationTools: React.FC<DocumentationToolsProps> = ({ repoDetails }) 
   
   if (!user) return null;
   
-  const shouldShowPremium = !([PlanType.PREMIUM, PlanType.PRO].includes(repoDetails.plan_type) || user.countRepoGen > 0);
+  const shouldShowPremium = !([PlanType.PREMIUM, PlanType.PRO].includes(repoDetails.planType) || user.countRepoGen > 0);
 
-  let maxFilesForFreeRepo = repoDetails.is_private ? 3 : 10;
+  let maxFilesForFreeRepo = repoDetails.isPrivate ? 3 : 10;
   
   
   let additionalMessage = '';
   
-  if (repoDetails.plan_type === PlanType.FREE) {
+  if (repoDetails.planType === PlanType.FREE) {
     if (user.countRepoGen <= 0) {
-      additionalMessage = `(Max of ${maxFilesForFreeRepo} files can be documented for ${repoDetails.is_private ? "private" : "public"} repo)`;
+      additionalMessage = `(Max of ${maxFilesForFreeRepo} files can be documented for ${repoDetails.isPrivate ? "private" : "public"} repo)`;
     }
   }
 

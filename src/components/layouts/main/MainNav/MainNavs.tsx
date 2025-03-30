@@ -37,7 +37,7 @@ export const MainNavs: React.FC = () => {
       getGitApp(orgName || '', repoName || '', 'GITHUB')
         .then((resp) => {
           setRepo(resp);
-          if ([PlanType.PREMIUM, PlanType.PRO].includes(resp.plan_type)) {
+          if ([PlanType.PREMIUM, PlanType.PRO].includes(resp.planType)) {
             setPremiumType(true);
           }
         })
@@ -112,20 +112,20 @@ export const MainNavs: React.FC = () => {
             </BaseTooltip>
           )}
 
-          {repo && repo.netlify && (
+          {repo && repo.gitAppMetaData && (
             <BaseTooltip
               placement="bottom"
-              title={repo.netlify.site_url ? t('dashboard.archUrl') : t('dashboard.archUrlUnavailable')}
+              title={repo.gitAppMetaData.site_url ? t('dashboard.archUrl') : t('dashboard.archUrlUnavailable')}
               color={theme.primary}
             >
               <BaseButton
                 type="text"
-                href={repo.netlify.site_url || '#'}
-                target={repo.netlify.site_url ? '_blank' : '_self'}
-                rel={repo.netlify.site_url ? 'noopener noreferrer' : ''}
+                href={repo.gitAppMetaData.site_url || '#'}
+                target={repo.gitAppMetaData.site_url ? '_blank' : '_self'}
+                rel={repo.gitAppMetaData.site_url ? 'noopener noreferrer' : ''}
                 size="middle"
                 icon={<LinkOutlined className="repo-action-icon link-icon" />}
-                disabled={!repo.netlify.site_url}
+                disabled={!repo.gitAppMetaData.site_url}
               />
             </BaseTooltip>
           )}

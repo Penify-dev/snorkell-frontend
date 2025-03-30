@@ -66,20 +66,20 @@ export const SelectReposDropdown: React.FC = () => {
   };
 
   const menuItems: MenuProps['items'] = repoList.map((option) => ({
-    key: option.repo_name,
+    key: option.repoName,
     label: (
       <BaseCheckbox
         onChange={(e) => onCheckboxChange(e, option.id?.toString() || '')}
         checked={checkedItems.includes(option.id?.toString() || '')}
       >
-        {option.organization_name}/{option.repo_name}
+        {option.organizationName}/{option.repoName}
       </BaseCheckbox>
     ),
   }));
 
   useEffect(() => {
     getGitAppUsage()
-      .then((resp) => setRepoList(resp.filter((data) => data.plan_type === 'FREE')))
+      .then((resp) => setRepoList(resp.filter((data) => data.planType === 'FREE')))
       .catch((err) => {
         console.error(err);
       });
@@ -88,7 +88,7 @@ export const SelectReposDropdown: React.FC = () => {
   useEffect(() => {
     if (selectedRepo) {
       const matchedItems = repoList.filter(
-        (option) => `${option.organization_name}/${option.repo_name}` === selectedRepo,
+        (option) => `${option.organizationName}/${option.repoName}` === selectedRepo,
       );
 
       if (matchedItems.length > 0) {

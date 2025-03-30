@@ -120,7 +120,7 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
           <BaseCol xs={24} lg={8}>
             <Space direction="vertical" style={{ width: '100%', display: 'flex' }} size={24}>
               <CodeCoverageChart />
-              <ReadmeAnalysisCard repoName={repoDetails.repo_name} />
+              <ReadmeAnalysisCard repoName={repoDetails.repoName} />
             </Space>
           </BaseCol>
         </BaseRow>

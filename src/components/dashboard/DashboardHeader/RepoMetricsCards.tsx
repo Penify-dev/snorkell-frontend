@@ -101,22 +101,22 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
   } = documentationStats;
 
   console.log('Repo Details:', repoDetails);
-  if(repoDetails && repoDetails.netlify && repoDetails.netlify.analysis_report) {
-    if(repoDetails.netlify.analysis_report.basicFuncDocAnalysis) {
-      const basicFuncDocAnalysis: BasicFunctionDocAnalysis = repoDetails.netlify.analysis_report.basicFuncDocAnalysis;
+  if(repoDetails && repoDetails.gitAppMetaData && repoDetails.gitAppMetaData.analysis_report) {
+    if(repoDetails.gitAppMetaData.analysis_report.basicFuncDocAnalysis) {
+      const basicFuncDocAnalysis: BasicFunctionDocAnalysis = repoDetails.gitAppMetaData.analysis_report.basicFuncDocAnalysis;
       totalFunctions = basicFuncDocAnalysis.complexity.low.total + basicFuncDocAnalysis.complexity.medium.total + basicFuncDocAnalysis.complexity.high.total;
       documentedFunctions = basicFuncDocAnalysis.complexity.low.documented + basicFuncDocAnalysis.complexity.medium.documented + basicFuncDocAnalysis.complexity.high.documented;
     }
-    outdatedDocs = repoDetails.netlify.analysis_report["docstrings"]["outdated_docs"] || 0;
-    readmeScore = repoDetails.netlify.analysis_report["readme"]["quality_score"] || 0;
-    codeCoverage = repoDetails.netlify.analysis_report["docstrings"]["score"] || 0;
+    outdatedDocs = repoDetails.gitAppMetaData.analysis_report["docstrings"]["outdated_docs"] || 0;
+    readmeScore = repoDetails.gitAppMetaData.analysis_report["readme"]["quality_score"] || 0;
+    codeCoverage = repoDetails.gitAppMetaData.analysis_report["docstrings"]["score"] || 0;
 
     readmeScore = readmeScore*100 <= 0 ? 0 : readmeScore*100;
     readmeScore = parseInt(readmeScore.toString());
   }
 
   useEffect(() => {
-    if(repoDetails && repoDetails.netlify && repoDetails.netlify.analysis_report) {
+    if(repoDetails && repoDetails.gitAppMetaData && repoDetails.gitAppMetaData.analysis_report) {
       setHasAnalysis(true);
     }
   }, []);
@@ -125,9 +125,9 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
   
   const runAnalysis = async (setIsAnalyzing: React.Dispatch<React.SetStateAction<boolean>>, analysisType?: string) => {
     setIsAnalyzing(true);
-    const orgName = repoDetails?.organization_name;
-    const id = repoDetails?.installation_id;
-    const repoName = repoDetails?.repo_name;
+    const orgName = repoDetails?.organizationName;
+    const id = repoDetails?.installationId;
+    const repoName = repoDetails?.repoName;
 
     try {
       await triggerAnanlysisRepo(orgName || '', id, repoName || '', analysisType);
