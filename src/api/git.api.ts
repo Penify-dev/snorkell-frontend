@@ -1,8 +1,35 @@
 import httpApi from './http.api';
 
+
+export type FunctionCategory = {
+  total: number;
+  documented: number;
+}
+
+export type ComplexityCategorized = {
+  high: FunctionCategory;
+  medium: FunctionCategory;
+  low: FunctionCategory;
+}
+
+export type VisibilityCategorized = {
+  private: FunctionCategory;
+  public: FunctionCategory;
+  protected: FunctionCategory;
+}
+
+export type BasicFunctionDocAnalysis = {
+  comlexity: ComplexityCategorized;
+  visibility: VisibilityCategorized;
+}
+
+export type AnalysisReport = {
+  basicFuncDocAnalysis: BasicFunctionDocAnalysis;
+}
+
 export type SiteUrls = {
   site_url: string;
-  analysis_report: Record<string, unknown>;
+  analysis_report: AnalysisReport;
 };
 
 export enum PlanType {
