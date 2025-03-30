@@ -115,17 +115,17 @@ export const MainNavs: React.FC = () => {
           {repo && repo.gitAppMetaData && (
             <BaseTooltip
               placement="bottom"
-              title={repo.gitAppMetaData.site_url ? t('dashboard.archUrl') : t('dashboard.archUrlUnavailable')}
+              title={repo.gitAppMetaData.siteUrl ? t('dashboard.archUrl') : t('dashboard.archUrlUnavailable')}
               color={theme.primary}
             >
               <BaseButton
                 type="text"
-                href={repo.gitAppMetaData.site_url || '#'}
-                target={repo.gitAppMetaData.site_url ? '_blank' : '_self'}
-                rel={repo.gitAppMetaData.site_url ? 'noopener noreferrer' : ''}
+                href={repo.gitAppMetaData.siteUrl || '#'}
+                target={repo.gitAppMetaData.siteUrl ? '_blank' : '_self'}
+                rel={repo.gitAppMetaData.siteUrl ? 'noopener noreferrer' : ''}
                 size="middle"
                 icon={<LinkOutlined className="repo-action-icon link-icon" />}
-                disabled={!repo.gitAppMetaData.site_url}
+                disabled={!repo.gitAppMetaData.siteUrl}
               />
             </BaseTooltip>
           )}

@@ -206,11 +206,11 @@ export const RepoHeader: React.FC<RepoHeaderProps> = ({
                 View on GitHub
               </ActionButton>
               
-              {repoDetails?.gitAppMetaData?.site_url && (
+              {repoDetails?.gitAppMetaData?.siteUrl && (
                 <ActionButton 
                   type="primary"
                   icon={<LinkOutlined />}
-                  href={repoDetails.gitAppMetaData.site_url}
+                  href={repoDetails.gitAppMetaData.siteUrl}
                   target="_blank"
                 >
                   View Docs Site

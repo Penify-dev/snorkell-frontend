@@ -21,6 +21,8 @@ export type VisibilityCategorized = {
 export type BasicFunctionDocAnalysis = {
   complexity: ComplexityCategorized;
   visibility: VisibilityCategorized;
+  totalDocumented: number;
+  totalFunctions: number;
 }
 
 export type AnalysisReport = {
@@ -28,8 +30,8 @@ export type AnalysisReport = {
 }
 
 export type GitAppMetaData = {
-  site_url: string;
-  analysis_report: AnalysisReport;
+  siteUrl: string;
+  analysisReport: AnalysisReport;
 };
 
 export enum PlanType {

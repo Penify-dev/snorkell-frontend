@@ -101,22 +101,22 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
   } = documentationStats;
 
   console.log('Repo Details:', repoDetails);
-  if(repoDetails && repoDetails.gitAppMetaData && repoDetails.gitAppMetaData.analysis_report) {
-    if(repoDetails.gitAppMetaData.analysis_report.basicFuncDocAnalysis) {
-      const basicFuncDocAnalysis: BasicFunctionDocAnalysis = repoDetails.gitAppMetaData.analysis_report.basicFuncDocAnalysis;
+  if(repoDetails && repoDetails.gitAppMetaData && repoDetails.gitAppMetaData.analysisReport) {
+    if(repoDetails.gitAppMetaData.analysisReport.basicFuncDocAnalysis) {
+      const basicFuncDocAnalysis: BasicFunctionDocAnalysis = repoDetails.gitAppMetaData.analysisReport.basicFuncDocAnalysis;
       totalFunctions = basicFuncDocAnalysis.complexity.low.total + basicFuncDocAnalysis.complexity.medium.total + basicFuncDocAnalysis.complexity.high.total;
       documentedFunctions = basicFuncDocAnalysis.complexity.low.documented + basicFuncDocAnalysis.complexity.medium.documented + basicFuncDocAnalysis.complexity.high.documented;
     }
-    outdatedDocs = repoDetails.gitAppMetaData.analysis_report["docstrings"]["outdated_docs"] || 0;
-    readmeScore = repoDetails.gitAppMetaData.analysis_report["readme"]["quality_score"] || 0;
-    codeCoverage = repoDetails.gitAppMetaData.analysis_report["docstrings"]["score"] || 0;
+    outdatedDocs = repoDetails.gitAppMetaData.analysisReport["docstrings"]["outdated_docs"] || 0;
+    readmeScore = repoDetails.gitAppMetaData.analysisReport["readme"]["quality_score"] || 0;
+    codeCoverage = repoDetails.gitAppMetaData.analysisReport["docstrings"]["score"] || 0;
 
     readmeScore = readmeScore*100 <= 0 ? 0 : readmeScore*100;
     readmeScore = parseInt(readmeScore.toString());
   }
 
   useEffect(() => {
-    if(repoDetails && repoDetails.gitAppMetaData && repoDetails.gitAppMetaData.analysis_report) {
+    if(repoDetails && repoDetails.gitAppMetaData && repoDetails.gitAppMetaData.analysisReport) {
       setHasAnalysis(true);
     }
   }, []);
