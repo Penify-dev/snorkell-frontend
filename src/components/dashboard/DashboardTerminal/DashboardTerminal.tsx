@@ -3,7 +3,7 @@ import { Row, Col, Typography, Space, Divider, Button } from 'antd';
 import styled from 'styled-components';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
-import { GitAppUsageType } from '@app/api/analytics.api';
+import { GitAppUsageType } from '@app/api/git.api';
 import { useAppSelector } from '@app/hooks/reduxHooks';
 import DocumentationTools from './DocumentationTools';
 import RepoMetricsCards from '../DashboardHeader/RepoMetricsCards';

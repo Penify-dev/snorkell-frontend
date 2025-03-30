@@ -12,7 +12,7 @@ import {
   RocketOutlined
 } from '@ant-design/icons';
 import styled from 'styled-components';
-import { GitAppUsageType, PlanType } from '@app/api/analytics.api';
+import { GitAppUsageType, PlanType } from '@app/api/git.api';
 import { useAppSelector } from '@app/hooks/reduxHooks';
 import { useTranslation } from 'react-i18next';
 

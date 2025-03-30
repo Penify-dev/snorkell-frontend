@@ -1,4 +1,4 @@
-import { GitAppUsageType } from '@app/api/analytics.api';
+import { GitAppUsageType } from '@app/api/git.api';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { InputSearch, Menu, Popover, SearchResultsWrapper, Text } from './SearchDropdown.styles';
 import { BaseList } from '@app/components/common/BaseList/BaseList';

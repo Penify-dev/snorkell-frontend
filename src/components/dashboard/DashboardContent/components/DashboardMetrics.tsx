@@ -8,7 +8,7 @@ import {
   ClockCircleOutlined
 } from '@ant-design/icons';
 import styled from 'styled-components';
-import { GitAppUsageType } from '@app/api/analytics.api';
+import { GitAppUsageType } from '@app/api/git.api';
 import { UserModel } from '@app/domain/UserModel';
 
 const { Text, Title } = Typography;

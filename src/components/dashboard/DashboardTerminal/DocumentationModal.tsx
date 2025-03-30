@@ -7,7 +7,7 @@ import {
   FileOutlined
 } from '@ant-design/icons';
 import styled from 'styled-components';
-import { GitAppUsageType } from '@app/api/analytics.api';
+import { GitAppUsageType } from '@app/api/git.api';
 import { getCurrencySymbol } from '@app/utils/utils';
 import { Loading } from '@app/components/common/Loading/Loading';
 import StyledButton from './StyledButton';

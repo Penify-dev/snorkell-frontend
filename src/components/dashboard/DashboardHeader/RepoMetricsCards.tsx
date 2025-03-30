@@ -6,13 +6,13 @@ import {
   BookOutlined, 
   BranchesOutlined,
   ScanOutlined,
-  BarChartOutlined,
   LoadingOutlined
 } from '@ant-design/icons';
 import styled from 'styled-components';
-import { GitAppUsageType } from '@app/api/analytics.api';
+import { GitAppUsageType } from '@app/api/git.api';
 import { doc } from 'prettier';
 import { use } from 'echarts';
+import { DocGenReponse, getAnanlysisRepoStatus, triggerAnanlysisRepo } from '@app/api/docgen.api';
 
 const { Title, Text } = Typography;
 
@@ -86,7 +86,9 @@ const AnalysisPlaceholder = styled(Text)`
 
 const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, documentationStats }) => {
   const [hasAnalysis, setHasAnalysis] = useState(false);
-  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [isRepoAnalyzing, setIsRepoAnalyzing] = useState(false);
+  const [isDetailedRepoAnalyzing, setIsDetailedRepoAnalyzing] = useState(false);
+  const [isReadMeAnalyzing, setIsReadMeAnalyzing] = useState(false);
   const [progress, setProgress] = useState(0);
 
   // Default values if stats are not provided
@@ -123,43 +125,59 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
 
   const documentationPercentage = Math.round((documentedFiles / totalFiles) * 100) || 0;
   
-  const runAnalysis = () => {
+  const runAnalysis = async (setIsAnalyzing: React.Dispatch<React.SetStateAction<boolean>>, analysisType?: string) => {
     setIsAnalyzing(true);
+    const orgName = repoDetails?.organization_name;
+    const id = repoDetails?.installation_id;
+    const repoName = repoDetails?.repo_name;
+
+    try {
+      await triggerAnanlysisRepo(orgName || '', id, repoName || '', analysisType);
+    } catch (error) {
+      console.error('Error triggering analysis:', error);
+      setIsAnalyzing(false);
+      return;
+    }
+    let interval: NodeJS.Timeout | null = null;
+
+    const checkProgress = async () => {
+      const resp: DocGenReponse = await getAnanlysisRepoStatus(orgName || '', id, repoName || '', analysisType);
+      setProgress(resp.percentage);
+      if (resp.message === 'COMPLETE') {
+        setIsAnalyzing(false);
+        setHasAnalysis(true);
+        if (interval) {
+          clearInterval(interval);
+        }
+        setProgress(100);
+      }
+    }
+
     
     // Simulate analysis progress
-    const interval = setInterval(() => {
-      setProgress(prev => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          setIsAnalyzing(false);
-          setHasAnalysis(true);
-          return 100;
-        }
-        return prev + 10;
-      });
-    }, 500);
+    interval = setInterval(checkProgress, 500);
   };
   
   return (
     <Row gutter={[16, 16]}>
       <Col xs={24} sm={12} md={8} lg={6}>
         <MetricCard>
-          {!hasAnalysis && !isAnalyzing ? (
+          {!hasAnalysis && !isRepoAnalyzing ? (
             <NoAnalysisContent>
               <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
                 <FileOutlined />
               </IconWrapper>
-              <AnalysisPlaceholder>No documentation analysis data</AnalysisPlaceholder>
+              <AnalysisPlaceholder>No Repository Analysis Data</AnalysisPlaceholder>
               <Button 
                 type="primary" 
                 size="small"
                 icon={<ScanOutlined />} 
-                onClick={runAnalysis}
+                onClick={() =>{ runAnalysis(setIsRepoAnalyzing, "basicdoc")}}
               >
-                Analyze Files
+                Analyze Repository
               </Button>
             </NoAnalysisContent>
-          ) : isAnalyzing ? (
+          ) : isRepoAnalyzing ? (
             <NoAnalysisContent>
               <LoadingOutlined style={{ fontSize: 24, color: '#1890ff', marginBottom: 16 }} spin />
               <Text>Analyzing files: {progress}%</Text>
@@ -181,7 +199,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
       
       <Col xs={24} sm={12} md={8} lg={6}>
         <MetricCard>
-          {!hasAnalysis && !isAnalyzing ? (
+          {!hasAnalysis && !isDetailedRepoAnalyzing ? (
             <NoAnalysisContent>
               <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
                 <WarningOutlined />
@@ -191,12 +209,12 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
                 type="primary" 
                 size="small"
                 icon={<ScanOutlined />} 
-                onClick={runAnalysis}
+                onClick={() =>{ runAnalysis(setIsDetailedRepoAnalyzing)}}
               >
                 Find Issues
               </Button>
             </NoAnalysisContent>
-          ) : isAnalyzing ? (
+          ) : isDetailedRepoAnalyzing ? (
             <NoAnalysisContent>
               <LoadingOutlined style={{ fontSize: 24, color: '#f5222d', marginBottom: 16 }} spin />
               <Text>Finding outdated docs: {progress}%</Text>
@@ -222,7 +240,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
       
       <Col xs={24} sm={12} md={8} lg={6}>
         <MetricCard>
-          {!hasAnalysis && !isAnalyzing ? (
+          {!hasAnalysis && !isReadMeAnalyzing ? (
             <NoAnalysisContent>
               <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
                 <BookOutlined />
@@ -232,12 +250,12 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
                 type="primary" 
                 size="small"
                 icon={<ScanOutlined />} 
-                onClick={runAnalysis}
+                onClick={() =>{ runAnalysis(setIsReadMeAnalyzing)}}
               >
                 Score README
               </Button>
             </NoAnalysisContent>
-          ) : isAnalyzing ? (
+          ) : isReadMeAnalyzing ? (
             <NoAnalysisContent>
               <LoadingOutlined style={{ fontSize: 24, color: '#52c41a', marginBottom: 16 }} spin />
               <Text>Analyzing README: {progress}%</Text>
@@ -263,7 +281,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
       
       <Col xs={24} sm={12} md={8} lg={6}>
         <MetricCard>
-          {!hasAnalysis && !isAnalyzing ? (
+          {!hasAnalysis && !isRepoAnalyzing ? (
             <NoAnalysisContent>
               <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
                 <BranchesOutlined />
@@ -273,12 +291,12 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
                 type="primary" 
                 size="small"
                 icon={<ScanOutlined />} 
-                onClick={runAnalysis}
+                onClick={() =>{ runAnalysis(setIsDetailedRepoAnalyzing)}}
               >
                 Check Coverage
               </Button>
             </NoAnalysisContent>
-          ) : isAnalyzing ? (
+          ) : isRepoAnalyzing ? (
             <NoAnalysisContent>
               <LoadingOutlined style={{ fontSize: 24, color: '#722ed1', marginBottom: 16 }} spin />
               <Text>Analyzing coverage: {progress}%</Text>
@@ -302,7 +320,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
         </MetricCard>
       </Col>
       
-      {isAnalyzing && (
+      {isRepoAnalyzing && (
         <Col span={24} style={{ textAlign: 'center', marginTop: 16 }}>
           <Text type="secondary">Analyzing repository documentation... Please wait</Text>
         </Col>

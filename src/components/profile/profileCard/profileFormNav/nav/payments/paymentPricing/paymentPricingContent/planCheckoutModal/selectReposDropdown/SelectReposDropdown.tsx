@@ -1,5 +1,5 @@
 import { DownOutlined } from '@ant-design/icons';
-import { GitAppUsageType, getGitAppUsage } from '@app/api/analytics.api';
+import { GitAppUsageType, getGitAppUsage } from '@app/api/git.api';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseCheckbox } from '@app/components/common/BaseCheckbox/BaseCheckbox';
 import { BaseDropdown } from '@app/components/common/BaseDropdown/BaseDropdown';

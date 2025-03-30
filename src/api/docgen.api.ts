@@ -3,6 +3,7 @@ import httpApi from './http.api';
 export type DocGenReponse = {
   message: string;
   percentage: number;
+  output: Record<string, unknown>;
 };
 
 function buildDocGenData(accessKey: string, orgName: string, repoName: string) {
@@ -65,5 +66,26 @@ export const triggerArchDoc = (
 export const getArchDocStatus = (orgName: string, repoAccessKey: number, repoName: string): Promise<DocGenReponse> => {
   const data = buildDocGenData(`${repoAccessKey}`, orgName, repoName);
   const url = `/v1/git/generate/arch/doc/status`;
+  return httpApi.post<DocGenReponse>(url, { ...data }).then(({ data }) => data); // Extract the message property
+};
+
+
+export const triggerAnanlysisRepo = (
+  orgName: string,
+  repoAccessKey: number,
+  repoName: string,
+  analysiType?: string,
+): Promise<{ message: string; in_progress: boolean }> => {
+  const data = buildDocGenData(`${repoAccessKey}`, orgName, repoName);
+  let url = `/v1/git/analyze/repo`;
+  url = analysiType ? `${url}/${analysiType}` : url;
+  return httpApi.post<{ message: string; in_progress: boolean }>(url, { ...data }).then(({ data }) => data);
+};
+
+export const getAnanlysisRepoStatus = (orgName: string, repoAccessKey: number, repoName: string, analysiType?: string,): Promise<DocGenReponse> => {
+  const data = buildDocGenData(`${repoAccessKey}`, orgName, repoName);
+  let url = `/v1/git/analyze/repo`;
+  url = analysiType ? `${url}/${analysiType}` : url;
+  url = `${url}/status`;
   return httpApi.post<DocGenReponse>(url, { ...data }).then(({ data }) => data); // Extract the message property
 };

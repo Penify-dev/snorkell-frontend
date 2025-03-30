@@ -1,4 +1,4 @@
-import { GitAppUsageType, getGitApp } from '@app/api/analytics.api';
+import { GitAppUsageType, getGitApp } from '@app/api/git.api';
 import { BaseSpin } from '@app/components/common/BaseSpin/BaseSpin';
 import { Flex } from 'antd';
 import { useEffect, useState } from 'react';

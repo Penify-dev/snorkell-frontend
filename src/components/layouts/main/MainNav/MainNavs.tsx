@@ -1,7 +1,7 @@
 import { CrownOutlined, GithubOutlined, HomeOutlined, LinkOutlined, RightOutlined } from '@ant-design/icons';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseTooltip } from '@app/components/common/BaseTooltip/BaseTooltip';
-import { GitAppUsageType, PlanType, getGitApp } from '@app/api/analytics.api';
+import { GitAppUsageType, PlanType, getGitApp } from '@app/api/git.api';
 import { useTheme } from 'styled-components';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';

@@ -19,7 +19,7 @@ import {
   triggerArchDoc, 
   triggerDocStringForEntireRepository 
 } from '@app/api/docgen.api';
-import { GitAppUsageType, PlanType } from '@app/api/analytics.api';
+import { GitAppUsageType, PlanType } from '@app/api/git.api';
 import { useAppSelector } from '@app/hooks/reduxHooks';
 import BeforeAfterDocSlider from './BeforeAfterDocSlider';
 import { useParams } from 'react-router-dom';

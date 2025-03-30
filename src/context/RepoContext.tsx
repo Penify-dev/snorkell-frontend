@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { useParams, useSearchParams, useLocation } from 'react-router-dom';
-import { GitAppUsageType, getGitApp } from '@app/api/analytics.api';
+import { GitAppUsageType, getGitApp } from '@app/api/git.api';
 
 interface RepoContextType {
   repoDetails: GitAppUsageType | null;
