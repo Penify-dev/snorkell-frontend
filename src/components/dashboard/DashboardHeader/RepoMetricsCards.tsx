@@ -31,27 +31,71 @@ interface RepoMetricsCardsProps {
   };
 }
 
+// Theme constants for consistent styling
+const theme = {
+  colors: {
+    primary: '#1890ff',
+    success: '#52c41a',
+    warning: '#faad14',
+    error: '#f5222d',
+    purple: '#722ed1',
+    inactive: '#d9d9d9',
+    textSecondary: 'rgba(0, 0, 0, 0.6)',
+    textMuted: 'rgba(0, 0, 0, 0.45)',
+  },
+  spacing: {
+    xs: '4px',
+    sm: '8px',
+    md: '16px',
+    lg: '20px',
+  },
+  borderRadius: {
+    default: '10px',
+    sm: '4px',
+  },
+  shadows: {
+    card: '0 2px 8px rgba(0, 0, 0, 0.08)',
+    cardHover: '0 4px 12px rgba(0, 0, 0, 0.12)',
+  },
+  transitions: {
+    default: 'all 0.3s',
+    fast: 'all 0.2s',
+  },
+};
+
+// Card components
 const MetricCard = styled(Card)`
   height: 100%;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s, box-shadow 0.3s;
+  border-radius: ${theme.borderRadius.default};
+  box-shadow: ${theme.shadows.card};
+  transition: ${theme.transitions.default};
   overflow: hidden;
   position: relative;
   
   &:hover {
     transform: translateY(-5px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    box-shadow: ${theme.shadows.cardHover};
   }
 
   .ant-card-body {
-    padding: 20px;
+    padding: ${theme.spacing.lg};
   }
 `;
 
+const NoAnalysisContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  padding: ${theme.spacing.lg} ${theme.spacing.sm};
+`;
+
+// Card element components
 const IconWrapper = styled.div`
   font-size: 32px;
-  margin-bottom: 10px;
+  margin-bottom: ${theme.spacing.sm};
   display: flex;
   align-items: center;
   
@@ -62,10 +106,10 @@ const IconWrapper = styled.div`
 
 const RefreshButton = styled(Button)`
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: ${theme.spacing.sm};
+  right: ${theme.spacing.sm};
   opacity: 0.6;
-  transition: opacity 0.2s;
+  transition: ${theme.transitions.fast};
   
   &:hover {
     opacity: 1;
@@ -78,37 +122,27 @@ const MetricValue = styled(Title)`
 `;
 
 const MetricLabel = styled(Text)`
-  color: rgba(0, 0, 0, 0.6);
+  color: ${theme.colors.textSecondary};
   font-size: 14px;
   display: block;
-  margin-bottom: 8px;
-`;
-
-const NoAnalysisContent = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  height: 100%;
-  padding: 20px 10px;
+  margin-bottom: ${theme.spacing.sm};
 `;
 
 const AnalysisPlaceholder = styled(Text)`
-  color: rgba(0, 0, 0, 0.45);
+  color: ${theme.colors.textMuted};
   font-size: 12px;
-  margin-top: 8px;
-  margin-bottom: 10px;
+  margin-top: ${theme.spacing.sm};
+  margin-bottom: ${theme.spacing.sm};
 `;
 
-// Add this styled component for the language bar
+// Language visualization components
 const LanguageBar = styled.div`
   display: flex;
   height: 8px;
-  border-radius: 4px;
+  border-radius: ${theme.borderRadius.sm};
   overflow: hidden;
-  margin-top: 8px;
-  margin-bottom: 12px;
+  margin-top: ${theme.spacing.sm};
+  margin-bottom: ${theme.spacing.md};
 `;
 
 const LanguageSegment = styled.div<{ color: string; width: string }>`
@@ -120,8 +154,8 @@ const LanguageSegment = styled.div<{ color: string; width: string }>`
 const LanguageList = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
+  gap: ${theme.spacing.sm};
+  margin-top: ${theme.spacing.sm};
 `;
 
 const LanguageItem = styled.div`
