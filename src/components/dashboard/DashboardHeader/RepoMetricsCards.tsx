@@ -10,8 +10,6 @@ import {
 } from '@ant-design/icons';
 import styled from 'styled-components';
 import { BasicFunctionDocAnalysis, GitAppUsageType } from '@app/api/git.api';
-import { doc } from 'prettier';
-import { use } from 'echarts';
 import { DocGenReponse, getAnanlysisRepoStatus, triggerAnanlysisRepo } from '@app/api/docgen.api';
 import DocumentationMetricsModal from './DocumentationMetricsModal';
 
