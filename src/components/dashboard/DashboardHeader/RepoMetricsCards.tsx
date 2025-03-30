@@ -10,7 +10,7 @@ import {
   ReloadOutlined
 } from '@ant-design/icons';
 import styled from 'styled-components';
-import { BasicFunctionDocAnalysis, GitAppUsageType } from '@app/api/git.api';
+import { AnalysisReport, BasicFunctionDocAnalysis, GitAppUsageType } from '@app/api/git.api';
 import { DocGenReponse, getAnanlysisRepoStatus, triggerAnanlysisRepo } from '@app/api/docgen.api';
 import DocumentationMetricsModal from './DocumentationMetricsModal';
 
@@ -110,45 +110,55 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
   // State for documentation metrics modal
   const [isDocMetricsModalVisible, setIsDocMetricsModalVisible] = useState(false);
 
-  // Default values if stats are not provided
-  let {
-    totalFunctions = 100,
-    documentedFunctions = 45,
-    outdatedDocs = 12,
-    readmeScore = 78,
-    codeCoverage = 45
-  } = documentationStats;
+  // Use state for metrics instead of variables
+  const [totalFunctions, setTotalFunctions] = useState(documentationStats?.totalFunctions || 100);
+  const [documentedFunctions, setDocumentedFunctions] = useState(documentationStats?.documentedFunctions || 45);
+  const [outdatedDocs, setOutdatedDocs] = useState(documentationStats?.outdatedDocs || 12);
+  const [readmeScore, setReadmeScore] = useState(documentationStats?.readmeScore || 78);
+  const [codeCoverage, setCodeCoverage] = useState(documentationStats?.codeCoverage || 45);
 
   // Basic function doc analysis from repo details
   const [basicFuncDocAnalysis, setBasicFuncDocAnalysis] = useState<BasicFunctionDocAnalysis | undefined>(undefined);
 
-  useEffect(() => {
-    if(repoDetails && repoDetails.gitAppMetaData && repoDetails.gitAppMetaData.analysisReport) {
-      if(repoDetails.gitAppMetaData.analysisReport.basicFuncDocAnalysis) {
-        const basicFuncDocAnalysis: BasicFunctionDocAnalysis = repoDetails.gitAppMetaData.analysisReport.basicFuncDocAnalysis;
-        setBasicFuncDocAnalysis(basicFuncDocAnalysis);
-        totalFunctions = basicFuncDocAnalysis.totalFunctions;
-        documentedFunctions = basicFuncDocAnalysis.totalDocumented;
-      }
-      outdatedDocs = repoDetails.gitAppMetaData.analysisReport["docstrings"]["outdated_docs"] || 0;
-      readmeScore = repoDetails.gitAppMetaData.analysisReport["readme"]["quality_score"] || 0;
-      codeCoverage = repoDetails.gitAppMetaData.analysisReport["docstrings"]["score"] || 0;
+  // Function to update metrics from analysis report
+  const updateMetricsFromReport = (report: AnalysisReport) => {
+    if (report && report.basicFuncDocAnalysis) {
+      const analysis = report.basicFuncDocAnalysis;
+      setBasicFuncDocAnalysis(analysis);
+      setTotalFunctions(analysis.totalFunctions);
+      setDocumentedFunctions(analysis.totalDocumented);
+    }
+    
+    if (report) {
+      setOutdatedDocs(report["docstrings"]?.["outdated_docs"] || 0);
+      
+      let score = report["readme"]?.["quality_score"] || 0;
+      score = score * 100 <= 0 ? 0 : score * 100;
+      setReadmeScore(parseInt(score.toString()));
+      
+      setCodeCoverage(report["docstrings"]?.["score"] || 0);
+    }
+  };
 
-      readmeScore = readmeScore*100 <= 0 ? 0 : readmeScore*100;
-      readmeScore = parseInt(readmeScore.toString());
+  useEffect(() => {
+    if (repoDetails?.gitAppMetaData?.analysisReport) {
+      const report = repoDetails.gitAppMetaData.analysisReport;
+      updateMetricsFromReport(report);
+      
+      if (report.basicFuncDocAnalysis?.totalFunctions > 0) {
+        setHasRepoAnalysis(true);
+      }
+      
+      // Set other analysis flags based on report data
+      if (report["docstrings"] && Object.keys(report["docstrings"]).length > 0) {
+        setHasDetailedRepoAnalysis(true);
+      }
+      
+      if (report["readme"] && Object.keys(report["readme"]).length > 0) {
+        setHasReadmeAnalysis(true);
+      }
     }
   }, [repoDetails]);
-
-  useEffect(() => {
-    if(repoDetails && repoDetails.gitAppMetaData && repoDetails.gitAppMetaData.analysisReport) {
-      if(repoDetails.gitAppMetaData.analysisReport.basicFuncDocAnalysis) {
-        const basicFuncDocAnalysis: BasicFunctionDocAnalysis = repoDetails.gitAppMetaData.analysisReport.basicFuncDocAnalysis;
-        if(basicFuncDocAnalysis.totalFunctions > 0) {
-          setHasRepoAnalysis(true);
-        }
-      }
-    }
-  }, []);
 
   const documentationPercentage = Math.round((documentedFunctions / totalFunctions) * 100) || 0;
   
@@ -178,11 +188,22 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
           clearInterval(interval);
         }
         setProgress(100);
+        
+        // Fetch updated analysis report after completion
+        try {
+          // This is a theoretical function - you may need to implement it or use an existing endpoint
+          // to fetch the latest analysis report for the repository
+          const updatedRepoDetails = await fetchLatestRepoDetails(orgName || '', id, repoName || '');
+          if (updatedRepoDetails?.gitAppMetaData?.analysisReport) {
+            updateMetricsFromReport(updatedRepoDetails.gitAppMetaData.analysisReport);
+          }
+        } catch (error) {
+          console.error('Error fetching updated repository details:', error);
+        }
       }
     }
-
     
-    // Simulate analysis progress
+    // Check progress
     interval = setInterval(checkProgress, 500);
   };
 
@@ -425,6 +446,15 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
       />
     </>
   );
+};
+
+// You'll need to implement this function to fetch the latest repo details
+// This is just a placeholder - implement it based on your API
+const fetchLatestRepoDetails = async (orgName: string, installationId: number | string, repoName: string) => {
+  // Replace this with your actual API call to fetch the latest repo details
+  // For example:
+  // return await getRepository(orgName, installationId, repoName);
+  throw new Error('Not implemented');
 };
 
 export default RepoMetricsCards;
