@@ -6,7 +6,8 @@ import {
   BookOutlined, 
   BranchesOutlined,
   ScanOutlined,
-  LoadingOutlined
+  LoadingOutlined,
+  ReloadOutlined
 } from '@ant-design/icons';
 import styled from 'styled-components';
 import { BasicFunctionDocAnalysis, GitAppUsageType } from '@app/api/git.api';
@@ -32,6 +33,7 @@ const MetricCard = styled(Card)`
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   transition: transform 0.3s, box-shadow 0.3s;
   overflow: hidden;
+  position: relative;
   
   &:hover {
     transform: translateY(-5px);
@@ -51,6 +53,18 @@ const IconWrapper = styled.div`
   
   .anticon {
     opacity: 0.8;
+  }
+`;
+
+const RefreshButton = styled(Button)`
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+  
+  &:hover {
+    opacity: 1;
   }
 `;
 
@@ -187,6 +201,18 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
             onClick={handleDocMetricsClick}
             style={{ cursor: hasRepoAnalysis && !isRepoAnalyzing ? 'pointer' : 'default' }}
           >
+            {hasRepoAnalysis && !isRepoAnalyzing && (
+              <RefreshButton 
+                type="text" 
+                size="small" 
+                icon={<ReloadOutlined />} 
+                onClick={(e) => { 
+                  e.stopPropagation(); 
+                  runAnalysis(setIsRepoAnalyzing, setHasRepoAnalysis, "basicdoc");
+                }}
+              />
+            )}
+            
             {!hasRepoAnalysis && !isRepoAnalyzing ? (
               <NoAnalysisContent>
                 <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
@@ -227,6 +253,18 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
         
         <Col xs={24} sm={12} md={8} lg={6}>
           <MetricCard>
+            {hasDetailedRepoAnalysis && !isDetailedRepoAnalyzing && (
+              <RefreshButton 
+                type="text" 
+                size="small" 
+                icon={<ReloadOutlined />} 
+                onClick={(e) => { 
+                  e.stopPropagation(); 
+                  runAnalysis(setIsDetailedRepoAnalyzing, setHasDetailedRepoAnalysis, "detaildoc");
+                }}
+              />
+            )}
+            
             {!hasDetailedRepoAnalysis && !isDetailedRepoAnalyzing ? (
               <NoAnalysisContent>
                 <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
@@ -268,6 +306,18 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
         
         <Col xs={24} sm={12} md={8} lg={6}>
           <MetricCard>
+            {hasReadMeAnalysis && !isReadMeAnalyzing && (
+              <RefreshButton 
+                type="text" 
+                size="small" 
+                icon={<ReloadOutlined />} 
+                onClick={(e) => { 
+                  e.stopPropagation(); 
+                  runAnalysis(setIsReadMeAnalyzing, setHasReadmeAnalysis, "readme");
+                }}
+              />
+            )}
+            
             {!hasReadMeAnalysis && !isReadMeAnalyzing ? (
               <NoAnalysisContent>
                 <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
@@ -309,6 +359,18 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
         
         <Col xs={24} sm={12} md={8} lg={6}>
           <MetricCard>
+            {hasDetailedRepoAnalysis && !isDetailedRepoAnalyzing && (
+              <RefreshButton 
+                type="text" 
+                size="small" 
+                icon={<ReloadOutlined />} 
+                onClick={(e) => { 
+                  e.stopPropagation(); 
+                  runAnalysis(setIsDetailedRepoAnalyzing, setHasDetailedRepoAnalysis, undefined);
+                }}
+              />
+            )}
+            
             {!hasDetailedRepoAnalysis && !isRepoAnalyzing ? (
               <NoAnalysisContent>
                 <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
