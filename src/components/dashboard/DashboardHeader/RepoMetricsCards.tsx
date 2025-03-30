@@ -102,11 +102,11 @@ const AnalysisPlaceholder = styled(Text)`
 
 const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, documentationStats }) => {
   const [hasRepoAnalysis, setHasRepoAnalysis] = useState(false);
-  const [hasDetailedRepoAnalysis, setHasDetailedRepoAnalysis] = useState(false);
+  const [hasAdvancedRepoAnalysis, setHasAdvancedRepoAnalysis] = useState(false);
   const [hasReadMeAnalysis, setHasReadmeAnalysis] = useState(false);
 
   const [isRepoAnalyzing, setIsRepoAnalyzing] = useState(false);
-  const [isDetailedRepoAnalyzing, setIsDetailedRepoAnalyzing] = useState(false);
+  const [isAdvancedRepoAnalyzing, setIsAdvancedRepoAnalyzing] = useState(false);
   const [isReadMeAnalyzing, setIsReadMeAnalyzing] = useState(false);
   const [progress, setProgress] = useState(0);
   
@@ -176,7 +176,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
       
       // Set other analysis flags based on report data
       if (report["docstrings"] && Object.keys(report["docstrings"]).length > 0) {
-        setHasDetailedRepoAnalysis(true);
+        setHasAdvancedRepoAnalysis(true);
       }
       
       if (report["readme"] && Object.keys(report["readme"]).length > 0) {
@@ -379,7 +379,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
               />
             )}
             
-            {!hasDetailedRepoAnalysis && !isRepoAnalyzing ? (
+            {!hasAdvancedRepoAnalysis && !isRepoAnalyzing ? (
               <NoAnalysisContent>
                 <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
                   <BranchesOutlined />
@@ -420,19 +420,19 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
         
         <Col xs={24} sm={12} md={8} lg={6}>
           <MetricCard>
-            {hasDetailedRepoAnalysis && !isDetailedRepoAnalyzing && (
+            {hasAdvancedRepoAnalysis && !isAdvancedRepoAnalyzing && (
               <RefreshButton 
                 type="text" 
                 size="small" 
                 icon={<ReloadOutlined />} 
                 onClick={(e) => { 
                   e.stopPropagation(); 
-                  runAnalysis(setIsDetailedRepoAnalyzing, setHasDetailedRepoAnalysis, "detaildoc");
+                  runAnalysis(setIsAdvancedRepoAnalyzing, setHasAdvancedRepoAnalysis, "detaildoc");
                 }}
               />
             )}
             
-            {!hasDetailedRepoAnalysis && !isDetailedRepoAnalyzing ? (
+            {!hasAdvancedRepoAnalysis && !isAdvancedRepoAnalyzing ? (
               <NoAnalysisContent>
                 <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
                   <WarningOutlined />
@@ -442,12 +442,12 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
                   type="primary" 
                   size="small"
                   icon={<ScanOutlined />} 
-                  onClick={() =>{ runAnalysis(setIsDetailedRepoAnalyzing, setHasDetailedRepoAnalysis, "detaildoc")}}
+                  onClick={() =>{ runAnalysis(setIsAdvancedRepoAnalyzing, setHasAdvancedRepoAnalysis, "detaildoc")}}
                 >
                   Find Issues
                 </Button>
               </NoAnalysisContent>
-            ) : isDetailedRepoAnalyzing ? (
+            ) : isAdvancedRepoAnalyzing ? (
               <NoAnalysisContent>
                 <LoadingOutlined style={{ fontSize: 24, color: '#f5222d', marginBottom: 16 }} spin />
                 <Text>Finding outdated docs: {progress}%</Text>
