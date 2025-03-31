@@ -702,11 +702,12 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
         <TerminalWrapper>
           <CustomTerminal
             messages={terminalMessages}
-            title={`${docType.charAt(0).toUpperCase() + docType.slice(1)} Documentation Logs`}
+            title={`${docType.charAt(0).toUpperCase() + docType.slice(1)} Documentation`}
             height="500px"
             onClear={handleClearTerminal}
             onTerminate={terminateDocGeneration}
             isProcessing={isStarted.inProgress}
+            percentageCompleted={isStarted.percentage}
           />
         </TerminalWrapper>
       )}

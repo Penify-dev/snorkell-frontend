@@ -173,7 +173,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
     addTerminalMessage(`Analysis Type: ${analysisType || "coverage"}`, MessageType.INFO);
 
     try {
-      addTerminalMessage(`Triggering analysis...`, MessageType.COMMAND);
+      addTerminalMessage(`Triggering analysis...`, MessageType.INFO);
       await triggerAnalysisRepo(orgName || '', id, repoName || '', analysisType);
       addTerminalMessage(`Analysis triggered successfully`, MessageType.SUCCESS);
     } catch (error) {
@@ -681,6 +681,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
         onClose={handleCloseTerminal}
         onTerminate={terminateAnalysis} // Add the terminate function
         isProcessing={isRepoAnalyzing || isAdvancedRepoAnalyzing || isReadMeAnalyzing} // Pass a boolean indicating if any process is running
+        percentageCompleted={progress}
       />
     </>
   );

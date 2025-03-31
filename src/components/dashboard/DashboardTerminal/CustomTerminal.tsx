@@ -48,6 +48,7 @@ interface CustomTerminalProps {
   onClose?: () => void;
   onTerminate?: () => void; // New prop for force stop functionality
   isProcessing?: boolean; // New prop to determine if a process is running
+  percentageCompleted?: number; // Add percentageCompleted prop with default of 0
 }
 
 // Update the TerminalWrapper styled component to handle modal mode
@@ -231,6 +232,22 @@ const NoMessagesIndicator = styled.div`
   font-style: italic;
 `;
 
+const AnimatedDots = styled.span`
+  @keyframes dotAnimation {
+    0% { content: '.'; }
+    25% { content: '..'; }
+    50% { content: '...'; }
+    75% { content: '....'; }
+    100% { content: '.....'; }
+  }
+  
+  &::after {
+    content: '.';
+    animation: dotAnimation 1.5s infinite;
+    display: inline-block;
+  }
+`;
+
 const CustomTerminal: React.FC<CustomTerminalProps> = ({
   messages,
   title = "Terminal",
@@ -240,7 +257,8 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
   visible = true,
   onClose,
   onTerminate,
-  isProcessing = false
+  isProcessing = false,
+  percentageCompleted = 0
 }) => {
   const contentRef = useRef<HTMLDivElement>(null);
   const [isAutoScroll, setIsAutoScroll] = useState(true);
@@ -304,7 +322,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
       case MessageType.SYSTEM:
         return <InfoCircleFilled style={{ color: '#722ed1' }} />;
       case MessageType.COMMAND:
-        return <InfoCircleFilled style={{ color: '#722ed1' }} />;
+        return <CodeFilled style={{ color: '#eb2f96' }} />;
       case MessageType.CODE:
         return <CodeFilled style={{ color: '#13c2c2' }} />;
       case MessageType.URL:
@@ -348,6 +366,11 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
     }
   };
 
+  // Function to determine if a message is just dots for animation
+  const isDotsOnlyMessage = (content: string) => {
+    return /^\.+$/.test(content.trim());
+  };
+
   return (
     <>
       {isModal && visible && (
@@ -374,7 +397,9 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
         visible={visible ? 'true' : 'false'}
       >
         <TerminalHeader>
-          <TerminalTitle>{title}</TerminalTitle>
+          <TerminalTitle>
+            {title} {percentageCompleted > 0 ? `(${percentageCompleted}%)` : ''}
+          </TerminalTitle>
           <HeaderButtons>
             {/* Force Stop Button - Only show when a process is running and onTerminate is provided */}
             {isProcessing && onTerminate && (
@@ -445,7 +470,13 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
                 <MessageIcon>
                   {getMessageIcon(msg.type)}
                 </MessageIcon>
-                <MessageContent type={msg.type} dangerouslySetInnerHTML={{ __html: msg.content }} />
+                {isDotsOnlyMessage(msg.content) ? (
+                  <MessageContent type={msg.type}>
+                    Processing<AnimatedDots/>
+                  </MessageContent>
+                ) : (
+                  <MessageContent type={msg.type} dangerouslySetInnerHTML={{ __html: msg.content }} />
+                )}
                 <MessageTimestamp>
                   {formatTime(msg.timestamp)}
                 </MessageTimestamp>
