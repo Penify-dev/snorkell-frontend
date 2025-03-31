@@ -1,4 +1,4 @@
-import { AnalysisReport } from './git.api';
+import { AnalysisReport, FunctionDetail } from './git.api';
 import httpApi from './http.api';
 
 export type DocGenReponse = {
@@ -71,7 +71,7 @@ export const getArchDocStatus = (orgName: string, repoAccessKey: number, repoNam
 };
 
 
-export const triggerAnanlysisRepo = (
+export const triggerAnalysisRepo = (
   orgName: string,
   repoAccessKey: number,
   repoName: string,
@@ -89,4 +89,17 @@ export const getAnanlysisRepoStatus = (orgName: string, repoAccessKey: number, r
   url = analysiType ? `${url}/${analysiType}` : url;
   url = `${url}/status`;
   return httpApi.post<DocGenReponse>(url, { ...data }).then(({ data }) => data); // Extract the message property
+};
+
+
+// Function to fetch function details for a repository
+export const getAdvancedRepoAnalysisDetails = (
+  orgName: string, repoName: string,
+): Promise<FunctionDetail[]> => {
+  console.log("orgName", orgName);
+  console.log("repoName", repoName);
+  const data = buildDocGenData("", orgName, repoName);
+  const url = `/v1/git/analyze/repo/advanced/details`;
+  
+  return httpApi.post<FunctionDetail[]>(url, { ...data }).then(({ data }) => data); // Extract the message 
 };

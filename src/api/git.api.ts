@@ -31,6 +31,55 @@ export type AdvancedFunctionDocAnalysis = {
   urgentDocCount: number;
 }
 
+// New types for function details
+export enum ScopeCategory {
+  PUBLIC = "PUBLIC",
+  PRIVATE = "PROTECTED"
+}
+
+export enum ComplexityCategory {
+  HIGH = "HIGH",
+  MEDIUM = "MEDIUM",
+  LOW = "LOW"
+}
+
+export enum FunctionOutdatedStatusEnum {
+  OUTDATED = "OUTDATED",
+  CURRENT = "CURRENT"
+}
+
+export type FunctionOutdatedResponseSchema = {
+  status: FunctionOutdatedStatusEnum;
+  explanation: string;
+  docstring?: string;
+  grammar_error?: boolean;
+}
+
+export type FunctionDetail = {
+  name: string;
+  docstring?: string;
+  content: string;
+  file_path: string;
+  scope: ScopeCategory;
+  cyclomatic_complexity?: number;
+  
+  cognitive_complexity?: number;
+  maintainability_index?: number;
+  halstead_volume?: number;
+  halstead_difficulty?: number;
+  halstead_effort?: number;
+  
+  complexity_category?: ComplexityCategory;
+  language_type: string;
+  outdated_status?: FunctionOutdatedResponseSchema;
+  urgent_documentation?: boolean;
+  
+  has_docstring: boolean;
+  visibility_category: string;
+  file_name: string;
+  is_private: boolean;
+}
+
 export type AnalysisReport = {
   basicFuncDocAnalysis: BasicFunctionDocAnalysis;
   programmingLanguages: Record<string, number>;
@@ -84,3 +133,4 @@ export const getGitApp = (orgName?: string, repoName?: string, vendor?: string):
   const url = `/app/github/get/repo?orgName=${orgName}&repoName=${repoName}&vendor=${vendor}`;
   return httpApi.get<GitAppUsageType>(url).then(({ data }) => data);
 };
+

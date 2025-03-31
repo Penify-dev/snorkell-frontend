@@ -11,9 +11,10 @@ import {
   CloseOutlined,
   CodeOutlined
 } from '@ant-design/icons';
-import { AnalysisReport, BasicFunctionDocAnalysis, GitAppUsageType } from '@app/api/git.api';
-import { DocGenReponse, getAnanlysisRepoStatus, triggerAnanlysisRepo } from '@app/api/docgen.api';
+import { AnalysisReport, BasicFunctionDocAnalysis, GitAppUsageType, FunctionDetail } from '@app/api/git.api';
+import { DocGenReponse, getAnanlysisRepoStatus, triggerAnalysisRepo, getAdvancedRepoAnalysisDetails } from '@app/api/docgen.api';
 import DocumentationMetricsModal from './DocumentationMetricsModal';
+import OutdatedDocsModal from './OutdatedDocsModal'; // Import the OutdatedDocsModal
 import CustomTerminal, { MessageType, TerminalMessage } from '../DashboardTerminal/CustomTerminal';
 import { v4 as uuidv4 } from 'uuid';
 import {
@@ -58,6 +59,11 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
   
   // State for documentation metrics modal
   const [isDocMetricsModalVisible, setIsDocMetricsModalVisible] = useState(false);
+  
+  // New state for outdated docs modal
+  const [isOutdatedDocsModalVisible, setIsOutdatedDocsModalVisible] = useState(false);
+  const [functionDetails, setFunctionDetails] = useState<FunctionDetail[]>([]);
+  const [loadingFunctionDetails, setLoadingFunctionDetails] = useState(false);
   
   // State for terminal logs modal
   const [isTerminalVisible, setIsTerminalVisible] = useState(false);
@@ -167,7 +173,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
 
     try {
       addTerminalMessage(`Triggering analysis...`, MessageType.COMMAND);
-      await triggerAnanlysisRepo(orgName || '', id, repoName || '', analysisType);
+      await triggerAnalysisRepo(orgName || '', id, repoName || '', analysisType);
       addTerminalMessage(`Analysis triggered successfully`, MessageType.SUCCESS);
     } catch (error) {
       console.error('Error triggering analysis:', error);
@@ -251,10 +257,45 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
     }
   };
 
+  // Function to fetch function details for the outdated docs modal
+  const fetchFunctionDetails = async () => {
+    if (!repoDetails?.organizationName || !repoDetails?.repoName || !repoDetails?.installationId) {
+      console.error('Missing repository information');
+      return;
+    }
+    
+    try {
+      setLoadingFunctionDetails(true);
+      addTerminalMessage(`Fetching function details for ${repoDetails.organizationName}/${repoDetails.repoName}`, MessageType.INFO);
+      
+      const details = await getAdvancedRepoAnalysisDetails(
+        repoDetails.organizationName,
+        repoDetails.repoName,
+        repoDetails.installationId
+      );
+      
+      setFunctionDetails(details);
+      addTerminalMessage(`Successfully retrieved ${details.length} function details`, MessageType.SUCCESS);
+    } catch (error) {
+      console.error('Error fetching function details:', error);
+      addTerminalMessage(`Error fetching function details: ${error}`, MessageType.ERROR);
+    } finally {
+      setLoadingFunctionDetails(false);
+    }
+  };
+
   // Handler to open the documentation metrics modal
   const handleDocMetricsClick = () => {
     if (hasRepoAnalysis && !isRepoAnalyzing) {
       setIsDocMetricsModalVisible(true);
+    }
+  };
+
+  // Handler to open the outdated docs modal
+  const handleOutdatedDocsClick = () => {
+    if (hasAdvancedRepoAnalysis && !isAdvancedRepoAnalyzing) {
+      setIsOutdatedDocsModalVisible(true);
+      fetchFunctionDetails();
     }
   };
 
@@ -409,8 +450,12 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
           </MetricCard>
         </Col>
         
+        {/* Third Card - Make this clickable to show the OutdatedDocsModal */}
         <Col xs={24} sm={12} md={8} lg={6}>
-          <MetricCard>
+          <MetricCard 
+            onClick={handleOutdatedDocsClick}
+            style={{ cursor: hasAdvancedRepoAnalysis && !isAdvancedRepoAnalyzing ? 'pointer' : 'default' }}
+          >
             {hasAdvancedRepoAnalysis && !isAdvancedRepoAnalyzing && (
               <RefreshButton 
                 type="text" 
@@ -552,6 +597,16 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
         visible={isDocMetricsModalVisible}
         onClose={() => setIsDocMetricsModalVisible(false)}
         basicFuncDocAnalysis={basicFuncDocAnalysis}
+      />
+
+      {/* Outdated Docs Modal */}
+      <OutdatedDocsModal
+        visible={isOutdatedDocsModalVisible}
+        onClose={() => setIsOutdatedDocsModalVisible(false)}
+        functionDetails={functionDetails}
+        loading={loadingFunctionDetails}
+        repoName={repoDetails?.repoName}
+        orgName={repoDetails?.organizationName}
       />
 
       {/* Replace Modal with direct CustomTerminal */}
