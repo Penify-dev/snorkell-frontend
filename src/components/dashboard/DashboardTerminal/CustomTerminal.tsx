@@ -371,6 +371,17 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
     return /^\.+$/.test(content.trim());
   };
 
+  const shouldShowMessage = (content: string, messages: TerminalMessage[], idx: number) => {
+    // Check if the message is a dots-only message
+    const isDotsOnly = isDotsOnlyMessage(content);
+
+    // Check if the message is the last one in the array
+    const isLastMessage = idx === messages.length - 1;
+
+    // Show dots-only message only if it's the last one
+    return !isDotsOnly || (isDotsOnly && isLastMessage);
+  }
+
   return (
     <>
       {isModal && visible && (
@@ -398,7 +409,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
       >
         <TerminalHeader>
           <TerminalTitle>
-            {title} {percentageCompleted > 0 ? `(${percentageCompleted}%)` : ''}
+            {title} {percentageCompleted > -1 ? `(${percentageCompleted}%)` : ''}
           </TerminalTitle>
           <HeaderButtons>
             {/* Force Stop Button - Only show when a process is running and onTerminate is provided */}
@@ -466,6 +477,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
         <TerminalContent ref={contentRef}>
           {messages.length > 0 ? (
             messages.map((msg, idx) => (
+              shouldShowMessage(msg.content, messages, idx) &&
               <MessageRow key={idx} type={msg.type}>
                 <MessageIcon>
                   {getMessageIcon(msg.type)}

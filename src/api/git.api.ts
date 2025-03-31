@@ -34,7 +34,8 @@ export type AdvancedFunctionDocAnalysis = {
 // New types for function details
 export enum ScopeCategory {
   PUBLIC = "PUBLIC",
-  PRIVATE = "PROTECTED"
+  PRIVATE = "PRIVATE",
+  PROTECTED = "PROTECTED"
 }
 
 export enum ComplexityCategory {

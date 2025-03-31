@@ -189,10 +189,6 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
       try {
         const resp: DocGenReponse = await getAnanlysisRepoStatus(orgName || '', id, repoName || '', analysisType);
         setProgress(resp.percentage);
-        
-        // Log progress updates
-        addTerminalMessage(`Progress: ${resp.percentage}%`, MessageType.SYSTEM);
-
         function processMessage(message: string) {
           if (message === 'TERMINATED') {
             setIsAnalyzing(false);
