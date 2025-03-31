@@ -116,9 +116,6 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
       if (report.advancedFuncDocAnalysis) {
         setOutdatedDocs(report.advancedFuncDocAnalysis.outdatedDocCount || 0);
         setUrgentDocs(report.advancedFuncDocAnalysis.urgentDocCount || 0);
-      } else {
-        // Fallback to old structure if available
-        setOutdatedDocs(report["docstrings"]?.["outdated_docs"] || 0);
       }
       
       let score = report["readme"]?.["quality_score"] || 0;
