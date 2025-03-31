@@ -33,6 +33,7 @@ import {
   LanguageItem,
   LanguageDot
 } from './RepoMetricsCards.styles';
+import httpApi from '@app/api/http.api';
 
 const { Title, Text } = Typography;
 
@@ -191,8 +192,37 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
         
         // Log progress updates
         addTerminalMessage(`Progress: ${resp.percentage}%`, MessageType.SYSTEM);
+
+        function processMessage(message: string) {
+          if (message === 'TERMINATED') {
+            setIsAnalyzing(false);
+            hasReportAnalysis(true);
+            if (interval) {
+              clearInterval(interval);
+            }
+            setProgress(100);
+          }
+          
+          if (message === 'COMPLETE') {
+            setIsAnalyzing(false);
+            hasReportAnalysis(true);
+            if (interval) {
+              clearInterval(interval);
+            }
+            setProgress(100);
+            addTerminalMessage(`Analysis completed successfully!`, MessageType.SUCCESS);
+            //type of resp.output is AnalysisReport
+            if (resp.output) {
+              addTerminalMessage(`Analysis report generated successfully`, MessageType.SUCCESS);
+              //typecast resp.output to AnalysisReport
+              const report = resp.output as AnalysisReport;
+              console.log('Analysis report:', report);
+              updateMetricsFromReport(report);
+            }
+          }
+        }
         
-        if (resp.message && resp.message !== "COMPLETE") {
+        if (resp.message) {
           // Process multiple messages if they exist
           const allMessages = resp.message.split('\n');
           allMessages.forEach(msg => {
@@ -202,6 +232,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
               if (parts.length >= 3) {
                 const [messageType, timestamp, ...content] = parts;
                 const messageContent = content.join('::');
+                processMessage(messageContent);
                 
                 let type = MessageType.INFO;
                 switch(messageType) {
@@ -217,27 +248,10 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
               } else {
                 // Otherwise just add as regular info
                 addTerminalMessage(msg, MessageType.INFO);
+                processMessage(msg);
               }
             }
           });
-        }
-        
-        if (resp.message === 'COMPLETE') {
-          setIsAnalyzing(false);
-          hasReportAnalysis(true);
-          if (interval) {
-            clearInterval(interval);
-          }
-          setProgress(100);
-          addTerminalMessage(`Analysis completed successfully!`, MessageType.SUCCESS);
-          //type of resp.output is AnalysisReport
-          if (resp.output) {
-            addTerminalMessage(`Analysis report generated successfully`, MessageType.SUCCESS);
-            //typecast resp.output to AnalysisReport
-            const report = resp.output as AnalysisReport;
-            console.log('Analysis report:', report);
-            updateMetricsFromReport(report);
-          }
         }
       } catch (err) {
         console.error('Error checking status:', err);
@@ -309,6 +323,53 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
     clearTerminalMessages();
   };
   
+  // Add a new function to terminate the current analysis process
+  const terminateAnalysis = async () => {
+    const orgName = repoDetails?.organizationName;
+    const id = repoDetails?.installationId;
+    const repoName = repoDetails?.repoName;
+    
+    // First add a message to the terminal to indicate termination request
+    addTerminalMessage("Attempting to terminate the current process...", MessageType.WARNING);
+    
+    try {
+      // Call the same status API but with "terminate" endpoint
+      let url = `/v1/git/analyze/repo`;
+      url = currentAnalysisType ? `${url}/${currentAnalysisType}` : url;
+      url = `${url}/terminate`; // Use "terminate" instead of "status"
+      
+      const data = {
+        repo_access_key: `${id}`,
+        git_repo: {
+          repo_name: repoName,
+          organization_name: orgName,
+        },
+        vendor: 'GITHUB',
+      };
+      
+      // Use the same API structure but with the terminate endpoint
+      const response = await httpApi.post(url, { ...data });
+      
+      if (response.status === 200) {
+        addTerminalMessage("Process termination request sent successfully", MessageType.SUCCESS);
+        
+        // Reset the analysis states based on current type
+        if (currentAnalysisType === "basicDoc") {
+          setIsRepoAnalyzing(false);
+        } else if (currentAnalysisType === "advancedDoc") {
+          setIsAdvancedRepoAnalyzing(false);
+        } else if (currentAnalysisType === "readme") {
+          setIsReadMeAnalyzing(false);
+        }
+      } else {
+        addTerminalMessage(`Failed to terminate process. Status: ${response.status}`, MessageType.ERROR);
+      }
+    } catch (error) {
+      console.error("Error terminating analysis:", error);
+      addTerminalMessage(`Error terminating process: ${error}`, MessageType.ERROR);
+    }
+  };
+
   // Function to get color for language
   const getLanguageColor = (language: string): string => {
     return languageColors[language] || languageColors.default;
@@ -618,6 +679,8 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
         isModal={true}
         visible={isTerminalVisible}
         onClose={handleCloseTerminal}
+        onTerminate={terminateAnalysis} // Add the terminate function
+        isProcessing={isRepoAnalyzing || isAdvancedRepoAnalyzing || isReadMeAnalyzing} // Pass a boolean indicating if any process is running
       />
     </>
   );

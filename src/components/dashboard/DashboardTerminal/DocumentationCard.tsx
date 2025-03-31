@@ -31,6 +31,7 @@ import { StyledBaseCard, StyledModal } from './DocumentationCard.style';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 import CustomTerminal, { MessageType, TerminalMessage } from './CustomTerminal';
 import { v4 as uuidv4 } from 'uuid';
+import httpApi from '@app/api/http.api';
 
 const { Text } = Typography;
 
@@ -598,6 +599,54 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     );
   };
 
+  // Function to terminate the documentation generation process
+  const terminateDocGeneration = useCallback(async () => {
+    // Add a message to terminal
+    addMessage('Attempting to terminate documentation generation...', MessageType.WARNING);
+    
+    try {
+      // Construct the termination URL by replacing "status" with "terminate"
+      // This assumes your API structure follows the same pattern
+      let url = `/v1/git/generate/repo/doc/terminate`;
+      
+      // If this is for API or architecture docs, adjust the URL accordingly
+      if (docType === 'api') {
+        url = `/v1/git/generate/api/doc/terminate`;
+      } else if (docType === 'architecture') {
+        url = `/v1/git/generate/arch/doc/terminate`;
+      }
+      
+      // Use the same data structure as your status check
+      const data = buildDocGenData(`${repoDetails.installationId}`, orgName || '', repoName || '');
+      
+      // Make the API call
+      const response = await httpApi.post(url, { ...data });
+      
+      if (response.status === 200) {
+        addMessage('Termination request sent successfully', MessageType.SUCCESS);
+        // Update state to indicate process is no longer in progress
+        setIsStarted(prev => ({ ...prev, inProgress: false }));
+      } else {
+        addMessage(`Failed to terminate process. Status: ${response.status}`, MessageType.ERROR);
+      }
+    } catch (error) {
+      console.error('Error terminating doc generation:', error);
+      addMessage(`Error terminating process: ${error}`, MessageType.ERROR);
+    }
+  }, [orgName, repoName, repoDetails.installationId, docType]);
+  
+  // Function to build data for API calls (assuming this exists in your current code)
+  function buildDocGenData(accessKey: string, orgName: string, repoName: string) {
+    return {
+      repo_access_key: accessKey,
+      git_repo: {
+        repo_name: repoName,
+        organization_name: orgName,
+      },
+      vendor: 'GITHUB',
+    };
+  }
+
   return (
     <>
     <InfoSection>
@@ -656,6 +705,8 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
             title={`${docType.charAt(0).toUpperCase() + docType.slice(1)} Documentation Logs`}
             height="500px"
             onClear={handleClearTerminal}
+            onTerminate={terminateDocGeneration}
+            isProcessing={isStarted.inProgress}
           />
         </TerminalWrapper>
       )}

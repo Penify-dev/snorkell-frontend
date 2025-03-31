@@ -13,7 +13,8 @@ import {
   FullscreenOutlined,
   FullscreenExitOutlined,
   CloseOutlined,
-  BugOutlined
+  BugOutlined,
+  StopOutlined
 } from '@ant-design/icons';
 import { Button, Tooltip, Typography, message } from 'antd';
 import styled from 'styled-components';
@@ -45,6 +46,8 @@ interface CustomTerminalProps {
   isModal?: boolean;
   visible?: boolean;
   onClose?: () => void;
+  onTerminate?: () => void; // New prop for force stop functionality
+  isProcessing?: boolean; // New prop to determine if a process is running
 }
 
 // Update the TerminalWrapper styled component to handle modal mode
@@ -235,7 +238,9 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
   onClear,
   isModal = false,
   visible = true,
-  onClose
+  onClose,
+  onTerminate,
+  isProcessing = false
 }) => {
   const contentRef = useRef<HTMLDivElement>(null);
   const [isAutoScroll, setIsAutoScroll] = useState(true);
@@ -297,6 +302,8 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
       case MessageType.INFO:
         return <InfoCircleFilled style={{ color: '#1890ff' }} />;
       case MessageType.SYSTEM:
+        return <InfoCircleFilled style={{ color: '#722ed1' }} />;
+      case MessageType.COMMAND:
         return <InfoCircleFilled style={{ color: '#722ed1' }} />;
       case MessageType.CODE:
         return <CodeFilled style={{ color: '#13c2c2' }} />;
@@ -369,6 +376,18 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
         <TerminalHeader>
           <TerminalTitle>{title}</TerminalTitle>
           <HeaderButtons>
+            {/* Force Stop Button - Only show when a process is running and onTerminate is provided */}
+            {isProcessing && onTerminate && (
+              <Tooltip title="Force stop process">
+                <Button 
+                  type="text" 
+                  icon={<StopOutlined />} 
+                  size="small" 
+                  onClick={onTerminate}
+                  style={{ color: '#ff4d4f' }}
+                />
+              </Tooltip>
+            )}
             <Tooltip title="Copy all content">
               <Button 
                 type="text" 
