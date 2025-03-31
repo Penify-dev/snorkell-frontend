@@ -52,32 +52,32 @@ export type FunctionOutdatedResponseSchema = {
   status: FunctionOutdatedStatusEnum;
   explanation: string;
   docstring?: string;
-  grammar_error?: boolean;
+  grammarError?: boolean;
 }
 
 export type FunctionDetail = {
   name: string;
   docstring?: string;
   content: string;
-  file_path: string;
+  filePath: string;
   scope: ScopeCategory;
-  cyclomatic_complexity?: number;
+  cyclomaticComplexity?: number;
   
-  cognitive_complexity?: number;
-  maintainability_index?: number;
-  halstead_volume?: number;
-  halstead_difficulty?: number;
-  halstead_effort?: number;
+  cognitiveComplexity?: number;
+  maintainabilityIndex?: number;
+  halsteadVolume?: number;
+  halsteadDifficulty?: number;
+  halsteadEffort?: number;
   
-  complexity_category?: ComplexityCategory;
-  language_type: string;
-  outdated_status?: FunctionOutdatedResponseSchema;
-  urgent_documentation?: boolean;
+  complexityCategory?: ComplexityCategory;
+  languageType: string;
+  outdatedStatus?: FunctionOutdatedResponseSchema;
+  urgentDocumentation?: boolean;
   
-  has_docstring: boolean;
-  visibility_category: string;
-  file_name: string;
-  is_private: boolean;
+  hasDocstring: boolean;
+  visibilityCategory: string;
+  fileName: string;
+  isPrivate: boolean;
 }
 
 export type AnalysisReport = {
