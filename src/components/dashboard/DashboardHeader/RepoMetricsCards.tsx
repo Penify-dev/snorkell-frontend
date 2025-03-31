@@ -68,6 +68,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
   const [totalFunctions, setTotalFunctions] = useState(documentationStats?.totalFunctions || 100);
   const [documentedFunctions, setDocumentedFunctions] = useState(documentationStats?.documentedFunctions || 45);
   const [outdatedDocs, setOutdatedDocs] = useState(documentationStats?.outdatedDocs || 12);
+  const [urgentDocs, setUrgentDocs] = useState(0); // New state for urgent docs
   const [readmeScore, setReadmeScore] = useState(documentationStats?.readmeScore || 78);
   const [codeCoverage, setCodeCoverage] = useState(documentationStats?.codeCoverage || 45);
 
@@ -104,7 +105,14 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
     }
     
     if (report) {
-      setOutdatedDocs(report["docstrings"]?.["outdated_docs"] || 0);
+      // Check for advanced analysis data first
+      if (report.advancedFuncDocAnalysis) {
+        setOutdatedDocs(report.advancedFuncDocAnalysis.outdatedDocCount || 0);
+        setUrgentDocs(report.advancedFuncDocAnalysis.urgentDocCount || 0);
+      } else {
+        // Fallback to old structure if available
+        setOutdatedDocs(report["docstrings"]?.["outdated_docs"] || 0);
+      }
       
       let score = report["readme"]?.["quality_score"] || 0;
       score = score * 100 <= 0 ? 0 : score * 100;
@@ -128,7 +136,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
       }
       
       // Set other analysis flags based on report data
-      if (report["docstrings"] && Object.keys(report["docstrings"]).length > 0) {
+      if (report.advancedFuncDocAnalysis) {
         setHasAdvancedRepoAnalysis(true);
       }
       
@@ -280,7 +288,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
                 icon={<ReloadOutlined />} 
                 onClick={(e) => { 
                   e.stopPropagation(); 
-                  runAnalysis(setIsRepoAnalyzing, setHasRepoAnalysis, "basicdoc");
+                  runAnalysis(setIsRepoAnalyzing, setHasRepoAnalysis, "basicDoc");
                 }}
               />
             )}
@@ -297,7 +305,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
                   icon={<ScanOutlined />} 
                   onClick={(e) => { 
                     e.stopPropagation(); // Prevent card click handler
-                    runAnalysis(setIsRepoAnalyzing, setHasRepoAnalysis, "basicdoc");
+                    runAnalysis(setIsRepoAnalyzing, setHasRepoAnalysis, "basicDoc");
                   }}
                 >
                   Analyze Repository
@@ -347,7 +355,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
                   type="primary" 
                   size="small"
                   icon={<ScanOutlined />} 
-                  onClick={() =>{ runAnalysis(setIsRepoAnalyzing, setHasRepoAnalysis, 'basicdoc')}}
+                  onClick={() =>{ runAnalysis(setIsRepoAnalyzing, setHasRepoAnalysis, 'basicDoc')}}
                 >
                   Analyze Languages
                 </Button>
@@ -410,7 +418,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
                 icon={<ReloadOutlined />} 
                 onClick={(e) => { 
                   e.stopPropagation(); 
-                  runAnalysis(setIsAdvancedRepoAnalyzing, setHasAdvancedRepoAnalysis, "detaildoc");
+                  runAnalysis(setIsAdvancedRepoAnalyzing, setHasAdvancedRepoAnalysis, "advancedDoc");
                 }}
               />
             )}
@@ -420,12 +428,12 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
                 <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
                   <WarningOutlined />
                 </IconWrapper>
-                <AnalysisPlaceholder>No outdated docs data</AnalysisPlaceholder>
+                <AnalysisPlaceholder>No documentation issues data</AnalysisPlaceholder>
                 <Button 
                   type="primary" 
                   size="small"
                   icon={<ScanOutlined />} 
-                  onClick={() =>{ runAnalysis(setIsAdvancedRepoAnalyzing, setHasAdvancedRepoAnalysis, "detaildoc")}}
+                  onClick={() =>{ runAnalysis(setIsAdvancedRepoAnalyzing, setHasAdvancedRepoAnalysis, "advancedDoc")}}
                 >
                   Find Issues
                 </Button>
@@ -433,21 +441,46 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
             ) : isAdvancedRepoAnalyzing ? (
               <NoAnalysisContent>
                 <LoadingOutlined style={{ fontSize: 24, color: '#f5222d', marginBottom: 16 }} spin />
-                <Text>Finding outdated docs: {progress}%</Text>
+                <Text>Finding documentation issues: {progress}%</Text>
               </NoAnalysisContent>
             ) : (
               <>
                 <IconWrapper style={{ color: '#f5222d' }}>
                   <WarningOutlined />
                 </IconWrapper>
-                <MetricValue level={3}>{outdatedDocs}</MetricValue>
-                <MetricLabel>Outdated Documentation</MetricLabel>
-                <Tooltip title="Files with outdated documentation">
-                  <Progress 
-                    percent={parseFloat(((outdatedDocs / totalFunctions) * 100).toFixed(0))} 
-                    size="small" 
-                    strokeColor="#f5222d" 
-                  />
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                  <div>
+                    <MetricValue level={3}>{outdatedDocs}/{totalFunctions}</MetricValue>
+                    <MetricLabel>Outdated Docs</MetricLabel>
+                  </div>
+                  <div>
+                    <MetricValue level={3}>{urgentDocs}/{totalFunctions}</MetricValue>
+                    <MetricLabel>Urgent Doc Issues</MetricLabel>
+                  </div>
+                </div>
+                <Tooltip title="Documentation issues that need attention">
+                  <div style={{ marginTop: '8px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
+                      <Text type="secondary">Outdated</Text>
+                      <Text>{parseFloat(((outdatedDocs / totalFunctions) * 100).toFixed(1))}%</Text>
+                    </div>
+                    <Progress 
+                      percent={parseFloat(((outdatedDocs / totalFunctions) * 100).toFixed(0))} 
+                      size="small" 
+                      strokeColor="#fa8c16" 
+                      showInfo={false}
+                    />
+                    <div style={{ display: 'flex', justifyContent: 'space-between', margin: '8px 0 4px' }}>
+                      <Text type="secondary">Urgent</Text>
+                      <Text>{parseFloat(((urgentDocs / totalFunctions) * 100).toFixed(1))}%</Text>
+                    </div>
+                    <Progress 
+                      percent={parseFloat(((urgentDocs / totalFunctions) * 100).toFixed(0))} 
+                      size="small" 
+                      strokeColor="#f5222d" 
+                      showInfo={false}
+                    />
+                  </div>
                 </Tooltip>
               </>
             )}
