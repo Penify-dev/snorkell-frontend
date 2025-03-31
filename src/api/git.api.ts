@@ -79,6 +79,10 @@ export type FunctionDetail = {
   visibilityCategory: string;
   fileName: string;
   isPrivate: boolean;
+  gitLocation: string;
+  repoName: string;
+  repoUrl: string;
+  branch: string;
 }
 
 export type AnalysisReport = {

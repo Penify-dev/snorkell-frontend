@@ -88,11 +88,11 @@ const OutdatedDocsModal: React.FC<OutdatedDocsModalProps> = ({
   
   // Filter for outdated and urgent docs
   const outdatedFunctions = functionDetails?.filter(
-    func => func.outdated_status?.status === FunctionOutdatedStatusEnum.OUTDATED
+    func => func.outdatedStatus?.status === FunctionOutdatedStatusEnum.OUTDATED
   ) || [];
   
   const urgentFunctions = functionDetails?.filter(
-    func => func.urgent_documentation === true
+    func => func.urgentDocumentation === true
   ) || [];
   
   if (loading) {
@@ -135,7 +135,7 @@ const OutdatedDocsModal: React.FC<OutdatedDocsModalProps> = ({
   
   // Outdated by language chart data
   const outdatedByLanguage = outdatedFunctions.reduce((acc, func) => {
-    const lang = func.language_type;
+    const lang = func.languageType;
     acc[lang] = (acc[lang] || 0) + 1;
     return acc;
   }, {} as Record<string, number>);
@@ -186,7 +186,7 @@ const OutdatedDocsModal: React.FC<OutdatedDocsModalProps> = ({
 
   // Outdated by complexity chart data
   const outdatedByComplexity = outdatedFunctions.reduce((acc, func) => {
-    const complexity = func.complexity_category || ComplexityCategory.LOW;
+    const complexity = func.complexityCategory || ComplexityCategory.LOW;
     acc[complexity] = (acc[complexity] || 0) + 1;
     return acc;
   }, {} as Record<string, number>);
@@ -239,16 +239,16 @@ const OutdatedDocsModal: React.FC<OutdatedDocsModalProps> = ({
       dataIndex: 'name',
       key: 'name',
       render: (text: string, record: FunctionDetail) => (
-        <Tooltip title={record.file_path}>
+        <Tooltip title={record.gitLocation}>
           <Text strong>{text}</Text>
           <br />
-          <Text type="secondary">{record.file_name}</Text>
+          <Text type="secondary">{record.fileName}</Text>
         </Tooltip>
       ),
     },
     {
       title: 'Complexity',
-      dataIndex: 'complexity_category',
+      dataIndex: 'complexityCategory',
       key: 'complexity',
       render: (text: ComplexityCategory, record: FunctionDetail) => {
         const color = text === ComplexityCategory.HIGH ? 'red' : 
@@ -257,8 +257,8 @@ const OutdatedDocsModal: React.FC<OutdatedDocsModalProps> = ({
       },
       sorter: (a: FunctionDetail, b: FunctionDetail) => {
         const order = { [ComplexityCategory.HIGH]: 3, [ComplexityCategory.MEDIUM]: 2, [ComplexityCategory.LOW]: 1 };
-        return (order[a.complexity_category as ComplexityCategory] || 0) - 
-               (order[b.complexity_category as ComplexityCategory] || 0);
+        return (order[a.complexityCategory as ComplexityCategory] || 0) - 
+               (order[b.complexityCategory as ComplexityCategory] || 0);
       }
     },
     {
@@ -273,20 +273,20 @@ const OutdatedDocsModal: React.FC<OutdatedDocsModalProps> = ({
     },
     {
       title: 'Language',
-      dataIndex: 'language_type',
+      dataIndex: 'languageType',
       key: 'language',
       render: (text: string) => <Tag>{text}</Tag>
     },
     {
       title: 'Issue',
-      dataIndex: 'outdated_status',
+      dataIndex: 'outdatedStatus',
       key: 'issue',
-      render: (status: FunctionDetail['outdated_status']) => {
+      render: (status: FunctionDetail['outdatedStatus']) => {
         if (!status) return '-';
         return (
           <Tooltip title={status.explanation}>
             <Tag icon={<WarningOutlined />} color="warning">
-              {status.grammar_error ? 'Grammar Error' : 'Outdated'}
+              {status.grammarError ? 'Grammar Error' : 'Outdated'}
             </Tag>
           </Tooltip>
         );
@@ -294,7 +294,7 @@ const OutdatedDocsModal: React.FC<OutdatedDocsModalProps> = ({
     },
     {
       title: 'Urgent',
-      dataIndex: 'urgent_documentation',
+      dataIndex: 'urgentDocumentation',
       key: 'urgent',
       render: (urgent: boolean) => (
         urgent ? <Badge status="error" text="Yes" /> : <Badge status="default" text="No" />
@@ -377,21 +377,21 @@ const OutdatedDocsModal: React.FC<OutdatedDocsModalProps> = ({
                       </>
                     )}
                     
-                    {record.outdated_status?.docstring && (
+                    {record.outdatedStatus?.docstring && (
                       <>
                         <Text type="secondary">Suggested Docstring:</Text>
-                        <SuggestedDocBlock>{record.outdated_status.docstring}</SuggestedDocBlock>
+                        <SuggestedDocBlock>{record.outdatedStatus.docstring}</SuggestedDocBlock>
                       </>
                     )}
                     
                     <Text type="secondary">Function Code:</Text>
                     <CodeBlock>{record.content}</CodeBlock>
                     
-                    {record.outdated_status?.explanation && (
+                    {record.outdatedStatus?.explanation && (
                       <>
                         <Text type="secondary">Issue Explanation:</Text>
                         <Paragraph style={{ fontSize: 13 }}>
-                          {record.outdated_status.explanation}
+                          {record.outdatedStatus.explanation}
                         </Paragraph>
                       </>
                     )}
@@ -422,11 +422,11 @@ const OutdatedDocsModal: React.FC<OutdatedDocsModalProps> = ({
                     <Text type="secondary">Function Code:</Text>
                     <CodeBlock>{record.content}</CodeBlock>
                     
-                    {record.outdated_status?.explanation && (
+                    {record.outdatedStatus?.explanation && (
                       <>
                         <Text type="secondary">Issue Explanation:</Text>
                         <Paragraph style={{ fontSize: 13 }}>
-                          {record.outdated_status.explanation}
+                          {record.outdatedStatus.explanation}
                         </Paragraph>
                       </>
                     )}
