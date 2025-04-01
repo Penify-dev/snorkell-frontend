@@ -549,7 +549,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
                 </IconWrapper>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                   <div>
-                    <MetricValue level={3}>{outdatedDocs}/{totalFunctions}</MetricValue>
+                    <MetricValue level={3}>{outdatedDocs}/{documentedFunctions}</MetricValue>
                     <MetricLabel>Outdated Docs</MetricLabel>
                   </div>
                   <div>
