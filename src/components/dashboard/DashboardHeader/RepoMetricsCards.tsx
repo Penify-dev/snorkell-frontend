@@ -312,7 +312,12 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails }) => {
       if(details && details["content"]) {
         setReadMeDetails(details["content"]);
       }
-      addTerminalMessage(`Successfully retrieved ${details.length} README details`, MessageType.SUCCESS);
+      // Add handling for suggestion
+      if(details && details["suggestion"]) {
+        setReadmeSuggestion(details["suggestion"]);
+        addTerminalMessage(`Successfully retrieved README suggestion`, MessageType.SUCCESS);
+      }
+      addTerminalMessage(`Successfully retrieved README details`, MessageType.SUCCESS);
     } catch (error) {
       console.error('Error fetching README details:', error);
       addTerminalMessage(`Error fetching README details: ${error}`, MessageType.ERROR);
@@ -714,6 +719,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails }) => {
         readmeAnalysis={repoDetails?.gitAppMetaData?.analysisReport?.readmeAnalysis}
         repoName={repoDetails?.repoName}
         orgName={repoDetails?.organizationName}
+        readmeSuggestion={readMeDetails}
       />
 
       {/* Replace Modal with direct CustomTerminal */}
