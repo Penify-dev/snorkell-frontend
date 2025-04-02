@@ -96,7 +96,7 @@ export type TextStatistics = {
   polySyllabCount?: number;
   avgSyllablesPerWord?: number;
   textStandard?: number;
-  readingTime?: number;
+  readingTime?: number; // in seconds
   lines?: number;
   wordCount?: number;
   readmeScore?: number;
@@ -108,7 +108,7 @@ export type ReadmeAnalysis = {
   textStatistics: TextStatistics;
   language: string;
   url: string;
-  brokenLinks: number;
+  brokenLinks: string[];
   grammarError: number;
   llmInterpretationScore: number;
   calculatedQualityScore: number;

@@ -95,11 +95,12 @@ export const getAnanlysisRepoStatus = (orgName: string, repoAccessKey: number, r
 // Function to fetch function details for a repository
 export const getAdvancedRepoAnalysisDetails = (
   orgName: string, repoName: string,
-): Promise<FunctionDetail[]> => {
+  analysiType: string,
+): Promise<FunctionDetail[] | Record<string, string>> => {
   console.log("orgName", orgName);
   console.log("repoName", repoName);
   const data = buildDocGenData("", orgName, repoName);
-  const url = `/v1/git/analyze/repo/advanced/details`;
+  const url = `/v1/git/analyze/repo/${analysiType}/details`;
   
-  return httpApi.post<FunctionDetail[]>(url, { ...data }).then(({ data }) => data); // Extract the message 
+  return httpApi.post<FunctionDetail[] | Record<string, string>>(url, { ...data }).then(({ data }) => data); // Extract the message 
 };

@@ -66,6 +66,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails }) => {
   const [isReadmeModalVisible, setIsReadmeModalVisible] = useState(false);
   
   const [functionDetails, setFunctionDetails] = useState<FunctionDetail[]>([]);
+  const [readMeDetails, setReadMeDetails] = useState<string>("");
   const [loadingFunctionDetails, setLoadingFunctionDetails] = useState(false);
   
   // State for terminal logs modal
@@ -277,16 +278,44 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails }) => {
       setLoadingFunctionDetails(true);
       addTerminalMessage(`Fetching function details for ${repoDetails.organizationName}/${repoDetails.repoName}`, MessageType.INFO);
       
-      const details = await getAdvancedRepoAnalysisDetails(
+      let details = await getAdvancedRepoAnalysisDetails(
         repoDetails.organizationName,
-        repoDetails.repoName
+        repoDetails.repoName,
+        'advancedDoc'
       );
+      details = details as FunctionDetail[];
       
       setFunctionDetails(details);
       addTerminalMessage(`Successfully retrieved ${details.length} function details`, MessageType.SUCCESS);
     } catch (error) {
       console.error('Error fetching function details:', error);
       addTerminalMessage(`Error fetching function details: ${error}`, MessageType.ERROR);
+    } finally {
+      setLoadingFunctionDetails(false);
+    }
+  };
+
+  const fetchReadMeDetails = async () => {
+    if (!repoDetails?.organizationName || !repoDetails?.repoName || !repoDetails?.installationId) {
+      console.error('Missing repository information');
+      return;
+    }
+    try {
+      setLoadingFunctionDetails(true);
+      addTerminalMessage(`Fetching README details for ${repoDetails.organizationName}/${repoDetails.repoName}`, MessageType.INFO);
+      let details = await getAdvancedRepoAnalysisDetails(
+        repoDetails.organizationName,
+        repoDetails.repoName,
+        'readme'
+      );
+      details = details as Record<string, string>;
+      if(details && details["content"]) {
+        setReadMeDetails(details["content"]);
+      }
+      addTerminalMessage(`Successfully retrieved ${details.length} README details`, MessageType.SUCCESS);
+    } catch (error) {
+      console.error('Error fetching README details:', error);
+      addTerminalMessage(`Error fetching README details: ${error}`, MessageType.ERROR);
     } finally {
       setLoadingFunctionDetails(false);
     }
@@ -311,6 +340,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails }) => {
   const handleReadmeAnalysisClick = () => {
     if (hasReadMeAnalysis && !isReadMeAnalyzing) {
       setIsReadmeModalVisible(true);
+      fetchReadMeDetails();
     }
   };
 

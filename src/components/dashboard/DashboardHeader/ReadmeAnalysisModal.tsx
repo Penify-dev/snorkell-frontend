@@ -1,7 +1,7 @@
 import React from 'react';
 import { Modal, Typography, Row, Col, Card, Table, Tag, Alert, Progress, Statistic, Divider, Tooltip } from 'antd';
 import { ReadmeAnalysis, TextStatistics } from '@app/api/git.api';
-import { BookOutlined, LinkOutlined, WarningOutlined, ClockCircleOutlined, FileTextOutlined, CheckCircleOutlined, CloseCircleOutlined } from '@ant-design/icons';
+import { BookOutlined, LinkOutlined, WarningOutlined, ClockCircleOutlined, FileTextOutlined, CheckCircleOutlined, CloseCircleOutlined, BilibiliFilled, FileWordOutlined } from '@ant-design/icons';
 import styled from 'styled-components';
 import ReactECharts from 'echarts-for-react';
 import { theme } from './RepoMetricsCards.styles';
@@ -124,7 +124,7 @@ const ReadmeAnalysisModal: React.FC<ReadmeAnalysisModalProps> = ({
       <Row gutter={[16, 16]}>
         <Col span={24}>
           <Alert 
-            message={`README Quality Score: ${qualityLevel.text}`}
+            message={<>README Quality: <Text strong>{qualityLevel.text}</Text></>}
             description={
               <div>
                 <Progress 
@@ -134,8 +134,7 @@ const ReadmeAnalysisModal: React.FC<ReadmeAnalysisModalProps> = ({
                   format={() => `${qualityScore.toFixed(1)}%`}
                 />
                 <Text>
-                  This score represents the overall quality of your README based on readability, 
-                  completeness, structure, and other factors.
+                  This score is based on readability, completeness, structure, and other factors.
                 </Text>
               </div>
             }
@@ -148,23 +147,23 @@ const ReadmeAnalysisModal: React.FC<ReadmeAnalysisModalProps> = ({
           <StatCard>
             <Statistic 
               title="Word Count" 
-              value={readmeAnalysis.wordCount} 
+              value={readmeAnalysis.textStatistics.wordCount} 
               prefix={<FileTextOutlined />}
               suffix={`words`}
             />
             <Divider style={{ margin: '12px 0' }} />
             <Statistic 
               title="Line Count" 
-              value={readmeAnalysis.lines} 
+              value={readmeAnalysis.textStatistics.lines} 
               prefix={<BookOutlined />}
               suffix={`lines`}
             />
             <Divider style={{ margin: '12px 0' }} />
             <Statistic 
               title="Reading Time" 
-              value={(textStats.readingTime || 0).toFixed(1)} 
+              value={(textStats.readingTime || 0).toFixed(0)} 
               prefix={<ClockCircleOutlined />}
-              suffix={`minutes`}
+              suffix={`seconds`}
             />
           </StatCard>
         </Col>
@@ -172,15 +171,21 @@ const ReadmeAnalysisModal: React.FC<ReadmeAnalysisModalProps> = ({
         <Col xs={24} md={8}>
           <StatCard>
             <Statistic 
+              title="Average Sentence Length" 
+              value={readmeAnalysis.textStatistics.avgSentenceLength || 0} 
+              prefix={<FileWordOutlined />}
+            />
+            <Divider style={{ margin: '12px 0' }} />
+            <Statistic 
               title="Broken Links" 
-              value={readmeAnalysis.brokenLinks} 
+              value={readmeAnalysis.brokenLinks.length} 
               prefix={<LinkOutlined />}
-              valueStyle={{ color: readmeAnalysis.brokenLinks > 0 ? '#f5222d' : '#52c41a' }}
+              valueStyle={{ color: readmeAnalysis.brokenLinks.length > 0 ? '#f5222d' : '#52c41a' }}
             />
             <Divider style={{ margin: '12px 0' }} />
             <Statistic 
               title="Grammar Issues" 
-              value={readmeAnalysis.grammarError} 
+              value={readmeAnalysis.grammarError || 0} 
               prefix={<WarningOutlined />}
               valueStyle={{ color: readmeAnalysis.grammarError > 0 ? '#f5222d' : '#52c41a' }}
             />
@@ -189,111 +194,56 @@ const ReadmeAnalysisModal: React.FC<ReadmeAnalysisModalProps> = ({
 
         <Col xs={24} md={8}>
           <StatCard>
-            <Title level={4}>Quality Metrics</Title>
             <div>
               <Text strong>LLM Interpretation Score: </Text>
-              <Text>{readmeAnalysis.llmInterpretationScore.toFixed(1)}%</Text>
+              <Text>{(readmeAnalysis.llmInterpretationScore*10).toFixed(1)}%</Text>
               <Tooltip title="How well AI can understand your README">
                 <MetricProgress 
-                  percent={readmeAnalysis.llmInterpretationScore} 
+                  percent={readmeAnalysis.llmInterpretationScore*10} 
                   size="small" 
                   strokeColor={readmeAnalysis.llmInterpretationScore >= 70 ? '#52c41a' : '#faad14'} 
                   showInfo={false}
                 />
               </Tooltip>
             </div>
+            <div>
+              <Text strong>Flesch Reading Ease: </Text>
+              <Text>{(readmeAnalysis.textStatistics.fleschReadingEase||0).toFixed(1)}%</Text>
+              <Tooltip title="Higher score indicates easier reading (90-100: Very Easy, 0-30: Very Difficult)">
+                <MetricProgress 
+                  percent={readmeAnalysis.textStatistics.fleschReadingEase||0} 
+                  size="small" 
+                  strokeColor={(readmeAnalysis.textStatistics.fleschReadingEase || 0) >= 70 ? '#52c41a' : '#faad14'} 
+                  showInfo={false}
+                />
+              </Tooltip>
+            </div>
+            <div>
+              <Text strong>Flesch-Kincaid Grade: </Text>
+              <Text>{(readmeAnalysis.textStatistics.fleschKincaidGrade||0).toFixed(1)}%</Text>
+              <Tooltip title="Estimated US grade level needed to understand the text">
+                <MetricProgress 
+                  percent={readmeAnalysis.textStatistics.fleschKincaidGrade||0} 
+                  size="small" 
+                  strokeColor={(readmeAnalysis.textStatistics.fleschKincaidGrade || 0) >= 70 ? '#52c41a' : '#faad14'} 
+                  showInfo={false}
+                />
+              </Tooltip>
+            </div>
+            <div>
+              <Text strong>SMOG Index: </Text>
+              <Text>{(readmeAnalysis.textStatistics.smogIndex||0).toFixed(1)}%</Text>
+              <Tooltip title="Years of education needed to understand the text">
+                <MetricProgress 
+                  percent={readmeAnalysis.textStatistics.smogIndex||0} 
+                  size="small" 
+                  strokeColor={(readmeAnalysis.textStatistics.smogIndex || 0) >= 70 ? '#52c41a' : '#faad14'} 
+                  showInfo={false}
+                />
+              </Tooltip>
+            </div>
           </StatCard>
         </Col>
-
-        <Col span={24}>
-          <StyledCard title="Readability Metrics">
-            <Row gutter={[16, 16]}>
-              <Col xs={24} md={16}>
-                <div>
-                  <Text strong>Flesch Reading Ease: </Text>
-                  <Text>{(textStats.fleschReadingEase || 0).toFixed(1)}</Text>
-                  <Tooltip title="Higher score indicates easier reading (90-100: Very Easy, 0-30: Very Difficult)">
-                    <MetricProgress 
-                      percent={(textStats.fleschReadingEase || 0)} 
-                      size="small" 
-                      strokeColor={
-                        (textStats.fleschReadingEase || 0) >= 70 ? '#52c41a' : 
-                        (textStats.fleschReadingEase || 0) >= 50 ? '#faad14' : '#f5222d'
-                      } 
-                      showInfo={false}
-                    />
-                  </Tooltip>
-
-                  <Text strong>Flesch-Kincaid Grade: </Text>
-                  <Text>{(textStats.fleschKincaidGrade || 0).toFixed(1)}</Text>
-                  <Tooltip title="Estimated US grade level needed to understand the text">
-                    <MetricProgress 
-                      percent={Math.min(100, ((textStats.fleschKincaidGrade || 0) / 12) * 100)} 
-                      size="small" 
-                      strokeColor={
-                        (textStats.fleschKincaidGrade || 0) <= 9 ? '#52c41a' : 
-                        (textStats.fleschKincaidGrade || 0) <= 12 ? '#faad14' : '#f5222d'
-                      } 
-                      showInfo={false}
-                    />
-                  </Tooltip>
-
-                  <Text strong>SMOG Index: </Text>
-                  <Text>{(textStats.smogIndex || 0).toFixed(1)}</Text>
-                  <Tooltip title="Years of education needed to understand the text">
-                    <MetricProgress 
-                      percent={Math.min(100, ((textStats.smogIndex || 0) / 12) * 100)} 
-                      size="small" 
-                      strokeColor={
-                        (textStats.smogIndex || 0) <= 9 ? '#52c41a' : 
-                        (textStats.smogIndex || 0) <= 12 ? '#faad14' : '#f5222d'
-                      } 
-                      showInfo={false}
-                    />
-                  </Tooltip>
-
-                  <Text strong>Automated Readability Index: </Text>
-                  <Text>{(textStats.automatedReadabilityIndex || 0).toFixed(1)}</Text>
-                  <Tooltip title="Grade level needed to comprehend text">
-                    <MetricProgress 
-                      percent={Math.min(100, ((textStats.automatedReadabilityIndex || 0) / 12) * 100)} 
-                      size="small" 
-                      strokeColor={
-                        (textStats.automatedReadabilityIndex || 0) <= 9 ? '#52c41a' : 
-                        (textStats.automatedReadabilityIndex || 0) <= 12 ? '#faad14' : '#f5222d'
-                      } 
-                      showInfo={false}
-                    />
-                  </Tooltip>
-                </div>
-              </Col>
-              
-              <Col xs={24} md={8}>
-                <div>
-                  <Statistic 
-                    title="Average Sentence Length" 
-                    value={textStats.avgSentenceLength || 0} 
-                    precision={1}
-                    suffix="words"
-                  />
-                  <Divider style={{ margin: '12px 0' }} />
-                  <Statistic 
-                    title="Average Syllables Per Word" 
-                    value={textStats.avgSyllablesPerWord || 0} 
-                    precision={2}
-                  />
-                </div>
-              </Col>
-            </Row>
-          </StyledCard>
-        </Col>
-
-        <Col span={24}>
-          <StyledCard title="Quality Metrics Visualization">
-            <ReactECharts option={radarChartOption} style={{ height: 400 }} />
-          </StyledCard>
-        </Col>
-
         <Col span={24}>
           <StyledCard title="Recommendations">
             <Row gutter={[16, 16]}>
