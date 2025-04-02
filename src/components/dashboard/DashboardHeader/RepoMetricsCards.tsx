@@ -13,6 +13,7 @@ import { AnalysisReport, BasicFunctionDocAnalysis, GitAppUsageType, FunctionDeta
 import { DocGenReponse, getAnanlysisRepoStatus, triggerAnalysisRepo, getAdvancedRepoAnalysisDetails } from '@app/api/docgen.api';
 import DocumentationMetricsModal from './DocumentationMetricsModal';
 import OutdatedDocsModal from './OutdatedDocsModal'; // Import the OutdatedDocsModal
+import ReadmeAnalysisModal from './ReadmeAnalysisModal'; // Import the new ReadmeAnalysisModal
 import CustomTerminal, { MessageType, TerminalMessage } from '../DashboardTerminal/CustomTerminal';
 import { v4 as uuidv4 } from 'uuid';
 import {
@@ -60,6 +61,10 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails }) => {
   
   // New state for outdated docs modal
   const [isOutdatedDocsModalVisible, setIsOutdatedDocsModalVisible] = useState(false);
+  
+  // New state for README analysis modal
+  const [isReadmeModalVisible, setIsReadmeModalVisible] = useState(false);
+  
   const [functionDetails, setFunctionDetails] = useState<FunctionDetail[]>([]);
   const [loadingFunctionDetails, setLoadingFunctionDetails] = useState(false);
   
@@ -299,6 +304,13 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails }) => {
     if (hasAdvancedRepoAnalysis && !isAdvancedRepoAnalyzing) {
       setIsOutdatedDocsModalVisible(true);
       fetchFunctionDetails();
+    }
+  };
+  
+  // Handler to open the README analysis modal
+  const handleReadmeAnalysisClick = () => {
+    if (hasReadMeAnalysis && !isReadMeAnalyzing) {
+      setIsReadmeModalVisible(true);
     }
   };
 
@@ -583,7 +595,10 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails }) => {
         </Col>
         
         <Col xs={24} sm={12} md={8} lg={6}>
-          <MetricCard>
+          <MetricCard
+            onClick={handleReadmeAnalysisClick}
+            style={{ cursor: hasReadMeAnalysis && !isReadMeAnalyzing ? 'pointer' : 'default' }}
+          >
             {hasReadMeAnalysis && !isReadMeAnalyzing && (
               <RefreshButton 
                 type="text" 
@@ -606,7 +621,10 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails }) => {
                   type="primary" 
                   size="small"
                   icon={<ScanOutlined />} 
-                  onClick={() =>{ runAnalysis(setIsReadMeAnalyzing, setHasReadmeAnalysis, "readme")}}
+                  onClick={(e) => { 
+                    e.stopPropagation();
+                    runAnalysis(setIsReadMeAnalyzing, setHasReadmeAnalysis, "readme")
+                  }}
                 >
                   Score README
                 </Button>
@@ -655,6 +673,15 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails }) => {
         onClose={() => setIsOutdatedDocsModalVisible(false)}
         functionDetails={functionDetails}
         loading={loadingFunctionDetails}
+        repoName={repoDetails?.repoName}
+        orgName={repoDetails?.organizationName}
+      />
+      
+      {/* Readme Analysis Modal */}
+      <ReadmeAnalysisModal
+        visible={isReadmeModalVisible}
+        onClose={() => setIsReadmeModalVisible(false)}
+        readmeAnalysis={repoDetails?.gitAppMetaData?.analysisReport?.readmeAnalysis}
         repoName={repoDetails?.repoName}
         orgName={repoDetails?.organizationName}
       />
