@@ -104,7 +104,6 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
           <BaseCol span={24}>
             <RepoMetricsCards 
               repoDetails={repoDetails} 
-              documentationStats={documentationStats} 
             />
           </BaseCol>
         </BaseRow>

@@ -1,14 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { Card, Row, Col, Typography, Tooltip, Progress, Button, Space, Modal } from 'antd';
+import { Row, Col, Typography, Tooltip, Progress, Button } from 'antd';
 import { 
   FileOutlined, 
   WarningOutlined, 
   BookOutlined, 
-  BranchesOutlined,
   ScanOutlined,
   LoadingOutlined,
   ReloadOutlined,
-  CloseOutlined,
   CodeOutlined
 } from '@ant-design/icons';
 import { AnalysisReport, BasicFunctionDocAnalysis, GitAppUsageType, FunctionDetail } from '@app/api/git.api';
@@ -18,7 +16,6 @@ import OutdatedDocsModal from './OutdatedDocsModal'; // Import the OutdatedDocsM
 import CustomTerminal, { MessageType, TerminalMessage } from '../DashboardTerminal/CustomTerminal';
 import { v4 as uuidv4 } from 'uuid';
 import {
-  theme,
   languageColors,
   MetricCard,
   NoAnalysisContent,
@@ -35,7 +32,7 @@ import {
 } from './RepoMetricsCards.styles';
 import httpApi from '@app/api/http.api';
 
-const { Title, Text } = Typography;
+const { Text } = Typography;
 
 interface RepoMetricsCardsProps {
   repoDetails: GitAppUsageType;
@@ -48,7 +45,7 @@ interface RepoMetricsCardsProps {
   };
 }
 
-const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, documentationStats }) => {
+const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails }) => {
   const [hasRepoAnalysis, setHasRepoAnalysis] = useState(false);
   const [hasAdvancedRepoAnalysis, setHasAdvancedRepoAnalysis] = useState(false);
   const [hasReadMeAnalysis, setHasReadmeAnalysis] = useState(false);
@@ -72,12 +69,12 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
   const [currentAnalysisType, setCurrentAnalysisType] = useState<string>("");
 
   // Use state for metrics instead of variables
-  const [totalFunctions, setTotalFunctions] = useState(documentationStats?.totalFunctions || 100);
-  const [documentedFunctions, setDocumentedFunctions] = useState(documentationStats?.documentedFunctions || 45);
-  const [outdatedDocs, setOutdatedDocs] = useState(documentationStats?.outdatedDocs || 12);
+  const [totalFunctions, setTotalFunctions] = useState(-1);
+  const [documentedFunctions, setDocumentedFunctions] = useState(-1);
+  const [outdatedDocs, setOutdatedDocs] = useState(-1);
   const [urgentDocs, setUrgentDocs] = useState(0); // New state for urgent docs
-  const [readmeScore, setReadmeScore] = useState(documentationStats?.readmeScore || 78);
-  const [codeCoverage, setCodeCoverage] = useState(documentationStats?.codeCoverage || 45);
+  const [readmeScore, setReadmeScore] = useState(-1);
+  const [codeCoverage, setCodeCoverage] = useState(-1);
 
   // Basic function doc analysis from repo details
   const [basicFuncDocAnalysis, setBasicFuncDocAnalysis] = useState<BasicFunctionDocAnalysis | undefined>(undefined);
@@ -118,11 +115,11 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
         setUrgentDocs(report.advancedFuncDocAnalysis.urgentDocCount || 0);
       }
       
-      let score = report["readme"]?.["quality_score"] || 0;
-      score = score * 100 <= 0 ? 0 : score * 100;
-      setReadmeScore(parseInt(score.toString()));
       
-      setCodeCoverage(report["docstrings"]?.["score"] || 0);
+      if(report.readmeAnalysis) {
+        setReadmeScore(report.readmeAnalysis.calculatedQualityScore);
+      }
+      
     }
 
     if (report && report.programmingLanguages) {
@@ -144,7 +141,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
         setHasAdvancedRepoAnalysis(true);
       }
       
-      if (report["readme"] && Object.keys(report["readme"]).length > 0) {
+      if (report.readmeAnalysis && report.readmeAnalysis.calculatedQualityScore >= 0) {
         setHasReadmeAnalysis(true);
       }
     }
@@ -277,8 +274,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
       
       const details = await getAdvancedRepoAnalysisDetails(
         repoDetails.organizationName,
-        repoDetails.repoName,
-        repoDetails.installationId
+        repoDetails.repoName
       );
       
       setFunctionDetails(details);
@@ -625,11 +621,11 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, docume
                 <IconWrapper style={{ color: '#52c41a' }}>
                   <BookOutlined />
                 </IconWrapper>
-                <MetricValue level={3}>{readmeScore}/100</MetricValue>
+                <MetricValue level={3}>{readmeScore.toFixed(1)}%/100</MetricValue>
                 <MetricLabel>Readme Quality Score</MetricLabel>
                 <Tooltip title="Quality assessment of readme documentation">
                   <Progress 
-                    percent={readmeScore} 
+                    percent={readmeScore.toFixed(1)} 
                     size="small" 
                     strokeColor={readmeScore > 70 ? '#52c41a' : readmeScore > 40 ? '#faad14' : '#f5222d'} 
                   />

@@ -85,10 +85,58 @@ export type FunctionDetail = {
   branch: string;
 }
 
+// class TextStatistics(BaseSchema):
+//     """Schema for README text statistics."""
+
+//     flesch_reading_ease: Optional[float] = Field(default=None, description="Flesch Reading Ease score")
+//     flesch_kincaid_grade: Optional[float] = Field(default=None, description="Flesch-Kincaid Grade Level score")
+//     smog_index: Optional[float] = Field(default=None, description="SMOG Index score")
+//     gunning_fog_index: Optional[float] = Field(default=None, description="Gunning Fog Index score")
+//     dale_chall_readability_score: Optional[float] = Field(default=None, description="Dale-Chall Readability Score")
+//     automated_readability_index: Optional[float] = Field(default=None, description="Automated Readability Index score")
+//     avg_sentence_length: Optional[float] = Field(default=None, description="Average sentence length in the text")
+//     poly_syllab_count: Optional[float] = Field(default=None, description="Count of polysyllabic words in the text")
+//     avg_syllables_per_word: Optional[float] = Field(default=None, description="Average syllables per word in the text")
+//     text_standard: Optional[float] = Field(default=None, description="Text Standard score")
+//     reading_time: Optional[float] = Field(default=None, description="Estimated reading time in minutes")
+//     lines: Optional[int] = Field(default=None, description="Number of lines in the text")
+//     word_count: Optional[int] = Field(default=None, description="Word count in the text")
+
+
+export type TextStatistics = {
+  fleschReadingEase?: number;
+  fleschKincaidGrade?: number;
+  smogIndex?: number;
+  gunningFogIndex?: number;
+  daleChallReadabilityScore?: number;
+  automatedReadabilityIndex?: number;
+  avgSentenceLength?: number;
+  polySyllabCount?: number;
+  avgSyllablesPerWord?: number;
+  textStandard?: number;
+  readingTime?: number;
+  lines?: number;
+  wordCount?: number;
+  readmeScore?: number;
+}
+  
+export type ReadmeAnalysis = {
+  lines: number;
+  wordCount: number;
+  textStatistics: TextStatistics;
+  language: string;
+  url: string;
+  brokenLinks: number;
+  grammarError: number;
+  llmInterpretationScore: number;
+  calculatedQualityScore: number;
+}
+
 export type AnalysisReport = {
   basicFuncDocAnalysis: BasicFunctionDocAnalysis;
   programmingLanguages: Record<string, number>;
   advancedFuncDocAnalysis: AdvancedFunctionDocAnalysis;
+  readmeAnalysis: ReadmeAnalysis;
 }
 
 export type GitAppMetaData = {
