@@ -112,15 +112,8 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
         
         {/* Documentation Tools Section */}
         <BaseRow gutter={[24, 24]}>
-          <BaseCol xs={24} lg={16}>
+          <BaseCol xs={24} lg={18}>
             <DocumentationTools repoDetails={repoDetails} />
-          </BaseCol>
-          
-          <BaseCol xs={24} lg={8}>
-            <Space direction="vertical" style={{ width: '100%', display: 'flex' }} size={24}>
-              <CodeCoverageChart />
-              <ReadmeAnalysisCard repoName={repoDetails.repoName} />
-            </Space>
           </BaseCol>
         </BaseRow>
       </DashboardContainer>
