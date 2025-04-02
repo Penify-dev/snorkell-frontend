@@ -11,7 +11,7 @@ import CodeCoverageChart from '../CodeCoverageChart/CodeCoverageChart';
 import ReadmeAnalysisCard from './ReadmeAnalysisCard';
 import { ScanOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
-import LanguageDistribution from './LanguageDistribution';
+import DocumentationInsights from './DocumentationInsights';
 
 const { Title } = Typography;
 
@@ -114,13 +114,13 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
         
         <StyledDivider />
         
-        {/* Documentation Tools Section with Language Distribution */}
+        {/* Documentation Tools Section with Documentation Insights */}
         <BaseRow gutter={[24, 24]}>
-          <BaseCol xs={24} lg={18}>
+          <BaseCol xs={24} lg={16}>
             <DocumentationTools repoDetails={repoDetails} />
           </BaseCol>
-          <BaseCol xs={24} lg={6}>
-            <LanguageDistribution languageData={languageData} repoDetails={repoDetails} />
+          <BaseCol xs={24} lg={8}>
+            <DocumentationInsights repoDetails={repoDetails} />
           </BaseCol>
         </BaseRow>
       </DashboardContainer>
