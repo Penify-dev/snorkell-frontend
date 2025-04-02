@@ -8125,6 +8125,7 @@ __metadata:
     react-router-hash-link: "npm:^2.4.3"
     react-syntax-highlighter: "npm:^15.6.1"
     react-terminal-ui: "npm:^1.3.0"
+    react-verification-input: "npm:^4.2.2"
     recharts: "npm:^2.15.1"
     round-slider: "npm:^1.6.1"
     styled-components: "npm:^6.1.13"
@@ -9288,6 +9289,16 @@ __metadata:
     react: ">=16.6.0"
     react-dom: ">=16.6.0"
   checksum: 10c0/2ba754ba748faefa15f87c96dfa700d5525054a0141de8c75763aae6734af0740e77e11261a1e8f4ffc08fd9ab78510122e05c21c2d79066c38bb6861a886c82
+  languageName: node
+  linkType: hard
+
+"react-verification-input@npm:^4.2.2":
+  version: 4.2.2
+  resolution: "react-verification-input@npm:4.2.2"
+  peerDependencies:
+    react: 16.8.0 - 19.x.x || >=19.0.0-rc
+    react-dom: 16.8.0 - 19.x.x || >=19.0.0-rc
+  checksum: 10c0/f9b2bfacf0bc165ad2875fb09287d28b4695083c2c9f9430b91b8548fe9016db4d032bea763f09de50a99e61f63d9bce744f1b812446f2b03ca4c474c77e31ea
   languageName: node
   linkType: hard
 
