@@ -11,6 +11,7 @@ import CodeCoverageChart from '../CodeCoverageChart/CodeCoverageChart';
 import ReadmeAnalysisCard from './ReadmeAnalysisCard';
 import { ScanOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
+import LanguageDistribution from './LanguageDistribution';
 
 const { Title } = Typography;
 
@@ -78,6 +79,9 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
     setHasRunAnalysis(true);
   };
 
+  // Get language data from repoDetails if available
+  const languageData = repoDetails?.gitAppMetaData?.analysisReport?.programmingLanguages || {};
+
   return (
     <TerminalContainer>
       <DashboardContainer>
@@ -110,10 +114,13 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
         
         <StyledDivider />
         
-        {/* Documentation Tools Section */}
+        {/* Documentation Tools Section with Language Distribution */}
         <BaseRow gutter={[24, 24]}>
           <BaseCol xs={24} lg={18}>
             <DocumentationTools repoDetails={repoDetails} />
+          </BaseCol>
+          <BaseCol xs={24} lg={6}>
+            <LanguageDistribution languageData={languageData} repoDetails={repoDetails} />
           </BaseCol>
         </BaseRow>
       </DashboardContainer>
