@@ -7,8 +7,6 @@ import { GitAppUsageType } from '@app/api/git.api';
 import { useAppSelector } from '@app/hooks/reduxHooks';
 import DocumentationTools from './DocumentationTools';
 import RepoMetricsCards from '../DashboardHeader/RepoMetricsCards';
-import CodeCoverageChart from '../CodeCoverageChart/CodeCoverageChart';
-import ReadmeAnalysisCard from './ReadmeAnalysisCard';
 import { ScanOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import DocumentationInsights from './DocumentationInsights';

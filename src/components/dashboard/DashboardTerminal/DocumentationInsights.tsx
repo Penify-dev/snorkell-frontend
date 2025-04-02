@@ -149,7 +149,7 @@ const DocumentationInsights: React.FC<DocumentationInsightsProps> = ({ repoDetai
         insights.push({
           icon: <FileTextOutlined />,
           iconColor: '#1890ff',
-          title: `${undocumentedCount} functions need documentation`,
+          title: `${undocumentedCount} Functions need Documentation`,
           description: `${Math.round((undocumentedCount / basicFuncDocAnalysis.totalFunctions) * 100)}% of your codebase lacks documentation`,
           priority: undocumentedCount > basicFuncDocAnalysis.totalFunctions * 0.3 ? 'high' : 'medium'
         });
@@ -161,7 +161,7 @@ const DocumentationInsights: React.FC<DocumentationInsightsProps> = ({ repoDetai
       insights.push({
         icon: <ClockCircleOutlined />,
         iconColor: '#fa8c16',
-        title: `${advancedFuncDocAnalysis.outdatedDocCount} outdated docs need updates`,
+        title: `${advancedFuncDocAnalysis.outdatedDocCount} Outdated docs need updates`,
         description: 'Documentation doesn\'t match current implementation',
         priority: advancedFuncDocAnalysis.outdatedDocCount > 5 ? 'high' : 'medium'
       });
@@ -172,7 +172,7 @@ const DocumentationInsights: React.FC<DocumentationInsightsProps> = ({ repoDetai
       insights.push({
         icon: <ExclamationCircleOutlined />,
         iconColor: '#f5222d',
-        title: `${advancedFuncDocAnalysis.urgentDocCount} functions require urgent docs`,
+        title: `${advancedFuncDocAnalysis.urgentDocCount} Functions require urgent docs`,
         description: 'Complex or critical functions with missing documentation',
         priority: 'high'
       });
@@ -284,52 +284,6 @@ const DocumentationInsights: React.FC<DocumentationInsightsProps> = ({ repoDetai
               />
             )}
           </ActionNeededSection>
-          
-          {basicFuncDocAnalysis && basicFuncDocAnalysis.complexity && (
-            <div>
-              <Title level={5} style={{ marginBottom: 8 }}>Documentation by Complexity</Title>
-              <div style={{ marginBottom: 16 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                  <Text type="secondary">High Complexity</Text>
-                  <Text>{basicFuncDocAnalysis.complexity.high.documented}/{basicFuncDocAnalysis.complexity.high.total}</Text>
-                </div>
-                <Progress 
-                  percent={basicFuncDocAnalysis.complexity.high.total > 0 
-                    ? Math.round((basicFuncDocAnalysis.complexity.high.documented / basicFuncDocAnalysis.complexity.high.total) * 100) 
-                    : 0} 
-                  size="small"
-                  strokeColor="#f5222d"
-                  showInfo={false}
-                />
-                
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8, marginBottom: 4 }}>
-                  <Text type="secondary">Medium Complexity</Text>
-                  <Text>{basicFuncDocAnalysis.complexity.medium.documented}/{basicFuncDocAnalysis.complexity.medium.total}</Text>
-                </div>
-                <Progress 
-                  percent={basicFuncDocAnalysis.complexity.medium.total > 0 
-                    ? Math.round((basicFuncDocAnalysis.complexity.medium.documented / basicFuncDocAnalysis.complexity.medium.total) * 100) 
-                    : 0} 
-                  size="small"
-                  strokeColor="#faad14"
-                  showInfo={false}
-                />
-                
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8, marginBottom: 4 }}>
-                  <Text type="secondary">Low Complexity</Text>
-                  <Text>{basicFuncDocAnalysis.complexity.low.documented}/{basicFuncDocAnalysis.complexity.low.total}</Text>
-                </div>
-                <Progress 
-                  percent={basicFuncDocAnalysis.complexity.low.total > 0 
-                    ? Math.round((basicFuncDocAnalysis.complexity.low.documented / basicFuncDocAnalysis.complexity.low.total) * 100) 
-                    : 0} 
-                  size="small"
-                  strokeColor="#52c41a" 
-                  showInfo={false}
-                />
-              </div>
-            </div>
-          )}
         </>
       )}
     </InsightsCard>
