@@ -73,19 +73,48 @@ const StyledTabs = styled(Tabs)`
 `;
 
 const EnhancedCard = styled(Card)`
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
   border: none;
   overflow: hidden;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  }
   
   .ant-card-head {
     background-color: #fafafa;
     border-bottom: 1px solid #f0f0f0;
-    padding: 12px 24px;
+    padding: 16px 24px;
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .ant-card-head-title {
+    padding: 0;
   }
   
   .ant-card-body {
     padding: 0;
+  }
+`;
+
+const CardTitle = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  
+  h4 {
+    margin: 0;
+    font-weight: 600;
+  }
+  
+  .badge-container {
+    display: flex;
+    align-items: center;
   }
 `;
 
@@ -266,17 +295,19 @@ function calculateMetrics(data) {
   return (
     <EnhancedCard
       title={
-        <Space>
-          <Title level={4} style={{ margin: 0 }}>Repository Documentation Tools</Title>
-          {user.countRepoGen > 0 && (
-            <Tooltip title="Full repository documentation generations available">
-              <GradientBadge>
-                <FileTextOutlined className="icon" />
-                {user.countRepoGen} gen{user.countRepoGen !== 1 ? 's' : ''} left
-              </GradientBadge>
-            </Tooltip>
-          )}
-        </Space>
+        <CardTitle>
+          <Title level={4}>Repository Documentation Tools</Title>
+          <div className="badge-container">
+            {user.countRepoGen > 0 && (
+              <Tooltip title="Full repository documentation generations available">
+                <GradientBadge>
+                  <FileTextOutlined className="icon" />
+                  {user.countRepoGen} gen{user.countRepoGen !== 1 ? 's' : ''} left
+                </GradientBadge>
+              </Tooltip>
+            )}
+          </div>
+        </CardTitle>
       }
       style={{ marginBottom: 24 }}
     >
