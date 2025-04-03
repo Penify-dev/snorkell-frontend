@@ -59,18 +59,9 @@ interface DashboardTerminalProps {
 export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetails }) => {
   const user = useAppSelector((state) => state.user.user);
   const { t } = useTranslation();
-  const [hasRunAnalysis, setHasRunAnalysis] = useState(false);
+  const [hasRunAnalysis, setHasRunAnalysis] = useState(repoDetails?.gitAppMetaData?.analysisReport !== null);
   
   if (!user) return null;
-  
-  // Mock data - in a real implementation this would come from your API
-  const documentationStats = {
-    totalFiles: repoDetails.file_count || 100,
-    documentedFiles: Math.floor((repoDetails.file_count || 100) * 0.45),
-    outdatedDocs: Math.floor((repoDetails.file_count || 100) * 0.12),
-    readmeScore: 78,
-    codeCoverage: 45
-  };
 
   // Function to trigger the overall analysis
   const runFullAnalysis = () => {
