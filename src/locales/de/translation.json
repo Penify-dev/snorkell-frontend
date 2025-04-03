@@ -16,6 +16,62 @@
     "toggleMessage": "{{key}} updated successfully",
     "toggleMessageErr": "Failed tp update API Key. Please try again later!"
   },
+  "apiKeys": {
+    "search": "Search",
+    "yourKeys": "Your API",
+    "inactive": "Inactive",
+    "active": "Active",
+    "created": "Created",
+    "lastUsed": "Last Used",
+    "securityBestPractices": "Security",
+    "generateNew": "Generate New Key",
+    "all": "All",
+    "copy": "Copy",
+    "deactivate": "Deactivate",
+    "delete": "Delete",
+    "generateStep": "Generate",
+    "secureStep": "Secure",
+    "completeStep": "Complete",
+    "readyToGenerate": "Ready to Generate",
+    "generateDescription": "Click the 'Generate' below to generate a new API key.",
+    "importantNote": "Important",
+    "showOnce": "Your API key will be shown only once. Make sure to copy it and store it securely.",
+    "securityNote": "Security Note",
+    "yourNewKey": "Your new Key",
+    "securityDescription": "API keys are sensitive credentials that should be treated like passwords. Never expose them in public repositories or client-side code.",
+    "securityNoteDesc": "API keys are sensitive credentials that should be treated like passwords. Never expose them in public repositories or client-side code.",
+    "copyPrompt": "Copy the API key to your clipboard",
+    "generateButton": "Generate",
+    "copied": "Copied",
+    "copiedMessage": "API key copied to clipboard",
+    "copiedDesc": "Your API key has been copied to your clipboard. You can now paste it into your application.",
+    "modalTitle": "Generate new API Key",
+    "nextStep": "Next Step",
+    "success": "Success",
+    "successDesc": "Your API key has been generated successfully. You can now use it to authenticate your requests.",
+    "done": "Done",
+    "tips": {
+      "secure": "Secure",
+      "secureDesc": "API keys are sensitive credentials that should be treated like passwords. Never expose them in public repositories or client-side code.",
+      "rotation": "Rotate",
+      "rotationDesc": "Regularly rotate your API keys to minimize the risk of unauthorized access.",
+      "regenerate": "Regenerate your API keys periodically to enhance security.",
+      "permissions": "Use the principle of least privilege when assigning permissions to your API keys.",
+      "monitor": "Monitor the usage of your API keys to detect any unauthorized access.",
+      "delete": "Delete any API keys that are no longer in use.",
+      "environment": "Environment",
+      "environmentDesc": "Use different API keys for different environments (e.g., development, testing, production).",
+      "exposure": "Exposure",
+      "exposureDesc": "Avoid exposing your API keys in client-side code or public repositories.",
+      "store": "Store your API keys in a secure location, such as a password manager or a secure vault.",
+      "environmentVariables": "Use environment variables to store your API keys in your application code.",
+      "access": "Limit access to your API keys to only those who need it.",
+      "audit": "Regularly audit your API keys to ensure they are still needed and have the correct permissions.",
+      "documentation": "Refer to the API documentation for best practices on using API keys."
+    }
+
+
+  },
   "auth": {
     "common": {
       "back": "Back",
@@ -213,7 +269,7 @@
     "subtitle03": "Signup & Referral Coupons!",
     "tabs": {
       "docGenerator": "Doc Generator",
-      "usageChart": "Usage Chart"
+      "analysis": "Repo Analysis"
     },
     "title": "Dashboard",
     "toggleTerminal": "Show/Hide Terminal",
@@ -364,7 +420,7 @@
     "apiKeys": "API Keys",
     "coupons": "Coupons",
     "dashboard": "Dashboard",
-    "dashboardMenu": "DocGen",
+    "dashboardMenu": "Repositories",
     "payments": "Payments",
     "profilePage": "Profile Page",
     "title": "Penify"

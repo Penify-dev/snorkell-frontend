@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BaseChart } from '@app/components/common/charts/BaseChart';
 import { useLocation, useParams } from 'react-router-dom';
-import { getGitAppUsageForRepository } from '@app/api/analytics.api';
+import { getGitAppUsageForRepository } from '@app/api/git.api';
 import { useTheme } from 'styled-components';
 import { ChartCard } from './DashboardChart.Styles';
 

@@ -6,10 +6,10 @@ import { DashboardContent } from '@app/components/dashboard/DashboardContent/Das
 
 const DocGenContentPage: React.FC = () => {
   const { t } = useTranslation();
-
+  
   return (
     <>
-      <PageTitle>{t('dashboard.title')}</PageTitle>
+      <PageTitle>Repository Analysis Dashboard</PageTitle>
 
       <DashboardWrapper>
         <DashboardContent />

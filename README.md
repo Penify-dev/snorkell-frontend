@@ -31,3 +31,7 @@ yarn start
 ```
 
 
+
+can you show git details like netlify url and upgrade icons, git icon in the bread crumb row itself. DO not modify the ui for breadcrumb - it jsut that show these details in same row.
+
+Make it ux intuttive and better. DO not write code for the sake of writting. There is heavly penalty with a grbge generated. so focus on only adding extra git urls in the same row as breadcrumsb with better Ui and UX

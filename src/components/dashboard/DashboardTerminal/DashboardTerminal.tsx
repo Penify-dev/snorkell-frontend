@@ -1,160 +1,118 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Row, Col, Typography, Space, Divider, Button } from 'antd';
 import styled from 'styled-components';
-import DocumentationCard from './DocumentationCard'; // Import the reusable component
-import {
-  getAPIDocStatus,
-  getArchDocStatus,
-  getDocStringForEntireRepositoryStatus,
-  triggerAPIDoc,
-  triggerArchDoc,
-  triggerDocStringForEntireRepository,
-} from '@app/api/docgen.api';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
-import { GitAppUsageType, PlanType } from '@app/api/analytics.api';
+import { GitAppUsageType } from '@app/api/git.api';
 import { useAppSelector } from '@app/hooks/reduxHooks';
+import DocumentationTools from './DocumentationTools';
+import RepoMetricsCards from '../DashboardHeader/RepoMetricsCards';
+import { ScanOutlined } from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
+import DocumentationInsights from './DocumentationInsights';
 
-const PremiumDocCard = styled(DocumentationCard)`
-  /* Background gradient and subtle rounded corners */
-  background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
-  border: none;
-  border-radius: 12px;
-  overflow: hidden;
-  position: relative;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+const { Title } = Typography;
 
-  /* Shadow and hover effect */
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  &:hover {
-    transform: scale(1.02);
-    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.15);
+const PageHeader = styled.div`
+  margin-bottom: 24px;
+`;
+
+const SectionTitle = styled(Title)`
+  margin-bottom: 16px !important;
+`;
+
+const DashboardContainer = styled.div`
+  margin-bottom: 40px;
+`;
+
+const StyledDivider = styled(Divider)`
+  margin: 32px 0;
+`;
+
+const TerminalContainer = styled.div`
+  /* Add any additional styling here */
+`;
+
+const AnalysisPrompt = styled.div`
+  text-align: center;
+  padding: 24px;
+  margin-bottom: 24px;
+  background-color: #f9f9ff;
+  border-radius: 8px;
+  border: 1px dashed #d9d9d9;
+  
+  .title {
+    font-weight: 500;
+    margin-bottom: 8px;
   }
-
-  /* Style the card header for a premium look */
-  .ant-card-head {
-    background-color: rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(5px);
-    padding: 1rem;
-  }
-
-  .ant-card-head-title {
-    color: #fff;
-    font-size: 1.5rem;
-    font-weight: bold;
-  }
-
-  /* Style the card body */
-  .ant-card-body {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    padding: 1.5rem;
-  }
-
-  /* Add a diagonal 'PREMIUM' badge */
-  &::after {
-    content: 'PREMIUM';
-    position: absolute;
-    top: 15px;
-    right: -25px;
-    background: rgba(0, 0, 0, 0.3);
-    color: #fff;
-    padding: 0px 20px;
-    transform: rotate(45deg);
-    font-weight: bold;
-    letter-spacing: 1px;
-    font-size: 0.5rem;
+  
+  .description {
+    color: rgba(0, 0, 0, 0.45);
+    margin-bottom: 16px;
   }
 `;
 
 interface DashboardTerminalProps {
-
   repoDetails: GitAppUsageType;
-
 }
-
-
 
 export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetails }) => {
   const user = useAppSelector((state) => state.user.user);
+  const { t } = useTranslation();
+  const [hasRunAnalysis, setHasRunAnalysis] = useState(repoDetails?.gitAppMetaData?.analysisReport !== null);
+  
   if (!user) return null;
-  let shouldShowPremium = [PlanType.PREMIUM, PlanType.PRO].includes(repoDetails.plan_type);
-  shouldShowPremium = shouldShowPremium || user.countRepoGen > 0;
 
-  let maxFilesForFreeRepo = 3;
-    if(repoDetails.plan_type === PlanType.FREE) {
-      if(repoDetails.is_private) {
-        maxFilesForFreeRepo = 3;
-      }
-      else {
-        maxFilesForFreeRepo = 10;
-      }
-    }
+  // Function to trigger the overall analysis
+  const runFullAnalysis = () => {
+    setHasRunAnalysis(true);
+  };
 
-  let additionalMessage = `(Max of ${maxFilesForFreeRepo} files can be documented for ${repoDetails.is_private?"'private' repo":"'public'"} repo)`;
-
-  if(repoDetails.plan_type != PlanType.FREE) {
-    additionalMessage = ``;
-  } else if(user.countRepoGen > 0) {
-    additionalMessage = `FullRepo Documentation limit: ${user.countRepoGen}`;
-  }
-
-  additionalMessage = `[${additionalMessage}]`
-
+  // Get language data from repoDetails if available
+  const languageData = repoDetails?.gitAppMetaData?.analysisReport?.programmingLanguages || {};
 
   return (
-    <BaseRow gutter={[16, 16]}>
-      <BaseCol span={24}>
-        {!shouldShowPremium ? (
-          <PremiumDocCard
-            title="Generate Docstrings"
-            docType="docstrings"
-            docBackendFn={triggerDocStringForEntireRepository}
-            docBackendFnStatus={getDocStringForEntireRepositoryStatus}
-            requiresPremiumAccess={true}
-            repoDetails={repoDetails}
-            additionalMessage={additionalMessage}
-          />
-        ) : (
-          <DocumentationCard
-            title="Generate Docstrings"
-            docType="docstrings"
-            docBackendFn={triggerDocStringForEntireRepository}
-            docBackendFnStatus={getDocStringForEntireRepositoryStatus}
-            repoDetails={repoDetails}
-            additionalMessage={additionalMessage}
-          />
+    <TerminalContainer>
+      <DashboardContainer>
+        {!hasRunAnalysis && (
+          <AnalysisPrompt>
+            <Typography.Text className="title">
+              Repository Documentation Analysis
+            </Typography.Text>
+            <div className="description">
+              Run an analysis to see detailed documentation metrics for your repository
+            </div>
+            <Button 
+              type="primary" 
+              icon={<ScanOutlined />}
+              onClick={runFullAnalysis}
+            >
+              Run Full Documentation Analysis
+            </Button>
+          </AnalysisPrompt>
         )}
-      </BaseCol>
-
-      <BaseCol span={24}>
-        <DocumentationCard
-          title="Generate Architecture Documentation"
-          docType="architecture"
-          docBackendFn={triggerArchDoc}
-          docBackendFnStatus={getArchDocStatus}
-          repoDetails={repoDetails}
-        />
-      </BaseCol>
-      <BaseCol span={24}>
-        <DocumentationCard
-          title="Generate API Documentation"
-          docType="api"
-          docBackendFn={triggerAPIDoc}
-          docBackendFnStatus={getAPIDocStatus}
-          repoDetails={repoDetails}
-        />
-      </BaseCol>
-
-      {/* 
-          <BaseCol>
-            <DocumentationCard
-              title="Generate API Documentation"
-              docType="api"
-              docBackendFn={triggerDocStringForEntireRepository}
-              docBackendFnStatus={getDocStringForEntireRepositoryStatus}
+      
+        {/* Repository Metrics Overview */}
+        <BaseRow gutter={[0, 24]}>
+          <BaseCol span={24}>
+            <RepoMetricsCards 
+              repoDetails={repoDetails} 
             />
           </BaseCol>
-        */}
-    </BaseRow>
+        </BaseRow>
+        
+        <StyledDivider />
+        
+        {/* Documentation Tools Section with Documentation Insights */}
+        <BaseRow gutter={[24, 24]}>
+          <BaseCol xs={24} lg={16}>
+            <DocumentationTools repoDetails={repoDetails} />
+          </BaseCol>
+          <BaseCol xs={24} lg={8}>
+            <DocumentationInsights repoDetails={repoDetails} />
+          </BaseCol>
+        </BaseRow>
+      </DashboardContainer>
+    </TerminalContainer>
   );
 };
