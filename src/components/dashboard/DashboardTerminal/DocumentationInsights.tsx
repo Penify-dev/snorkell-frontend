@@ -107,23 +107,31 @@ const DocumentationInsights: React.FC<DocumentationInsightsProps> = ({ repoDetai
   // Calculate documentation health score
   const calculateHealthScore = (): number => {
     if (!hasData || !basicFuncDocAnalysis) return 0;
-    
-    const docCoverage = basicFuncDocAnalysis.totalFunctions > 0 
-      ? (basicFuncDocAnalysis.totalDocumented / basicFuncDocAnalysis.totalFunctions) * 100 
-      : 0;
-    
-    const outdatedFactor = advancedFuncDocAnalysis?.outdatedDocCount && basicFuncDocAnalysis.totalDocumented > 0
-      ? 1 - (advancedFuncDocAnalysis.outdatedDocCount / basicFuncDocAnalysis.totalDocumented) * 0.5
+  
+    const { totalFunctions, totalDocumented } = basicFuncDocAnalysis;
+    const outdatedCount = advancedFuncDocAnalysis?.outdatedDocCount ?? 0;
+    const readmeQualityScore = readmeAnalysis?.calculatedQualityScore ?? 50;
+  
+    // 1. Documentation coverage (0-1)
+    const docCoverage = totalFunctions > 0 ? totalDocumented / totalFunctions : 0;
+  
+    // 2. Outdated documentation penalty (0.5 to 1)
+    const outdatedPenalty = totalDocumented > 0
+      ? 1 - (outdatedCount / totalDocumented) * 0.5
       : 1;
-    
-    const readmeFactor = readmeAnalysis?.calculatedQualityScore
-      ? readmeAnalysis.calculatedQualityScore / 100
-      : 0.5;
-    
-    // Weight: 50% doc coverage, 30% outdated docs, 20% readme quality
-    const health = (docCoverage * 0.5 * outdatedFactor) + (readmeFactor * 20);
-    return Math.min(Math.max(health, 0), 100);
+  
+    // 3. README score normalized (0 to 1)
+    const readmeFactor = Math.min(Math.max(readmeQualityScore / 100, 0), 1);
+  
+    // Final weighted score
+    const health = 
+      (docCoverage * outdatedPenalty * 50) + // 50% weight
+      (readmeFactor * 20) +                  // 20% weight
+      (docCoverage * 30);                   // 30% direct weight for just having coverage
+  
+    return Math.round(Math.min(Math.max(health, 0), 100));
   };
+  
   
   const healthScore = calculateHealthScore();
   

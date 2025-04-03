@@ -647,6 +647,51 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     };
   }
 
+  // Check if there's an ongoing job on component mount (for handling page refreshes)
+  useEffect(() => {
+    if (orgName && id && repoName) {
+      // Check if there's a job in progress when component mounts
+      docBackendFnStatus(orgName, id, repoName)
+        .then((resp) => {
+          // If there is an ongoing job, set the appropriate states
+          if (resp.in_progress) {
+            setIsTerminalOpen(true);
+            setIsStarted({
+              message: resp.message || '',
+              inProgress: true,
+              percentage: resp.percentage || 0,
+            });
+            
+            // Load any existing messages from localStorage or initialize with a system message
+            const existingMessages = terminalMessages.length > 1 
+              ? terminalMessages 
+              : [
+                  {
+                    content: `Restoring ${docType} Documentation Generator session...`,
+                    type: MessageType.SYSTEM,
+                    timestamp: new Date(),
+                    id: uuidv4()
+                  }
+                ];
+            
+            // Add a message about restoring session after page refresh
+            const resumeMessage = {
+              content: `Documentation generation in progress (${resp.percentage}% complete). Session restored after page refresh.`,
+              type: MessageType.INFO,
+              timestamp: new Date(),
+              id: uuidv4()
+            };
+            
+            setTerminalMessages([...existingMessages, resumeMessage]);
+            saveMessagesToLocalStorage([...existingMessages, resumeMessage]);
+          }
+        })
+        .catch((err) => {
+          console.error('Error checking job status on mount:', err);
+        });
+    }
+  }, [orgName, id, repoName, docBackendFnStatus, docType]);
+
   return (
     <>
     <InfoSection>
