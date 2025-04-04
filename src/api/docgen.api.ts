@@ -75,32 +75,38 @@ export const triggerAnalysisRepo = (
   orgName: string,
   repoAccessKey: number,
   repoName: string,
-  analysiType?: string,
+  analysisType?: string,
 ): Promise<{ message: string; in_progress: boolean }> => {
   const data = buildDocGenData(`${repoAccessKey}`, orgName, repoName);
   let url = `/v1/git/analyze/repo`;
-  url = analysiType ? `${url}/${analysiType}` : url;
+  // Only append analysisType to URL if it's provided and not empty
+  url = analysisType && analysisType.trim() !== '' ? `${url}/${analysisType}` : url;
   return httpApi.post<{ message: string; in_progress: boolean }>(url, { ...data }).then(({ data }) => data);
 };
 
-export const getAnanlysisRepoStatus = (orgName: string, repoAccessKey: number, repoName: string, analysiType?: string,): Promise<DocGenReponse> => {
+export const getAnanlysisRepoStatus = (
+  orgName: string, 
+  repoAccessKey: number, 
+  repoName: string, 
+  analysisType?: string
+): Promise<DocGenReponse> => {
   const data = buildDocGenData(`${repoAccessKey}`, orgName, repoName);
   let url = `/v1/git/analyze/repo`;
-  url = analysiType ? `${url}/${analysiType}` : url;
+  // Only append analysisType to URL if it's provided and not empty
+  url = analysisType && analysisType.trim() !== '' ? `${url}/${analysisType}` : url;
   url = `${url}/status`;
-  return httpApi.post<DocGenReponse>(url, { ...data }).then(({ data }) => data); // Extract the message property
+  return httpApi.post<DocGenReponse>(url, { ...data }).then(({ data }) => data);
 };
-
 
 // Function to fetch function details for a repository
 export const getAdvancedRepoAnalysisDetails = (
   orgName: string, repoName: string,
-  analysiType: string,
+  analysisType: string,
 ): Promise<FunctionDetail[] | Record<string, string>> => {
   console.log("orgName", orgName);
   console.log("repoName", repoName);
   const data = buildDocGenData("", orgName, repoName);
-  const url = `/v1/git/analyze/repo/${analysiType}/details`;
+  const url = `/v1/git/analyze/repo/${analysisType}/details`;
   
   return httpApi.post<FunctionDetail[] | Record<string, string>>(url, { ...data }).then(({ data }) => data); // Extract the message 
 };

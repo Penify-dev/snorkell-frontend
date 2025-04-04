@@ -44,9 +44,10 @@ interface RepoMetricsCardsProps {
     readmeScore: number;
     codeCoverage: number;
   };
+  onRunFullAnalysis?: (func: () => void) => void; // Change to pass the function instead
 }
 
-const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails }) => {
+const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunFullAnalysis }) => {
   const [hasRepoAnalysis, setHasRepoAnalysis] = useState(false);
   const [hasAdvancedRepoAnalysis, setHasAdvancedRepoAnalysis] = useState(false);
   const [hasReadMeAnalysis, setHasReadmeAnalysis] = useState(false);
@@ -410,6 +411,95 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails }) => {
   const getLanguageColor = (language: string): string => {
     return languageColors[language] || languageColors.default;
   };
+
+  // Function to run full documentation analysis
+  const runFullDocumentationAnalysis = async () => {
+    setIsTerminalVisible(true);
+    clearTerminalMessages();
+    
+    // Set all analysis states to loading
+    setIsRepoAnalyzing(true);
+    setIsAdvancedRepoAnalyzing(true);
+    setIsReadMeAnalyzing(true);
+    
+    // Reset the analysis flags
+    setHasRepoAnalysis(false);
+    setHasAdvancedRepoAnalysis(false);
+    setHasReadmeAnalysis(false);
+    
+    const orgName = repoDetails?.organizationName;
+    const id = repoDetails?.installationId;
+    const repoName = repoDetails?.repoName;
+    
+    addTerminalMessage(`Starting full documentation analysis for ${orgName}/${repoName}`, MessageType.SYSTEM);
+    setCurrentAnalysisType("fullAnalysis");
+    
+    try {
+      // First trigger basic doc analysis
+      addTerminalMessage(`Triggering Full Documentation analysis...`, MessageType.INFO);
+      await triggerAnalysisRepo(orgName || '', id, repoName || '', "full");
+      
+      addTerminalMessage(`All analysis tasks triggered successfully`, MessageType.SUCCESS);
+    } catch (error) {
+      console.error('Error triggering full analysis:', error);
+      addTerminalMessage(`Error triggering analysis: ${error}`, MessageType.ERROR);
+      
+      // Reset loading states on error
+      setIsRepoAnalyzing(false);
+      setIsAdvancedRepoAnalyzing(false);
+      setIsReadMeAnalyzing(false);
+      return;
+    }
+    
+    let interval: NodeJS.Timeout | null = null;
+    
+    const checkAllProgress = async () => {
+      try {
+        // Check basic doc status
+        const basicResp = await getAnanlysisRepoStatus(orgName || '', id, repoName || '', "full");
+        setProgress(basicResp.percentage);
+        if (basicResp.message === 'COMPLETE' || basicResp.message === 'TERMINATED') {
+            setHasRepoAnalysis(true);
+          setIsRepoAnalyzing(false);
+          addTerminalMessage(`Basic documentation analysis completed`, MessageType.SUCCESS);
+          
+          // Update metrics from basic analysis
+          if (basicResp.output) {
+            const report = basicResp.output as AnalysisReport;
+            updateMetricsFromReport(report);
+          }
+          if (interval) {
+            clearInterval(interval);
+          }
+          addTerminalMessage(`Full documentation analysis completed successfully!`, MessageType.SUCCESS);
+          setProgress(100);
+        }
+
+      } catch (err) {
+        console.error('Error checking status:', err);
+        addTerminalMessage(`Error checking status: ${err}`, MessageType.ERROR);
+      }
+    };
+    
+    // Start checking progress
+    addTerminalMessage(`Checking analysis progress...`, MessageType.COMMAND);
+    interval = setInterval(checkAllProgress, 5000);
+    
+    // Return cleanup function
+    return () => {
+      if (interval) {
+        clearInterval(interval);
+      }
+    };
+  };
+  
+  // Expose runFullDocumentationAnalysis to parent component using useEffect
+  React.useEffect(() => {
+    if (onRunFullAnalysis) {
+      // Pass the function to the parent component
+      onRunFullAnalysis(runFullDocumentationAnalysis);
+    }
+  }, [onRunFullAnalysis]);
 
   return (
     <>

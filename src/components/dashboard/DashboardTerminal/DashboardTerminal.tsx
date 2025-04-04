@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Row, Col, Typography, Space, Divider, Button } from 'antd';
 import styled from 'styled-components';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
@@ -67,12 +67,23 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
   console.log('hasAnalusisReport', hasAnalysisReport);
   const [hasRunAnalysis, setHasRunAnalysis] = useState(hasAnalysisReport);
   
-  if (!user) return null;
+  // Create a ref to store the runFullAnalysis function from RepoMetricsCards
+  const repoMetricsRef = useRef<(() => void) | null>(null);
+  
+  // Function to receive the runFullDocumentationAnalysis function from RepoMetricsCards
+  const setRunFullAnalysisFunction = (func: () => void) => {
+    repoMetricsRef.current = func;
+  };
 
   // Function to trigger the overall analysis
   const runFullAnalysis = () => {
+    if (repoMetricsRef.current) {
+      repoMetricsRef.current(); // This will call runFullDocumentationAnalysis in RepoMetricsCards
+    }
     setHasRunAnalysis(true);
   };
+
+  if (!user) return null;
 
   // Get language data from repoDetails if available
   const languageData = repoDetails?.gitAppMetaData?.analysisReport?.programmingLanguages || {};
@@ -103,6 +114,7 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
           <BaseCol span={24}>
             <RepoMetricsCards 
               repoDetails={repoDetails} 
+              onRunFullAnalysis={setRunFullAnalysisFunction}
             />
           </BaseCol>
         </BaseRow>
