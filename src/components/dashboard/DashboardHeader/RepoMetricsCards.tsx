@@ -437,7 +437,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
     try {
       // First trigger basic doc analysis
       addTerminalMessage(`Triggering Full Documentation analysis...`, MessageType.INFO);
-      await triggerAnalysisRepo(orgName || '', id, repoName || '', "full");
+      await triggerAnalysisRepo(orgName || '', id, repoName || '', "fullAnalysis");
       
       addTerminalMessage(`All analysis tasks triggered successfully`, MessageType.SUCCESS);
     } catch (error) {
@@ -456,7 +456,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
     const checkAllProgress = async () => {
       try {
         // Check basic doc status
-        const basicResp = await getAnanlysisRepoStatus(orgName || '', id, repoName || '', "full");
+        const basicResp = await getAnanlysisRepoStatus(orgName || '', id, repoName || '', "fullAnalysis");
         setProgress(basicResp.percentage);
         if (basicResp.message === 'COMPLETE' || basicResp.message === 'TERMINATED') {
             setHasRepoAnalysis(true);
