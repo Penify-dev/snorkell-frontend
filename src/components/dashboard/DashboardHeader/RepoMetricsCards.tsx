@@ -77,9 +77,9 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails }) => {
   // Use state for metrics instead of variables
   const [totalFunctions, setTotalFunctions] = useState(-1);
   const [documentedFunctions, setDocumentedFunctions] = useState(-1);
-  const [outdatedDocs, setOutdatedDocs] = useState(-1);
+  const [outdatedDocs, setOutdatedDocs] = useState(0);
   const [urgentDocs, setUrgentDocs] = useState(0); // New state for urgent docs
-  const [readmeScore, setReadmeScore] = useState(-1);
+  const [readmeScore, setReadmeScore] = useState(0);
   const [codeCoverage, setCodeCoverage] = useState(-1);
 
   // Basic function doc analysis from repo details

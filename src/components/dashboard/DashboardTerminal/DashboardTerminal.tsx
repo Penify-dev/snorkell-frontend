@@ -59,7 +59,13 @@ interface DashboardTerminalProps {
 export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetails }) => {
   const user = useAppSelector((state) => state.user.user);
   const { t } = useTranslation();
-  const [hasRunAnalysis, setHasRunAnalysis] = useState(repoDetails?.gitAppMetaData?.analysisReport !== null);
+  let hasAnalysisReport = false;
+  if (repoDetails?.gitAppMetaData?.analysisReport) {
+    hasAnalysisReport = true;
+  }
+  console.log('repoDetails', repoDetails);
+  console.log('hasAnalusisReport', hasAnalysisReport);
+  const [hasRunAnalysis, setHasRunAnalysis] = useState(hasAnalysisReport);
   
   if (!user) return null;
 

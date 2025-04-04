@@ -52,51 +52,51 @@ interface CustomTerminalProps {
 }
 
 // Update the TerminalWrapper styled component to handle modal mode
-const TerminalWrapper = styled.div<{ height?: string; fullscreen?: string; isModal?: string; visible?: string }>`
+const TerminalWrapper = styled.div<{ height?: string; fullscreen?: string; $isModal?: string; visible?: string }>`
   font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
   background-color: #1e1e1e;
   border-radius: ${props => props.fullscreen === 'true' ? '0' : '8px'};
   overflow: hidden;
-  display: ${props => props.isModal === 'true' && props.visible !== 'true' ? 'none' : 'flex'};
+  display: ${props => props.$isModal === 'true' && props.visible !== 'true' ? 'none' : 'flex'};
   flex-direction: column;
   height: ${props => {
     if (props.fullscreen === 'true') return '100vh';
-    if (props.isModal === 'true') return props.height || '500px';
+    if (props.$isModal === 'true') return props.height || '500px';
     return props.height || '300px';
   }};
-  margin: ${props => props.fullscreen === 'true' ? '0' : props.isModal === 'true' ? '0' : '16px'};
-  box-shadow: ${props => props.isModal === 'true' ? '0 4px 25px rgba(0, 0, 0, 0.3)' : '0 4px 12px rgba(0, 0, 0, 0.15)'};
+  margin: ${props => props.fullscreen === 'true' ? '0' : props.$isModal === 'true' ? '0' : '16px'};
+  box-shadow: ${props => props.$isModal === 'true' ? '0 4px 25px rgba(0, 0, 0, 0.3)' : '0 4px 12px rgba(0, 0, 0, 0.15)'};
   border: 1px solid #333;
   position: ${props => {
     if (props.fullscreen === 'true') return 'fixed';
-    if (props.isModal === 'true') return 'fixed';
+    if (props.$isModal === 'true') return 'fixed';
     return 'relative';
   }};
   top: ${props => {
     if (props.fullscreen === 'true') return '0';
-    if (props.isModal === 'true') return '50%';
+    if (props.$isModal === 'true') return '50%';
     return 'auto';
   }};
   left: ${props => {
     if (props.fullscreen === 'true') return '0';
-    if (props.isModal === 'true') return '50%';
+    if (props.$isModal === 'true') return '50%';
     return 'auto';
   }};
   right: ${props => props.fullscreen === 'true' ? '0' : 'auto'};
   bottom: ${props => props.fullscreen === 'true' ? '0' : 'auto'};
   z-index: ${props => {
     if (props.fullscreen === 'true') return '9999';
-    if (props.isModal === 'true') return '1000';
+    if (props.$isModal === 'true') return '1000';
     return 'auto';
   }};
   width: ${props => {
     if (props.fullscreen === 'true') return '100%';
-    if (props.isModal === 'true') return '800px';
+    if (props.$isModal === 'true') return '800px';
     return 'auto';
   }};
-  transform: ${props => props.isModal === 'true' ? 'translate(-50%, -50%)' : 'none'};
-  max-height: ${props => props.isModal === 'true' ? '90vh' : 'none'};
-  max-width: ${props => props.isModal === 'true' ? '90vw' : 'none'};
+  transform: ${props => props.$isModal === 'true' ? 'translate(-50%, -50%)' : 'none'};
+  max-height: ${props => props.$isModal === 'true' ? '90vh' : 'none'};
+  max-width: ${props => props.$isModal === 'true' ? '90vw' : 'none'};
 `;
 
 const TerminalHeader = styled.div`
@@ -404,7 +404,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
       <TerminalWrapper 
         height={height} 
         fullscreen={isFullscreen ? 'true' : 'false'}
-        isModal={isModal ? 'true' : 'false'}
+        $isModal={isModal ? 'true' : 'false'}
         visible={visible ? 'true' : 'false'}
       >
         <TerminalHeader>

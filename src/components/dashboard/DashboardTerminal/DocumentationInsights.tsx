@@ -212,15 +212,6 @@ const DocumentationInsights: React.FC<DocumentationInsightsProps> = ({ repoDetai
   
   const insights = generateInsights();
   
-  const handleAnalyze = () => {
-    setIsLoading(true);
-    // In a real implementation, you would call your analysis API here
-    setTimeout(() => {
-      setIsLoading(false);
-      setHasData(true);
-    }, 2000);
-  };
-  
   return (
     <InsightsCard
       title={
@@ -241,14 +232,6 @@ const DocumentationInsights: React.FC<DocumentationInsightsProps> = ({ repoDetai
             description="No documentation analysis data" 
             image={Empty.PRESENTED_IMAGE_SIMPLE} 
           />
-          <Button 
-            type="primary" 
-            icon={<ScanOutlined />} 
-            onClick={handleAnalyze}
-            style={{ marginTop: 16 }}
-          >
-            Analyze Documentation Health
-          </Button>
         </NoDataContainer>
       ) : (
         <>
