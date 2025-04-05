@@ -123,6 +123,15 @@ export const AppRouter: React.FC = () => {
             />
 
             <Route
+              path={`${DOC_GEN_DASHBOARD_REPO_PATH}lro`}
+              element={
+                <RequireAuth>
+                  <DocGenContent />
+                </RequireAuth>
+              }
+            />
+
+            <Route
               path={DOC_GEN_DASHBOARD_ORG_PATH}
               element={
                 <RequireAuth>

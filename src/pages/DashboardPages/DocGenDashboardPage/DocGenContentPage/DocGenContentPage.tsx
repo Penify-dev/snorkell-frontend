@@ -1,20 +1,42 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Tabs } from 'antd';
 import { PageTitle } from '@app/components/common/PageTitle/PageTitle';
 import { DashboardWrapper } from '@app/components/dashboard/DashboardWrapper';
 import { DashboardContent } from '@app/components/dashboard/DashboardContent/DashboardContent';
 import { LroJobsContent } from '@app/components/lro/LroJobsContent';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
 const { TabPane } = Tabs;
 
 const DocGenContentPage: React.FC = () => {
   const { t } = useTranslation();
-  const [activeTab, setActiveTab] = useState('1');
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { orgName, repoName } = useParams();
+  
+  // Determine initial active tab based on URL
+  const isLroTab = location.pathname.endsWith('/lro');
+  const [activeTab, setActiveTab] = useState(isLroTab ? '2' : '1');
   
   const handleTabChange = (key: string) => {
     setActiveTab(key);
+    
+    // Update URL based on selected tab
+    if (key === '2') {
+      navigate(`/repositores/${orgName}/${repoName}/lro`);
+    } else {
+      navigate(`/repositores/${orgName}/${repoName}/`);
+    }
   };
+  
+  // Update active tab if URL changes
+  useEffect(() => {
+    const shouldBeActive = location.pathname.endsWith('/lro') ? '2' : '1';
+    if (activeTab !== shouldBeActive) {
+      setActiveTab(shouldBeActive);
+    }
+  }, [location.pathname]);
   
   return (
     <>
@@ -22,7 +44,7 @@ const DocGenContentPage: React.FC = () => {
 
       <DashboardWrapper>
         <Tabs 
-          defaultActiveKey="1" 
+          activeKey={activeTab}
           onChange={handleTabChange} 
           type="card"
           style={{ marginBottom: '16px' }}

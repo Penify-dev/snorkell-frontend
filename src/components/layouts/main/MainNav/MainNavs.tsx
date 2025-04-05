@@ -66,7 +66,7 @@ export const MainNavs: React.FC = () => {
       const currentPath = `/${segments.slice(0, index + 1).join('/')}`;
       let breadcrumbName = pathToBreadcrumbMap[currentPath];
 
-      if (!breadcrumbName && currentPath.includes('/repositores')) {
+      if (!breadcrumbName && currentPath.includes('/repositories')) {
         breadcrumbName = segment;
       }
 
