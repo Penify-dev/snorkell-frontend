@@ -4,6 +4,7 @@ import { PlayCircleOutlined, LoadingOutlined } from '@ant-design/icons';
 import styled from 'styled-components';
 import { LroJob, LroJobState, getLroJobs } from '@app/api/lro.api';
 import { LroJobTerminalModal } from './LroJobTerminalModal';
+import { useParams } from 'react-router-dom';
 
 const StyledCard = styled(Card)`
   border-radius: 0.625rem;
@@ -11,6 +12,10 @@ const StyledCard = styled(Card)`
 `;
 
 export const LroJobsContent: React.FC = () => {
+  const { repoName, orgName } = useParams();
+  if (!repoName || !orgName) {
+    throw new Error('Repository name and organization name are required');
+  }
   const [jobs, setJobs] = useState<LroJob[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedJob, setSelectedJob] = useState<LroJob | null>(null);
@@ -18,7 +23,7 @@ export const LroJobsContent: React.FC = () => {
 
   const fetchJobs = async () => {
     try {
-      const data = await getLroJobs();
+      const data = await getLroJobs(orgName, repoName);
       setJobs(data);
     } catch (error) {
       console.error('Failed to fetch LRO jobs:', error);
@@ -29,12 +34,12 @@ export const LroJobsContent: React.FC = () => {
 
   useEffect(() => {
     fetchJobs();
-    
+
     // Refresh jobs every 30 seconds
     const intervalId = setInterval(() => {
       fetchJobs();
     }, 30000);
-    
+
     return () => clearInterval(intervalId);
   }, []);
 
@@ -105,10 +110,12 @@ export const LroJobsContent: React.FC = () => {
       render: (_: any, record: LroJob) => (
         <Space>
           <Tooltip title="Open in Terminal">
-            <Button 
-              type="primary" 
-              shape="circle" 
-              icon={record.state === LroJobState.RUNNING ? <LoadingOutlined /> : <PlayCircleOutlined />} 
+            <Button
+              type="primary"
+              shape="circle"
+              icon={
+                record.state === LroJobState.RUNNING ? <LoadingOutlined /> : <PlayCircleOutlined />
+              }
               size="small"
               onClick={() => handleOpenTerminal(record)}
               disabled={record.state === LroJobState.RUNNING}
@@ -122,7 +129,7 @@ export const LroJobsContent: React.FC = () => {
   return (
     <>
       <StyledCard>
-        <Table 
+        <Table
           dataSource={jobs}
           columns={columns}
           rowKey="id"
@@ -131,7 +138,7 @@ export const LroJobsContent: React.FC = () => {
           scroll={{ x: 1000 }}
         />
       </StyledCard>
-      
+
       {selectedJob && (
         <LroJobTerminalModal
           job={selectedJob}

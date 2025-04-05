@@ -32,8 +32,8 @@ export interface LroJob {
   updated_at?: string;
 }
 
-export const getLroJobs = (): Promise<LroJob[]> => {
-  return httpApi.get<LroJob[]>('/v1/lro/list').then(({ data }) => data);
+export const getLroJobs = (orgName: string, repoName: string): Promise<LroJob[]> => {
+  return httpApi.get<LroJob[]>(`/v1/lro/list?orgName=${orgName}&repoName=${repoName}`).then(({ data }) => data);
 };
 
 export const reopenLroJob = (jobId: number): Promise<{ message: string }> => {
