@@ -114,6 +114,16 @@ const TerminalTitle = styled(Typography.Text)`
   font-size: 14px;
 `;
 
+const ProgressIndicator = styled.div<{ $percentage: number }>`
+  height: 2px;
+  background-color: #1890ff;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: ${props => `${props.$percentage}%`};
+  transition: width 0.3s ease;
+`;
+
 const HeaderButtons = styled.div`
   display: flex;
   gap: 8px;
@@ -409,7 +419,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
       >
         <TerminalHeader>
           <TerminalTitle>
-            {title} {percentageCompleted > -1 ? `(${percentageCompleted}%)` : ''}
+            {title} {percentageCompleted > 0 ? `(${percentageCompleted}%)` : ''}
           </TerminalTitle>
           <HeaderButtons>
             {/* Force Stop Button - Only show when a process is running and onTerminate is provided */}
@@ -473,6 +483,10 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
             )}
           </HeaderButtons>
         </TerminalHeader>
+        
+        {percentageCompleted > 0 && (
+          <ProgressIndicator $percentage={percentageCompleted} />
+        )}
         
         <TerminalContent ref={contentRef}>
           {messages.length > 0 ? (
