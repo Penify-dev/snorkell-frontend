@@ -91,6 +91,14 @@ const Redirector: React.FC<{ to: string }> = ({ to }) => {
   return null;
 };
 
+/**
+ * A React functional component that sets up the main application router.
+ *
+ * This component renders the entire application's route structure, including both public and protected routes.
+ * Public routes are accessible to all users, while protected routes require authentication.
+ *
+ * @returns {JSX.Element} - The JSX element representing the application router.
+ */
 export const AppRouter: React.FC = () => {
   const protectedLayout = (
     <RequireAuth>
