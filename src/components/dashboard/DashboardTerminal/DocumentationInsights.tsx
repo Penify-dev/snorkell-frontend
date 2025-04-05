@@ -11,6 +11,7 @@ import {
 } from '@ant-design/icons';
 import styled from 'styled-components';
 import { GitAppUsageType } from '@app/api/git.api';
+import { c } from 'node_modules/vite/dist/node/types.d-aGj9QkWt';
 
 const { Text, Title } = Typography;
 
@@ -110,7 +111,7 @@ const DocumentationInsights: React.FC<DocumentationInsightsProps> = ({ repoDetai
   
     const { totalFunctions, totalDocumented } = basicFuncDocAnalysis;
     const outdatedCount = advancedFuncDocAnalysis?.outdatedDocCount ?? 0;
-    const readmeQualityScore = readmeAnalysis?.calculatedQualityScore ?? 50;
+    const readmeQualityScore = readmeAnalysis?.calculatedQualityScore ?? 0;
   
     // 1. Documentation coverage (0-1)
     const docCoverage = totalFunctions > 0 ? totalDocumented / totalFunctions : 0;
@@ -128,6 +129,16 @@ const DocumentationInsights: React.FC<DocumentationInsightsProps> = ({ repoDetai
       (docCoverage * outdatedPenalty * 50) + // 50% weight
       (readmeFactor * 20) +                  // 20% weight
       (docCoverage * 30);                   // 30% direct weight for just having coverage
+
+    console.log('Health Score:', health);
+    console.log('Documentation Coverage:', docCoverage);
+    console.log('Outdated Penalty:', outdatedPenalty);
+    console.log('README Quality Score:', readmeQualityScore);
+    console.log('Readme Factor:', readmeFactor);
+    console.log('Total Functions:', totalFunctions);
+    console.log('Total Documented:', totalDocumented);
+    console.log('Outdated Count:', outdatedCount);
+    console.log('Health:', health);
   
     return Math.round(Math.min(Math.max(health, 0), 100));
   };
