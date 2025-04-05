@@ -21,19 +21,19 @@ export const LroJobTerminalModal: React.FC<LroJobTerminalModalProps> = ({ job, v
     // Add initial job information to terminal
     const initialMessages: TerminalMessage[] = [
       {
-        content: `Loading LRO job #${job.id} - ${job.job_type}`,
+        content: `Loading LRO job #${job.id} - ${job.jobType}`,
         type: MessageType.SYSTEM,
         timestamp: new Date(),
         id: uuidv4()
       },
       {
-        content: `Organization: ${job.organization_name}`,
+        content: `Organization: ${job.organizationName}`,
         type: MessageType.INFO,
         timestamp: new Date(),
         id: uuidv4()
       },
       {
-        content: `Repository: ${job.repo_name}`,
+        content: `Repository: ${job.repoName}`,
         type: MessageType.INFO,
         timestamp: new Date(),
         id: uuidv4()
@@ -241,7 +241,7 @@ export const LroJobTerminalModal: React.FC<LroJobTerminalModalProps> = ({ job, v
   return (
     <CustomTerminal
       messages={messages}
-      title={`Job #${job.id}: ${job.job_type}`}
+      title={`Job #${job.id}: ${job.jobType}`}
       onClear={() => setMessages([])}
       isModal={true}
       visible={visible}

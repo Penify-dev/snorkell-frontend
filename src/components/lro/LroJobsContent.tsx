@@ -72,21 +72,9 @@ export const LroJobsContent: React.FC = () => {
       width: 80,
     },
     {
-      title: 'Organization',
-      dataIndex: 'organization_name',
-      key: 'organization_name',
-      width: 150,
-    },
-    {
-      title: 'Repository',
-      dataIndex: 'repo_name',
-      key: 'repo_name',
-      width: 150,
-    },
-    {
       title: 'Job Type',
-      dataIndex: 'job_type',
-      key: 'job_type',
+      dataIndex: 'jobType',
+      key: 'jobType',
       width: 180,
     },
     {
@@ -98,8 +86,8 @@ export const LroJobsContent: React.FC = () => {
     },
     {
       title: 'Created At',
-      dataIndex: 'created_at',
-      key: 'created_at',
+      dataIndex: 'createdAt',
+      key: 'createdAt',
       width: 180,
       render: (date: string) => new Date(date).toLocaleString(),
     },

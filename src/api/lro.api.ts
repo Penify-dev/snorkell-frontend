@@ -19,17 +19,17 @@ export enum GitVendor {
 
 export interface LroJob {
   id: number | null;
-  user_id: number;
-  organization_name: string;
-  repo_name: string;
+  userId: number;
+  organizationName: string;
+  repoName: string;
   track?: string;
-  extra_key?: string;
+  extraKey?: string;
   vendor: GitVendor;
   state: LroJobState;
-  job_type: string;
+  jobType: string;
   message?: string;
-  created_at?: string;
-  updated_at?: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export const getLroJobs = (orgName: string, repoName: string): Promise<LroJob[]> => {
