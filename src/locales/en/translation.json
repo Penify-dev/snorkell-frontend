@@ -22,6 +22,7 @@
     "inactive": "Inactive",
     "active": "Active",
     "created": "Created",
+    "createFirst": "No Keys Found",
     "lastUsed": "Last Used",
     "securityBestPractices": "Security",
     "generateNew": "Generate New Key",

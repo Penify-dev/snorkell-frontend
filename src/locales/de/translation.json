@@ -20,6 +20,7 @@
     "search": "Search",
     "yourKeys": "Your API",
     "inactive": "Inactive",
+    "createFirst": "No Keys Found",
     "active": "Active",
     "created": "Created",
     "lastUsed": "Last Used",

@@ -3,7 +3,7 @@ import { useAppSelector } from '@app/hooks/reduxHooks';
 import { useResponsive } from '@app/hooks/useResponsive';
 import { BaseRow } from '../common/BaseRow/BaseRow';
 import { BaseCol } from '../common/BaseCol/BaseCol';
-import { Typography, Empty, Skeleton, Segmented } from 'antd';
+import { Typography, Empty, Skeleton, Segmented, Button } from 'antd';
 import { ApiKeyList } from './ApiKeyList';
 import { useMounted } from '@app/hooks/useMounted';
 import { getApiTableData, ApiTableRow, Pagination } from '@app/api/apiToken.api';
@@ -79,27 +79,33 @@ export const ApiKeys: React.FC<ApiKeysProps> = ({ searchTerm = '', onCreateClick
     return true;
   });
 
-  const renderEmpty = () => (
-    <Empty
-      image={Empty.PRESENTED_IMAGE_SIMPLE}
-      description={
-        <span>
-          {apiKeys.error 
-            ? t('apiKeys.errorLoading') 
-            : filter !== 'all' || searchTerm 
-              ? t('apiKeys.noMatchingKeys') 
-              : t('apiKeys.noApiKeys')}
-        </span>
-      }
-      style={{ marginTop: '2rem' }}
-    >
-      {!apiKeys.error && !searchTerm && (
-        <BaseButton type="primary" onClick={onCreateClick}>
-          {t('apiKeys.createFirst')}
-        </BaseButton>
-      )}
-    </Empty>
-  );
+  const renderEmpty = () => {
+    const shouldShowCreateButton = !apiKeys.error && 
+      !searchTerm && 
+      (filter === 'all' || (filter === 'inactive' && !apiKeys.data.some(key => !key.isActive)));
+    
+    return (
+      <Empty
+        image={Empty.PRESENTED_IMAGE_SIMPLE}
+        description={
+          <span>
+            {apiKeys.error 
+              ? t('apiKeys.errorLoading') 
+              : filter !== 'all' || searchTerm 
+                ? t('apiKeys.noMatchingKeys') 
+                : t('apiKeys.noApiKeys')}
+          </span>
+        }
+        style={{ marginTop: '2rem' }}
+      >
+        {shouldShowCreateButton && (
+          <Button type="primary" onClick={onCreateClick}>
+            {t('apiKeys.createFirst')}
+          </Button>
+        )}
+      </Empty>
+    );
+  };
 
   return (
     <BaseRow gutter={[20, 20]} style={{ marginTop: '1rem' }}>
