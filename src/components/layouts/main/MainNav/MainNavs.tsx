@@ -18,6 +18,11 @@ const pathToBreadcrumbMap: Record<string, string> = {
   '/redeem-coupon': 'Coupons',
 };
 
+/**
+ * React functional component that renders the main navigation for repository pages.
+ *
+ * @returns {React.ReactNode} - The rendered React element.
+ */
 export const MainNavs: React.FC = () => {
   const location = useLocation();
   const { repoName, orgName } = useParams();
