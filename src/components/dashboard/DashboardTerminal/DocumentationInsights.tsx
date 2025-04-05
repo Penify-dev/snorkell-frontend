@@ -106,6 +106,12 @@ const DocumentationInsights: React.FC<DocumentationInsightsProps> = ({ repoDetai
   }, [basicFuncDocAnalysis, advancedFuncDocAnalysis, readmeAnalysis]);
   
   // Calculate documentation health score
+  /**
+   * Calculates the health score of a TypeScript project based on documentation coverage, outdated documentation penalty,
+   * and README quality.
+   *
+   * @returns {number} The calculated health score ranging from 0 to 100.
+   */
   const calculateHealthScore = (): number => {
     if (!hasData || !basicFuncDocAnalysis) return 0;
   
