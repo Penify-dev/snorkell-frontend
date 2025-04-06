@@ -359,7 +359,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
                   break;
                 default:
                   parseAndAddMessage(message);
-                  return;
+                  continue;
               }
               setTimeout(() => {
                 setLocalIsProcessing(false);

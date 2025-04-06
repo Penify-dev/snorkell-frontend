@@ -10,7 +10,7 @@ import {
   CodeOutlined
 } from '@ant-design/icons';
 import { AnalysisReport, BasicFunctionDocAnalysis, GitAppUsageType, FunctionDetail } from '@app/api/git.api';
-import { DocGenStatusReponse, getAnalysisRepoStatus, triggerAnalysisRepo, getAdvancedRepoAnalysisDetails } from '@app/api/docgen.api';
+import { DocGenStatusReponse, triggerAnalysisRepo, getAdvancedRepoAnalysisDetails, terminateAnalysisRepo, getAnalysisRepoStatus } from '@app/api/docgen.api';
 import DocumentationMetricsModal from './DocumentationMetricsModal';
 import OutdatedDocsModal from './OutdatedDocsModal'; // Import the OutdatedDocsModal
 import ReadmeAnalysisModal from './ReadmeAnalysisModal'; // Import the new ReadmeAnalysisModal
@@ -82,6 +82,8 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
   const [urgentDocs, setUrgentDocs] = useState(0); // New state for urgent docs
   const [readmeScore, setReadmeScore] = useState(0);
   const [codeCoverage, setCodeCoverage] = useState(-1);
+  const { repoName, organizationName: orgName } = repoDetails;
+  const [lroJobId, setLroJobId] = useState('');
 
   // Basic function doc analysis from repo details
   const [basicFuncDocAnalysis, setBasicFuncDocAnalysis] = useState<BasicFunctionDocAnalysis | undefined>(undefined);
@@ -160,7 +162,6 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
     setIsAnalyzing(true);
     hasReportAnalysis(false);
     const orgName = repoDetails?.organizationName;
-    const id = repoDetails?.installationId;
     const repoName = repoDetails?.repoName;
     
     // Set current analysis type and show terminal
@@ -175,96 +176,14 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
 
     try {
       addTerminalMessage(`Triggering analysis...`, MessageType.INFO);
-      await triggerAnalysisRepo(orgName || '', id, repoName || '', analysisType);
+      const response = await triggerAnalysisRepo(orgName || '', repoName || '', analysisType);
+      setLroJobId(response.lroJobId);
       addTerminalMessage(`Analysis triggered successfully`, MessageType.SUCCESS);
     } catch (error) {
       console.error('Error triggering analysis:', error);
       setIsAnalyzing(false);
       addTerminalMessage(`Error triggering analysis: ${error}`, MessageType.ERROR);
       return;
-    }
-    
-    let interval: NodeJS.Timeout | null = null;
-
-    const checkProgress = async () => {
-      try {
-        const resp: DocGenStatusReponse = await getAnalysisRepoStatus(orgName || '', id, repoName || '', analysisType);
-        setProgress(resp.percentage);
-        function processMessage(message: string) {
-          if (message === 'TERMINATED') {
-            setIsAnalyzing(false);
-            hasReportAnalysis(true);
-            if (interval) {
-              clearInterval(interval);
-            }
-            setProgress(100);
-          }
-          
-          if (message === 'COMPLETE') {
-            setIsAnalyzing(false);
-            hasReportAnalysis(true);
-            if (interval) {
-              clearInterval(interval);
-            }
-            setProgress(100);
-            addTerminalMessage(`Analysis completed successfully!`, MessageType.SUCCESS);
-            //type of resp.output is AnalysisReport
-            if (resp.output) {
-              addTerminalMessage(`Analysis report generated successfully`, MessageType.SUCCESS);
-              //typecast resp.output to AnalysisReport
-              const report = resp.output as AnalysisReport;
-              console.log('Analysis report:', report);
-              updateMetricsFromReport(report);
-            }
-          }
-        }
-        
-        if (resp.messages) {
-          // Process multiple messages if they exist
-          const allMessages = resp.messages.split('\n');
-          allMessages.forEach(msg => {
-            if (msg.trim()) {
-              // Try to parse message format if it uses our standard format
-              const parts = msg.split('::');
-              if (parts.length >= 3) {
-                const [messageType, timestamp, ...content] = parts;
-                const messageContent = content.join('::');
-                processMessage(messageContent);
-                
-                let type = MessageType.INFO;
-                switch(messageType) {
-                  case 'ERROR': type = MessageType.ERROR; break;
-                  case 'WARNING': type = MessageType.WARNING; break;
-                  case 'SUCCESS': type = MessageType.SUCCESS; break;
-                  case 'COMMAND': type = MessageType.COMMAND; break;
-                  case 'URL': type = MessageType.URL; break;
-                  case 'DEBUG': type = MessageType.DEBUG; break;
-                }
-                
-                addTerminalMessage(messageContent, type);
-              } else {
-                // Otherwise just add as regular info
-                addTerminalMessage(msg, MessageType.INFO);
-                processMessage(msg);
-              }
-            }
-          });
-        }
-      } catch (err) {
-        console.error('Error checking status:', err);
-        addTerminalMessage(`Error checking status: ${err}`, MessageType.ERROR);
-      }
-    }
-    
-    // Check progress
-    addTerminalMessage(`Checking analysis progress...`, MessageType.COMMAND);
-    interval = setInterval(checkProgress, 3000);
-    
-    // Return cleanup function
-    return () => {
-      if (interval) {
-        clearInterval(interval);
-      }
     }
   };
 
@@ -359,147 +278,10 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
   const handleClearTerminal = () => {
     clearTerminalMessages();
   };
-  
-  // Add a new function to terminate the current analysis process
-  const terminateAnalysis = async () => {
-    const orgName = repoDetails?.organizationName;
-    const id = repoDetails?.installationId;
-    const repoName = repoDetails?.repoName;
-    
-    // First add a message to the terminal to indicate termination request
-    addTerminalMessage("Attempting to terminate the current process...", MessageType.WARNING);
-    
-    try {
-      // Call the same status API but with "terminate" endpoint
-      let url = `/v1/git/analyze/repo`;
-      url = currentAnalysisType ? `${url}/${currentAnalysisType}` : url;
-      url = `${url}/terminate`; // Use "terminate" instead of "status"
-      
-      const data = {
-        repo_access_key: `${id}`,
-        git_repo: {
-          repo_name: repoName,
-          organization_name: orgName,
-        },
-        vendor: 'GITHUB',
-      };
-      
-      // Use the same API structure but with the terminate endpoint
-      const response = await httpApi.post(url, { ...data });
-      
-      if (response.status === 200) {
-        addTerminalMessage("Process termination request sent successfully", MessageType.SUCCESS);
-        
-        // Reset the analysis states based on current type
-        if (currentAnalysisType === "basicDoc") {
-          setIsRepoAnalyzing(false);
-        } else if (currentAnalysisType === "advancedDoc") {
-          setIsAdvancedRepoAnalyzing(false);
-        } else if (currentAnalysisType === "readme") {
-          setIsReadMeAnalyzing(false);
-        }
-      } else {
-        addTerminalMessage(`Failed to terminate process. Status: ${response.status}`, MessageType.ERROR);
-      }
-    } catch (error) {
-      console.error("Error terminating analysis:", error);
-      addTerminalMessage(`Error terminating process: ${error}`, MessageType.ERROR);
-    }
-  };
-
   // Function to get color for language
   const getLanguageColor = (language: string): string => {
     return languageColors[language] || languageColors.default;
   };
-
-  // Function to run full documentation analysis
-  const runFullDocumentationAnalysis = async () => {
-    setIsTerminalVisible(true);
-    clearTerminalMessages();
-    
-    // Set all analysis states to loading
-    setIsRepoAnalyzing(true);
-    setIsAdvancedRepoAnalyzing(true);
-    setIsReadMeAnalyzing(true);
-    
-    // Reset the analysis flags
-    setHasRepoAnalysis(false);
-    setHasAdvancedRepoAnalysis(false);
-    setHasReadmeAnalysis(false);
-    
-    const orgName = repoDetails?.organizationName;
-    const id = repoDetails?.installationId;
-    const repoName = repoDetails?.repoName;
-    
-    addTerminalMessage(`Starting full documentation analysis for ${orgName}/${repoName}`, MessageType.SYSTEM);
-    setCurrentAnalysisType("fullAnalysis");
-    
-    try {
-      // First trigger basic doc analysis
-      addTerminalMessage(`Triggering Full Documentation analysis...`, MessageType.INFO);
-      await triggerAnalysisRepo(orgName || '', id, repoName || '', "fullAnalysis");
-      
-      addTerminalMessage(`All analysis tasks triggered successfully`, MessageType.SUCCESS);
-    } catch (error) {
-      console.error('Error triggering full analysis:', error);
-      addTerminalMessage(`Error triggering analysis: ${error}`, MessageType.ERROR);
-      
-      // Reset loading states on error
-      setIsRepoAnalyzing(false);
-      setIsAdvancedRepoAnalyzing(false);
-      setIsReadMeAnalyzing(false);
-      return;
-    }
-    
-    let interval: NodeJS.Timeout | null = null;
-    
-    const checkAllProgress = async () => {
-      try {
-        // Check basic doc status
-        const basicResp = await getAnalysisRepoStatus(orgName || '', id, repoName || '', "fullAnalysis");
-        setProgress(basicResp.percentage);
-        if (basicResp.messages === 'COMPLETE' || basicResp.messages === 'TERMINATED') {
-            setHasRepoAnalysis(true);
-          setIsRepoAnalyzing(false);
-          addTerminalMessage(`Basic documentation analysis completed`, MessageType.SUCCESS);
-          
-          // Update metrics from basic analysis
-          if (basicResp.output) {
-            const report = basicResp.output as AnalysisReport;
-            updateMetricsFromReport(report);
-          }
-          if (interval) {
-            clearInterval(interval);
-          }
-          addTerminalMessage(`Full documentation analysis completed successfully!`, MessageType.SUCCESS);
-          setProgress(100);
-        }
-
-      } catch (err) {
-        console.error('Error checking status:', err);
-        addTerminalMessage(`Error checking status: ${err}`, MessageType.ERROR);
-      }
-    };
-    
-    // Start checking progress
-    addTerminalMessage(`Checking analysis progress...`, MessageType.COMMAND);
-    interval = setInterval(checkAllProgress, 5000);
-    
-    // Return cleanup function
-    return () => {
-      if (interval) {
-        clearInterval(interval);
-      }
-    };
-  };
-  
-  // Expose runFullDocumentationAnalysis to parent component using useEffect
-  React.useEffect(() => {
-    if (onRunFullAnalysis) {
-      // Pass the function to the parent component
-      onRunFullAnalysis(runFullDocumentationAnalysis);
-    }
-  }, [onRunFullAnalysis]);
 
   return (
     <>
@@ -821,9 +603,15 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
         isModal={true}
         visible={isTerminalVisible}
         onClose={handleCloseTerminal}
-        onTerminate={terminateAnalysis} // Add the terminate function
+        onTerminate={terminateAnalysisRepo}
+         // Add the terminate function
         isProcessing={isRepoAnalyzing || isAdvancedRepoAnalyzing || isReadMeAnalyzing} // Pass a boolean indicating if any process is running
         percentageCompleted={progress}
+        terminalKey={currentAnalysisType}
+        jobId={lroJobId}
+        orgName={orgName}
+        repoName={repoName}
+        statusCheckFn={getAnalysisRepoStatus}
       />
     </>
   );

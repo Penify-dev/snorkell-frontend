@@ -72,17 +72,18 @@ export const triggerAnalysisRepo = (
 export const getAnalysisRepoStatus = (
   orgName: string, 
   repoName: string, 
-  analysisType?: string
+  analysisType: string,
+  lroJobId: string,
 ): Promise<DocGenStatusReponse> => {
   const data = buildDocGenData(orgName, repoName);
   let url = `/v1/git/analyze/repo`;
   // Only append analysisType to URL if it's provided and not empty
   url = analysisType && analysisType.trim() !== '' ? `${url}/${analysisType}` : url;
-  url = `${url}/status`;
+  url = `${url}/status?jobId=${lroJobId}`;
   return httpApi.post<DocGenStatusReponse>(url, { ...data }).then(({ data }) => data);
 };
 
-export const terminateAnalysisRepoStatus = (
+export const terminateAnalysisRepo = (
   orgName: string, 
   repoName: string, 
   analysisType?: string
