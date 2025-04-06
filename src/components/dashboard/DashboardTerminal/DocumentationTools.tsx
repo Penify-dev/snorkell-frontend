@@ -11,18 +11,11 @@ import {
 } from '@ant-design/icons';
 import styled from 'styled-components';
 import DocumentationCard from './DocumentationCard';
-import { 
-  getAPIDocStatus, 
-  getArchDocStatus, 
-  getDocStringForEntireRepositoryStatus,
-  triggerAPIDoc, 
-  triggerArchDoc, 
-  triggerDocStringForEntireRepository 
-} from '@app/api/docgen.api';
 import { GitAppUsageType, PlanType } from '@app/api/git.api';
 import { useAppSelector } from '@app/hooks/reduxHooks';
 import BeforeAfterDocSlider from './BeforeAfterDocSlider';
 import { useParams } from 'react-router-dom';
+import { getDocGenStatus, triggerDocGen } from '@app/api/docgen.api';
 
 const { Title, Paragraph, Text } = Typography;
 const { TabPane } = Tabs;
@@ -291,6 +284,7 @@ function calculateMetrics(data) {
   
   return { total, avg, min, max };
 }`;
+    
 
   return (
     <EnhancedCard
@@ -338,10 +332,10 @@ function calculateMetrics(data) {
             </TabDescription>
             
             <DocumentationCard
-              title="Generate Code Documentation"
-              docType="docstrings"
-              docBackendFn={triggerDocStringForEntireRepository}
-              docBackendFnStatus={getDocStringForEntireRepositoryStatus}
+              title="Generate Repository Code Documentation"
+              docType="repo"
+              docBackendFn={triggerDocGen}
+              docBackendFnStatus={getDocGenStatus}
               requiresPremiumAccess={shouldShowPremium}
               repoDetails={repoDetails}
               additionalMessage={additionalMessage}
@@ -419,9 +413,9 @@ function calculateMetrics(data) {
             
             <DocumentationCard
               title="Generate Architecture Documentation" 
-              docType="architecture"
-              docBackendFn={triggerArchDoc}
-              docBackendFnStatus={getArchDocStatus}
+              docType="arch"
+              docBackendFn={triggerDocGen}
+              docBackendFnStatus={getDocGenStatus}
               repoDetails={repoDetails}
             />
           </div>
@@ -447,8 +441,8 @@ function calculateMetrics(data) {
             <DocumentationCard
               title="Generate API Documentation"
               docType="api"
-              docBackendFn={triggerAPIDoc}
-              docBackendFnStatus={getAPIDocStatus}
+              docBackendFn={triggerDocGen}
+              docBackendFnStatus={getDocGenStatus}
               repoDetails={repoDetails}
             />
           </div>

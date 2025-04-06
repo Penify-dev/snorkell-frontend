@@ -10,7 +10,7 @@ import {
   CodeOutlined
 } from '@ant-design/icons';
 import { AnalysisReport, BasicFunctionDocAnalysis, GitAppUsageType, FunctionDetail } from '@app/api/git.api';
-import { DocGenReponse, getAnanlysisRepoStatus, triggerAnalysisRepo, getAdvancedRepoAnalysisDetails } from '@app/api/docgen.api';
+import { DocGenStatusReponse, getAnalysisRepoStatus, triggerAnalysisRepo, getAdvancedRepoAnalysisDetails } from '@app/api/docgen.api';
 import DocumentationMetricsModal from './DocumentationMetricsModal';
 import OutdatedDocsModal from './OutdatedDocsModal'; // Import the OutdatedDocsModal
 import ReadmeAnalysisModal from './ReadmeAnalysisModal'; // Import the new ReadmeAnalysisModal
@@ -188,7 +188,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
 
     const checkProgress = async () => {
       try {
-        const resp: DocGenReponse = await getAnanlysisRepoStatus(orgName || '', id, repoName || '', analysisType);
+        const resp: DocGenStatusReponse = await getAnalysisRepoStatus(orgName || '', id, repoName || '', analysisType);
         setProgress(resp.percentage);
         function processMessage(message: string) {
           if (message === 'TERMINATED') {
@@ -219,9 +219,9 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
           }
         }
         
-        if (resp.message) {
+        if (resp.messages) {
           // Process multiple messages if they exist
-          const allMessages = resp.message.split('\n');
+          const allMessages = resp.messages.split('\n');
           allMessages.forEach(msg => {
             if (msg.trim()) {
               // Try to parse message format if it uses our standard format
@@ -456,9 +456,9 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
     const checkAllProgress = async () => {
       try {
         // Check basic doc status
-        const basicResp = await getAnanlysisRepoStatus(orgName || '', id, repoName || '', "fullAnalysis");
+        const basicResp = await getAnalysisRepoStatus(orgName || '', id, repoName || '', "fullAnalysis");
         setProgress(basicResp.percentage);
-        if (basicResp.message === 'COMPLETE' || basicResp.message === 'TERMINATED') {
+        if (basicResp.messages === 'COMPLETE' || basicResp.messages === 'TERMINATED') {
             setHasRepoAnalysis(true);
           setIsRepoAnalyzing(false);
           addTerminalMessage(`Basic documentation analysis completed`, MessageType.SUCCESS);

@@ -18,7 +18,7 @@ import { useTranslation } from 'react-i18next';
 import styled, { useTheme } from 'styled-components';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { getCurrencySymbol, media } from '@app/utils/utils';
-import { DocGenReponse } from '@app/api/docgen.api';
+import { DocGenStatusReponse } from '@app/api/docgen.api';
 import { Button } from 'antd';
 import { GitAppUsageType, PlanType } from '@app/api/git.api';
 import { exchangeRateApi, getLocationApi } from '@app/api/analytics.api';
@@ -252,13 +252,15 @@ interface DocumentationCardProps {
     org_name: string,
     installation_id: number,
     repo_name: string,
+    doc_type: string
   ) => Promise<{ message: string; in_progress: boolean }>;
   docBackendFnStatus: (
     org_name: string,
     installation_id: number,
     repo_name: string,
-    
-  ) => Promise<DocGenReponse>;
+    doc_type: string,
+    lro_job_id: string
+  ) => Promise<DocGenStatusReponse>;
   className?: string;
   // Indicates that the user must be premium or buy doc generation
   requiresPremiumAccess?: boolean;
@@ -348,7 +350,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     
     localStorage.setItem(analysisDashboardHelperKey, 'true');
     console.log('analysisDashboardHelperKey11', localStorage.getItem(analysisDashboardHelperKey));
-    docBackendFn(orgName || '', id, repoName || '')
+    docBackendFn(orgName || '', id, repoName || '', docType)
       .then((response) => {
         notification.success({ message: response.message });
         setIsStarted({ message: response.message, inProgress: response.in_progress, percentage: 0 });
@@ -384,29 +386,16 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     if (isStarted.inProgress) {
       const checkStatus = async () => {
         try {
-          const resp = await docBackendFnStatus(orgName || '', id, repoName || '');
-          if (resp.message === 'COMPLETE') {
-            setIsStarted((prev) => ({ ...prev, inProgress: false, percentage: 100 }));
-            addMessage('Documentation generation complete!', MessageType.SUCCESS);
-          } else {
-            setIsStarted((prev) => ({ ...prev, message: resp.message, percentage: resp.percentage }));
-            // if (resp.message.includes('error') || resp.message.includes('failed')) {
-            //   messageType = MessageType.ERROR;
-            // } else if (resp.message.includes('processing') || resp.message.includes('scanning')) {
-            //   messageType = MessageType.SYSTEM;
-            // } else if (resp.message.includes('success') || resp.message.includes('complete')) {
-            //   messageType = MessageType.SUCCESS;
-            // } else if (resp.message.includes('warning')) {
-            //   messageType = MessageType.WARNING;
-            // } else if (resp.message.match(/\{.*\}/) || resp.message.includes('import') || resp.message.includes('function')) {
-            //   messageType = MessageType.CODE;
-            // }
-            
-            // Determine message type based on content
-            let allMessages = resp.message.split('\n');
-            allMessages = allMessages.filter((msg) => msg.trim() !== '');
-            allMessages.forEach((msg) => {
-              const [messageType, ts, message] = msg.split('::');
+          const resp = await docBackendFnStatus(orgName || '', id, repoName || '', docType, repoDetails.installationId.toString());
+          for (const message of resp.messages) {
+            if (message === 'COMPLETE') {
+              setIsStarted((prev) => ({ ...prev, inProgress: false, percentage: 100 }));
+              addMessage('Documentation generation complete!', MessageType.SUCCESS);
+            } else {
+              setIsStarted((prev) => ({ ...prev, message: message, percentage: resp.percentage }));
+              // Determine message type based on content
+              
+              const [messageType, ts, msg] = message.split('::');
               let timeS = new Date();
               try {
                 timeS = new Date(ts);
@@ -415,27 +404,27 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
                 console.error('Error parsing timestamp:', e);
               }
               if (messageType === 'ERROR') {
-                addMessage(message, MessageType.ERROR, timeS);
+                addMessage(msg, MessageType.ERROR, timeS);
               }
               else if (messageType === 'WARNING') {
-                addMessage(message, MessageType.WARNING, timeS);
+                addMessage(msg, MessageType.WARNING, timeS);
               }
               else if (messageType === 'INFO') {
-                addMessage(message, MessageType.INFO, timeS);
+                addMessage(msg, MessageType.INFO, timeS);
               }
               else if (messageType === 'SUCCESS') {
-                addMessage(message, MessageType.SUCCESS, timeS);
+                addMessage(msg, MessageType.SUCCESS, timeS);
               }
               else if (messageType === 'DEBUG') {
-                addMessage(message, MessageType.COMMAND, timeS);
+                addMessage(msg, MessageType.COMMAND, timeS);
               }
               else if (messageType === 'COMMAND') {
-                addMessage(message, MessageType.COMMAND, timeS);
+                addMessage(msg, MessageType.COMMAND, timeS);
               }
               else if (messageType === 'URL') {
                 // make url clickable
                 const urlRegex = /(https?:\/\/[^\s]+)/g;
-                const urlMessage = message.replace(urlRegex, (url) => `<a href="${url}" target="_blank">${url}</a>`);
+                const urlMessage = msg.replace(urlRegex, (url) => `<a href="${url}" target="_blank">${url}</a>`);
                 addMessage(urlMessage, MessageType.URL, timeS);
               }
               else {
@@ -443,7 +432,8 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
                   addMessage(msg, MessageType.INFO, timeS);
                 }
               }
-            }); 
+            
+            }
           }
         } catch (err) {
           console.error(err);
@@ -565,9 +555,9 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     if (isStarted.inProgress) return "Generating...";
     
     switch(docType) {
-      case 'docstrings': return "Generate Documentation";
+      case 'repo': return "Generate Documentation";
       case 'api': return "Generate API Docs";
-      case 'architecture': return "Generate Architecture";
+      case 'arch': return "Generate Architecture";
       default: return "Generate";
     }
   };
@@ -657,7 +647,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
           if (resp.in_progress) {
             setIsTerminalOpen(true);
             setIsStarted({
-              message: resp.message || '',
+              message: resp.messages || '',
               inProgress: true,
               percentage: resp.percentage || 0,
             });

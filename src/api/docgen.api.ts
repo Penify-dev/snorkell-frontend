@@ -1,11 +1,19 @@
 import { AnalysisReport, FunctionDetail } from './git.api';
 import httpApi from './http.api';
 
-export type DocGenReponse = {
-  message: string;
+export type DocGenStatusReponse = {
+  messages: string[];
   percentage: number;
   output: Record<string, unknown> | AnalysisReport;
 };
+
+export type DocGenInitialResponse = {
+  message: string;
+  inProgress: boolean;
+  lroJobId: string;
+};
+
+  
 
 function buildDocGenData(accessKey: string, orgName: string, repoName: string) {
   return {
@@ -18,84 +26,54 @@ function buildDocGenData(accessKey: string, orgName: string, repoName: string) {
   };
 }
 
-export const triggerDocStringForEntireRepository = (
+export const triggerDocGen = (
   orgName: string,
   repoAccessKey: number,
   repoName: string,
-): Promise<{ message: string; in_progress: boolean }> => {
+  genType: string,
+): Promise<DocGenInitialResponse> => {
   const data = buildDocGenData(`${repoAccessKey}`, orgName, repoName);
-  const url = `/v1/git/generate/repo/doc`;
-  return httpApi.post<{ message: string; in_progress: boolean }>(url, { ...data }).then(({ data }) => data);
+  const url = `/v1/git/generate/${genType}/doc`;
+  return httpApi.post<DocGenInitialResponse>(url, { ...data }).then(({ data }) => data);
 };
 
-export const getDocStringForEntireRepositoryStatus = (
+export const getDocGenStatus = (
   orgName: string,
   repoAccessKey: number,
   repoName: string,
-): Promise<DocGenReponse> => {
+  genType: string,
+  lroJobId: string,
+): Promise<DocGenStatusReponse> => {
   const data = buildDocGenData(`${repoAccessKey}`, orgName, repoName);
-  const url = `/v1/git/generate/repo/doc/status`;
-  return httpApi.post<DocGenReponse>(url, { ...data }).then(({ data }) => data);
+  const url = `/v1/git/generate/${genType}/doc/status?jobId=${lroJobId}`;
+  return httpApi.post<DocGenStatusReponse>(url, { ...data }).then(({ data }) => data);
 };
-
-export const triggerAPIDoc = (
-  orgName: string,
-  repoAccessKey: number,
-  repoName: string,
-): Promise<{ message: string; in_progress: boolean }> => {
-  const data = buildDocGenData(`${repoAccessKey}`, orgName, repoName);
-  const url = `/v1/git/generate/api/doc`;
-  return httpApi.post<{ message: string; in_progress: boolean }>(url, { ...data }).then(({ data }) => data);
-};
-
-export const getAPIDocStatus = (orgName: string, repoAccessKey: number, repoName: string): Promise<DocGenReponse> => {
-  const data = buildDocGenData(`${repoAccessKey}`, orgName, repoName);
-  const url = `/v1/git/generate/api/doc/status`;
-  return httpApi.post<DocGenReponse>(url, { ...data }).then(({ data }) => data); // Extract the message property
-};
-
-export const triggerArchDoc = (
-  orgName: string,
-  repoAccessKey: number,
-  repoName: string,
-): Promise<{ message: string; in_progress: boolean }> => {
-  const data = buildDocGenData(`${repoAccessKey}`, orgName, repoName);
-  const url = `/v1/git/generate/arch/doc`;
-  return httpApi.post<{ message: string; in_progress: boolean }>(url, { ...data }).then(({ data }) => data);
-};
-
-export const getArchDocStatus = (orgName: string, repoAccessKey: number, repoName: string): Promise<DocGenReponse> => {
-  const data = buildDocGenData(`${repoAccessKey}`, orgName, repoName);
-  const url = `/v1/git/generate/arch/doc/status`;
-  return httpApi.post<DocGenReponse>(url, { ...data }).then(({ data }) => data); // Extract the message property
-};
-
 
 export const triggerAnalysisRepo = (
   orgName: string,
   repoAccessKey: number,
   repoName: string,
   analysisType?: string,
-): Promise<{ message: string; in_progress: boolean }> => {
+): Promise<DocGenInitialResponse> => {
   const data = buildDocGenData(`${repoAccessKey}`, orgName, repoName);
   let url = `/v1/git/analyze/repo`;
   // Only append analysisType to URL if it's provided and not empty
   url = analysisType && analysisType.trim() !== '' ? `${url}/${analysisType}` : url;
-  return httpApi.post<{ message: string; in_progress: boolean }>(url, { ...data }).then(({ data }) => data);
+  return httpApi.post<DocGenInitialResponse>(url, { ...data }).then(({ data }) => data);
 };
 
-export const getAnanlysisRepoStatus = (
+export const getAnalysisRepoStatus = (
   orgName: string, 
   repoAccessKey: number, 
   repoName: string, 
   analysisType?: string
-): Promise<DocGenReponse> => {
+): Promise<DocGenStatusReponse> => {
   const data = buildDocGenData(`${repoAccessKey}`, orgName, repoName);
   let url = `/v1/git/analyze/repo`;
   // Only append analysisType to URL if it's provided and not empty
   url = analysisType && analysisType.trim() !== '' ? `${url}/${analysisType}` : url;
   url = `${url}/status`;
-  return httpApi.post<DocGenReponse>(url, { ...data }).then(({ data }) => data);
+  return httpApi.post<DocGenStatusReponse>(url, { ...data }).then(({ data }) => data);
 };
 
 // Function to fetch function details for a repository
