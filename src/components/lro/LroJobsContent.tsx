@@ -86,10 +86,24 @@ export const LroJobsContent: React.FC = () => {
     },
     {
       title: 'Created At',
-      dataIndex: 'createdAt',
-      key: 'createdAt',
+      dataIndex: 'timeCreated',
+      key: 'timeCreated',
       width: 180,
-      render: (date: string) => new Date(date).toLocaleString(),
+      // Format the date to a more readable format in Month/Day/Year Hour:Minute
+      render: (date: string) => new Date(date).toLocaleString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+      }),
+    },
+    {
+      title: 'Total Time',
+      dataIndex: 'totalTime',
+      key: 'totalTime',
+      width: 120,
+      render: (time: number) => time ? `${time} s` : 'N/A',
     },
     {
       title: 'Actions',

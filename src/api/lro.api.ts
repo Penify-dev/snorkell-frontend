@@ -28,8 +28,9 @@ export interface LroJob {
   state: LroJobState;
   jobType: string;
   message?: string;
-  createdAt?: string;
-  updatedAt?: string;
+  timeCreated?: string;
+  timeUpdated?: string;
+  totalTime?: number;
 }
 
 export const getLroJobs = (orgName: string, repoName: string): Promise<LroJob[]> => {
