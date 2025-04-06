@@ -19,6 +19,7 @@ import {
 import { Button, Tooltip, Typography, message } from 'antd';
 import styled from 'styled-components';
 import { DocGenStatusReponse } from '@app/api/docgen.api';
+import { v4 as uuidv4 } from 'uuid';
 
 export enum MessageType {
   INFO = 'info',
@@ -48,7 +49,12 @@ interface CustomTerminalProps {
   isModal?: boolean;
   visible?: boolean;
   onClose?: () => void;
-  onTerminate?: () => void; // New prop for force stop functionality
+  onTerminate: (
+    org_name: string,
+    repo_name: string,
+    doc_type: string,
+    lro_job_id: string
+  ) => Promise<DocGenStatusReponse>;
   isProcessing?: boolean; // New prop to determine if a process is running
   percentageCompleted?: number; // Add percentageCompleted prop with default of 0
   terminalKey: string; // key prop for React
@@ -57,7 +63,6 @@ interface CustomTerminalProps {
   repoName: string; // repoName prop for React
   statusCheckFn: (
     org_name: string,
-    installation_id: number,
     repo_name: string,
     doc_type: string,
     lro_job_id: string
@@ -282,17 +287,183 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
   onClose,
   onTerminate,
   isProcessing = false,
-  percentageCompleted = 0
+  percentageCompleted = 0,
+  terminalKey,
+  jobId,
+  orgName,
+  repoName,
+  statusCheckFn
 }) => {
   const contentRef = useRef<HTMLDivElement>(null);
   const [isAutoScroll, setIsAutoScroll] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [localMessages, setLocalMessages] = useState<TerminalMessage[]>(messages);
+  const [localPercentage, setLocalPercentage] = useState<number>(percentageCompleted);
+  const [localIsProcessing, setLocalIsProcessing] = useState<boolean>(isProcessing);
+  
+  // Use a ref to store the latest messages to avoid closure issues
+  const messagesRef = useRef<TerminalMessage[]>(messages);
+  const jobIdRef = useRef<string>(jobId);
+
+  // Update the ref when messages change
+  useEffect(() => {
+    messagesRef.current = messages;
+    setLocalMessages(messages);
+  }, [messages]);
+
+  // Update the ref when jobId changes
+  useEffect(() => {
+    jobIdRef.current = jobId;
+  }, [jobId]);
+
+  // Update local state when props change
+  useEffect(() => {
+    setLocalPercentage(percentageCompleted);
+    setLocalIsProcessing(isProcessing);
+  }, [percentageCompleted, isProcessing]);
+
+  // Status polling logic
+  useEffect(() => {
+    if (isProcessing && jobId && statusCheckFn) {
+      const intervalId = setInterval(async () => {
+        try {
+          const response = await statusCheckFn(
+            orgName,
+            repoName,
+            terminalKey,
+            jobId
+          );
+          
+          // Update percentage if provided
+          if (response.percentage !== undefined) {
+            setLocalPercentage(response.percentage);
+          }
+          
+          // Process the messages
+          if (response.messages && Array.isArray(response.messages)) {
+            for (const message of response.messages) {
+              if (message === 'COMPLETE') {
+                setLocalIsProcessing(false);
+                addMessage('Documentation generation complete!', MessageType.SUCCESS);
+                
+                // Call onTerminate to signal completion to parent component
+                if (onTerminate) {
+                  // Add a small delay to ensure the complete message is displayed
+                  setTimeout(() => {
+                    onTerminate(orgName, repoName, terminalKey, jobId);
+                  }, 100);
+                }
+              } else {
+                // Parse and add the message
+                parseAndAddMessage(message);
+              }
+            }
+          }
+          
+          // If response indicates job is no longer in progress
+          if (response.percentage === 100) {
+            setLocalIsProcessing(false);
+          }
+        } catch (error) {
+          console.error('Error checking status:', error);
+          addMessage(`Error checking status: ${error}`, MessageType.ERROR);
+        }
+      }, 3000); // Poll every 3 seconds
+      
+      return () => clearInterval(intervalId);
+    }
+  }, [isProcessing, jobId, orgName, repoName, terminalKey, statusCheckFn]);
+
+  // Parse messages from the status response
+  const parseAndAddMessage = (message: string) => {
+    // Skip empty messages
+    if (!message || message.trim() === '') return;
+    
+    // Parse message format: "TYPE::TIMESTAMP::MESSAGE"
+    const parts = message.split('::');
+    
+    // If we have at least 3 parts, we have a properly formatted message
+    if (parts.length >= 3) {
+      const messageType = parts[0];
+      let timestamp = new Date();
+      let content = parts.slice(2).join('::'); // Join the rest back in case message itself contains ::
+      
+      // Try to parse the timestamp
+      try {
+        timestamp = new Date(parts[1]);
+      } catch (error) {
+        console.error('Error parsing timestamp:', error);
+      }
+      
+      // Determine message type
+      let type = MessageType.INFO;
+      
+      switch (messageType) {
+        case 'ERROR':
+          type = MessageType.ERROR;
+          break;
+        case 'WARNING':
+          type = MessageType.WARNING;
+          break;
+        case 'INFO':
+          type = MessageType.INFO;
+          break;
+        case 'SUCCESS':
+          type = MessageType.SUCCESS;
+          break;
+        case 'DEBUG':
+          type = MessageType.DEBUG;
+          break;
+        case 'COMMAND':
+          type = MessageType.COMMAND;
+          break;
+        case 'URL':
+          // Make URLs clickable with HTML links
+          const urlRegex = /(https?:\/\/[^\s]+)/g;
+          content = content.replace(urlRegex, (url) => `<a href="${url}" target="_blank">${url}</a>`);
+          type = MessageType.URL;
+          break;
+        default:
+          type = MessageType.INFO;
+      }
+      
+      addMessage(content, type, timestamp);
+    } else {
+      // If the message doesn't match the expected format, add it as-is
+      addMessage(message, MessageType.INFO);
+    }
+  };
+  
+  // Add a message to the local messages state
+  const addMessage = (content: string, type: MessageType = MessageType.INFO, timestamp: Date = new Date()) => {
+    const newMessage: TerminalMessage = {
+      content,
+      type,
+      timestamp,
+      id: uuidv4(),
+      lroJobId: jobIdRef.current
+    };
+    
+    setLocalMessages(prev => [...prev, newMessage]);
+    
+    // Save to local storage with key including repo info
+    const storageKey = `terminalMessages-${orgName}/${repoName}-${terminalKey}`;
+    try {
+      const updatedMessages = [...messagesRef.current, newMessage];
+      localStorage.setItem(storageKey, JSON.stringify(updatedMessages));
+      
+      // Also update the ref
+      messagesRef.current = updatedMessages;
+    } catch (error) {
+      console.error('Error saving messages to local storage:', error);
+    }
+  };
 
   useEffect(() => {
     if (contentRef.current && isAutoScroll) {
       contentRef.current.scrollTop = contentRef.current.scrollHeight;
     }
-  }, [messages, isAutoScroll]);
+  }, [localMessages, isAutoScroll]);
 
   // Add event listener for ESC key to exit full screen or close modal
   useEffect(() => {
@@ -313,7 +484,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
   }, [isFullscreen, isModal, onClose]);
 
   const handleCopy = () => {
-    const text = messages.map(msg => `[${msg.timestamp.toLocaleTimeString()}] [${msg.type.toUpperCase()}] ${msg.content}`).join('\n');
+    const text = localMessages.map(msg => `[${formatTime(msg.timestamp)}] [${msg.type.toUpperCase()}] ${msg.content}`).join('\n');
     navigator.clipboard.writeText(text)
       .then(() => message.success('Terminal content copied to clipboard'))
       .catch(() => message.error('Failed to copy terminal content'));
@@ -433,11 +604,11 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
       >
         <TerminalHeader>
           <TerminalTitle>
-            {title} {percentageCompleted > 0 ? `(${percentageCompleted}%)` : ''}
+            {title} {localPercentage > 0 ? `(${localPercentage}%)` : ''}
           </TerminalTitle>
           <HeaderButtons>
             {/* Force Stop Button - Only show when a process is running and onTerminate is provided */}
-            {isProcessing && onTerminate && (
+            {localIsProcessing && onTerminate && (
               <Tooltip title="Force stop process">
                 <Button 
                   type="text" 
@@ -498,14 +669,14 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
           </HeaderButtons>
         </TerminalHeader>
         
-        {percentageCompleted > 0 && (
-          <ProgressIndicator $percentage={percentageCompleted} />
+        {localPercentage > 0 && (
+          <ProgressIndicator $percentage={localPercentage} />
         )}
         
         <TerminalContent ref={contentRef}>
-          {messages.length > 0 ? (
-            messages.map((msg, idx) => (
-              shouldShowMessage(msg.content, messages, idx) &&
+          {localMessages.length > 0 ? (
+            localMessages.map((msg, idx) => (
+              shouldShowMessage(msg.content, localMessages, idx) &&
               <MessageRow key={idx} type={msg.type}>
                 <MessageIcon>
                   {getMessageIcon(msg.type)}
@@ -531,7 +702,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
         
         <TerminalFooter>
           <div>
-            {messages.length} message{messages.length !== 1 ? 's' : ''}
+            {localMessages.length} message{localMessages.length !== 1 ? 's' : ''}
           </div>
           <div>
             {isAutoScroll ? 'Auto-scroll enabled' : 'Auto-scroll disabled'}

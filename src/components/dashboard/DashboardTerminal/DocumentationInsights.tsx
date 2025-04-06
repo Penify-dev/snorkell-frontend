@@ -129,17 +129,6 @@ const DocumentationInsights: React.FC<DocumentationInsightsProps> = ({ repoDetai
       (docCoverage * outdatedPenalty * 50) + // 50% weight
       (readmeFactor * 20) +                  // 20% weight
       (docCoverage * 30);                   // 30% direct weight for just having coverage
-
-    console.log('Health Score:', health);
-    console.log('Documentation Coverage:', docCoverage);
-    console.log('Outdated Penalty:', outdatedPenalty);
-    console.log('README Quality Score:', readmeQualityScore);
-    console.log('Readme Factor:', readmeFactor);
-    console.log('Total Functions:', totalFunctions);
-    console.log('Total Documented:', totalDocumented);
-    console.log('Outdated Count:', outdatedCount);
-    console.log('Health:', health);
-  
     return Math.round(Math.min(Math.max(health, 0), 100));
   };
   

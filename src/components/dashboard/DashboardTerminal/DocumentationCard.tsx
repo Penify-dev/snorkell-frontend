@@ -18,7 +18,7 @@ import { useTranslation } from 'react-i18next';
 import styled, { useTheme } from 'styled-components';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { getCurrencySymbol, media } from '@app/utils/utils';
-import { DocGenStatusReponse, getDocGenStatus, triggerDocGen } from '@app/api/docgen.api';
+import { getDocGenStatus, terminateDocGen, triggerDocGen } from '@app/api/docgen.api';
 import { Button } from 'antd';
 import { GitAppUsageType, PlanType } from '@app/api/git.api';
 import { exchangeRateApi, getLocationApi } from '@app/api/analytics.api';
@@ -277,7 +277,8 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
 
   // Terminal and progress states
   const [terminalMessages, setTerminalMessages] = useState<TerminalMessage[]>([]);
-  const [isStarted, setIsStarted] = useState({ message: '', inProgress: false, percentage: 0, lroJobId: '' });
+  const [isStarted, setIsStarted] = useState({ message: '', inProgress: false, percentage: 0 });
+  const [lroJobId, setLroJobId] = useState('');
   const [isTerminalOpen, setIsTerminalOpen] = useState(true);
 
   // Controls the “premium required” modal
@@ -297,7 +298,15 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     
     if (storedMessages) {
       try {
-        setTerminalMessages(JSON.parse(storedMessages));
+        const parsedMessages = JSON.parse(storedMessages);
+        setTerminalMessages(parsedMessages);
+        const lastMessage = parsedMessages[parsedMessages.length - 1];
+        if (lastMessage) {
+          setIsStarted({ message: lastMessage.content, inProgress: lastMessage.type === MessageType.INFO, percentage: lastMessage.percentage || 0 });
+        }
+        setLroJobId(lastMessage.lroJobId || '');
+        console.log("lroJobId", lastMessage.lroJobId);
+        console.log("lastMessage", lastMessage);
       } catch (e) {
         console.error('Failed to parse stored terminal messages', e);
         initializeTerminalWithWelcomeMessage();
@@ -334,10 +343,11 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     
     localStorage.setItem(analysisDashboardHelperKey, 'true');
     console.log('analysisDashboardHelperKey11', localStorage.getItem(analysisDashboardHelperKey));
-    triggerDocGen(orgName || '', id, repoName || '', docType)
+    triggerDocGen(orgName || '', repoName || '', docType)
       .then((response) => {
         notification.success({ message: response.message });
-        setIsStarted({ message: response.message, inProgress: response.inProgress, percentage: 0, lroJobId: response.lroJobId });
+        setIsStarted({ message: response.message, inProgress: response.inProgress, percentage: 0 });
+        setLroJobId(response.lroJobId);
         setIsTerminalOpen(true);
         initTerminalData();
         
@@ -347,11 +357,12 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
         addMessage(`Documentation type: ${docType}`, MessageType.INFO);
         addMessage('Initializing...', MessageType.COMMAND);
         
-        setIsStarted({ message: '', inProgress: true, percentage: 0, lroJobId: response.lroJobId });
+        setIsStarted({ message: '', inProgress: true, percentage: 0 });
       })
       .catch((err) => {
         notification.error({ message: err });
-        setIsStarted({ message: '', inProgress: false, percentage: 0, lroJobId: '' });
+        setIsStarted({ message: '', inProgress: false, percentage: 0 });
+        setLroJobId('');
         addMessage(`Error: ${err}`, MessageType.ERROR);
       });
   };
@@ -364,72 +375,6 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
       startDocGeneration();
     }
   }, [requiresPremiumAccess, orgName, id, repoName, notification]);
-
-  // Poll for doc generation status if in progress
-  useEffect(() => {
-    if (isStarted.inProgress) {
-      const checkStatus = async () => {
-        try {
-          const resp = await docBackendFnStatus(orgName || '', id, repoName || '', docType, repoDetails.installationId.toString());
-          for (const message of resp.messages) {
-            if (message === 'COMPLETE') {
-              setIsStarted((prev) => ({ ...prev, inProgress: false, percentage: 100 }));
-              addMessage('Documentation generation complete!', MessageType.SUCCESS);
-            } else {
-              setIsStarted((prev) => ({ ...prev, message: message, percentage: resp.percentage }));
-              // Determine message type based on content
-              
-              const [messageType, ts, msg] = message.split('::');
-              let timeS = new Date();
-              try {
-                timeS = new Date(ts);
-              }
-              catch (e) {
-                console.error('Error parsing timestamp:', e);
-              }
-              if (messageType === 'ERROR') {
-                addMessage(msg, MessageType.ERROR, timeS);
-              }
-              else if (messageType === 'WARNING') {
-                addMessage(msg, MessageType.WARNING, timeS);
-              }
-              else if (messageType === 'INFO') {
-                addMessage(msg, MessageType.INFO, timeS);
-              }
-              else if (messageType === 'SUCCESS') {
-                addMessage(msg, MessageType.SUCCESS, timeS);
-              }
-              else if (messageType === 'DEBUG') {
-                addMessage(msg, MessageType.COMMAND, timeS);
-              }
-              else if (messageType === 'COMMAND') {
-                addMessage(msg, MessageType.COMMAND, timeS);
-              }
-              else if (messageType === 'URL') {
-                // make url clickable
-                const urlRegex = /(https?:\/\/[^\s]+)/g;
-                const urlMessage = msg.replace(urlRegex, (url) => `<a href="${url}" target="_blank">${url}</a>`);
-                addMessage(urlMessage, MessageType.URL, timeS);
-              }
-              else {
-                if(!message) {
-                  addMessage(msg, MessageType.INFO, timeS);
-                }
-              }
-            
-            }
-          }
-        } catch (err) {
-          console.error(err);
-          setIsStarted((prev) => ({ ...prev, inProgress: false, percentage: 0 }));
-          addMessage(`Error checking status: ${err}`, MessageType.ERROR);
-        }
-      };
-
-      const intervalId = setInterval(checkStatus, 3000);
-      return () => clearInterval(intervalId);
-    }
-  }, [isStarted.inProgress, orgName, id, repoName, docBackendFnStatus]);
 
   // Helper to add new messages to the terminal
   const addMessage = (content: string, type: MessageType = MessageType.INFO, timeS: Date = new Date()) => {
@@ -567,100 +512,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
       </LimitInfo>
     );
   };
-
-  // Function to terminate the documentation generation process
-  const terminateDocGeneration = useCallback(async () => {
-    // Add a message to terminal
-    addMessage('Attempting to terminate documentation generation...', MessageType.WARNING);
-    
-    try {
-      // Construct the termination URL by replacing "status" with "terminate"
-      // This assumes your API structure follows the same pattern
-      let url = `/v1/git/generate/repo/doc/terminate`;
-      
-      // If this is for API or architecture docs, adjust the URL accordingly
-      if (docType === 'api') {
-        url = `/v1/git/generate/api/doc/terminate`;
-      } else if (docType === 'architecture') {
-        url = `/v1/git/generate/arch/doc/terminate`;
-      }
-      
-      // Use the same data structure as your status check
-      const data = buildDocGenData(`${repoDetails.installationId}`, orgName || '', repoName || '');
-      
-      // Make the API call
-      const response = await httpApi.post(url, { ...data });
-      
-      if (response.status === 200) {
-        addMessage('Termination request sent successfully', MessageType.SUCCESS);
-        // Update state to indicate process is no longer in progress
-        setIsStarted(prev => ({ ...prev, inProgress: false }));
-      } else {
-        addMessage(`Failed to terminate process. Status: ${response.status}`, MessageType.ERROR);
-      }
-    } catch (error) {
-      console.error('Error terminating doc generation:', error);
-      addMessage(`Error terminating process: ${error}`, MessageType.ERROR);
-    }
-  }, [orgName, repoName, repoDetails.installationId, docType]);
   
-  // Function to build data for API calls (assuming this exists in your current code)
-  function buildDocGenData(accessKey: string, orgName: string, repoName: string) {
-    return {
-      repo_access_key: accessKey,
-      git_repo: {
-        repo_name: repoName,
-        organization_name: orgName,
-      },
-      vendor: 'GITHUB',
-    };
-  }
-
-  // Check if there's an ongoing job on component mount (for handling page refreshes)
-  useEffect(() => {
-    if (orgName && id && repoName) {
-      // Check if there's a job in progress when component mounts
-      docBackendFnStatus(orgName, id, repoName)
-        .then((resp) => {
-          // If there is an ongoing job, set the appropriate states
-          if (resp.in_progress) {
-            setIsTerminalOpen(true);
-            setIsStarted({
-              message: resp.messages || '',
-              inProgress: true,
-              percentage: resp.percentage || 0,
-            });
-            
-            // Load any existing messages from localStorage or initialize with a system message
-            const existingMessages = terminalMessages.length > 1 
-              ? terminalMessages 
-              : [
-                  {
-                    content: `Restoring ${docType} Documentation Generator session...`,
-                    type: MessageType.SYSTEM,
-                    timestamp: new Date(),
-                    id: uuidv4()
-                  }
-                ];
-            
-            // Add a message about restoring session after page refresh
-            const resumeMessage = {
-              content: `Documentation generation in progress (${resp.percentage}% complete). Session restored after page refresh.`,
-              type: MessageType.INFO,
-              timestamp: new Date(),
-              id: uuidv4()
-            };
-            
-            setTerminalMessages([...existingMessages, resumeMessage]);
-            saveMessagesToLocalStorage([...existingMessages, resumeMessage]);
-          }
-        })
-        .catch((err) => {
-          console.error('Error checking job status on mount:', err);
-        });
-    }
-  }, [orgName, id, repoName, docBackendFnStatus, docType]);
-
   return (
     <>
     <InfoSection>
@@ -719,11 +571,11 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
             title={`${docType.charAt(0).toUpperCase() + docType.slice(1)} Documentation`}
             height="500px"
             onClear={handleClearTerminal}
-            onTerminate={terminateDocGeneration}
+            onTerminate={terminateDocGen}
             isProcessing={isStarted.inProgress}
             percentageCompleted={isStarted.percentage}
-            terminalKey = {docType}
-            jobId={isStarted.lroJobId}
+            terminalKey={docType}
+            jobId={lroJobId}
             orgName={orgName}
             repoName={repoName}
             statusCheckFn={getDocGenStatus}
@@ -784,7 +636,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
           <ExclamationCircleOutlined style={{ fontSize: '48px', color: '#faad14' }} />
         </div>
         <p style={{ marginBottom: '0', textAlign: 'left' }}>
-          Your repository is on a <b>Free</b> plan.<br></br><br></br>You will be able to generate 'Code Documentation' for up to <b>3 files in Private</b> or <b>10 files in Public </b>Repo.<br/><br/>You can either pay for a <b>Pro</b> plan or generate documentation for the entire repository for a one-time fee of <b>{getCurrencySymbol(currency)}{convertPrices(docModelPricingData["price_full_repo_8_march_2025"] ,currency, exchangeRateUSDToINR)}</b>.<br/><br/>If you have any questions, please reach out to us from the "Chat" box in the bottom right corner.
+          Your repository is on a <b>Free</b> plan.<br></br><br></br>You will be able to generate &apos;Code Documentation&apos; for up to <b>3 files in Private</b> or <b>10 files in Public </b>Repo.<br/><br/>You can either pay for a <b>Pro</b> plan or generate documentation for the entire repository for a one-time fee of <b>{getCurrencySymbol(currency)}{convertPrices(docModelPricingData["price_full_repo_8_march_2025"] ,currency, exchangeRateUSDToINR)}</b>.<br/><br/>If you have any questions, please reach out to us from the &quot;Chat&quot; box in the bottom right corner.
         </p>
       </StyledModal>
     </EnhancedCard>
