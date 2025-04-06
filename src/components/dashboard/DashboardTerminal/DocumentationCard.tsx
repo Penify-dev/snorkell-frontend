@@ -18,7 +18,7 @@ import { useTranslation } from 'react-i18next';
 import styled, { useTheme } from 'styled-components';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { getCurrencySymbol, media } from '@app/utils/utils';
-import { DocGenStatusReponse } from '@app/api/docgen.api';
+import { DocGenStatusReponse, getDocGenStatus, triggerDocGen } from '@app/api/docgen.api';
 import { Button } from 'antd';
 import { GitAppUsageType, PlanType } from '@app/api/git.api';
 import { exchangeRateApi, getLocationApi } from '@app/api/analytics.api';
@@ -248,19 +248,6 @@ interface DocumentationCardProps {
   docType: string;
   repoDetails: GitAppUsageType;
   additionalMessage?: string;
-  docBackendFn: (
-    org_name: string,
-    installation_id: number,
-    repo_name: string,
-    doc_type: string
-  ) => Promise<{ message: string; in_progress: boolean }>;
-  docBackendFnStatus: (
-    org_name: string,
-    installation_id: number,
-    repo_name: string,
-    doc_type: string,
-    lro_job_id: string
-  ) => Promise<DocGenStatusReponse>;
   className?: string;
   // Indicates that the user must be premium or buy doc generation
   requiresPremiumAccess?: boolean;
@@ -275,8 +262,6 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   title,
   docType,
   repoDetails,
-  docBackendFn,
-  docBackendFnStatus,
   className,
   requiresPremiumAccess,
   additionalMessage = '',
@@ -284,17 +269,15 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   const { t } = useTranslation();
   const theme = useTheme();
   const { notification } = useFeedback();
-  const { repoName, orgName } = useParams();
-  const navigate = useNavigate();
+  const { repoName, organizationName: orgName } = repoDetails;
   const [params] = useSearchParams();
   const [isLoading, setLoading] = useState(false);
   const id: number = parseInt(params.get('id') as string);
   const [exchangeRateUSDToINR, setExchangeRateUSDToINR] = useState(83);
 
-
   // Terminal and progress states
   const [terminalMessages, setTerminalMessages] = useState<TerminalMessage[]>([]);
-  const [isStarted, setIsStarted] = useState({ message: '', inProgress: false, percentage: 0 });
+  const [isStarted, setIsStarted] = useState({ message: '', inProgress: false, percentage: 0, lroJobId: '' });
   const [isTerminalOpen, setIsTerminalOpen] = useState(true);
 
   // Controls the “premium required” modal
@@ -304,6 +287,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   const analysisDashboardHelperKey = `hideAnalysisDashboardHelper.docgen.${repoName}.${orgName}`;
   const analysisDashboardHelperValue = localStorage.getItem(analysisDashboardHelperKey);
   console.log('analysisDashboardHelperValue', analysisDashboardHelperValue);
+  
   
 
   // Load any existing logs from localStorage
@@ -350,10 +334,10 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     
     localStorage.setItem(analysisDashboardHelperKey, 'true');
     console.log('analysisDashboardHelperKey11', localStorage.getItem(analysisDashboardHelperKey));
-    docBackendFn(orgName || '', id, repoName || '', docType)
+    triggerDocGen(orgName || '', id, repoName || '', docType)
       .then((response) => {
         notification.success({ message: response.message });
-        setIsStarted({ message: response.message, inProgress: response.in_progress, percentage: 0 });
+        setIsStarted({ message: response.message, inProgress: response.inProgress, percentage: 0, lroJobId: response.lroJobId });
         setIsTerminalOpen(true);
         initTerminalData();
         
@@ -363,11 +347,11 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
         addMessage(`Documentation type: ${docType}`, MessageType.INFO);
         addMessage('Initializing...', MessageType.COMMAND);
         
-        setIsStarted({ message: '', inProgress: true, percentage: 0 });
+        setIsStarted({ message: '', inProgress: true, percentage: 0, lroJobId: response.lroJobId });
       })
       .catch((err) => {
         notification.error({ message: err });
-        setIsStarted({ message: '', inProgress: false, percentage: 0 });
+        setIsStarted({ message: '', inProgress: false, percentage: 0, lroJobId: '' });
         addMessage(`Error: ${err}`, MessageType.ERROR);
       });
   };
@@ -379,7 +363,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     } else {
       startDocGeneration();
     }
-  }, [requiresPremiumAccess, orgName, id, repoName, docBackendFn, notification]);
+  }, [requiresPremiumAccess, orgName, id, repoName, notification]);
 
   // Poll for doc generation status if in progress
   useEffect(() => {
@@ -545,11 +529,6 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
       maxFilesForFreeRepo = 10;
     }
   }
-  // Title changes if doc generation is in progress
-  const cardTitle = isStarted.inProgress
-    ? `${t('dashboard.generateDocStatus')}.....(${isStarted.percentage}%)`
-    : `${t(`dashboard.${docType}DocBtn`)} ${additionalMessage}`;
-
   // New helper function for button label
   const getButtonLabel = () => {
     if (isStarted.inProgress) return "Generating...";
@@ -743,6 +722,11 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
             onTerminate={terminateDocGeneration}
             isProcessing={isStarted.inProgress}
             percentageCompleted={isStarted.percentage}
+            terminalKey = {docType}
+            jobId={isStarted.lroJobId}
+            orgName={orgName}
+            repoName={repoName}
+            statusCheckFn={getDocGenStatus}
           />
         </TerminalWrapper>
       )}

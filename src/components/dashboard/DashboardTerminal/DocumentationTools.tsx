@@ -334,8 +334,6 @@ function calculateMetrics(data) {
             <DocumentationCard
               title="Generate Repository Code Documentation"
               docType="repo"
-              docBackendFn={triggerDocGen}
-              docBackendFnStatus={getDocGenStatus}
               requiresPremiumAccess={shouldShowPremium}
               repoDetails={repoDetails}
               additionalMessage={additionalMessage}
@@ -414,8 +412,6 @@ function calculateMetrics(data) {
             <DocumentationCard
               title="Generate Architecture Documentation" 
               docType="arch"
-              docBackendFn={triggerDocGen}
-              docBackendFnStatus={getDocGenStatus}
               repoDetails={repoDetails}
             />
           </div>
@@ -441,8 +437,6 @@ function calculateMetrics(data) {
             <DocumentationCard
               title="Generate API Documentation"
               docType="api"
-              docBackendFn={triggerDocGen}
-              docBackendFnStatus={getDocGenStatus}
               repoDetails={repoDetails}
             />
           </div>

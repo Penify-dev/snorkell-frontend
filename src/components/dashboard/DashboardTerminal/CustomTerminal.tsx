@@ -18,6 +18,7 @@ import {
 } from '@ant-design/icons';
 import { Button, Tooltip, Typography, message } from 'antd';
 import styled from 'styled-components';
+import { DocGenStatusReponse } from '@app/api/docgen.api';
 
 export enum MessageType {
   INFO = 'info',
@@ -36,6 +37,7 @@ export interface TerminalMessage {
   type: MessageType;
   timestamp: Date;
   id: string;
+  lroJobId?: string;
 }
 
 interface CustomTerminalProps {
@@ -49,6 +51,18 @@ interface CustomTerminalProps {
   onTerminate?: () => void; // New prop for force stop functionality
   isProcessing?: boolean; // New prop to determine if a process is running
   percentageCompleted?: number; // Add percentageCompleted prop with default of 0
+  terminalKey: string; // key prop for React
+  jobId: string; // jobId prop for React
+  orgName: string; // orgName prop for React
+  repoName: string; // repoName prop for React
+  statusCheckFn: (
+    org_name: string,
+    installation_id: number,
+    repo_name: string,
+    doc_type: string,
+    lro_job_id: string
+  ) => Promise<DocGenStatusReponse>;
+
 }
 
 // Update the TerminalWrapper styled component to handle modal mode
