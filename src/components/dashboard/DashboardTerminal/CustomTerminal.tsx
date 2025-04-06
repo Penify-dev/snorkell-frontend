@@ -27,10 +27,13 @@ export enum MessageType {
   WARNING = 'warning',
   SUCCESS = 'success',
   SYSTEM = 'system',
+  START = 'start',
   COMMAND = 'command',
   CODE = 'code',
   URL = 'url',
   DEBUG = 'debug',
+  FAILED = 'failed',
+  TERMINATED = 'terminated'
 }
 
 export interface TerminalMessage {
@@ -39,6 +42,7 @@ export interface TerminalMessage {
   timestamp: Date;
   id: string;
   lroJobId?: string;
+  percentageCompleted?: number;
 }
 
 interface CustomTerminalProps {
@@ -323,6 +327,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
   }, [percentageCompleted, isProcessing]);
 
   // Status polling logic
+  let countOfFailedStatus = 0;
   useEffect(() => {
     if (isProcessing && jobId && statusCheckFn) {
       const intervalId = setInterval(async () => {
@@ -342,21 +347,24 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
           // Process the messages
           if (response.messages && Array.isArray(response.messages)) {
             for (const message of response.messages) {
-              if (message === 'COMPLETE') {
-                setLocalIsProcessing(false);
-                addMessage('Documentation generation complete!', MessageType.SUCCESS);
-                
-                // Call onTerminate to signal completion to parent component
-                if (onTerminate) {
-                  // Add a small delay to ensure the complete message is displayed
-                  setTimeout(() => {
-                    onTerminate(orgName, repoName, terminalKey, jobId);
-                  }, 100);
-                }
-              } else {
-                // Parse and add the message
-                parseAndAddMessage(message);
+              switch (message.trim()) {
+                case 'COMPLETE':
+                  addMessage('Complete!', MessageType.SUCCESS);
+                  break;
+                case 'TERMINATED':
+                  addMessage('Cancelled', MessageType.TERMINATED);
+                  break;
+                case 'FAILED':
+                  addMessage('Failed', MessageType.FAILED);
+                  break;
+                default:
+                  parseAndAddMessage(message);
+                  return;
               }
+              setTimeout(() => {
+                setLocalIsProcessing(false);
+                clearInterval(intervalId);
+              }, 100);
             }
           }
           
@@ -367,6 +375,12 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
         } catch (error) {
           console.error('Error checking status:', error);
           addMessage(`Error checking status: ${error}`, MessageType.ERROR);
+          countOfFailedStatus++;
+          if (countOfFailedStatus >= 5) {
+            addMessage('Failed to check status after multiple attempts.', MessageType.FAILED);
+            setLocalIsProcessing(false);
+            clearInterval(intervalId);
+          }
         }
       }, 3000); // Poll every 3 seconds
       
@@ -441,7 +455,8 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
       type,
       timestamp,
       id: uuidv4(),
-      lroJobId: jobIdRef.current
+      lroJobId: jobIdRef.current,
+      percentageCompleted: localPercentage
     };
     
     setLocalMessages(prev => [...prev, newMessage]);
@@ -695,7 +710,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
             ))
           ) : (
             <NoMessagesIndicator>
-              No terminal output yet.
+              Welcome to &apos;{title}&apos; terminal!<br />
             </NoMessagesIndicator>
           )}
         </TerminalContent>

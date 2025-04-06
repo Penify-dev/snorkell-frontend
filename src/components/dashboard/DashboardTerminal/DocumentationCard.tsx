@@ -302,34 +302,25 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
         setTerminalMessages(parsedMessages);
         const lastMessage = parsedMessages[parsedMessages.length - 1];
         if (lastMessage) {
-          setIsStarted({ message: lastMessage.content, inProgress: lastMessage.type === MessageType.INFO, percentage: lastMessage.percentage || 0 });
+          // for backward compatibility
+          if(lastMessage.content.startsWith("Welcome to")) {
+            return;
+          }
+          setIsStarted({ message: lastMessage.content, inProgress: ![MessageType.TERMINATED, MessageType.FAILED, MessageType.SUCCESS, MessageType.START].includes(lastMessage.type), percentage: lastMessage.percentage || 0 });
+          setLroJobId(lastMessage.lroJobId || '');
         }
-        setLroJobId(lastMessage.lroJobId || '');
+        
         console.log("lroJobId", lastMessage.lroJobId);
         console.log("lastMessage", lastMessage);
       } catch (e) {
         console.error('Failed to parse stored terminal messages', e);
-        initializeTerminalWithWelcomeMessage();
       }
-    } else {
-      initializeTerminalWithWelcomeMessage();
     }
     
     const shouldShowTerminal = !(analysisDashboardHelperValue === null);
     setIsTerminalOpen(shouldShowTerminal);
   }, [orgName, repoName, docType]);
 
-  const initializeTerminalWithWelcomeMessage = () => {
-    const welcomeMessage = {
-      content: `Welcome to ${docType} Documentation Generator`,
-      type: MessageType.SYSTEM,
-      timestamp: new Date(),
-      id: uuidv4()
-    };
-    
-    setTerminalMessages([welcomeMessage]);
-    saveMessagesToLocalStorage([welcomeMessage]);
-  };
 
   // Save terminal messages to localStorage
   const saveMessagesToLocalStorage = (messages: TerminalMessage[]) => {
