@@ -290,8 +290,6 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
   visible = true,
   onClose,
   onTerminate,
-  isProcessing = false,
-  percentageCompleted = 0,
   terminalKey,
   jobId,
   orgName,
@@ -303,8 +301,8 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
   const [isAutoScroll, setIsAutoScroll] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [localMessages, setLocalMessages] = useState<TerminalMessage[]>(messages);
-  const [localPercentage, setLocalPercentage] = useState<number>(percentageCompleted);
-  const [localIsProcessing, setLocalIsProcessing] = useState<boolean>(isProcessing);
+  const [localPercentage, setLocalPercentage] = useState<number>(0);
+  const [localIsProcessing, setLocalIsProcessing] = useState<boolean>(true);
   
   // Use a ref to store the latest messages to avoid closure issues
   const messagesRef = useRef<TerminalMessage[]>(messages);
@@ -321,16 +319,11 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
     jobIdRef.current = jobId;
   }, [jobId]);
 
-  // Update local state when props change
-  useEffect(() => {
-    setLocalPercentage(percentageCompleted);
-    setLocalIsProcessing(isProcessing);
-  }, [percentageCompleted, isProcessing]);
 
   // Status polling logic
   let countOfFailedStatus = 0;
   useEffect(() => {
-    if (isProcessing && jobId && statusCheckFn) {
+    if (jobId && statusCheckFn) {
       const intervalId = setInterval(async () => {
         try {
           const response: DocGenStatusReponse = await statusCheckFn(
@@ -340,7 +333,6 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
             jobId
           );
           
-          console.log('Status response:', response);
           // Update percentage if provided
           setLocalPercentage(response.percentage || 0);
           
@@ -367,7 +359,6 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
                   continue;
               }
               setTimeout(() => {
-                console.log('Setting localIsProcessing to false11');
                 setLocalIsProcessing(false);
                 clearInterval(intervalId);
               }, 100);
@@ -627,11 +618,11 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
       >
         <TerminalHeader>
           <TerminalTitle>
-            {title} {localPercentage > 0 ? `(${localPercentage}%)` : ''}
+            {title} {localPercentage > 0 ? `(${localPercentage}%)` : ''} | localIsProcessing-{localIsProcessing.toString()} | jobId-{jobId} | terminalKey-{terminalKey}
           </TerminalTitle>
           <HeaderButtons>
             {/* Force Stop Button - Only show when a process is running and onTerminate is provided */}
-            {localIsProcessing && onTerminate && (
+            {localIsProcessing && (
               <Tooltip title="Force stop process">
                 <Button 
                   type="text" 

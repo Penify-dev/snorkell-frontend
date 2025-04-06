@@ -648,8 +648,6 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
         onClose={handleCloseTerminal}
         onTerminate={terminateAnalysisRepo}
          // Add the terminate function
-        isProcessing={isRepoAnalyzing || isAdvancedRepoAnalyzing || isReadMeAnalyzing} // Pass a boolean indicating if any process is running
-        percentageCompleted={progress}
         terminalKey={currentAnalysisType}
         jobId={lroJobId}
         orgName={orgName}
