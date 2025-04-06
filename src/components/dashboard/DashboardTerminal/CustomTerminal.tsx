@@ -332,7 +332,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
     if (isProcessing && jobId && statusCheckFn) {
       const intervalId = setInterval(async () => {
         try {
-          const response = await statusCheckFn(
+          const response: DocGenStatusReponse = await statusCheckFn(
             orgName,
             repoName,
             terminalKey,
