@@ -10,7 +10,7 @@ import {
   CodeOutlined
 } from '@ant-design/icons';
 import { AnalysisReport, BasicFunctionDocAnalysis, GitAppUsageType, FunctionDetail } from '@app/api/git.api';
-import { DocGenStatusReponse, triggerAnalysisRepo, getAdvancedRepoAnalysisDetails, terminateAnalysisRepo, getAnalysisRepoStatus } from '@app/api/docgen.api';
+import { triggerAnalysisRepo, getAdvancedRepoAnalysisDetails, terminateAnalysisRepo, getAnalysisRepoStatus } from '@app/api/docgen.api';
 import DocumentationMetricsModal from './DocumentationMetricsModal';
 import OutdatedDocsModal from './OutdatedDocsModal'; // Import the OutdatedDocsModal
 import ReadmeAnalysisModal from './ReadmeAnalysisModal'; // Import the new ReadmeAnalysisModal
@@ -31,7 +31,6 @@ import {
   LanguageItem,
   LanguageDot
 } from './RepoMetricsCards.styles';
-import httpApi from '@app/api/http.api';
 
 const { Text } = Typography;
 

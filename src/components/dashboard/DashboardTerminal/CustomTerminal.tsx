@@ -296,7 +296,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
   jobId,
   orgName,
   repoName,
-  statusCheckFn
+  statusCheckFn,
 }) => {
   const contentRef = useRef<HTMLDivElement>(null);
   const [isAutoScroll, setIsAutoScroll] = useState(true);
@@ -340,9 +340,10 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
           );
           
           // Update percentage if provided
-          if (response.percentage !== undefined) {
-            setLocalPercentage(response.percentage);
-          }
+          
+          setLocalPercentage(response.percentage || 0);
+          repoDetails?.gitAppMetaData?.analysisReport = response.output;
+          
           
           // Process the messages
           if (response.messages && Array.isArray(response.messages)) {
