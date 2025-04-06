@@ -1,10 +1,9 @@
-import { AnalysisReport, FunctionDetail } from './git.api';
+import { FunctionDetail } from './git.api';
 import httpApi from './http.api';
 
 export type DocGenStatusReponse = {
   messages: string[];
   percentage: number;
-  output: Record<string, unknown> | AnalysisReport;
 };
 
 export type DocGenInitialResponse = {

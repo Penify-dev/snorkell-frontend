@@ -283,13 +283,13 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
   };
 
   // Add a handler function for status updates from the terminal
-  const handleStatusUpdate = (response: DocGenStatusReponse) => {
-    if (response && response.output) {
+  const handleStatusUpdate = (response: AnalysisReport ) => {
+    if (response) {
       // Create a clone of the current repoDetails to avoid direct mutation
       const updatedRepoDetails = { ...repoDetails };
       
       // Update the analysis report with the new data
-      const newAnalysisReport = response.output as AnalysisReport;
+      const newAnalysisReport = response;
       
       
       updatedRepoDetails.gitAppMetaData.analysisReport = newAnalysisReport;
@@ -298,7 +298,8 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
       updateMetricsFromReport(newAnalysisReport);
       
       // Update progress state
-      setProgress(response.percentage || 0);
+      setProgress(100);
+      
       
       // Set analysis flags based on the updated report
       if (newAnalysisReport.basicFuncDocAnalysis?.totalFunctions > 0) {
@@ -315,14 +316,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
         setHasReadmeAnalysis(true);
         setIsReadMeAnalyzing(false);
       }
-      
-      // If we have an onRunFullAnalysis prop, call it with a function that updates the parent's state
-      if (onRunFullAnalysis) {
-        onRunFullAnalysis(() => {
-          // This function will be called by the parent to get the latest data
-          return updatedRepoDetails;
-        });
-      }
+    
     }
   };
 
