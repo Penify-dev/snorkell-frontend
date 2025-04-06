@@ -340,6 +340,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
             jobId
           );
           
+          console.log('Status response:', response);
           // Update percentage if provided
           setLocalPercentage(response.percentage || 0);
           
@@ -366,15 +367,11 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
                   continue;
               }
               setTimeout(() => {
+                console.log('Setting localIsProcessing to false11');
                 setLocalIsProcessing(false);
                 clearInterval(intervalId);
               }, 100);
             }
-          }
-          
-          // If response indicates job is no longer in progress
-          if (response.percentage === 100) {
-            setLocalIsProcessing(false);
           }
         } catch (error) {
           console.error('Error checking status:', error);
@@ -388,9 +385,16 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
         }
       }, 3000); // Poll every 3 seconds
       
-      return () => clearInterval(intervalId);
+      return () => {
+        // clearInterval(intervalId);
+        // console.log("Clearing interval -", jobId,isProcessing, statusCheckFn);
+        // console.log('Clearing interval');
+        // setLocalIsProcessing(false);
+        // setLocalPercentage(0);
+        
+      };
     }
-  }, [isProcessing, jobId, orgName, repoName, terminalKey, statusCheckFn, onStatusUpdate]);
+  }, [jobId, orgName, repoName]);
 
   // Parse messages from the status response
   const parseAndAddMessage = (message: string) => {

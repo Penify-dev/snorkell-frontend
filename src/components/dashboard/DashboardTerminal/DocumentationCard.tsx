@@ -287,7 +287,6 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
 
   const analysisDashboardHelperKey = `hideAnalysisDashboardHelper.docgen.${repoName}.${orgName}`;
   const analysisDashboardHelperValue = localStorage.getItem(analysisDashboardHelperKey);
-  console.log('analysisDashboardHelperValue', analysisDashboardHelperValue);
   
   
 

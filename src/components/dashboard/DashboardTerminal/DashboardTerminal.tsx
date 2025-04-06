@@ -63,8 +63,6 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
   if (repoDetails?.gitAppMetaData?.analysisReport) {
     hasAnalysisReport = true;
   }
-  console.log('repoDetails', repoDetails);
-  console.log('hasAnalusisReport', hasAnalysisReport);
   const [hasRunAnalysis, setHasRunAnalysis] = useState(hasAnalysisReport);
   
   // Create a ref to store the runFullAnalysis function from RepoMetricsCards
