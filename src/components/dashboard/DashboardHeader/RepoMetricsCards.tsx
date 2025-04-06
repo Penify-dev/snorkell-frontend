@@ -283,7 +283,9 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
   };
 
   // Add a handler function for status updates from the terminal
-  const handleStatusUpdate = (response: AnalysisReport ) => {
+  const handleStatusUpdate = (percentage: number, response?: AnalysisReport ) => {
+    console.log("Status update:", percentage, response);
+    setProgress(percentage);
     if (response) {
       // Create a clone of the current repoDetails to avoid direct mutation
       const updatedRepoDetails = { ...repoDetails };
@@ -298,7 +300,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
       updateMetricsFromReport(newAnalysisReport);
       
       // Update progress state
-      setProgress(100);
+      
       
       
       // Set analysis flags based on the updated report

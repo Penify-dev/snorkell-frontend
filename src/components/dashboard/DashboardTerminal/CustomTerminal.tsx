@@ -21,6 +21,7 @@ import styled from 'styled-components';
 import { DocGenStatusReponse } from '@app/api/docgen.api';
 import { v4 as uuidv4 } from 'uuid';
 import { AnalysisReport, getGitApp } from '@app/api/git.api';
+import { n } from 'node_modules/framer-motion/dist/types.d-B50aGbjN';
 
 export enum MessageType {
   INFO = 'info',
@@ -72,7 +73,7 @@ interface CustomTerminalProps {
     doc_type: string,
     lro_job_id: string
   ) => Promise<DocGenStatusReponse>;
-  onStatusUpdate?: (response: AnalysisReport) => void; // New prop to handle status updates
+  onStatusUpdate?: (percentage: number, response?: AnalysisReport) => void; // New prop to handle status updates
 }
 
 // Update the TerminalWrapper styled component to handle modal mode
@@ -336,6 +337,9 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
           
           // Update percentage if provided
           setLocalPercentage(response.percentage || 0);
+          if (onStatusUpdate && response.percentage) {
+            onStatusUpdate(response.percentage, undefined);
+          }
           
           // Process the messages
           if (response.messages && Array.isArray(response.messages)) {
@@ -360,7 +364,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
                           
                 // Propagate status update to parent component
                 if (onStatusUpdate && gitData) {
-                  onStatusUpdate(gitData.gitAppMetaData.analysisReport);
+                  onStatusUpdate(100, gitData.gitAppMetaData.analysisReport);
                 }
 
                 clearInterval(intervalId);
