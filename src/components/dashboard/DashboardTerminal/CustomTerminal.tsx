@@ -618,7 +618,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
       >
         <TerminalHeader>
           <TerminalTitle>
-            {title} {localPercentage > 0 ? `(${localPercentage}%)` : ''} | localIsProcessing-{localIsProcessing.toString()} | jobId-{jobId} | terminalKey-{terminalKey}
+            {title} {localPercentage > 0 ? `(${localPercentage}%)` : ''}
           </TerminalTitle>
           <HeaderButtons>
             {/* Force Stop Button - Only show when a process is running and onTerminate is provided */}
