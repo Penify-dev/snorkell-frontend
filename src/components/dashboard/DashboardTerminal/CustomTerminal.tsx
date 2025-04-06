@@ -71,7 +71,7 @@ interface CustomTerminalProps {
     doc_type: string,
     lro_job_id: string
   ) => Promise<DocGenStatusReponse>;
-
+  onStatusUpdate?: (response: DocGenStatusReponse) => void; // New prop to handle status updates
 }
 
 // Update the TerminalWrapper styled component to handle modal mode
@@ -297,6 +297,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
   orgName,
   repoName,
   statusCheckFn,
+  onStatusUpdate,
 }) => {
   const contentRef = useRef<HTMLDivElement>(null);
   const [isAutoScroll, setIsAutoScroll] = useState(true);
@@ -340,10 +341,12 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
           );
           
           // Update percentage if provided
-          
           setLocalPercentage(response.percentage || 0);
-          repoDetails?.gitAppMetaData?.analysisReport = response.output;
           
+          // Propagate status update to parent component
+          if (onStatusUpdate && response) {
+            onStatusUpdate(response);
+          }
           
           // Process the messages
           if (response.messages && Array.isArray(response.messages)) {
@@ -387,7 +390,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
       
       return () => clearInterval(intervalId);
     }
-  }, [isProcessing, jobId, orgName, repoName, terminalKey, statusCheckFn]);
+  }, [isProcessing, jobId, orgName, repoName, terminalKey, statusCheckFn, onStatusUpdate]);
 
   // Parse messages from the status response
   const parseAndAddMessage = (message: string) => {

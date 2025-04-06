@@ -10,7 +10,7 @@ import {
   CodeOutlined
 } from '@ant-design/icons';
 import { AnalysisReport, BasicFunctionDocAnalysis, GitAppUsageType, FunctionDetail } from '@app/api/git.api';
-import { triggerAnalysisRepo, getAdvancedRepoAnalysisDetails, terminateAnalysisRepo, getAnalysisRepoStatus } from '@app/api/docgen.api';
+import { triggerAnalysisRepo, getAdvancedRepoAnalysisDetails, terminateAnalysisRepo, getAnalysisRepoStatus, DocGenStatusReponse } from '@app/api/docgen.api';
 import DocumentationMetricsModal from './DocumentationMetricsModal';
 import OutdatedDocsModal from './OutdatedDocsModal'; // Import the OutdatedDocsModal
 import ReadmeAnalysisModal from './ReadmeAnalysisModal'; // Import the new ReadmeAnalysisModal
@@ -280,6 +280,50 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
   // Function to get color for language
   const getLanguageColor = (language: string): string => {
     return languageColors[language] || languageColors.default;
+  };
+
+  // Add a handler function for status updates from the terminal
+  const handleStatusUpdate = (response: DocGenStatusReponse) => {
+    if (response && response.output) {
+      // Create a clone of the current repoDetails to avoid direct mutation
+      const updatedRepoDetails = { ...repoDetails };
+      
+      // Update the analysis report with the new data
+      const newAnalysisReport = response.output as AnalysisReport;
+      
+      
+      updatedRepoDetails.gitAppMetaData.analysisReport = newAnalysisReport;
+      
+      // Update the local metrics based on the new report
+      updateMetricsFromReport(newAnalysisReport);
+      
+      // Update progress state
+      setProgress(response.percentage || 0);
+      
+      // Set analysis flags based on the updated report
+      if (newAnalysisReport.basicFuncDocAnalysis?.totalFunctions > 0) {
+        setHasRepoAnalysis(true);
+        setIsRepoAnalyzing(false);
+      }
+      
+      if (newAnalysisReport.advancedFuncDocAnalysis) {
+        setHasAdvancedRepoAnalysis(true);
+        setIsAdvancedRepoAnalyzing(false);
+      }
+      
+      if (newAnalysisReport.readmeAnalysis && newAnalysisReport.readmeAnalysis.calculatedQualityScore >= 0) {
+        setHasReadmeAnalysis(true);
+        setIsReadMeAnalyzing(false);
+      }
+      
+      // If we have an onRunFullAnalysis prop, call it with a function that updates the parent's state
+      if (onRunFullAnalysis) {
+        onRunFullAnalysis(() => {
+          // This function will be called by the parent to get the latest data
+          return updatedRepoDetails;
+        });
+      }
+    }
   };
 
   return (
@@ -611,6 +655,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
         orgName={orgName}
         repoName={repoName}
         statusCheckFn={getAnalysisRepoStatus}
+        onStatusUpdate={handleStatusUpdate} // Add the new status update handler
       />
     </>
   );
