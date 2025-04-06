@@ -629,7 +629,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
           </TerminalTitle>
           <HeaderButtons>
             {/* Force Stop Button - Only show when a process is running and onTerminate is provided */}
-            {localIsProcessing && (
+            {localIsProcessing && localMessages.length > 0 && (
               <Tooltip title="Force stop process">
                 <Button 
                   type="text" 

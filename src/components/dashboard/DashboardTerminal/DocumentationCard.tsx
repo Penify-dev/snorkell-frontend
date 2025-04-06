@@ -536,22 +536,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
           </BaseTooltip>
         )}
       </ButtonContainer>
-      
-      {/* Progress visualization */}
-      {isStarted.inProgress && (
-        <ProgressContainer>
-          <ProgressBarOuter>
-            <ProgressBarInner percent={isStarted.percentage} />
-          </ProgressBarOuter>
-          <ProgressStatus>
-            <Text type="secondary">
-              <LoadingOutlined spin style={{ marginRight: 8 }} />
-              {isStarted.message || 'Processing your codebase...'}
-            </Text>
-            <Text strong>{isStarted.percentage}%</Text>
-          </ProgressStatus>
-        </ProgressContainer>
-      )}
+
 
       {/* Enhanced Terminal output */}
       {isTerminalOpen && (
