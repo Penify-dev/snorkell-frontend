@@ -41,7 +41,12 @@ export const FeatureCarousel: React.FC<FeatureCarouselProps> = ({ features }) =>
   const currentFeature = features[currentIndex];
   
   return (
-    <div style={{ width: '100%', maxWidth: '520px' }}>
+    <div style={{ 
+      width: '100%', 
+      maxWidth: '100%', 
+      overflow: 'hidden',
+      margin: '0 auto'
+    }}>
       <Title level={3} style={{ textAlign: 'center', marginBottom: '16px' }}>
         Welcome to Penify!
       </Title>
@@ -54,7 +59,8 @@ export const FeatureCarousel: React.FC<FeatureCarouselProps> = ({ features }) =>
         style={{ 
           backgroundColor: 'transparent', 
           border: `1px solid ${theme === 'dark' ? '#303030' : '#e6e6e6'}`,
-          marginBottom: '16px'
+          marginBottom: '16px',
+          width: '100%'
         }}
       >
         <div style={{ position: 'relative' }}>
@@ -64,10 +70,11 @@ export const FeatureCarousel: React.FC<FeatureCarouselProps> = ({ features }) =>
             style={{ 
               width: '100%', 
               height: 'auto', 
-              maxHeight: '220px',
+              maxHeight: '280px',
               objectFit: 'contain',
               display: 'block',
               margin: '0 auto',
+              borderRadius: '4px'
             }} 
           />
           
@@ -75,13 +82,18 @@ export const FeatureCarousel: React.FC<FeatureCarouselProps> = ({ features }) =>
             type="primary" 
             shape="circle" 
             icon={<LeftOutlined />} 
-            onClick={goToPrev} 
+            onClick={(e) => {
+              e.stopPropagation();
+              goToPrev();
+            }} 
             style={{ 
               position: 'absolute',
-              left: '5px',
+              left: '10px',
               top: '50%',
               transform: 'translateY(-50%)',
               opacity: 0.8,
+              boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
+              zIndex: 2
             }} 
           />
           
@@ -89,53 +101,61 @@ export const FeatureCarousel: React.FC<FeatureCarouselProps> = ({ features }) =>
             type="primary" 
             shape="circle" 
             icon={<RightOutlined />} 
-            onClick={goToNext} 
+            onClick={(e) => {
+              e.stopPropagation();
+              goToNext();
+            }} 
             style={{ 
               position: 'absolute',
-              right: '5px',
+              right: '10px',
               top: '50%',
               transform: 'translateY(-50%)',
               opacity: 0.8,
+              boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
+              zIndex: 2
             }} 
           />
         </div>
         
-        <div style={{ padding: '16px 8px 0' }}>
-          <Title level={4} style={{ marginBottom: '8px' }}>
+        <div style={{ padding: '20px 16px 0' }}>
+          <Title level={4} style={{ marginBottom: '12px' }}>
             {currentFeature.title.replace(/^\d+\.\s/, '')}
           </Title>
           
-          <div style={{ fontSize: '14px' }}>
+          <div style={{ fontSize: '15px', lineHeight: '1.6' }}>
             {parse(currentFeature.description)}
           </div>
         </div>
       </Card>
       
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0 8px' }}>
         <Progress 
           percent={(currentIndex + 1) / totalFeatures * 100} 
           showInfo={false} 
           strokeWidth={4}
-          style={{ width: '60%', margin: '0 10px' }}
+          style={{ width: '75%', margin: '0 10px' }}
         />
-        <span style={{ fontSize: '12px' }}>
+        <span style={{ fontSize: '14px', fontWeight: 500 }}>
           {currentIndex + 1} of {totalFeatures}
         </span>
       </div>
       
-      <div style={{ display: 'flex', justifyContent: 'center', marginTop: '12px' }}>
+      <div style={{ display: 'flex', justifyContent: 'center', marginTop: '16px', gap: '8px' }}>
         {features.map((_, index) => (
           <Button 
             key={index} 
             type={index === currentIndex ? 'primary' : 'default'} 
             size="small" 
             shape="circle"
-            onClick={() => setCurrentIndex(index)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setCurrentIndex(index);
+            }}
             style={{ 
-              margin: '0 4px', 
+              margin: '0 2px', 
               minWidth: 'unset',
-              width: '10px',
-              height: '10px',
+              width: '12px',
+              height: '12px',
               padding: 0,
               opacity: index === currentIndex ? 1 : 0.6
             }} 

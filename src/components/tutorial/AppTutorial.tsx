@@ -118,7 +118,18 @@ export const AppTutorial: React.FC<AppTutorialProps> = ({ isOpen = false, onClos
         tooltip: {
           fontSize: '14px',
           padding: '15px',
-          maxWidth: '560px', // Increased width to accommodate feature carousel
+          maxWidth: '90vw', // Responsive width based on viewport
+          width: '700px',   // Fixed width for larger screens
+          boxSizing: 'border-box',
+        },
+        tooltipContainer: {
+          textAlign: 'center'
+        },
+        buttonNext: {
+          marginLeft: 10
+        },
+        buttonBack: {
+          marginRight: 10
         },
         spotlight: {
           backgroundColor: 'transparent',
