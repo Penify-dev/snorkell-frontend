@@ -5,32 +5,32 @@ import apiDocs from '@app/assets/images/preview/apiDocs.png';
 
 export const featureList = [
   {
-    title: '1. Pull Request Documentation',
-    description: 'Creates a summary of the Pull Request and Code review.',
+    title: '1. Instant Pull Request Insights',
+    description: 'Transform complex pull requests into clear, concise summaries instantly. Save hours of code review time with AI-powered analysis that highlights key changes, potential issues, and improvement opportunities at a glance.',
     image: prReview,
   },
   {
-    title: '2. Updated Code - Documentation Generation',
+    title: '2. Automated Documentation Updates',
     description:
-      'Whenever the pull request is merged to the "main/master" branch, it will generate a new pull request with a code documentation of the modified code.',
+      'Never worry about outdated documentation again! When your code changes, your docs change too. Our system automatically generates a new pull request with precise documentation for all modified code, keeping your team in sync and your codebase transparent.',
     image: diffDoc,
   },
   {
-    title: '3. Full Repository Documentation',
+    title: '3. Comprehensive Repository Documentation',
     description:
-      'It will generate code documentation of the entire Git repository. Here is a <a href="https://github.com/Snorkell-ai/crewAI/pull/1/files" target="_blank">Sample PR</a> for the same.',
+      'Unlock the full potential of your codebase with one click. Generate complete, professional documentation for your entire repository in minutes instead of days. New team members can get up to speed faster, and veterans gain fresh insights. <a href="https://github.com/Snorkell-ai/crewAI/pull/1/files" target="_blank">See a real example</a> of how powerful this can be!',
     image: diffDoc,
   },
   {
-    title: '4. Architecture Documentation',
+    title: '4. Interactive Architecture Visualization',
     description:
-      'It will generate an architecture diagram of your repository, creating an HTML page (<a href="https://xeno-rat-snorkell-ai-6.netlify.app/" target="_blank">Sample Architecture Documentation</a>) hosted at a URL which shows how each module in your repo interacts with others.',
+      'See your code from a bird\'s eye view with beautiful, interactive architecture diagrams. Understand complex systems at a glance, identify optimization opportunities, and communicate technical concepts clearly to both technical and non-technical stakeholders. <a href="https://xeno-rat-snorkell-ai-6.netlify.app/" target="_blank">Explore a live example</a> and imagine what this could do for your project!',
     image: archDoc,
   },
   {
-    title: '5. API Documentation',
+    title: '5. Professional API Documentation',
     description:
-      'It will generate an HTML page of your hosted Open APIs. Here is a sample <a href="https://snorkell.apidocumentation.com/reference#tag/github_app/post/api/app/github/webhook" target="_blank"> API Documentation</a> for the same.',
+      'Elevate your API experience with automatically generated, developer-friendly documentation. Increase adoption, reduce support requests, and make integration seamless with interactive, always up-to-date API references. <a href="https://snorkell.apidocumentation.com/reference#tag/github_app/post/api/app/github/webhook" target="_blank">Experience our API docs</a> and see the difference quality documentation makes.',
     image: apiDocs,
   },
 ];
