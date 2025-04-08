@@ -326,21 +326,20 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     // Set the localStorage flag to hide the documentation helper
     
     localStorage.setItem(analysisDashboardHelperKey, 'true');
+    initTerminalData();
     setIsStarted({ message: '', inProgress: true, percentage: 0 });
+    addMessage('Starting documentation generation...', MessageType.SYSTEM);
+    addMessage(`Repository: ${orgName}/${repoName}`, MessageType.INFO)
+    addMessage(`Documentation type: ${docType}`, MessageType.INFO);
+    addMessage('Initializing...', MessageType.COMMAND);
     triggerDocGen(orgName || '', repoName || '', docType)
       .then((response) => {
         notification.success({ message: response.message });
         
         setLroJobId(response.lroJobId);
         setIsTerminalOpen(true);
-        initTerminalData();
         
-        // Add first message to terminal
-        addMessage('Starting documentation generation...', MessageType.SYSTEM);
-        addMessage(`Repository: ${orgName}/${repoName}`, MessageType.INFO);
-        addMessage(`Documentation type: ${docType}`, MessageType.INFO);
-        addMessage('Initializing...', MessageType.COMMAND);
-        
+
         setIsStarted({ message: '', inProgress: true, percentage: 0 });
       })
       .catch((err) => {
