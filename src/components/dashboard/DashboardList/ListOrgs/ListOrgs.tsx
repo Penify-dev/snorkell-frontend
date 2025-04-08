@@ -10,6 +10,11 @@ import { EyeOutlined } from '@ant-design/icons';
 import { InnerBaseCard, OuterBaseCard, TransparentCard } from '../ListAllRepos/ListAllRepos.Styles';
 import { SearchDropdown } from '../../common/SearchDropdown/SearchDropdown';
 
+/**
+ * A React functional component to list organizations and their repositories.
+ *
+ * @returns {React.FC} - The rendered component.
+ */
 export const ListOrgs: React.FC = () => {
   const navigate = useNavigate();
 
