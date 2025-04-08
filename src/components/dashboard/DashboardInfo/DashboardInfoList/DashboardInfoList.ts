@@ -18,7 +18,7 @@ export const featureList = [
   {
     title: '3. Comprehensive Repository Documentation',
     description:
-      'Unlock the full potential of your codebase with one click. Generate complete, professional documentation for your entire repository in minutes instead of days. <a href="https://github.com/Snorkell-ai/crewAI/pull/1/files" target="_blank">See a real example</a> of how powerful this can be!',
+      'Unlock the full potential of your codebase with one click. Generate complete documentation for your entire repository in minutes instead of days. <a href="https://github.com/Snorkell-ai/crewAI/pull/1/files" target="_blank">See a real example</a> of how powerful this can be!',
     image: diffDoc,
   },
   {
