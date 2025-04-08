@@ -18,13 +18,13 @@ export const featureList = [
   {
     title: '3. Comprehensive Repository Documentation',
     description:
-      'Unlock the full potential of your codebase with one click. Generate complete documentation for your entire repository in minutes instead of days. <a href="https://github.com/Snorkell-ai/crewAI/pull/1/files" target="_blank">See a real example</a> of how powerful this can be! Learn how to use it in our <a href="https://docs.penify.dev/docs/instant-pull-request-insight.html" target="_blank">documentation</a>.',  
+      'Unlock the full potential of your codebase with one click. Generate complete documentation for your entire repository in minutes. <a href="https://github.com/Snorkell-ai/crewAI/pull/1/files" target="_blank">See an example</a> of how powerful it is! Learn how to use it in our <a href="https://docs.penify.dev/docs/instant-pull-request-insight.html" target="_blank">guide</a>.',
     image: diffDoc,
   },
   {
     title: '4. Interactive Architecture Visualization',
     description:
-      'See your code from a bird\'s eye view with beautiful, interactive architecture diagrams. Understand complex systems at a glance, identify optimization opportunities, and communicate technical concepts clearly to both technical and non-technical stakeholders. <a href="https://xeno-rat-snorkell-ai-6.netlify.app/" target="_blank">Explore a live example</a> and imagine what this could do for your project!',
+      'See your code from a bird\'s eye view with beautiful, interactive architecture diagrams. <a href="https://xeno-rat-snorkell-ai-6.netlify.app/" target="_blank">Explore a live example!</a>',
     image: archDoc,
   },
   {
