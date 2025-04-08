@@ -33,23 +33,22 @@ const App: React.FC = () => {
     console.log('Tutorial debug - User loaded:', !!user);
     
     // For testing: Forcibly show tutorial regardless of localStorage
-    setShowTutorial(true);
     
     // Uncomment for production:
-    // if (!user) return;
-    // 
-    // reloadUserProfile()
-    //   .then((data) => {
-    //     dispatch(setUser(data));
-    //     // Show tutorial based on localStorage
-    //     const tutorialShown = localStorage.getItem('showTutorial');
-    //     console.log('Tutorial debug - Tutorial previously shown:', !!tutorialShown);
-    //     
-    //     if (!tutorialShown) {
-    //       setShowTutorial(true);
-    //     }
-    //   })
-    //   .catch((err) => console.error(err));
+    if (!user) return;
+    
+    reloadUserProfile()
+      .then((data) => {
+        dispatch(setUser(data));
+        // Show tutorial based on localStorage
+        const tutorialShown = localStorage.getItem('showTutorial');
+        console.log('Tutorial debug - Tutorial previously shown:', !!tutorialShown);
+        
+        if (!tutorialShown) {
+          setShowTutorial(true);
+        }
+      })
+      .catch((err) => console.error(err));
   }, [dispatch, user]);
 
   const handleTutorialClose = () => {
