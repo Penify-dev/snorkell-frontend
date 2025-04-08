@@ -10,6 +10,11 @@ type SearchDropdownProps = {
   repos: GitAppUsageType[];
 };
 
+/**
+ * A React component that renders a search dropdown for repositories.
+ * @param {SearchDropdownProps} props - The properties of the SearchDropdown component.
+ * @property {Repository[]} repos - An array of repository objects to be searched through.
+ */
 export const SearchDropdown: React.FC<SearchDropdownProps> = ({ repos }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [isDropdownOpen, setDropdownOpen] = useState(false);
