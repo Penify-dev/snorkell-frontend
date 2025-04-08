@@ -18,7 +18,7 @@ export const featureList = [
   {
     title: '3. Comprehensive Repository Documentation',
     description:
-      'Unlock the full potential of your codebase with one click. Generate complete documentation for your entire repository in minutes. <a href="https://github.com/Snorkell-ai/crewAI/pull/1/files" target="_blank">See an example</a> of how powerful it is! Learn how to use it in our <a href="https://docs.penify.dev/docs/instant-pull-request-insight.html" target="_blank">guide</a>.',
+      'Unlock the full potential of your codebase with one click. Generate complete documentation for your entire repository in minutes.<br> <a href="https://github.com/Snorkell-ai/crewAI/pull/1/files" target="_blank">See an example</a> of how powerful it is! Learn how to use it in our <a href="https://docs.penify.dev/docs/instant-pull-request-insight.html" target="_blank">guide</a>.',
     image: diffDoc,
   },
   {
@@ -30,7 +30,7 @@ export const featureList = [
   {
     title: '5. Professional API Documentation',
     description:
-      'Elevate your API experience with automatically generated, developer-friendly documentation. Increase adoption, reduce support requests, and make integration seamless with interactive, always up-to-date API references. <a href="https://snorkell.apidocumentation.com/reference#tag/github_app/post/api/app/github/webhook" target="_blank">Experience our API docs</a> and see the difference quality documentation makes.',
+      'Elevate your API experience with automatically generated, developer-friendly API documentation. Increase adoption, reduce support requests, with our interactive, always up-to-date API references.<br><a href="https://snorkell.apidocumentation.com/reference#tag/github_app/post/api/app/github/webhook" target="_blank">Experience our API docs</a>. Explore the <a href="https://docs.penify.dev/docs/instant-pull-request-insight.html" target="_blank">documentation</a> for more details.',
     image: apiDocs,
   },
 ];
