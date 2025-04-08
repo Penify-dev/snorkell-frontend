@@ -5,32 +5,32 @@ import apiDocs from '@app/assets/images/preview/apiDocs.png';
 
 export const featureList = [
   {
-    title: '1. Pull Request Documentation',
-    description: 'Creates a summary of the Pull Request and Code review.',
+    title: '1. Instant Pull Request Insights',
+    description: 'Transform complex Pull Requests into clear, concise summaries instantly with our fine-tuned LLM analysis. <a href="https://docs.penify.dev/docs/instant-pull-request-insight.html" target="_blank">Click here for details</a>',
     image: prReview,
   },
   {
-    title: '2. Updated Code - Documentation Generation',
+    title: '2. CI - Automated Documentation Updates',
     description:
-      'Whenever the pull request is merged to the "main/master" branch, it will generate a new pull request with a code documentation of the modified code.',
+      'Never worry about outdated documentation again! When your code changes, your docs change too. <a href="https://docs.penify.dev/docs/ci-commit-documentation.html" target="_blank"> Read the details.</a>',
     image: diffDoc,
   },
   {
-    title: '3. Full Repository Documentation',
+    title: '3. Comprehensive Repository Documentation',
     description:
-      'It will generate code documentation of the entire Git repository. Here is a <a href="https://github.com/Snorkell-ai/crewAI/pull/1/files" target="_blank">Sample PR</a> for the same.',
+      'Unlock the full potential of your codebase with one click. Generate complete documentation for your entire repository in minutes.<br> <a href="https://github.com/Snorkell-ai/crewAI/pull/1/files" target="_blank">See an example</a> of how powerful it is! Learn how to use it in our <a href="https://docs.penify.dev/docs/repo-documentation.html" target="_blank">guide</a>.',
     image: diffDoc,
   },
   {
-    title: '4. Architecture Documentation',
+    title: '4. Interactive Architecture Visualization',
     description:
-      'It will generate an architecture diagram of your repository, creating an HTML page (<a href="https://xeno-rat-snorkell-ai-6.netlify.app/" target="_blank">Sample Architecture Documentation</a>) hosted at a URL which shows how each module in your repo interacts with others.',
+      'See your code from a bird\'s eye view with beautiful, interactive architecture diagrams. <a href="https://xeno-rat-snorkell-ai-6.netlify.app/" target="_blank">Explore a live example!</a>',
     image: archDoc,
   },
   {
-    title: '5. API Documentation',
+    title: '5. Professional API Documentation',
     description:
-      'It will generate an HTML page of your hosted Open APIs. Here is a sample <a href="https://snorkell.apidocumentation.com/reference#tag/github_app/post/api/app/github/webhook" target="_blank"> API Documentation</a> for the same.',
+      'Elevate your API experience with automatically generated, developer-friendly API documentation. Increase adoption, reduce support requests, with our interactive, always up-to-date API references.<br><a href="https://snorkell.apidocumentation.com/reference#tag/github_app/post/api/app/github/webhook" target="_blank">Experience our API docs</a>. Explore the <a href="https://docs.penify.dev/docs/instant-pull-request-insight.html" target="_blank">documentation</a> for more details.',
     image: apiDocs,
   },
 ];

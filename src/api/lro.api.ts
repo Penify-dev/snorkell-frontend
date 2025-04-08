@@ -37,10 +37,10 @@ export const getLroJobs = (orgName: string, repoName: string): Promise<LroJob[]>
   return httpApi.get<LroJob[]>(`/v1/lro/list?orgName=${orgName}&repoName=${repoName}`).then(({ data }) => data);
 };
 
-export const reopenLroJob = (jobId: number): Promise<{ message: string }> => {
-  return httpApi.post<{ message: string }>(`/v1/lro/api/${jobId}/reopen`).then(({ data }) => data);
+export const getMultipleLroJobStatus = (jobIds: number[]): Promise<LroJob[]> => {
+  return httpApi.get<LroJob[]>(`/v1/lro/status?ids=${jobIds.join(',')}`).then(({ data }) => data);
 };
 
 export const getLroJobStatus = (jobId: number): Promise<LroJob> => {
-  return httpApi.get<LroJob>(`/v1/lro/api/${jobId}/status`).then(({ data }) => data);
+  return httpApi.get<LroJob>(`/v1/lro/${jobId}/status`).then(({ data }) => data);
 };

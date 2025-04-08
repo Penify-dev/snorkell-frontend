@@ -36,8 +36,8 @@ export const DashboardInfo: React.FC = () => {
         <Title level={4}>Features</Title>
 
         <Carousel arrows dots={false} infinite={false}>
-          {featureList.map((item) => (
-            <div className="content">
+          {featureList.map((item, index) => (
+            <div key={index} className="content">
               <Title level={5}>{item.title}</Title>
               <div className="description" dangerouslySetInnerHTML={{ __html: item.description }} />
               <Image src={item.image} alt={`${item.title} illustration`} />

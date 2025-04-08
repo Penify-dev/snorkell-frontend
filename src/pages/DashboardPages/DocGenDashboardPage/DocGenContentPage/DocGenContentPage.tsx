@@ -24,9 +24,9 @@ const DocGenContentPage: React.FC = () => {
     
     // Update URL based on selected tab
     if (key === '2') {
-      navigate(`/repositores/${orgName}/${repoName}/lro`);
+      navigate(`/repositories/${orgName}/${repoName}/lro`);
     } else {
-      navigate(`/repositores/${orgName}/${repoName}/`);
+      navigate(`/repositories/${orgName}/${repoName}/`);
     }
   };
   

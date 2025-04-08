@@ -8,12 +8,61 @@ import { VendorDropdown, VendorIconKey, vendorIcon } from '../../common/VendorDr
 import { InnerBaseCard, OuterBaseCard, TransparentCard } from './ListAllRepos.Styles';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
-import { EyeOutlined } from '@ant-design/icons';
+import { EyeOutlined, GithubOutlined } from '@ant-design/icons';
 import { SearchDropdown } from '../../common/SearchDropdown/SearchDropdown';
+import { Button, Typography } from 'antd';
 
 interface GroupedReposType {
   [key: string]: GitAppUsageType[];
 }
+
+const EmptyReposMessage: React.FC = () => {
+  return (
+    <Flex
+      direction="column"
+      align="center"
+      justify="center"
+      style={{
+        height: '70vh',
+        textAlign: 'center',
+        padding: '0 20px',
+      }}
+    >
+      <div style={{ fontSize: '90px', marginBottom: '24px', opacity: 0.8 }}>
+        🔍
+      </div>
+      <Typography.Title level={2} style={{ marginBottom: '16px' }}>
+        No Repositories Found
+      </Typography.Title>
+      <Typography.Paragraph style={{ fontSize: '16px', color: 'rgba(0, 0, 0, 0.45)', maxWidth: '600px', marginBottom: '32px' }}>
+        To use this feature, you need to install Penify App for your repositories. 
+        Connect your GitHub or Bitbucket account to get started.
+      </Typography.Paragraph>
+      <Flex gap="20px" wrap="wrap" justify="center">
+        <Button
+          type="primary"
+          size="large"
+          icon={<GithubOutlined />}
+          href="https://github.com/apps/penify-dev/installations/select_target"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ height: '48px', padding: '0 24px', fontSize: '16px' }}
+        >
+          Install GitHub App
+        </Button>
+        <Button
+          size="large"
+          href="https://production-gateway.snorkell.ai/api/bitbucket/installation-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ height: '48px', padding: '0 24px', fontSize: '16px' }}
+        >
+          Install Bitbucket App
+        </Button>
+      </Flex>
+    </Flex>
+  );
+};
 
 export const ListAllRepos: React.FC = () => {
   const navigate = useNavigate();
@@ -66,7 +115,7 @@ export const ListAllRepos: React.FC = () => {
   const handleViewUsageDetails = useCallback(
     (repoDetails: GitAppUsageType) => {
       navigate(
-        `/repositores/${repoDetails.organizationName}/${repoDetails.repoName}`,
+        `/repositories/${repoDetails.organizationName}/${repoDetails.repoName}`,
       );
     },
     [navigate],
@@ -83,13 +132,19 @@ export const ListAllRepos: React.FC = () => {
   if (!isLoading && !watchedOnce) {
     return <DashboardInfo />;
   }
+  
+  if (!isLoading && repos.length === 0) {
+    return <EmptyReposMessage />;
+  }
 
   return (
     <>
       <Flex align="center" justify="space-between" wrap="wrap" gap="14px">
-        <div style={{ flex: 'auto' }}>
-          <SearchDropdown repos={repos} />
-        </div>
+        {repos.length > 0 && (
+          <div style={{ flex: 'auto' }}>
+            <SearchDropdown repos={repos} />
+          </div>
+        )}
 
         <VendorDropdown
           setSelectedVendor={setSelectedVendor}
@@ -126,7 +181,7 @@ export const ListAllRepos: React.FC = () => {
                             </span>
                           </Flex>
 
-                          <TransparentCard className={repo.planType === 'FREE' ? '' : 'premium-card'}>
+                          <TransparentCard data-element="repo-card" className={repo.planType === 'FREE' ? '' : 'premium-card'}>
                             <EyeOutlined style={{ fontSize: '28px', color: '#fff' }} />
                           </TransparentCard>
                         </InnerBaseCard>

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Card, Table, Tag, Button, Tooltip, Space } from 'antd';
 import { PlayCircleOutlined, LoadingOutlined } from '@ant-design/icons';
 import styled from 'styled-components';
-import { LroJob, LroJobState, getLroJobs } from '@app/api/lro.api';
+import { LroJob, LroJobState, getLroJobs, getMultipleLroJobStatus } from '@app/api/lro.api';
 import { LroJobTerminalModal } from './LroJobTerminalModal';
 import { useParams } from 'react-router-dom';
 
@@ -31,13 +31,36 @@ export const LroJobsContent: React.FC = () => {
       setLoading(false);
     }
   };
+  
+  const refreshRunningJobs = async () => {
+    try {
+      // Find jobs in running state
+      const runningJobIds = jobs
+        .filter(job => job.state === LroJobState.RUNNING || job.state === LroJobState.QUEUED || job.state === LroJobState.VALIDATING || job.state === LroJobState.START)
+        .map(job => job.id)
+        .filter((id): id is number => id !== null);
+      
+      // Only make API call if there are running jobs
+      if (runningJobIds.length > 0) {
+        const updatedJobs = await getMultipleLroJobStatus(runningJobIds);
+        
+        // Update only the running jobs in the state
+        setJobs(prevJobs => prevJobs.map(job => {
+          const updatedJob = updatedJobs.find(uj => uj.id === job.id);
+          return updatedJob || job;
+        }));
+      }
+    } catch (error) {
+      console.error('Failed to refresh running LRO jobs:', error);
+    }
+  };
 
   useEffect(() => {
     fetchJobs();
 
-    // Refresh jobs every 30 seconds
+    // Refresh only running jobs every 30 seconds
     const intervalId = setInterval(() => {
-      fetchJobs();
+      refreshRunningJobs();
     }, 30000);
 
     return () => clearInterval(intervalId);
@@ -70,12 +93,14 @@ export const LroJobsContent: React.FC = () => {
       dataIndex: 'id',
       key: 'id',
       width: 80,
+      sorter: (a: LroJob, b: LroJob) => a.id - b.id,
     },
     {
       title: 'Job Type',
       dataIndex: 'jobType',
       key: 'jobType',
       width: 180,
+      sorter: (a: LroJob, b: LroJob) => a.jobType.localeCompare(b.jobType),
     },
     {
       title: 'Status',
@@ -83,6 +108,7 @@ export const LroJobsContent: React.FC = () => {
       key: 'state',
       width: 120,
       render: (state: LroJobState) => getStateTag(state),
+      sorter: (a: LroJob, b: LroJob) => a.state.localeCompare(b.state),
     },
     {
       title: 'Created At',
@@ -97,6 +123,8 @@ export const LroJobsContent: React.FC = () => {
         hour: '2-digit',
         minute: '2-digit',
       }),
+      sorter: (a: LroJob, b: LroJob) => new Date(a.timeCreated).getTime() - new Date(b.timeCreated).getTime(),
+      defaultSortOrder: 'descend',
     },
     {
       title: 'Total Time',
@@ -104,6 +132,7 @@ export const LroJobsContent: React.FC = () => {
       key: 'totalTime',
       width: 120,
       render: (time: number) => time ? `${time} s` : 'N/A',
+      sorter: (a: LroJob, b: LroJob) => (a.totalTime || 0) - (b.totalTime || 0),
     },
     {
       title: 'Actions',
@@ -138,6 +167,7 @@ export const LroJobsContent: React.FC = () => {
           loading={loading}
           pagination={{ pageSize: 10 }}
           scroll={{ x: 1000 }}
+          sortDirections={['ascend', 'descend']}
         />
       </StyledCard>
 

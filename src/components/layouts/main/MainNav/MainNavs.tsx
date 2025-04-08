@@ -9,7 +9,7 @@ import { MainBreadcrumb, MainBreadcrumbWrapper, RepoActionsContainer } from './M
 import { useTranslation } from 'react-i18next';
 
 const pathToBreadcrumbMap: Record<string, string> = {
-  '/repositores': 'Repositories',
+  '/repositories': 'Repositories',
   '/penify-api-keys': 'API Keys',
   '/profile': 'Profile',
   '/profile/personal-info': 'Account',
