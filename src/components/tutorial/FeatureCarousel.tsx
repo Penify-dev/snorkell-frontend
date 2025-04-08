@@ -16,15 +16,33 @@ interface FeatureCarouselProps {
   features: Feature[];
 }
 
+/**
+ * A React functional component that renders a carousel of features.
+ *
+ * @param {Object} props - The properties for the FeatureCarousel component.
+ * @param {Array<Object>} props.features - An array of feature objects to be displayed in the carousel.
+ * @returns {React.ReactElement} A React element representing the carousel.
+ */
 export const FeatureCarousel: React.FC<FeatureCarouselProps> = ({ features }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const theme = useAppSelector((state) => state.theme.theme);
   const totalFeatures = features.length;
   
+  /**
+   * Advances the current index to the next item in a circular manner.
+   *
+   * @returns {void} - This function does not return any value.
+   */
   const goToNext = () => {
     setCurrentIndex((prevIndex) => (prevIndex + 1) % totalFeatures);
   };
   
+  /**
+   * Navigates to the previous item in a circular array of features.
+   * If the current index is at the first position, it wraps around to the last position.
+   *
+   * @returns {void}
+   */
   const goToPrev = () => {
     setCurrentIndex((prevIndex) => (prevIndex === 0 ? totalFeatures - 1 : prevIndex - 1));
   };
