@@ -19,6 +19,7 @@
   "apiKeys": {
     "search": "Search",
     "yourKeys": "Your API",
+    "noApiKeys": "No API Keys Found",
     "inactive": "Inactive",
     "active": "Active",
     "created": "Created",
