@@ -9,6 +9,12 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
 const { TabPane } = Tabs;
 
+/**
+ * A React functional component representing the content page for repository analysis dashboard.
+ * It manages the state of active tab based on URL changes and updates the URL based on selected tab.
+ *
+ * @returns {JSX.Element} - The rendered JSX element.
+ */
 const DocGenContentPage: React.FC = () => {
   const { t } = useTranslation();
   const location = useLocation();
@@ -19,6 +25,16 @@ const DocGenContentPage: React.FC = () => {
   const isLroTab = location.pathname.endsWith('/lro');
   const [activeTab, setActiveTab] = useState(isLroTab ? '2' : '1');
   
+  /**
+   * Handles the change of active tab by setting it and updating the URL accordingly.
+   *
+   * @param {string} key - The key representing the selected tab.
+   * @returns {void}
+   *
+   * @example
+   * // Example usage:
+   * handleTabChange('2');
+   */
   const handleTabChange = (key: string) => {
     setActiveTab(key);
     
