@@ -326,11 +326,11 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     // Set the localStorage flag to hide the documentation helper
     
     localStorage.setItem(analysisDashboardHelperKey, 'true');
-    console.log('analysisDashboardHelperKey11', localStorage.getItem(analysisDashboardHelperKey));
+    setIsStarted({ message: '', inProgress: true, percentage: 0 });
     triggerDocGen(orgName || '', repoName || '', docType)
       .then((response) => {
         notification.success({ message: response.message });
-        setIsStarted({ message: response.message, inProgress: true, percentage: 0 });
+        
         setLroJobId(response.lroJobId);
         setIsTerminalOpen(true);
         initTerminalData();
@@ -471,6 +471,13 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     }
   };
 
+  const handleStatusUpdate = (percentage: number ) => {
+      
+      if (percentage >= 100) {
+        setIsStarted({ message: 'Documentation generation complete!', inProgress: false, percentage: 100 });
+      }
+  }
+
   // Format the info message in a cleaner way
   const getLimitInfo = () => {
     if (!additionalMessage) return null;
@@ -549,6 +556,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
             orgName={orgName}
             repoName={repoName}
             statusCheckFn={getDocGenStatus}
+            onStatusUpdate={handleStatusUpdate}
           />
         </TerminalWrapper>
       )}

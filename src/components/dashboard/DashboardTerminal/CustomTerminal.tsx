@@ -76,7 +76,7 @@ interface CustomTerminalProps {
     doc_type: string,
     lro_job_id: string
   ) => Promise<DocGenStatusReponse>;
-  onStatusUpdate?: (percentage: number, response?: AnalysisReport) => void; // New prop to handle status updates
+  onStatusUpdate?: (percentage: number, response?: AnalysisReport, currentStatus?: MessageType) => void; // New prop to handle status updates
 }
 
 // Update the TerminalWrapper styled component to handle modal mode
