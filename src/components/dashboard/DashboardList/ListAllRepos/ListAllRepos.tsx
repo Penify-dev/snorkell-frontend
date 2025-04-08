@@ -16,6 +16,12 @@ interface GroupedReposType {
   [key: string]: GitAppUsageType[];
 }
 
+/**
+ * A React functional component that renders a message indicating no repositories were found.
+ * Users are encouraged to install the Penify App for their repositories and connect their GitHub or Bitbucket account.
+ *
+ * @returns {JSX.Element} - The JSX element representing the Empty Repositories Message UI.
+ */
 const EmptyReposMessage: React.FC = () => {
   return (
     <Flex
@@ -64,6 +70,10 @@ const EmptyReposMessage: React.FC = () => {
   );
 };
 
+/**
+ * A React functional component that lists all repositories with usage details.
+ * @returns {JSX.Element} - The rendered list of repositories.
+ */
 export const ListAllRepos: React.FC = () => {
   const navigate = useNavigate();
 
