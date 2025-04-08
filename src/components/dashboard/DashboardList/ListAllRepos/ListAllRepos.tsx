@@ -181,7 +181,7 @@ export const ListAllRepos: React.FC = () => {
                             </span>
                           </Flex>
 
-                          <TransparentCard className={repo.planType === 'FREE' ? '' : 'premium-card'}>
+                          <TransparentCard data-element="repo-card" className={repo.planType === 'FREE' ? '' : 'premium-card'}>
                             <EyeOutlined style={{ fontSize: '28px', color: '#fff' }} />
                           </TransparentCard>
                         </InnerBaseCard>

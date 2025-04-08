@@ -46,6 +46,24 @@ export const tutorialSteps: Step[] = [
     disableBeacon: true,
     spotlightPadding: 5,
   },
+  {
+    target: '[data-element="repo-card"]',
+    content: (
+      <div>
+        <h3 style={{ marginBottom: '12px', fontWeight: 600 }}>Repository Details</h3>
+        <p style={{ fontSize: '14px', lineHeight: 1.6 }}>
+          Click on any repository to view detailed information, recent activities, and available actions.
+        </p>
+        <div style={{ marginTop: '8px', fontSize: '13px', color: '#888888' }}>
+          Tip: Try clicking on this repository card now to explore its details.
+        </div>
+      </div>
+    ),
+    placement: 'right',
+    disableBeacon: true,
+    spotlightPadding: 5,
+  },
+  
 ];
 
 // Helper function to determine placement for each feature
@@ -130,7 +148,7 @@ export const AppTutorial: React.FC<AppTutorialProps> = ({ isOpen = false, onClos
       showSkipButton={true}
       showProgress={true}
       disableOverlayClose={true}
-      spotlightClicks={false}
+      spotlightClicks={true}
       hideCloseButton={false}
       callback={handleJoyrideCallback}
       locale={{
