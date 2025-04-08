@@ -115,7 +115,7 @@ export const ListAllRepos: React.FC = () => {
   const handleViewUsageDetails = useCallback(
     (repoDetails: GitAppUsageType) => {
       navigate(
-        `/repositores/${repoDetails.organizationName}/${repoDetails.repoName}`,
+        `/repositories/${repoDetails.organizationName}/${repoDetails.repoName}`,
       );
     },
     [navigate],

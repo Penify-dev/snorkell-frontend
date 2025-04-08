@@ -39,7 +39,7 @@ const PaymentsPage = React.lazy(() => import('@app/pages/DashboardPages/PaymentP
 const Logout = React.lazy(() => import('./Logout'));
 
 export const DASHBOARD_PATH = '/';
-export const DOC_GEN_DASHBOARD_PATH = '/repositores';
+export const DOC_GEN_DASHBOARD_PATH = '/repositories';
 export const DOC_GEN_DASHBOARD_REPO_PATH = `${DOC_GEN_DASHBOARD_PATH}/:orgName/:repoName/`;
 export const DOC_GEN_DASHBOARD_ORG_PATH = `${DOC_GEN_DASHBOARD_PATH}/:orgName`;
 

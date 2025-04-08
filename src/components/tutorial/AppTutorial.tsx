@@ -13,31 +13,19 @@ export const tutorialSteps: Step[] = [
     placement: 'center',
     disableBeacon: true,
   },
-  ...featureList.map((feature, index) => ({
-    target: getTargetForFeature(index),
-    content: (
-      <div>
-        <h3>{feature.title.replace(/^\d+\.\s/, '')}</h3>
-        <div>{parse(feature.description)}</div>
-      </div>
-    ),
-    placement: getPlacementForFeature(index) as any,
-    spotlightClicks: true,
-  })),
+  {
+    target: 'a[href="/repositories"]',  // Target link with exact href
+    content: "Welcome to the Repositories page! Here you will see all the Git Repos.",
+    placement: 'right',
+    disableBeacon: true,
+  },
+  {
+    target: 'a[href="/penify-api-keys"]',  // Target link with exact href
+    content: "Welcome to the API Keys page! Here you can manage your API keys.",
+    placement: 'right',
+    disableBeacon: true,
+  },
 ];
-
-// Helper function to determine target element for each feature
-function getTargetForFeature(index: number): string {
-  const targets = [
-    '.ant-layout-content', // PR Insights - main content area
-    '.ant-layout-header', // Documentation Updates - header area
-    '.ant-menu', // Repository Documentation - menu area
-    '.ant-layout-sider', // Architecture Visualization - sidebar
-    'body', // API Documentation - full page view
-  ];
-  
-  return targets[index] || 'body';
-}
 
 // Helper function to determine placement for each feature
 function getPlacementForFeature(index: number): string {
