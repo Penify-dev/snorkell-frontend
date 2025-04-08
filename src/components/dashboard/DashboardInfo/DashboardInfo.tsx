@@ -6,6 +6,11 @@ import { StyledBaseModal } from './DashboardInfo.Styles';
 import { featureList } from './DashboardInfoList/DashboardInfoList';
 import { useState } from 'react';
 
+/**
+ * A React functional component that renders a modal with information about the dashboard.
+ *
+ * @returns {JSX.Element} - The rendered modal component.
+ */
 export const DashboardInfo: React.FC = () => {
   const { t } = useTranslation();
 
