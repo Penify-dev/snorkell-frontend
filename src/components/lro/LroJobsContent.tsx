@@ -11,6 +11,12 @@ const StyledCard = styled(Card)`
   box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
 `;
 
+/**
+ * React functional component that renders a page to display Long Running Operation (LRO) jobs.
+ *
+ * This component fetches LRO jobs from the backend, updates their statuses every 30 seconds,
+ * and provides functionality to open job terminals.
+ */
 export const LroJobsContent: React.FC = () => {
   const { repoName, orgName } = useParams();
   if (!repoName || !orgName) {
@@ -32,6 +38,17 @@ export const LroJobsContent: React.FC = () => {
     }
   };
   
+  /**
+   * Asynchronously refreshes the status of running Language Recognition Orchestration (LRO) jobs.
+   *
+   * This function filters out LRO jobs that are in a running, queued, validating, or start state.
+   * It then makes an API call to get the updated status of these running jobs and updates the job
+   * states in the application's state accordingly.
+   *
+   * @async
+   * @function refreshRunningJobs
+   * @throws {Error} - Throws an error if the API call fails or if there is an issue updating the job states.
+   */
   const refreshRunningJobs = async () => {
     try {
       // Find jobs in running state
