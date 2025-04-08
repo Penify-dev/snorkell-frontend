@@ -6,13 +6,13 @@ import apiDocs from '@app/assets/images/preview/apiDocs.png';
 export const featureList = [
   {
     title: '1. Instant Pull Request Insights',
-    description: 'Transform complex pull requests into clear, concise summaries instantly. Save hours of code review time with AI-powered analysis that highlights key changes, potential issues, and improvement opportunities at a glance.',
+    description: 'Transform complex pull requests into clear, concise summaries instantly with our fine-tuned LLM analysis. <a href="https://example.com" target="_blank">Click here for details</a>',
     image: prReview,
   },
   {
-    title: '2. Automated Documentation Updates',
+    title: '2. CI/CD Automated Documentation Updates',
     description:
-      'Never worry about outdated documentation again! When your code changes, your docs change too. Our system automatically generates a new pull request with precise documentation for all modified code, keeping your team in sync and your codebase transparent.',
+      'Never worry about outdated documentation again! When your code changes, your docs change too. <a href="https://example.com" target="_blank"> Read the details.</a> Penify ensures that your documentation is always in sync with your codebase, reducing the risk of errors and improving team collaboration.',
     image: diffDoc,
   },
   {
