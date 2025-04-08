@@ -17,6 +17,11 @@ import { trackClicks } from './config/mixpanel';
 import { trackGAClicks } from './config/ga';
 import { AppTutorial } from './components/tutorial/AppTutorial';
 
+/**
+ * The main React component that renders the application.
+ *
+ * @returns {JSX.Element} - The rendered JSX element for the application.
+ */
 const App: React.FC = () => {
   const { language } = useLanguage();
   const theme = useAppSelector((state) => state.theme.theme);
@@ -41,6 +46,13 @@ const App: React.FC = () => {
     }
   }, [dispatch, user]);
 
+  /**
+   * Handles the closure of a tutorial, updating state and local storage accordingly.
+   *
+   * This function logs a message indicating whether the tutorial was completed or skipped,
+   * updates the 'showTutorial' state to false, and stores this information in local storage
+   * to prevent future tutorials for the user.
+   */
   const handleTutorialClose = () => {
     console.log('Tutorial completed or skipped');
     setShowTutorial(false);
