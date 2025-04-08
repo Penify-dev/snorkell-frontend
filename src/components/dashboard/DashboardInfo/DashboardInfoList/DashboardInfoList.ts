@@ -6,7 +6,7 @@ import apiDocs from '@app/assets/images/preview/apiDocs.png';
 export const featureList = [
   {
     title: '1. Instant Pull Request Insights',
-    description: 'Transform complex pull requests into clear, concise summaries instantly with our fine-tuned LLM analysis. <a href="https://example.com" target="_blank">Click here for details</a>',
+    description: 'Transform complex pull requests into clear, concise summaries instantly with our fine-tuned LLM analysis. <a href="https://docs.penify.dev/docs/instant-pull-request-insight.html" target="_blank">Click here for details</a>',
     image: prReview,
   },
   {
