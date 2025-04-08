@@ -305,7 +305,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
           if(lastMessage.content.startsWith("Welcome to")) {
             return;
           }
-          setIsStarted({ message: lastMessage.content, inProgress: ![MessageType.TERMINATED, MessageType.FAILED, MessageType.SUCCESS, MessageType.START].includes(lastMessage.type), percentage: lastMessage.percentage || 0 });
+          setIsStarted({ message: lastMessage.content, inProgress: ![MessageType.TERMINATED, MessageType.FAILED, MessageType.COMPLETE, MessageType.START].includes(lastMessage.type), percentage: lastMessage.percentage || 0 });
           setLroJobId(lastMessage.lroJobId || '');
         }
         
@@ -365,7 +365,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     const newMessage: TerminalMessage = {
       content,
       type,
-      
+
       timestamp: timeS,
       id: uuidv4(),
       lroJobId: lroJobId,
