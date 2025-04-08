@@ -70,12 +70,14 @@ export const LroJobsContent: React.FC = () => {
       dataIndex: 'id',
       key: 'id',
       width: 80,
+      sorter: (a: LroJob, b: LroJob) => a.id - b.id,
     },
     {
       title: 'Job Type',
       dataIndex: 'jobType',
       key: 'jobType',
       width: 180,
+      sorter: (a: LroJob, b: LroJob) => a.jobType.localeCompare(b.jobType),
     },
     {
       title: 'Status',
@@ -83,6 +85,7 @@ export const LroJobsContent: React.FC = () => {
       key: 'state',
       width: 120,
       render: (state: LroJobState) => getStateTag(state),
+      sorter: (a: LroJob, b: LroJob) => a.state.localeCompare(b.state),
     },
     {
       title: 'Created At',
@@ -97,6 +100,8 @@ export const LroJobsContent: React.FC = () => {
         hour: '2-digit',
         minute: '2-digit',
       }),
+      sorter: (a: LroJob, b: LroJob) => new Date(a.timeCreated).getTime() - new Date(b.timeCreated).getTime(),
+      defaultSortOrder: 'descend',
     },
     {
       title: 'Total Time',
@@ -104,6 +109,7 @@ export const LroJobsContent: React.FC = () => {
       key: 'totalTime',
       width: 120,
       render: (time: number) => time ? `${time} s` : 'N/A',
+      sorter: (a: LroJob, b: LroJob) => (a.totalTime || 0) - (b.totalTime || 0),
     },
     {
       title: 'Actions',
@@ -138,6 +144,7 @@ export const LroJobsContent: React.FC = () => {
           loading={loading}
           pagination={{ pageSize: 10 }}
           scroll={{ x: 1000 }}
+          sortDirections={['ascend', 'descend']}
         />
       </StyledCard>
 
