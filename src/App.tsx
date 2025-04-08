@@ -15,8 +15,6 @@ import { themeObject } from './styles/themes/themeVariables';
 import { getThemeConfig } from './styles/themeConfig';
 import { trackClicks } from './config/mixpanel';
 import { trackGAClicks } from './config/ga';
-import { reloadUserProfile } from './api/user.api';
-import { setUser } from './store/slices/userSlice';
 import { AppTutorial } from './components/tutorial/AppTutorial';
 
 const App: React.FC = () => {
@@ -26,7 +24,7 @@ const App: React.FC = () => {
   const currentTheme = themeObject[theme];
   const themeConfig = React.useMemo(() => getThemeConfig(currentTheme), [currentTheme]);
   const dispatch = useAppDispatch();
-  const [showTutorial, setShowTutorial] = useState(true);
+  const [showTutorial, setShowTutorial] = useState(false);
 
   // Force tutorial to show by default for testing - remove in production
   useEffect(() => {
