@@ -26,7 +26,7 @@ const App: React.FC = () => {
   const currentTheme = themeObject[theme];
   const themeConfig = React.useMemo(() => getThemeConfig(currentTheme), [currentTheme]);
   const dispatch = useAppDispatch();
-  const [showTutorial, setShowTutorial] = useState(false);
+  const [showTutorial, setShowTutorial] = useState(true);
 
   // Force tutorial to show by default for testing - remove in production
   useEffect(() => {
