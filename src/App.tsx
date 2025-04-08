@@ -36,19 +36,11 @@ const App: React.FC = () => {
     
     // Uncomment for production:
     if (!user) return;
-    
-    reloadUserProfile()
-      .then((data) => {
-        dispatch(setUser(data));
-        // Show tutorial based on localStorage
-        const tutorialShown = localStorage.getItem('showTutorial');
-        console.log('Tutorial debug - Tutorial previously shown:', !!tutorialShown);
-        
-        if (!tutorialShown) {
-          setShowTutorial(true);
-        }
-      })
-      .catch((err) => console.error(err));
+
+    const tutorialShown = localStorage.getItem('showTutorial');
+    if (!tutorialShown) {
+      setShowTutorial(true);
+    }
   }, [dispatch, user]);
 
   const handleTutorialClose = () => {
