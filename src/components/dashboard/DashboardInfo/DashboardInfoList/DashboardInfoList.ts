@@ -12,13 +12,13 @@ export const featureList = [
   {
     title: '2. CI - Automated Documentation Updates',
     description:
-      'Never worry about outdated documentation again! When your code changes, your docs change too. <a href="https://example.com" target="_blank"> Read the details.</a>',
+      'Never worry about outdated documentation again! When your code changes, your docs change too. <a href="https://docs.penify.dev/docs/ci-commit-documentation.html" target="_blank"> Read the details.</a>',
     image: diffDoc,
   },
   {
     title: '3. Comprehensive Repository Documentation',
     description:
-      'Unlock the full potential of your codebase with one click. Generate complete documentation for your entire repository in minutes.<br> <a href="https://github.com/Snorkell-ai/crewAI/pull/1/files" target="_blank">See an example</a> of how powerful it is! Learn how to use it in our <a href="https://docs.penify.dev/docs/instant-pull-request-insight.html" target="_blank">guide</a>.',
+      'Unlock the full potential of your codebase with one click. Generate complete documentation for your entire repository in minutes.<br> <a href="https://github.com/Snorkell-ai/crewAI/pull/1/files" target="_blank">See an example</a> of how powerful it is! Learn how to use it in our <a href="https://docs.penify.dev/docs/repo-documentation.html" target="_blank">guide</a>.',
     image: diffDoc,
   },
   {
