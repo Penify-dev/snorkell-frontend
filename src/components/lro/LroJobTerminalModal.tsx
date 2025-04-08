@@ -59,6 +59,15 @@ export const LroJobTerminalModal: React.FC<LroJobTerminalModalProps> = ({ job, v
 
     setMessages(initialMessages);
     
+    /**
+     * Reopens a job if necessary and updates the UI accordingly.
+     *
+     * This function attempts to reopen a job and handles any errors that occur during the process. It updates the state to reflect the processing status and appends messages to the message list with details about the operation's success or failure.
+     *
+     * @async
+     * @function
+     * @returns {Promise<void>}
+     */
     const reopenJobIfNeeded = async () => {
       try {
         setIsProcessing(true);
