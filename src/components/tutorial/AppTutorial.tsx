@@ -67,6 +67,12 @@ export const tutorialSteps: Step[] = [
 ];
 
 // Helper function to determine placement for each feature
+/**
+ * Determines the placement for a given feature index.
+ *
+ * @param {number} index - The index of the feature for which to determine the placement. Must be within the range of valid indices in the placements array.
+ * @returns {string} - The placement for the feature, or 'center' if the index is out of bounds.
+ */
 function getPlacementForFeature(index: number): string {
   const placements = [
     'bottom',
@@ -103,6 +109,20 @@ export const AppTutorial: React.FC<AppTutorialProps> = ({ isOpen = false, onClos
     }
   }, [isOpen]);
 
+  /**
+   * Handles the callback from a joyride session.
+   *
+   * @param {CallBackProps} data - The callback data object containing the status of the joyride session.
+   * @returns {void}
+   *
+   * @example
+   * // Example usage:
+   * handleJoyrideCallback({
+   *   status: STATUS.FINISHED,
+   *   stepIndex: 0,
+   *   tourName: 'welcomeTour'
+   * });
+   */
   const handleJoyrideCallback = (data: CallBackProps) => {
     const { status } = data;
     
