@@ -22,6 +22,7 @@ import { DocGenStatusReponse } from '@app/api/docgen.api';
 import { v4 as uuidv4 } from 'uuid';
 import { AnalysisReport, getGitApp } from '@app/api/git.api';
 import { n } from 'node_modules/framer-motion/dist/types.d-B50aGbjN';
+import { LroJobState } from '@app/api/lro.api';
 
 export enum MessageType {
   INFO = 'info',
@@ -35,12 +36,14 @@ export enum MessageType {
   URL = 'url',
   DEBUG = 'debug',
   FAILED = 'failed',
-  TERMINATED = 'terminated'
+  TERMINATED = 'terminated',
+  COMPLETE = 'complete',
 }
 
 export interface TerminalMessage {
   content: string;
   type: MessageType;
+  jobState?: LroJobState;
   timestamp: Date;
   id: string;
   lroJobId?: string;
@@ -316,16 +319,25 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
     setLocalMessages(messages);
   }, [messages]);
 
-  // Update the ref when jobId changes
-  useEffect(() => {
-    jobIdRef.current = jobId;
-  }, [jobId]);
-
 
   // Status polling logic
   let countOfFailedStatus = 0;
   useEffect(() => {
-    if (jobId && statusCheckFn) {
+    jobIdRef.current = jobId;
+    console.log(1, jobId);
+    if(messages.length > 0) {
+      console.log(2, jobId);
+      if( messages[messages.length - 1] && messages[messages.length - 1].type) {
+        console.log(3, messages[messages.length - 1], jobId);
+        const messageType = messages[messages.length - 1].type;
+        if ([MessageType.COMPLETE, MessageType.TERMINATED, MessageType.FAILED].includes(messageType)) {
+          console.log(4, jobId);
+          setLocalIsProcessing(false);
+          return;
+        }
+      }
+    }
+    if (jobId && statusCheckFn && messages) {
       const intervalId = setInterval(async () => {
         try {
           const response: DocGenStatusReponse = await statusCheckFn(
@@ -344,9 +356,11 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
           // Process the messages
           if (response.messages && Array.isArray(response.messages)) {
             for (const message of response.messages) {
+              console.log('Message:', message);
+
               switch (message.trim()) {
                 case 'COMPLETE':
-                  addMessage('Complete!', MessageType.SUCCESS);
+                  addMessage('Complete!', MessageType.COMPLETE);
                   break;
                 case 'TERMINATED':
                   addMessage('Cancelled', MessageType.TERMINATED);

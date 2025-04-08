@@ -321,12 +321,6 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   }, [orgName, repoName, docType]);
 
 
-  // Save terminal messages to localStorage
-  const saveMessagesToLocalStorage = (messages: TerminalMessage[]) => {
-    const storageKey = `terminalMessages-${orgName}/${repoName}-${docType}`;
-    localStorage.setItem(storageKey, JSON.stringify(messages));
-  };
-
   // The actual doc generation call
   const startDocGeneration = () => {
     // Set the localStorage flag to hide the documentation helper
@@ -336,7 +330,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     triggerDocGen(orgName || '', repoName || '', docType)
       .then((response) => {
         notification.success({ message: response.message });
-        setIsStarted({ message: response.message, inProgress: response.inProgress, percentage: 0 });
+        setIsStarted({ message: response.message, inProgress: true, percentage: 0 });
         setLroJobId(response.lroJobId);
         setIsTerminalOpen(true);
         initTerminalData();
@@ -371,13 +365,15 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     const newMessage: TerminalMessage = {
       content,
       type,
+      
       timestamp: timeS,
-      id: uuidv4()
+      id: uuidv4(),
+      lroJobId: lroJobId,
+      percentageCompleted: isStarted.percentage,
     };
     
     setTerminalMessages(prev => {
       const updatedMessages = [...prev, newMessage];
-      saveMessagesToLocalStorage(updatedMessages);
       return updatedMessages;
     });
   };
@@ -385,7 +381,6 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   // Helper to clear the terminal
   const initTerminalData = () => {
     setTerminalMessages([]);
-    saveMessagesToLocalStorage([]);
   };
   
   useEffect(() => {
