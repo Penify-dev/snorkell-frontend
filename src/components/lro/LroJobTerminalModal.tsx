@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { LroJob, LroJobState, getLroJobStatus, reopenLroJob } from '@app/api/lro.api';
+import { LroJob, LroJobState, getLroJobStatus } from '@app/api/lro.api';
 import CustomTerminal, { MessageType, TerminalMessage } from '../dashboard/DashboardTerminal/CustomTerminal';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -63,7 +63,7 @@ export const LroJobTerminalModal: React.FC<LroJobTerminalModalProps> = ({ job, v
       try {
         setIsProcessing(true);
         
-        const response = await reopenLroJob(job.id!);
+        // const response = await reopenLroJob(job.id!);
         
         setMessages(prev => [
           ...prev,

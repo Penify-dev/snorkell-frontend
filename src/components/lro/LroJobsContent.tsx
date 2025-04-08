@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Card, Table, Tag, Button, Tooltip, Space } from 'antd';
 import { PlayCircleOutlined, LoadingOutlined } from '@ant-design/icons';
 import styled from 'styled-components';
-import { LroJob, LroJobState, getLroJobs } from '@app/api/lro.api';
+import { LroJob, LroJobState, getLroJobs, getMultipleLroJobStatus } from '@app/api/lro.api';
 import { LroJobTerminalModal } from './LroJobTerminalModal';
 import { useParams } from 'react-router-dom';
 
@@ -31,13 +31,36 @@ export const LroJobsContent: React.FC = () => {
       setLoading(false);
     }
   };
+  
+  const refreshRunningJobs = async () => {
+    try {
+      // Find jobs in running state
+      const runningJobIds = jobs
+        .filter(job => job.state === LroJobState.RUNNING || job.state === LroJobState.QUEUED || job.state === LroJobState.VALIDATING || job.state === LroJobState.START)
+        .map(job => job.id)
+        .filter((id): id is number => id !== null);
+      
+      // Only make API call if there are running jobs
+      if (runningJobIds.length > 0) {
+        const updatedJobs = await getMultipleLroJobStatus(runningJobIds);
+        
+        // Update only the running jobs in the state
+        setJobs(prevJobs => prevJobs.map(job => {
+          const updatedJob = updatedJobs.find(uj => uj.id === job.id);
+          return updatedJob || job;
+        }));
+      }
+    } catch (error) {
+      console.error('Failed to refresh running LRO jobs:', error);
+    }
+  };
 
   useEffect(() => {
     fetchJobs();
 
-    // Refresh jobs every 30 seconds
+    // Refresh only running jobs every 30 seconds
     const intervalId = setInterval(() => {
-      fetchJobs();
+      refreshRunningJobs();
     }, 30000);
 
     return () => clearInterval(intervalId);
