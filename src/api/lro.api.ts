@@ -28,8 +28,16 @@ export interface LroJob {
   state: LroJobState;
   jobType: string;
   message?: string;
-  timeCreated?: string;
-  timeUpdated?: string;
+  /**
+   * Python time format string
+   * e.g. "2023-04-01T12:34:56Z"
+   */
+  timeCreated: string;
+  /**
+   * Python time format string
+   * e.g. "2023-04-01T12:34:56Z"
+   */
+  timeUpdated: string;
   totalTime?: number;
 }
 

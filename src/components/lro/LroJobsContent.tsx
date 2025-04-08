@@ -24,6 +24,8 @@ export const LroJobsContent: React.FC = () => {
   const fetchJobs = async () => {
     try {
       const data = await getLroJobs(orgName, repoName);
+      // sort based on timeCreated in descending order
+      data.sort((a, b) => new Date(b.timeCreated).getTime() - new Date(a.timeCreated).getTime());
       setJobs(data);
     } catch (error) {
       console.error('Failed to fetch LRO jobs:', error);
