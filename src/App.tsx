@@ -22,7 +22,7 @@ import { AppTutorial } from './components/tutorial/AppTutorial';
 const App: React.FC = () => {
   const { language } = useLanguage();
   const theme = useAppSelector((state) => state.theme.theme);
-  const user = useAppSelector(state => state.user.user);
+  const user = useAppSelector((state) => state.user.user);
   const currentTheme = themeObject[theme];
   const themeConfig = React.useMemo(() => getThemeConfig(currentTheme), [currentTheme]);
   const dispatch = useAppDispatch();
@@ -31,9 +31,9 @@ const App: React.FC = () => {
   // Force tutorial to show by default for testing - remove in production
   useEffect(() => {
     console.log('Tutorial debug - User loaded:', !!user);
-    
+
     // For testing: Forcibly show tutorial regardless of localStorage
-    
+
     // Uncomment for production:
     if (!user) return;
 
@@ -54,8 +54,8 @@ const App: React.FC = () => {
   }, [showTutorial]);
 
   useEffect(() => {
-    document.addEventListener('click', event => trackClicks(event, user));
-    return () => document.removeEventListener('click', event => trackClicks(event, user));
+    document.addEventListener('click', (event) => trackClicks(event, user));
+    return () => document.removeEventListener('click', (event) => trackClicks(event, user));
   }, [user]);
 
   useEffect(() => {
@@ -73,10 +73,7 @@ const App: React.FC = () => {
         <ConfigProvider theme={themeConfig} locale={language === 'en' ? enUS : deDe}>
           <FeedbackProvider>
             <AppRouter />
-            <AppTutorial 
-              isOpen={showTutorial} 
-              onClose={handleTutorialClose} 
-            />
+            <AppTutorial isOpen={showTutorial} onClose={handleTutorialClose} />
           </FeedbackProvider>
         </ConfigProvider>
       </HelmetProvider>
