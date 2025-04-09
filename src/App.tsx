@@ -17,6 +17,11 @@ import { trackClicks } from './config/mixpanel';
 import { trackGAClicks } from './config/ga';
 import { AppTutorial } from './components/tutorial/AppTutorial';
 
+/**
+ * The main React functional component that represents the application.
+ * It manages the theme, user tutorial, and global events such as click tracking.
+ * @returns {JSX.Element} - The JSX element representing the application UI.
+ */
 const App: React.FC = () => {
   const { language } = useLanguage();
   const theme = useAppSelector((state) => state.theme.theme);
