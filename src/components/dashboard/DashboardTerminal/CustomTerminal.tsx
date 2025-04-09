@@ -14,15 +14,21 @@ import {
   FullscreenExitOutlined,
   CloseOutlined,
   BugOutlined,
-  StopOutlined
+  StopOutlined,
+  BorderlessTableOutlined
 } from '@ant-design/icons';
 import { Button, Tooltip, Typography, message } from 'antd';
 import styled from 'styled-components';
 import { DocGenStatusReponse } from '@app/api/docgen.api';
 import { v4 as uuidv4 } from 'uuid';
 import { AnalysisReport, getGitApp } from '@app/api/git.api';
-import { n } from 'node_modules/framer-motion/dist/types.d-B50aGbjN';
 import { LroJobState } from '@app/api/lro.api';
+import { Light as SyntaxHighlighter } from 'react-syntax-highlighter';
+import json from 'react-syntax-highlighter/dist/esm/languages/hljs/json';
+import { atomOneDark } from 'react-syntax-highlighter/dist/esm/styles/hljs';
+
+// Register the language
+SyntaxHighlighter.registerLanguage('json', json);
 
 export enum MessageType {
   INFO = 'info',
@@ -32,6 +38,7 @@ export enum MessageType {
   SYSTEM = 'system',
   START = 'start',
   COMMAND = 'command',
+  JSON = 'json',
   CODE = 'code',
   URL = 'url',
   DEBUG = 'debug',
@@ -408,6 +415,21 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
     }
   }, [jobId, orgName, repoName]);
 
+  // Function to format JSON with syntax highlighting
+  const formatJson = (jsonString: string): string => {
+    try {
+      const parsedJson = JSON.parse(jsonString);
+      const formattedJson = JSON.stringify(parsedJson, null, 2);
+      
+      // Create a styled HTML representation of the JSON
+      const highlighted = `<div class="syntax-highlight json">${formattedJson}</div>`;
+      return highlighted;
+    } catch (error) {
+      console.error('Error formatting JSON:', error);
+      return `<pre>${jsonString}</pre>`;
+    }
+  };
+
   // Parse messages from the status response
   const parseAndAddMessage = (message: string) => {
     // Skip empty messages
@@ -415,6 +437,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
     
     // Parse message format: "TYPE::TIMESTAMP::MESSAGE"
     const parts = message.split('::');
+    console.log('Parsed message parts:', parts);
     
     // If we have at least 3 parts, we have a properly formatted message
     if (parts.length >= 3) {
@@ -451,6 +474,19 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
         case 'COMMAND':
           type = MessageType.COMMAND;
           break;
+        case 'JSON':
+          try {
+            // Parse JSON to validate and then stringify for formatting
+            const jsonContent = JSON.parse(content);
+            // Instead of just adding <pre> tags, create a message with special JSON formatting
+            addJsonMessage(jsonContent);
+            return; // Return early as we're handling this message separately
+          } catch (error) {
+            console.error('Error parsing JSON:', error);
+            content = `<pre>${content}</pre>`;
+            type = MessageType.INFO;
+          }
+          break;
         case 'URL':
           // Make URLs clickable with HTML links
           const urlRegex = /(https?:\/\/[^\s]+)/g;
@@ -467,7 +503,36 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
       addMessage(message, MessageType.INFO);
     }
   };
-  
+
+  // Add a specialized JSON message with syntax highlighting
+  const addJsonMessage = (jsonData: any, timestamp: Date = new Date()) => {
+    const formattedJson = JSON.stringify(jsonData, null, 2);
+    
+    // Create a message with React component for rendering instead of HTML string
+    const newMessage: TerminalMessage = {
+      content: formattedJson, // Store raw formatted JSON
+      type: MessageType.JSON,
+      timestamp,
+      id: uuidv4(),
+      lroJobId: jobIdRef.current,
+      percentageCompleted: localPercentage,
+    };
+    
+    setLocalMessages(prev => [...prev, newMessage]);
+    
+    // Save to local storage with key including repo info
+    const storageKey = `terminalMessages-${orgName}/${repoName}-${terminalKey}`;
+    try {
+      const updatedMessages = [...messagesRef.current, newMessage];
+      localStorage.setItem(storageKey, JSON.stringify(updatedMessages));
+      
+      // Also update the ref
+      messagesRef.current = updatedMessages;
+    } catch (error) {
+      console.error('Error saving messages to local storage:', error);
+    }
+  };
+
   // Add a message to the local messages state
   const addMessage = (content: string, type: MessageType = MessageType.INFO, timestamp: Date = new Date()) => {
     const newMessage: TerminalMessage = {
@@ -553,6 +618,8 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
         return <InfoCircleFilled style={{ color: '#722ed1' }} />;
       case MessageType.COMMAND:
         return <CodeFilled style={{ color: '#eb2f96' }} />;
+        case MessageType.JSON:
+          return <BorderlessTableOutlined style={{ color: '#A5B68D' }} />;
       case MessageType.CODE:
         return <CodeFilled style={{ color: '#13c2c2' }} />;
       case MessageType.URL:
@@ -598,12 +665,15 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
 
   // Function to determine if a message is just dots for animation
   const isDotsOnlyMessage = (content: string) => {
+    if (!content) return false;
     return /^\.+$/.test(content.trim());
   };
 
   const shouldShowMessage = (content: string, messages: TerminalMessage[], idx: number) => {
     // Check if the message is a dots-only message
+    console.log('Content:', content);
     const isDotsOnly = isDotsOnlyMessage(content);
+
 
     // Check if the message is the last one in the array
     const isLastMessage = idx === messages.length - 1;
@@ -719,6 +789,21 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
                 {isDotsOnlyMessage(msg.content) ? (
                   <MessageContent type={msg.type}>
                     Processing<AnimatedDots/>
+                  </MessageContent>
+                ) : msg.type === MessageType.JSON ? (
+                  <MessageContent type={msg.type}>
+                    <SyntaxHighlighter
+                      language="json"
+                      style={atomOneDark}
+                      customStyle={{
+                        background: 'transparent',
+                        margin: 0,
+                        padding: '6px 0',
+                        borderRadius: '4px'
+                      }}
+                    >
+                      {msg.content}
+                    </SyntaxHighlighter>
                   </MessageContent>
                 ) : (
                   <MessageContent type={msg.type} dangerouslySetInnerHTML={{ __html: msg.content }} />

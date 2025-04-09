@@ -52,3 +52,7 @@ export const getMultipleLroJobStatus = (jobIds: number[]): Promise<LroJob[]> => 
 export const getLroJobStatus = (jobId: number): Promise<LroJob> => {
   return httpApi.get<LroJob>(`/v1/lro/${jobId}/status`).then(({ data }) => data);
 };
+
+export const getLroJobLogs = (jobId: number): Promise<{logs: string}> => {
+  return httpApi.get<{logs: string}>(`/v1/lro/logs/${jobId}`).then(({ data }) => data);
+};

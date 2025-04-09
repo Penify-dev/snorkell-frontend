@@ -2,9 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { Card, Table, Tag, Button, Tooltip, Space } from 'antd';
 import { PlayCircleOutlined, LoadingOutlined } from '@ant-design/icons';
 import styled from 'styled-components';
-import { LroJob, LroJobState, getLroJobs, getMultipleLroJobStatus } from '@app/api/lro.api';
-import { LroJobTerminalModal } from './LroJobTerminalModal';
+import { LroJob, LroJobState, getLroJobLogs, getLroJobs, getMultipleLroJobStatus } from '@app/api/lro.api';
 import { useParams } from 'react-router-dom';
+import CustomTerminal, { MessageType, TerminalMessage } from '../dashboard/DashboardTerminal/CustomTerminal';
+import { v4 as uuidv4 } from 'uuid';
+import { DocGenStatusReponse } from '@app/api/docgen.api';
 
 const StyledCard = styled(Card)`
   border-radius: 0.625rem;
@@ -20,6 +22,11 @@ export const LroJobsContent: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [selectedJob, setSelectedJob] = useState<LroJob | null>(null);
   const [isModalVisible, setIsModalVisible] = useState(false);
+  
+  // Added state variables for terminal
+  const [terminalMessages, setTerminalMessages] = useState<TerminalMessage[]>([]);
+  const [isProcessing, setIsProcessing] = useState<boolean>(false);
+  const [percentageCompleted, setPercentageCompleted] = useState<number>(0);
 
   const fetchJobs = async () => {
     try {
@@ -68,9 +75,76 @@ export const LroJobsContent: React.FC = () => {
     return () => clearInterval(intervalId);
   }, []);
 
-  const handleOpenTerminal = (job: LroJob) => {
+  const handleOpenTerminal = async (job: LroJob) => {
     setSelectedJob(job);
     setIsModalVisible(true);
+    
+    // Initialize terminal with job information
+    const initialMessage: TerminalMessage = {
+      content: `Viewing logs for ${job.jobType} job #${job.id}`,
+      type: MessageType.SYSTEM,
+      timestamp: new Date(),
+      id: uuidv4(),
+      lroJobId: job.id?.toString(),
+      percentageCompleted: job.progress || 0
+    };
+    
+    setTerminalMessages([initialMessage]);
+
+    const {logs: logs} = await getLroJobLogs(job.id || -1)
+    for (const log of logs.split('\n')) {
+      const [logType,ts, msg ] = log.split('::');
+      const message: TerminalMessage = {
+        content: msg,
+        type: logType,
+        timestamp: new Date(ts),
+        id: uuidv4(),
+        lroJobId: job.id?.toString()
+      };
+      setTerminalMessages(prev => [...prev, message]);
+    }
+
+    
+  };
+
+  // Close terminal modal
+  const handleCloseTerminal = () => {
+    setIsModalVisible(false);
+    setSelectedJob(null);
+  };
+  
+  // Clear terminal messages
+  const handleClearTerminal = () => {
+    setTerminalMessages([]);
+  };
+  
+  // Handle job termination
+  const handleTerminateJob = async (
+    org_name: string,
+    repo_name: string,
+    doc_type: string,
+    lro_job_id: string
+  ): Promise<DocGenStatusReponse> => {
+    // This is a placeholder - implement actual termination logic
+    console.log(`Terminating job ${lro_job_id} for ${org_name}/${repo_name}`);
+    
+    // Add a message to the terminal
+    const terminateMessage: TerminalMessage = {
+      content: `Attempting to terminate job...`,
+      type: MessageType.WARNING,
+      timestamp: new Date(),
+      id: uuidv4(),
+      lroJobId: lro_job_id
+    };
+    
+    setTerminalMessages(prev => [...prev, terminateMessage]);
+    
+    // Mock response - replace with actual API call
+    return Promise.resolve({ 
+      percentage: 100,
+      messages: ["TERMINATED"],
+      lroJobId: lro_job_id
+    });
   };
 
   const getStateTag = (state: LroJobState) => {
@@ -178,12 +252,30 @@ export const LroJobsContent: React.FC = () => {
       </StyledCard>
 
       {selectedJob && (
-        <LroJobTerminalModal
-          job={selectedJob}
+        <CustomTerminal
+          messages={terminalMessages}
+          title={`Job #${selectedJob.id}: ${selectedJob.jobType}`}
+          onClear={handleClearTerminal}
+          isModal={true}
           visible={isModalVisible}
-          onClose={() => {
-            setIsModalVisible(false);
-            setSelectedJob(null);
+          onClose={handleCloseTerminal}
+          onTerminate={handleTerminateJob}
+          isProcessing={isProcessing}
+          percentageCompleted={percentageCompleted}
+          terminalKey={selectedJob.jobType}
+          jobId={selectedJob.id?.toString() || ''}
+          orgName={orgName}
+          repoName={repoName}
+          statusCheckFn={(org_name, repo_name, doc_type, lro_job_id) => {
+            // Mock status check function - implement with actual API
+            return Promise.resolve({
+              percentage: selectedJob.progress || 0,
+              messages: [],
+              lroJobId: lro_job_id
+            });
+          }}
+          onStatusUpdate={(percentage) => {
+            setPercentageCompleted(percentage);
           }}
         />
       )}
