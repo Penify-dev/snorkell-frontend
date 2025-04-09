@@ -336,7 +336,7 @@ function calculateMetrics(data) {
       title={
         <CardTitle>
           <Title level={4}>Repository Documentation Tools</Title>
-          <div className="badge-container">
+          {/* <div className="badge-container">
             {user.countRepoGen > 0 && (
               <Tooltip title="Full repository documentation generations available">
                 <GradientBadge>
@@ -345,7 +345,7 @@ function calculateMetrics(data) {
                 </GradientBadge>
               </Tooltip>
             )}
-          </div>
+          </div> */}
         </CardTitle>
       }
       style={{ marginBottom: 24 }}
@@ -361,7 +361,7 @@ function calculateMetrics(data) {
             <Space>
               <CodeOutlined />
               <span>Code Docs</span>
-              {shouldShowPremium && <Badge count="PRO" style={{ backgroundColor: '#722ed1' }} />}
+              {<Badge count="PRO" style={{ backgroundColor: '#722ed1' }} />}
             </Space>
           }
           key="code"

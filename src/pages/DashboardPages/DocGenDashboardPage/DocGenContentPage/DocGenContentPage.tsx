@@ -24,9 +24,16 @@ const DocGenContentPage: React.FC = () => {
   const [showAlert, setShowAlert] = useState(false);
   
   useEffect(() => {
-    // Show the alert if user has generated more than 4 repos
+    // Only show the alert if:
+    // 1. User has generated more than 4 repos
+    // 2. The alert hasn't been shown before (checked via localStorage)
     if (user && user.countRepoGen > 4) {
-      setShowAlert(true);
+      const alertShownKey = `docgen-alert-shown-${user.id}`;
+      const alertAlreadyShown = localStorage.getItem(alertShownKey);
+      
+      if (!alertAlreadyShown) {
+        setShowAlert(true);
+      }
     }
   }, [user]);
   
@@ -55,6 +62,12 @@ const DocGenContentPage: React.FC = () => {
   
   const handleAlertClose = () => {
     setShowAlert(false);
+    
+    // When closing the alert, save to localStorage that it has been shown
+    if (user) {
+      const alertShownKey = `docgen-alert-shown-${user.id}`;
+      localStorage.setItem(alertShownKey, 'true');
+    }
   };
 
   return (
@@ -64,7 +77,7 @@ const DocGenContentPage: React.FC = () => {
       {showAlert && user.countRepoGen > 4 && (
         <Alert
           message="Great News! 🎉"
-          description={`You've already generated documentation for 1 repositories! You have been awarded with ${user.countRepoGen-1} Full Repository Documentation credits. You can continue to generate documentation for any repositories of your choice. Keep exploring and enhancing your codebase with our tools!`}
+          description={`You have been awarded with "${user.countRepoGen}" Full Repository Documentation credits. You can continue to generate documentation for any repositories of your choice. Keep exploring and enhancing your codebase with our tools!`}
           type="success"
           showIcon
           closable
