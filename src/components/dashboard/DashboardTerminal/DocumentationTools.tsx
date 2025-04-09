@@ -240,7 +240,7 @@ const DocumentationTools: React.FC<DocumentationToolsProps> = ({ repoDetails }) 
     [PlanType.PREMIUM, PlanType.PRO].includes(repoDetails.planType) || user.countRepoGen > 0
   );
 
-  let maxFilesForFreeRepo = repoDetails.isPrivate ? 3 : 10;
+  const maxFilesForFreeRepo = repoDetails.isPrivate ? 3 : 10;
 
   let additionalMessage = '';
 
