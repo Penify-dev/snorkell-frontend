@@ -279,7 +279,7 @@ function calculateMetrics(data) {
 }`;
   const tutorialCardForDocGen = (
     <>
-      <div style={{ marginTop: 24, marginBottom: 24 }}>
+      <div style={{ marginTop: 24, marginBottom: 24, marginLeft: 16, marginRight: 16 }}>
         <Typography.Title level={5} style={{ marginBottom: 16 }}>
           How it looks like?
         </Typography.Title>
