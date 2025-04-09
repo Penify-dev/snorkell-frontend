@@ -322,6 +322,21 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
 
 
   // The actual doc generation call
+  /**
+   * Initiates the process of generating documentation for a specified repository.
+   *
+   * This function sets a flag in localStorage to hide the documentation helper,
+   * initializes terminal data, and starts the documentation generation process.
+   * It then triggers the actual document generation using provided organization name,
+   * repository name, and documentation type. Upon successful completion, it updates
+   * the UI with the job ID and opens the terminal. If an error occurs during the
+   * process, it handles the error by displaying an error message and resetting
+   * relevant states.
+   *
+   * @function
+   * @async
+   * @returns {Promise<void>} A promise that resolves when the documentation generation process completes or fails.
+   */
   const startDocGeneration = () => {
     // Set the localStorage flag to hide the documentation helper
     
