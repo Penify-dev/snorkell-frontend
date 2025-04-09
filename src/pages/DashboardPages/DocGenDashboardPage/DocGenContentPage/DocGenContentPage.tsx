@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Tabs } from 'antd';
+import { Tabs, Alert } from 'antd';
 import { PageTitle } from '@app/components/common/PageTitle/PageTitle';
 import { DashboardWrapper } from '@app/components/dashboard/DashboardWrapper';
 import { DashboardContent } from '@app/components/dashboard/DashboardContent/DashboardContent';
 import { LroJobsContent } from '@app/components/lro/LroJobsContent';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useAppSelector } from '@app/hooks/reduxHooks';
+import { u } from 'node_modules/framer-motion/dist/types.d-B50aGbjN';
 
 const { TabPane } = Tabs;
 
@@ -14,10 +16,19 @@ const DocGenContentPage: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { orgName, repoName } = useParams();
-  
+  const user = useAppSelector((state) => state.user.user);
   // Determine initial active tab based on URL
   const isLroTab = location.pathname.endsWith('/lro');
   const [activeTab, setActiveTab] = useState(isLroTab ? '2' : '1');
+  // State to control the alert visibility
+  const [showAlert, setShowAlert] = useState(false);
+  
+  useEffect(() => {
+    // Show the alert if user has generated more than 4 repos
+    if (user && user.countRepoGen > 4) {
+      setShowAlert(true);
+    }
+  }, [user]);
   
   const handleTabChange = (key: string) => {
     setActiveTab(key);
@@ -37,10 +48,31 @@ const DocGenContentPage: React.FC = () => {
       setActiveTab(shouldBeActive);
     }
   }, [location.pathname]);
+
+  if(!user) {
+    return;
+  }
   
+  const handleAlertClose = () => {
+    setShowAlert(false);
+  };
+
   return (
     <>
       <PageTitle>Repository Analysis Dashboard</PageTitle>
+
+      {showAlert && user.countRepoGen > 4 && (
+        <Alert
+          message="Great News! 🎉"
+          description={`You've already generated documentation for 1 repositories! You have been awarded with ${user.countRepoGen-1} Full Repository Documentation credits. You can continue to generate documentation for any repositories of your choice. Keep exploring and enhancing your codebase with our tools!`}
+          type="success"
+          showIcon
+          closable
+          onClose={handleAlertClose}
+          style={{ marginBottom: '16px', borderRadius: '8px' }}
+          banner
+        />
+      )}
 
       <DashboardWrapper>
         <Tabs 
