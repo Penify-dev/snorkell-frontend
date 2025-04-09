@@ -230,6 +230,12 @@ interface DocumentationToolsProps {
   repoDetails: GitAppUsageType;
 }
 
+/**
+ * React functional component that renders tools for generating documentation for a repository.
+ *
+ * @param {Object} props - The component's props.
+ * @param {RepositoryDetails} props.repoDetails - Information about the repository.
+ */
 const DocumentationTools: React.FC<DocumentationToolsProps> = ({ repoDetails }) => {
   const user = useAppSelector((state) => state.user.user);
   const [activeTab, setActiveTab] = useState('code');
