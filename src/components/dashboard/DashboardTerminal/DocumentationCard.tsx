@@ -258,6 +258,23 @@ const docModelPricingData = {
   "price_pro_monthly_8_march_2025": "0",
 }
 
+/**
+ * A functional component that renders a documentation card for a repository.
+ * It provides functionality to generate documentation, manage terminal messages,
+ * and handle premium access requirements.
+ *
+ * @param {Object} props - The properties for the component.
+ * @param {string} props.title - The title of the documentation card.
+ * @param {string} props.docType - The type of documentation to generate (e.g., 'repo', 'api', 'arch').
+ * @param {Object} props.repoDetails - Details about the repository.
+ * @param {string} props.className - Additional class names for styling.
+ * @param {boolean} props.requiresPremiumAccess - Indicates if premium access is required to generate documentation.
+ * @param {string} [props.additionalMessage] - An optional additional message to display.
+ *
+ * @returns {JSX.Element} The rendered documentation card component.
+ *
+ * @throws {Error} Throws an error if there is an issue with fetching exchange rates or plan prices.
+ */
 const DocumentationCard: React.FC<DocumentationCardProps> = ({
   title,
   docType,
