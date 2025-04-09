@@ -12,6 +12,11 @@ import { PaymentContext } from '../../paymentContext/PaymentContext';
 import { cashfreeStandardCheckout, cashfreeSubscriptionCheckout } from '@app/api/cashfree.api';
 import { paypalStandardCheckout } from '@app/api/paypal.api';
 
+/**
+ * React functional component that renders a checkout modal for purchasing plans.
+ *
+ * @returns {React.FC} - A React functional component representing the CheckoutModal.
+ */
 export const PlanCheckoutModal: React.FC = () => {
   const { t } = useTranslation();
   const { notification } = useFeedback();
