@@ -17,6 +17,10 @@ import pricingData from './payment.json';
 import { PaymentPricingContent } from './paymentPricingContent/PaymentPricingContent';
 import { getPlanPrice, PlanTypes } from '@app/api/payment.api';
 
+/**
+ * React functional component that renders payment pricing information based on user location, currency preference, and pricing data.
+ * @returns {JSX.Element} - The rendered JSX element representing the payment pricing section.
+ */
 export const PaymentPricing = () => {
   const location = useLocation();
   const searchParams = new URLSearchParams(location.search);
