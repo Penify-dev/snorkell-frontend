@@ -109,7 +109,11 @@ export const LroJobsContent: React.FC = () => {
       dataIndex: 'state',
       key: 'state',
       width: 120,
-      render: (state: LroJobState) => getStateTag(state),
+      render: (state: LroJobState, record: LroJob) => (
+        <Tooltip title={record.message || 'No additional information'}>
+          {getStateTag(state)}
+        </Tooltip>
+      ),
       sorter: (a: LroJob, b: LroJob) => a.state.localeCompare(b.state),
     },
     {
@@ -132,7 +136,7 @@ export const LroJobsContent: React.FC = () => {
       title: 'Total Time',
       dataIndex: 'totalTime',
       key: 'totalTime',
-      width: 120,
+      width: 80,
       render: (time: number) => time ? `${time} s` : 'N/A',
       sorter: (a: LroJob, b: LroJob) => (a.totalTime || 0) - (b.totalTime || 0),
     },
@@ -142,7 +146,7 @@ export const LroJobsContent: React.FC = () => {
       width: 100,
       render: (_: any, record: LroJob) => (
         <Space>
-          <Tooltip title="Open in Terminal">
+          <Tooltip title="Check Logs">
             <Button
               type="primary"
               shape="circle"
