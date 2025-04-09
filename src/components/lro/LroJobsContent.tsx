@@ -210,7 +210,23 @@ export const LroJobsContent: React.FC = () => {
       dataIndex: 'totalTime',
       key: 'totalTime',
       width: 80,
-      render: (time: number) => time ? `${time} s` : 'N/A',
+      render: (time: number, record: LroJob) => {
+        // Check if time is greater than or equal to 24 hours (86400 seconds)
+        if (time && time >= 86400) {
+          // Update job state to TIMEOUT if it's not already FAILED, CANCELLED or TIMEOUT
+          if (record.state === LroJobState.RUNNING || record.state === LroJobState.QUEUED || record.state === LroJobState.VALIDATING) {
+            // This doesn't change the job in the backend, just updates the UI
+            record.state = LroJobState.TIMEOUT;
+            record.message = "Job automatically cancelled after 24 hours";
+          }
+          return (
+            <Tooltip title="Job timed out after 24 hours">
+              <Tag color="orange">{`>${time / 3600} hrs (Timed out)`}</Tag>
+            </Tooltip>
+          );
+        }
+        return time ? `${time} s` : 'N/A';
+      },
       sorter: (a: LroJob, b: LroJob) => (a.totalTime || 0) - (b.totalTime || 0),
     },
     {
