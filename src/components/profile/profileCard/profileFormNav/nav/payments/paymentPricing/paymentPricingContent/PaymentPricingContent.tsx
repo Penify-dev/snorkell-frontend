@@ -32,6 +32,11 @@ type PaymentContentProps = {
   exchangeRateUSDToINR: number;
 };
 
+/**
+ * React component for displaying payment pricing content.
+ * @param {PaymentContentProps} props - The properties of the component.
+ * @returns {React.ReactElement} The rendered component.
+ */
 export const PaymentPricingContent: React.FC<PaymentContentProps> = ({
   className,
   planName,
@@ -69,6 +74,15 @@ export const PaymentPricingContent: React.FC<PaymentContentProps> = ({
 
   const priceID = switchState ? productPaymentPerYear.price_id_yearly : productPaymentPerMonth.price_id_monthly;
 
+  /**
+   * Handles the click event for a plan button.
+   *
+   * This function determines whether to open a checkout modal based on the current plan name.
+   * It checks if the plan is either 'Premium' or 'Pro'.
+   *
+   * @function
+   * @returns {void}
+   */
   const handlePlanClick = () => {
     const openCheckoutModel = ['Premium', 'Pro'].indexOf(planName) >= 0;
     setIsCheckoutModalOpen(openCheckoutModel);
