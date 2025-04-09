@@ -284,7 +284,55 @@ function calculateMetrics(data) {
   
   return { total, avg, min, max };
 }`;
-    
+    const tutorialCardForDocGen = (
+              <>
+                <div style={{ marginTop: 24, marginBottom: 24 }}>
+                  <Typography.Title level={5} style={{ marginBottom: 16 }}>
+                    How it looks like?
+                  </Typography.Title>
+                  <BeforeAfterDocSlider 
+                    beforeCode={beforeCode}
+                    afterCode={afterCode}
+                    language="javascript"
+                    beforeLabel="Without Documentation"
+                    afterLabel="With Documentation"
+                  />
+                </div>
+                
+                <ValueProposition>
+                  <Title level={5} style={{ marginTop: 0, marginBottom: 16 }}>Why document your code?</Title>
+                  <Row gutter={[16, 16]}>
+                    <Col xs={24} md={8}>
+                      <ValuePoint>
+                        <CheckCircleOutlined className="icon" />
+                        <div className="content">
+                          <div className="title">Easier Onboarding</div>
+                          <div className="description">New team members can understand your code 3x faster</div>
+                        </div>
+                      </ValuePoint>
+                    </Col>
+                    <Col xs={24} md={8}>
+                      <ValuePoint>
+                        <CheckCircleOutlined className="icon" />
+                        <div className="content">
+                          <div className="title">Reduce Technical Debt</div>
+                          <div className="description">Avoid time-consuming reverse engineering</div>
+                        </div>
+                      </ValuePoint>
+                    </Col>
+                    <Col xs={24} md={8}>
+                      <ValuePoint>
+                        <CheckCircleOutlined className="icon" />
+                        <div className="content">
+                          <div className="title">Improve Collaboration</div>
+                          <div className="description">Clear interfaces for better team coordination</div>
+                        </div>
+                      </ValuePoint>
+                    </Col>
+                  </Row>
+                </ValueProposition>
+              </>
+            );
 
   return (
     <EnhancedCard
@@ -337,58 +385,8 @@ function calculateMetrics(data) {
               requiresPremiumAccess={shouldShowPremium}
               repoDetails={repoDetails}
               additionalMessage={additionalMessage}
+              tutorialCard={tutorialCardForDocGen}
             />
-
-            
-            {showDocumentationHelper && (
-              <>
-                <div style={{ marginTop: 24, marginBottom: 24 }}>
-                  <Typography.Title level={5} style={{ marginBottom: 16 }}>
-                    How it looks like?
-                  </Typography.Title>
-                  <BeforeAfterDocSlider 
-                    beforeCode={beforeCode}
-                    afterCode={afterCode}
-                    language="javascript"
-                    beforeLabel="Without Documentation"
-                    afterLabel="With Documentation"
-                  />
-                </div>
-                
-                <ValueProposition>
-                  <Title level={5} style={{ marginTop: 0, marginBottom: 16 }}>Why document your code?</Title>
-                  <Row gutter={[16, 16]}>
-                    <Col xs={24} md={8}>
-                      <ValuePoint>
-                        <CheckCircleOutlined className="icon" />
-                        <div className="content">
-                          <div className="title">Easier Onboarding</div>
-                          <div className="description">New team members can understand your code 3x faster</div>
-                        </div>
-                      </ValuePoint>
-                    </Col>
-                    <Col xs={24} md={8}>
-                      <ValuePoint>
-                        <CheckCircleOutlined className="icon" />
-                        <div className="content">
-                          <div className="title">Reduce Technical Debt</div>
-                          <div className="description">Avoid time-consuming reverse engineering</div>
-                        </div>
-                      </ValuePoint>
-                    </Col>
-                    <Col xs={24} md={8}>
-                      <ValuePoint>
-                        <CheckCircleOutlined className="icon" />
-                        <div className="content">
-                          <div className="title">Improve Collaboration</div>
-                          <div className="description">Clear interfaces for better team coordination</div>
-                        </div>
-                      </ValuePoint>
-                    </Col>
-                  </Row>
-                </ValueProposition>
-              </>
-            )}
           </div>
         </TabPane>
         

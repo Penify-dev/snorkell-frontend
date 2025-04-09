@@ -251,6 +251,7 @@ interface DocumentationCardProps {
   className?: string;
   // Indicates that the user must be premium or buy doc generation
   requiresPremiumAccess?: boolean;
+  tutorialCard?: JSX.Element;
 }
 
 const docModelPricingData = {
@@ -265,6 +266,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   className,
   requiresPremiumAccess,
   additionalMessage = '',
+  tutorialCard = null,
 }) => {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -557,6 +559,9 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
           />
         </TerminalWrapper>
       )}
+      {
+        !isTerminalOpen && tutorialCard
+      }
 
       <StyledModal
         title="Pro Feature Required"
