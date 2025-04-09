@@ -28,7 +28,6 @@ const App: React.FC = () => {
 
   // Force tutorial to show by default for testing - remove in production
   useEffect(() => {
-    console.log('Tutorial debug - User loaded:', !!user);
 
     // For testing: Forcibly show tutorial regardless of localStorage
 
@@ -42,13 +41,11 @@ const App: React.FC = () => {
   }, [dispatch, user]);
 
   const handleTutorialClose = () => {
-    console.log('Tutorial completed or skipped');
     setShowTutorial(false);
     localStorage.setItem('showTutorial', 'true');
   };
 
   useEffect(() => {
-    console.log('Tutorial visibility state:', showTutorial);
   }, [showTutorial]);
 
   useEffect(() => {

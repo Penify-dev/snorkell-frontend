@@ -126,7 +126,6 @@ export const LroJobsContent: React.FC = () => {
     lro_job_id: string
   ): Promise<DocGenStatusReponse> => {
     // This is a placeholder - implement actual termination logic
-    console.log(`Terminating job ${lro_job_id} for ${org_name}/${repo_name}`);
     
     // Add a message to the terminal
     const terminateMessage: TerminalMessage = {

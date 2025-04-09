@@ -67,7 +67,6 @@ export const PaymentPricing = () => {
 
   useEffect(() => {
     const storedCurrency = localStorage.getItem('userCurrency');
-    console.log('storedCurrency', storedCurrency);
     if (storedCurrency) {
       setCurrency(storedCurrency);
     } else {

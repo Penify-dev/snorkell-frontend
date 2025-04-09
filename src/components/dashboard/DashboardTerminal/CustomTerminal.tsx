@@ -331,14 +331,10 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
   let countOfFailedStatus = 0;
   useEffect(() => {
     jobIdRef.current = jobId;
-    console.log(1, jobId);
     if(messages.length > 0) {
-      console.log(2, jobId);
       if( messages[messages.length - 1] && messages[messages.length - 1].type) {
-        console.log(3, messages[messages.length - 1], jobId);
         const messageType = messages[messages.length - 1].type;
         if ([MessageType.COMPLETE, MessageType.TERMINATED, MessageType.FAILED].includes(messageType)) {
-          console.log(4, jobId);
           setLocalIsProcessing(false);
           return;
         }
@@ -363,7 +359,6 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
           // Process the messages
           if (response.messages && Array.isArray(response.messages)) {
             for (const message of response.messages) {
-              console.log('Message:', message);
 
               switch (message.trim()) {
                 case 'COMPLETE':
@@ -405,11 +400,6 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
       }, 3000); // Poll every 3 seconds
       
       return () => {
-        // clearInterval(intervalId);
-        // console.log("Clearing interval -", jobId,isProcessing, statusCheckFn);
-        // console.log('Clearing interval');
-        // setLocalIsProcessing(false);
-        // setLocalPercentage(0);
         
       };
     }
@@ -437,7 +427,6 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
     
     // Parse message format: "TYPE::TIMESTAMP::MESSAGE"
     const parts = message.split('::');
-    console.log('Parsed message parts:', parts);
     
     // If we have at least 3 parts, we have a properly formatted message
     if (parts.length >= 3) {
@@ -671,7 +660,6 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
 
   const shouldShowMessage = (content: string, messages: TerminalMessage[], idx: number) => {
     // Check if the message is a dots-only message
-    console.log('Content:', content);
     const isDotsOnly = isDotsOnlyMessage(content);
 
 

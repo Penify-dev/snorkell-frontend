@@ -309,8 +309,6 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
           setLroJobId(lastMessage.lroJobId || '');
         }
         
-        console.log("lroJobId", lastMessage.lroJobId);
-        console.log("lastMessage", lastMessage);
       } catch (e) {
         console.error('Failed to parse stored terminal messages', e);
       }

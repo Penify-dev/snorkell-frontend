@@ -71,7 +71,6 @@ export const PaymentPricingContent: React.FC<PaymentContentProps> = ({
 
   const handlePlanClick = () => {
     const openCheckoutModel = ['Premium', 'Pro'].indexOf(planName) >= 0;
-    console.log('handlePlanClick', planName, openCheckoutModel);
     setIsCheckoutModalOpen(openCheckoutModel);
   };
 

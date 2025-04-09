@@ -66,8 +66,6 @@ export const PlanCheckoutModal: React.FC = () => {
     setPaymentType(switchState ? 'yearly' : 'monthly');
   }, [switchState]);
 
-  useEffect(() => console.log(switchState), [switchState]);
-
   return (
     <>
       {isLoading && (

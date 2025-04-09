@@ -100,8 +100,6 @@ export const getAdvancedRepoAnalysisDetails = (
   orgName: string, repoName: string,
   analysisType: string,
 ): Promise<FunctionDetail[] | Record<string, string>> => {
-  console.log("orgName", orgName);
-  console.log("repoName", repoName);
   const data = buildDocGenData(orgName, repoName);
   const url = `/v1/git/analyze/repo/${analysisType}/details`;
   
