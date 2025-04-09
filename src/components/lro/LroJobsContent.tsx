@@ -119,6 +119,24 @@ export const LroJobsContent: React.FC = () => {
   };
   
   // Handle job termination
+  /**
+   * Asynchronously handles the termination of a job for a specific document type in a given organization and repository.
+   *
+   * @param {string} org_name - The name of the organization.
+   * @param {string} repo_name - The name of the repository within the organization.
+   * @param {string} doc_type - The type of document associated with the job.
+   * @param {string} lro_job_id - The ID of the long-running operation (LRO) job to terminate.
+   * @returns {Promise<DocGenStatusReponse>} A promise that resolves with a status response indicating the termination result.
+   *
+   * @example
+   * handleTerminateJob('myOrg', 'myRepo', 'myDocType', '12345')
+   *   .then(response => {
+   *     console.log(response);
+   *   })
+   *   .catch(error => {
+   *     console.error(error);
+   *   });
+   */
   const handleTerminateJob = async (
     org_name: string,
     repo_name: string,
