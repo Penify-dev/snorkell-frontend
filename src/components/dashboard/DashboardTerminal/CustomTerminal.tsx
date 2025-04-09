@@ -658,6 +658,20 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
     return /^\.+$/.test(content.trim());
   };
 
+  /**
+   * Determines whether to show a message based on its content and position in an array of messages.
+   *
+   * @param {string} content - The content of the message to evaluate.
+   * @param {TerminalMessage[]} messages - An array of TerminalMessage objects representing all messages.
+   * @param {number} idx - The index of the current message in the array.
+   * @returns {boolean} - True if the message should be shown, false otherwise.
+   *
+   * Example:
+   * const content = "...";
+   * const messages = [{ text: "Hello" }, { text: "..." }];
+   * const idx = 1;
+   * console.log(shouldShowMessage(content, messages, idx)); // Output: true
+   */
   const shouldShowMessage = (content: string, messages: TerminalMessage[], idx: number) => {
     // Check if the message is a dots-only message
     const isDotsOnly = isDotsOnlyMessage(content);
