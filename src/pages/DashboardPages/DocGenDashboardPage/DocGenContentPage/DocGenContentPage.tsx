@@ -11,6 +11,11 @@ import { u } from 'node_modules/framer-motion/dist/types.d-B50aGbjN';
 
 const { TabPane } = Tabs;
 
+/**
+ * A React functional component that renders the documentation generation content page for a repository.
+ *
+ * @returns {JSX.Element} - The JSX element representing the documentation generation content page.
+ */
 const DocGenContentPage: React.FC = () => {
   const { t } = useTranslation();
   const location = useLocation();
