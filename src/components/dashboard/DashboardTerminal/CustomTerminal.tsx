@@ -380,7 +380,12 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
                           
                 // Propagate status update to parent component
                 if (onStatusUpdate && gitData) {
-                  onStatusUpdate(100, gitData.gitAppMetaData.analysisReport);
+                  if(gitData.gitAppMetaData && gitData.gitAppMetaData.analysisReport) {
+                    onStatusUpdate(100, gitData.gitAppMetaData.analysisReport);
+                  } else {
+                    onStatusUpdate(100, undefined);
+                  }
+                  
                 }
 
                 clearInterval(intervalId);
