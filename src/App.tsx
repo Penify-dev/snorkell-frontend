@@ -16,6 +16,8 @@ import { getThemeConfig } from './styles/themeConfig';
 import { trackClicks } from './config/mixpanel';
 import { trackGAClicks } from './config/ga';
 import { AppTutorial } from './components/tutorial/AppTutorial';
+import { reloadUserProfile } from './api/user.api';
+import { doUpdateUserProfile, setUser } from './store/slices/userSlice';
 
 const App: React.FC = () => {
   const { language } = useLanguage();
@@ -33,12 +35,17 @@ const App: React.FC = () => {
 
     // Uncomment for production:
     if (!user) return;
+    console.log('User:');
 
+    reloadUserProfile().then((data) => {
+      dispatch(setUser(data));
+    });
+      
     const tutorialShown = localStorage.getItem('showTutorial');
     if (!tutorialShown) {
       setShowTutorial(true);
     }
-  }, [dispatch, user]);
+  }, [dispatch]);
 
   const handleTutorialClose = () => {
     setShowTutorial(false);
