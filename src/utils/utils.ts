@@ -209,6 +209,24 @@ export const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 export const isEmailValid = (email: string): boolean => emailRegex.test(email);
 
 
+/**
+ * Converts a price from USD to another currency using an exchange rate.
+ *
+ * @param {string} priceInUSDStr - The price in USD as a string.
+ * @param {string} currency - The target currency code ('USD' or 'INR').
+ * @param {number} exchangeRateUSDToINR - The exchange rate from USD to INR.
+ * @returns {number} - The converted price in the target currency.
+ *
+ * @example
+ * // Convert $10 to INR using an exchange rate of 75.0
+ * const result = convertPrices("10", "INR", 75.0);
+ * console.log(result); // Output: 750
+ *
+ * @example
+ * // Convert $20 USD to USD (no conversion needed)
+ * const usdResult = convertPrices("20", "USD", 1.0);
+ * console.log(usdResult); // Output: 20
+ */
 export const convertPrices = (priceInUSDStr: string, currency: string, exchangeRateUSDToINR: number): number => {
   const priceInUSD = parseFloat(priceInUSDStr);
   const priceInINR = priceInUSD * exchangeRateUSDToINR;
