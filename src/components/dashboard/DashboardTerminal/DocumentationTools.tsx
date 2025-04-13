@@ -230,6 +230,13 @@ interface DocumentationToolsProps {
   repoDetails: GitAppUsageType;
 }
 
+/**
+ * A React functional component that renders tools for generating repository documentation.
+ *
+ * @param {DocumentationToolsProps} props - The props object containing the following properties:
+ *   - repoDetails: An object representing details about the repository, including its plan type and whether it is private.
+ * @returns {JSX.Element | null} - Returns a React element if the user is authenticated; otherwise, returns null.
+ */
 const DocumentationTools: React.FC<DocumentationToolsProps> = ({ repoDetails }) => {
   const user = useAppSelector((state) => state.user.user);
   const [activeTab, setActiveTab] = useState('code');
