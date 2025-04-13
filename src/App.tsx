@@ -19,6 +19,11 @@ import { AppTutorial } from './components/tutorial/AppTutorial';
 import { reloadUserProfile } from './api/user.api';
 import { doUpdateUserProfile, setUser } from './store/slices/userSlice';
 
+/**
+ * The main application component that renders the entire application.
+ *
+ * @returns {JSX.Element} - React JSX element representing the app.
+ */
 const App: React.FC = () => {
   const { language } = useLanguage();
   const theme = useAppSelector((state) => state.theme.theme);
