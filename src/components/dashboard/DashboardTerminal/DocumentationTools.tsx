@@ -370,11 +370,11 @@ function calculateMetrics(data) {
             <TabDescription>
               <div className="description">
                 Create comprehensive docstrings for functions and classes throughout your codebase.
-                {user.countRepoGen > 0 && (
+                
                   <StyledTag color="green">
                     {user.countRepoGen} full repo generation{user.countRepoGen > 1 ? 's' : ''} left
                   </StyledTag>
-                )}
+                
               </div>
             </TabDescription>
 

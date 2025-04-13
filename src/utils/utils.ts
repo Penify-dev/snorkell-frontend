@@ -213,7 +213,11 @@ export const convertPrices = (priceInUSDStr: string, currency: string, exchangeR
   const priceInUSD = parseFloat(priceInUSDStr);
   const priceInINR = priceInUSD * exchangeRateUSDToINR;
 
-  const value = currency === 'USD' ? priceInUSD.toFixed(1) : parseInt(priceInINR+"");
+  const value = currency === 'USD' ? parseFloat(priceInUSD.toFixed(1)) : parseInt(priceInINR+"");
+  // 0 decimal place if the value is an integer
+  if (value % 1 === 0) {
+    return parseInt(value+"");
+  }
   return value;
 };
 
