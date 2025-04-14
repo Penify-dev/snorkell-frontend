@@ -30,7 +30,7 @@
     "elt-react-credit-cards": "^0.0.1",
     "framer-motion": "^12.5.0",
     "html-react-parser": "^5.2.3",
-    "i18next": "^23.15.1",
+    "i18next": "^23.16.8",
     "mixpanel-browser": "^2.55.1",
     "prismjs": "^1.29.0",
     "qs": "^6.13.0",
