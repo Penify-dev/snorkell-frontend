@@ -17,7 +17,7 @@ import {
   StopOutlined,
   BorderlessTableOutlined
 } from '@ant-design/icons';
-import { Button, Tooltip, Typography, message } from 'antd';
+import { Button, Tooltip, Typography, message, Modal } from 'antd';
 import styled from 'styled-components';
 import { DocGenStatusReponse } from '@app/api/docgen.api';
 import { v4 as uuidv4 } from 'uuid';
@@ -341,6 +341,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
       }
     }
     if (jobId && statusCheckFn && messages) {
+      setLocalIsProcessing(true);
       const intervalId = setInterval(async () => {
         try {
           const response: DocGenStatusReponse = await statusCheckFn(
@@ -675,6 +676,22 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
     return !isDotsOnly || (isDotsOnly && isLastMessage);
   }
 
+  // Show confirmation dialog before terminating a job
+  const handleTerminate = () => {
+    Modal.confirm({
+      title: 'Terminate Process',
+      content: 'Are you sure you want to stop this process? This action cannot be undone.',
+      okText: 'Yes, Stop Process',
+      okType: 'danger',
+      cancelText: 'Cancel',
+      onOk: async () => {
+        if (jobIdRef.current) {
+          await onTerminate(orgName, repoName, terminalKey, jobIdRef.current);
+        }
+      }
+    });
+  };
+
   return (
     <>
       {isModal && visible && (
@@ -712,7 +729,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
                   type="text" 
                   icon={<StopOutlined />} 
                   size="small" 
-                  onClick={onTerminate}
+                  onClick={handleTerminate}
                   style={{ color: '#ff4d4f' }}
                 />
               </Tooltip>
