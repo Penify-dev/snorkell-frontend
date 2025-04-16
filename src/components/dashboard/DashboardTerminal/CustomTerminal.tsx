@@ -677,6 +677,14 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
   }
 
   // Show confirmation dialog before terminating a job
+  /**
+   * Prompts the user to confirm termination of a process before proceeding with the actual termination.
+   *
+   * @async
+   * @function
+   * @returns {Promise<void>}
+   * @throws {Error} If an error occurs during the termination process.
+   */
   const handleTerminate = () => {
     Modal.confirm({
       title: 'Terminate Process',
