@@ -3,8 +3,6 @@ import {
   EyeInvisibleOutlined,
   EyeOutlined,
   LoadingOutlined,
-  RocketOutlined,
-  FileTextOutlined,
   ThunderboltOutlined,
   InfoCircleOutlined,
   ExclamationCircleOutlined
@@ -12,13 +10,13 @@ import {
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseTooltip } from '@app/components/common/BaseTooltip/BaseTooltip';
 import { useFeedback } from '@app/hooks/useFeedback';
-import { Flex, Progress, Badge, Tooltip, Divider, Alert } from 'antd';
+import { Flex, Badge } from 'antd';
 import { Typography } from 'antd';
 import { useTranslation } from 'react-i18next';
 import styled, { useTheme } from 'styled-components';
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { getCurrencySymbol, media } from '@app/utils/utils';
-import { getDocGenStatus, terminateDocGen, triggerDocGen } from '@app/api/docgen.api';
+import { useSearchParams } from 'react-router-dom';
+import { getCurrencySymbol } from '@app/utils/utils';
+import { DocStyleGuide, getDocGenStatus, getLanguage, terminateDocGen, triggerDocGen } from '@app/api/docgen.api';
 import { Button } from 'antd';
 import { GitAppUsageType, PlanType } from '@app/api/git.api';
 import { exchangeRateApi, getLocationApi } from '@app/api/analytics.api';
@@ -27,11 +25,11 @@ import { cashfreeStandardCheckout } from '@app/api/cashfree.api';
 import { convertPrices } from '@app/utils/utils';
 import { getPlanPrice, PlanTypes } from '@app/api/payment.api';
 import { Loading } from '@app/components/common/Loading/Loading';
-import { StyledBaseCard, StyledModal } from './DocumentationCard.style';
+import { StyledModal } from './DocumentationCard.style';
 import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 import CustomTerminal, { MessageType, TerminalMessage } from './CustomTerminal';
 import { v4 as uuidv4 } from 'uuid';
-import httpApi from '@app/api/http.api';
+import DocstringStyleModal from './DocstringStyleModal';
 
 const { Text } = Typography;
 
@@ -43,28 +41,26 @@ const EnhancedCard = styled(BaseCard)`
   transition: all 0.3s ease;
   border: none;
   padding-bottom: 15px;
-
+  position: relative;
 `;
 
-const CardHeader = styled.div`
+const LoadingOverlay = styled.div`
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.7);
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  margin-bottom: 16px;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin: 15px;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  border-radius: 12px;
 `;
 
 const InfoSection = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 8px;
-`;
-
-const TitleWrapper = styled.div`
-  display: flex;
-  align-items: center;
   gap: 8px;
 `;
 
@@ -174,54 +170,6 @@ const SecondaryButton = styled(BaseButton)`
   }
 `;
 
-const InfoBadge = styled(Badge)`
-  .ant-badge-count {
-    background: ${props => props.color || '#1890ff'};
-    box-shadow: none;
-    padding: 0 8px;
-    border-radius: 10px;
-    height: 20px;
-    line-height: 20px;
-    font-size: 12px;
-    font-weight: 500;
-  }
-`;
-
-const ProgressContainer = styled.div`
-  margin-top: 20px;
-  background: #f6f9fd;
-  border-radius: 12px;
-  padding: 16px;
-  border: 1px solid #e6f7ff;
-`;
-
-const ProgressBarOuter = styled.div`
-  height: 8px;
-  background: #f0f0f0;
-  border-radius: 4px;
-  overflow: hidden;
-  margin-bottom: 12px;
-`;
-
-const ProgressBarInner = styled.div<{ percent: number }>`
-  height: 100%;
-  width: ${props => props.percent}%;
-  background: ${props => 
-    props.percent < 30 ? '#1890ff' : 
-    props.percent < 70 ? 'linear-gradient(90deg, #1890ff, #52c41a)' : 
-    '#52c41a'
-  };
-  border-radius: 4px;
-  transition: width 0.3s ease, background 0.3s ease;
-`;
-
-const ProgressStatus = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 4px;
-`;
-
 const TerminalWrapper = styled.div`
   border-radius: 8px;
   overflow: hidden;
@@ -260,7 +208,6 @@ const docModelPricingData = {
 }
 
 const DocumentationCard: React.FC<DocumentationCardProps> = ({
-  title,
   docType,
   repoDetails,
   className,
@@ -268,7 +215,6 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   additionalMessage = '',
   tutorialCard = null,
 }) => {
-  const { t } = useTranslation();
   const theme = useTheme();
   const { notification } = useFeedback();
   const { repoName, organizationName: orgName } = repoDetails;
@@ -283,14 +229,16 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   const [lroJobId, setLroJobId] = useState('');
   const [isTerminalOpen, setIsTerminalOpen] = useState(true);
 
-  // Controls the “premium required” modal
+  // Controls the "premium required" modal
   const [premiumModalVisible, setPremiumModalVisible] = useState(false);
   const [currency, setCurrency] = useState('USD');
 
   const analysisDashboardHelperKey = `hideAnalysisDashboardHelper.docgen.${repoName}.${orgName}`;
   const analysisDashboardHelperValue = localStorage.getItem(analysisDashboardHelperKey);
   
-  
+  const [docstringModalVisible, setDocstringModalVisible] = useState(false);
+  const [repoLanguages, setRepoLanguages] = useState<Record<string, number>>({});
+  const [isLoadingLanguages, setIsLoadingLanguages] = useState(false);
 
   // Load any existing logs from localStorage
   useEffect(() => {
@@ -318,46 +266,37 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     
     const shouldShowTerminal = !(analysisDashboardHelperValue === null);
     setIsTerminalOpen(shouldShowTerminal);
-  }, [orgName, repoName, docType]);
+  }, [orgName, repoName, docType, analysisDashboardHelperValue]);
 
 
   // The actual doc generation call
-  const startDocGeneration = () => {
-    // Set the localStorage flag to hide the documentation helper
-    
-    localStorage.setItem(analysisDashboardHelperKey, 'true');
-    initTerminalData();
-    setIsStarted({ message: '', inProgress: true, percentage: 0 });
-    addMessage('Starting documentation generation...', MessageType.SYSTEM);
-    addMessage(`Repository: ${orgName}/${repoName}`, MessageType.INFO)
-    addMessage(`Documentation type: ${docType}`, MessageType.INFO);
-    addMessage('Initializing...', MessageType.COMMAND);
-    triggerDocGen(orgName || '', repoName || '', docType)
-      .then((response) => {
-        notification.success({ message: response.message });
-        
-        setLroJobId(response.lroJobId);
-        setIsTerminalOpen(true);
-        
-
-        setIsStarted({ message: '', inProgress: true, percentage: 0 });
-      })
-      .catch((err) => {
-        notification.error({ message: err });
-        setIsStarted({ message: '', inProgress: false, percentage: 0 });
-        setLroJobId('');
-        addMessage(`Error: ${err}`, MessageType.ERROR);
-      });
-  };
+  const startDocGeneration = useCallback(() => {
+    // For 'repo' docType, show the docstring style modal first
+    if (docType === 'repo') {
+      setLoading(true);
+      // Fetch languages in the repository
+      fetchRepositoryLanguages()
+        .then(() => {
+          setLoading(false);
+          setDocstringModalVisible(true);
+        });
+    } else {
+      // For other docTypes, proceed directly with generation
+      proceedWithDocGeneration();
+    }
+  }, [docType, orgName, repoName]);
 
   // Handle user click for doc generation
   const triggerDocStringGen = useCallback(() => {
+    // Show loading state when button is clicked
+    setLoading(true);
+    
     if (requiresPremiumAccess) {
       setPremiumModalVisible(true);
     } else {
       startDocGeneration();
     }
-  }, [requiresPremiumAccess, orgName, id, repoName, notification]);
+  }, [requiresPremiumAccess, startDocGeneration]);
 
   // Helper to add new messages to the terminal
   const addMessage = (content: string, type: MessageType = MessageType.INFO, timeS: Date = new Date()) => {
@@ -503,14 +442,91 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
       </LimitInfo>
     );
   };
-  
+
+  // Function to fetch languages used in the repository
+  const fetchRepositoryLanguages = useCallback(async () => {
+    if (!orgName || !repoName) return;
+    
+    setIsLoadingLanguages(true);
+    try {
+      const languages = await getLanguage(orgName, repoName);
+      setRepoLanguages(languages);
+    } catch (error) {
+      console.error('Failed to fetch repository languages:', error);
+      notification.error({ message: 'Failed to fetch repository languages' });
+    } finally {
+      setIsLoadingLanguages(false);
+    }
+  }, [orgName, repoName, notification]);
+
+  // Handle docstring style selection
+  const handleDocstringStyleConfirm = (styleGuide: DocStyleGuide) => {
+    setDocstringModalVisible(false);
+    
+    // Proceed with doc generation with the selected style guide
+    proceedWithDocGeneration(styleGuide);
+  };
+
+  // Handle modal cancellation
+  const handleDocstringModalCancel = () => {
+    setDocstringModalVisible(false);
+    setLoading(false);
+  };
+
+  // Actually starts the documentation generation process
+  const proceedWithDocGeneration = useCallback((styleGuide?: DocStyleGuide) => {
+    // Set the localStorage flag to hide the documentation helper
+    localStorage.setItem(analysisDashboardHelperKey, 'true');
+    
+    initTerminalData();
+    setIsStarted({ message: '', inProgress: true, percentage: 0 });
+    
+    addMessage('Starting documentation generation...', MessageType.SYSTEM);
+    addMessage(`Repository: ${orgName}/${repoName}`, MessageType.INFO);
+    addMessage(`Documentation type: ${docType}`, MessageType.INFO);
+    
+    // If styleGuide is provided, add info about selected styles
+    if (styleGuide && Object.keys(styleGuide.language).length > 0) {
+      addMessage('Using custom docstring styles:', MessageType.INFO);
+      Object.entries(styleGuide.language).forEach(([lang, config]) => {
+        addMessage(`  ${lang}: ${config.docstringStyle} (max length: ${config.maxDocStringLength})`, MessageType.INFO);
+      });
+    }
+    
+    addMessage('Initializing...', MessageType.COMMAND);
+    
+    triggerDocGen(orgName || '', repoName || '', docType, styleGuide)
+      .then((response) => {
+        notification.success({ message: response.message });
+        
+        setLroJobId(response.lroJobId);
+        setIsTerminalOpen(true);
+        
+        setIsStarted({ message: '', inProgress: true, percentage: 0 });
+        // Hide loading overlay once generation starts
+        setLoading(false);
+      })
+      .catch((err) => {
+        notification.error({ message: err });
+        setIsStarted({ message: '', inProgress: false, percentage: 0 });
+        setLroJobId('');
+        addMessage(`Error: ${err}`, MessageType.ERROR);
+        // Hide loading overlay on error
+        setLoading(false);
+      });
+  }, [orgName, repoName, docType, analysisDashboardHelperKey, notification]);
+
   return (
     <>
     <InfoSection>
       {additionalMessage && getLimitInfo()}
     </InfoSection>
     <EnhancedCard className={className}>
-      
+      {isLoading && (
+        <LoadingOverlay>
+          <LoadingOutlined style={{ fontSize: '48px', color: '#1890ff' }} spin />
+        </LoadingOverlay>
+      )}
       <ButtonContainer align="center" gap={12}>
         <ActionButtonWrapper>
           <ActionButton
@@ -562,6 +578,15 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
       {
         !isTerminalOpen && tutorialCard
       }
+
+      {/* Docstring style configuration modal */}
+      <DocstringStyleModal
+        visible={docstringModalVisible}
+        onCancel={handleDocstringModalCancel}
+        onConfirm={handleDocstringStyleConfirm}
+        repoLanguages={repoLanguages}
+        loading={isLoadingLanguages}
+      />
 
       <StyledModal
         title="Pro Feature Required"

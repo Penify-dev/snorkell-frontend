@@ -168,4 +168,3 @@ export const getGitApp = (orgName?: string, repoName?: string, vendor?: string):
   const url = `/app/github/get/repo?orgName=${orgName}&repoName=${repoName}&vendor=${vendor}`;
   return httpApi.get<GitAppUsageType>(url).then(({ data }) => data);
 };
-
