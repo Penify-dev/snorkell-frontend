@@ -240,9 +240,13 @@ const DocstringStyleModal: React.FC<DocstringStyleModalProps> = ({
                       }
                       initialValue={defaultDocstringStyles[normalizedLang]?.docstringStyle}
                     >
-                      <Select size="small" style={{ minWidth: 110 }}>
+                      <Select 
+                        size="small" 
+                        style={{ minWidth: 150, fontSize: 12 }} // reduced font size
+                        dropdownStyle={{ fontSize: 12 }} // reduce dropdown font size
+                      >
                         {getStyleOptions(normalizedLang).map(style => (
-                          <Option key={style} value={style}>{style}</Option>
+                          <Option key={style} value={style} style={{ fontSize: 12 }}>{style}</Option>
                         ))}
                       </Select>
                     </StyledFormItem>
