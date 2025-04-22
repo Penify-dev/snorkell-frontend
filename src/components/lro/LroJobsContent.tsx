@@ -6,7 +6,7 @@ import { LroJob, LroJobState, getLroJobLogs, getLroJobs, getMultipleLroJobStatus
 import { useParams } from 'react-router-dom';
 import CustomTerminal, { MessageType, TerminalMessage } from '../dashboard/DashboardTerminal/CustomTerminal';
 import { v4 as uuidv4 } from 'uuid';
-import { DocGenStatusReponse } from '@app/api/docgen.api';
+import { DocGenStatusReponse, terminateDocGen } from '@app/api/docgen.api';
 
 const StyledCard = styled(Card)`
   border-radius: 0.625rem;
@@ -122,10 +122,22 @@ export const LroJobsContent: React.FC = () => {
   const handleTerminateJob = async (
     org_name: string,
     repo_name: string,
-    doc_type: string,
+    doc_class: string,
     lro_job_id: string
   ): Promise<DocGenStatusReponse> => {
     // This is a placeholder - implement actual termination logic
+    console.log(`Terminating job with ID: ${lro_job_id}`);
+    const doc_gen_context_map: Record<string, string> = {
+      "DiffDocGenContext": "diff",
+      "DocAnalysisContext": "analysis",
+      "RepoCodeDocGenContext": "repo",
+      "ApiDocGenContext": "api",
+      "RepoArchDocGenContext": "arch",
+  }
+
+  const doc_type = doc_gen_context_map[doc_class];
+
+    
     
     // Add a message to the terminal
     const terminateMessage: TerminalMessage = {
@@ -138,12 +150,35 @@ export const LroJobsContent: React.FC = () => {
     
     setTerminalMessages(prev => [...prev, terminateMessage]);
     
-    // Mock response - replace with actual API call
-    return Promise.resolve({ 
-      percentage: 100,
-      messages: ["TERMINATED"],
-      lroJobId: lro_job_id
-    });
+    try{
+      const response = await terminateDocGen(org_name, repo_name, doc_type, lro_job_id);
+      const successMessage: TerminalMessage = {
+        content: `Job termination requested. It may take a moment to complete.`,
+        type: MessageType.SUCCESS,
+        timestamp: new Date(),
+        id: uuidv4(),
+        lroJobId: lro_job_id
+      };
+      setTerminalMessages(prev => [...prev, successMessage]);
+      fetchJobs()
+      return response;
+    }
+    catch (error) {
+      console.log('Error terminating job:', error);
+      let errorMsg = error || 'Unknown error';
+      if (errorMsg === 'LRO job is not in a cancellable state') {
+        errorMsg = 'This job cannot be cancelled because it is not in a cancellable state.';
+      }
+      const errorMessage: TerminalMessage = {
+        content: `Failed to terminate job: ${errorMsg}`,
+        type: MessageType.ERROR,
+        timestamp: new Date(),
+        id: uuidv4(),
+        lroJobId: lro_job_id
+      };
+      setTerminalMessages(prev => [...prev, errorMessage]);
+      // throw error;
+    }    
   };
 
   const getStateTag = (state: LroJobState) => {
