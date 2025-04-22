@@ -362,6 +362,9 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
             for (const message of response.messages) {
 
               switch (message.trim()) {
+                case 'CANCELLED':
+                  addMessage('Complete!', MessageType.TERMINATED);
+                  break;
                 case 'COMPLETE':
                   addMessage('Complete!', MessageType.COMPLETE);
                   break;
