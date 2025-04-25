@@ -292,7 +292,12 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
       // Update the analysis report with the new data
       const newAnalysisReport = response;
       
-      
+      if(!updatedRepoDetails.gitAppMetaData) {
+        updatedRepoDetails.gitAppMetaData = {
+          siteUrl: '',
+          analysisReport: {} as AnalysisReport
+        };
+      }
       updatedRepoDetails.gitAppMetaData.analysisReport = newAnalysisReport;
       
       // Update the local metrics based on the new report
