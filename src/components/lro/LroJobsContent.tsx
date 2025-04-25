@@ -6,7 +6,7 @@ import { LroJob, LroJobState, getLroJobLogs, getLroJobs, getMultipleLroJobStatus
 import { useParams } from 'react-router-dom';
 import CustomTerminal, { MessageType, TerminalMessage } from '../dashboard/DashboardTerminal/CustomTerminal';
 import { v4 as uuidv4 } from 'uuid';
-import { DocGenStatusReponse, terminateDocGen } from '@app/api/docgen.api';
+import { terminateJob } from '@app/api/docgen.api';
 
 const StyledCard = styled(Card)`
   border-radius: 0.625rem;
@@ -120,24 +120,10 @@ export const LroJobsContent: React.FC = () => {
   
   // Handle job termination
   const handleTerminateJob = async (
-    org_name: string,
-    repo_name: string,
-    doc_class: string,
     lro_job_id: string
-  ): Promise<DocGenStatusReponse> => {
+  ): Promise<Record<string, string>> => {
     // This is a placeholder - implement actual termination logic
     console.log(`Terminating job with ID: ${lro_job_id}`);
-    const doc_gen_context_map: Record<string, string> = {
-      "DiffDocGenContext": "diff",
-      "DocAnalysisContext": "analysis",
-      "RepoCodeDocGenContext": "repo",
-      "ApiDocGenContext": "api",
-      "RepoArchDocGenContext": "arch",
-  }
-
-  const doc_type = doc_gen_context_map[doc_class];
-
-    
     
     // Add a message to the terminal
     const terminateMessage: TerminalMessage = {
@@ -151,7 +137,7 @@ export const LroJobsContent: React.FC = () => {
     setTerminalMessages(prev => [...prev, terminateMessage]);
     
     try{
-      const response = await terminateDocGen(org_name, repo_name, doc_type, lro_job_id);
+      const response = await terminateJob(lro_job_id);
       const successMessage: TerminalMessage = {
         content: `Job termination requested. It may take a moment to complete.`,
         type: MessageType.SUCCESS,
@@ -178,6 +164,9 @@ export const LroJobsContent: React.FC = () => {
       };
       setTerminalMessages(prev => [...prev, errorMessage]);
       // throw error;
+      return {
+        message: 'Failed to terminate job'
+      };
     }    
   };
 
@@ -279,7 +268,7 @@ export const LroJobsContent: React.FC = () => {
               }
               size="small"
               onClick={() => handleOpenTerminal(record)}
-              disabled={record.state === LroJobState.RUNNING}
+              // disabled={record.state === LroJobState.RUNNING}
             />
           </Tooltip>
         </Space>

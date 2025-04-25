@@ -66,11 +66,8 @@ interface CustomTerminalProps {
   visible?: boolean;
   onClose?: () => void;
   onTerminate: (
-    org_name: string,
-    repo_name: string,
-    doc_type: string,
     lro_job_id: string
-  ) => Promise<DocGenStatusReponse>;
+  ) => Promise<Record<string, string>>;
   isProcessing?: boolean; // New prop to determine if a process is running
   percentageCompleted?: number; // Add percentageCompleted prop with default of 0
   terminalKey: string; // key prop for React
@@ -315,6 +312,8 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
   const [localMessages, setLocalMessages] = useState<TerminalMessage[]>(messages);
   const [localPercentage, setLocalPercentage] = useState<number>(0);
   const [localIsProcessing, setLocalIsProcessing] = useState<boolean>(true);
+
+  console.log("terminalKey -- ", terminalKey)
   
   // Use a ref to store the latest messages to avoid closure issues
   const messagesRef = useRef<TerminalMessage[]>(messages);
@@ -689,7 +688,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
       cancelText: 'Cancel',
       onOk: async () => {
         if (jobIdRef.current) {
-          await onTerminate(orgName, repoName, terminalKey, jobIdRef.current);
+          await onTerminate(jobIdRef.current);
         }
       }
     });

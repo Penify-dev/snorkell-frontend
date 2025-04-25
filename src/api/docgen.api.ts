@@ -127,15 +127,11 @@ export const getDocGenStatus = (
   return httpApi.post<DocGenStatusReponse>(url, { ...data }).then(({ data }) => data);
 };
 
-export const terminateDocGen = (
-  orgName: string,
-  repoName: string,
-  genType: string,
+export const terminateJob = (
   lroJobId: string,
-): Promise<DocGenStatusReponse> => {
-  const data = buildDocGenData(orgName, repoName);
-  const url = `/v1/git/generate/${genType}/doc/terminate?jobId=${lroJobId}`;
-  return httpApi.post<DocGenStatusReponse>(url, { ...data }).then(({ data }) => data);
+): Promise<Record<string, string>> => {
+  const url = `/v1/git/lro/${lroJobId}/terminate`;
+  return httpApi.post<Record<string, string>>(url).then(({ data }) => data);
 };
 
 export const triggerAnalysisRepo = (

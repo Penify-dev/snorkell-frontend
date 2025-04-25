@@ -16,7 +16,7 @@ import { useTranslation } from 'react-i18next';
 import styled, { useTheme } from 'styled-components';
 import { useSearchParams } from 'react-router-dom';
 import { getCurrencySymbol } from '@app/utils/utils';
-import { DocStyleGuide, getDocGenStatus, getLanguage, terminateDocGen, triggerDocGen } from '@app/api/docgen.api';
+import { DocStyleGuide, getDocGenStatus, getLanguage, terminateJob, triggerDocGen } from '@app/api/docgen.api';
 import { Button } from 'antd';
 import { GitAppUsageType, PlanType } from '@app/api/git.api';
 import { exchangeRateApi, getLocationApi } from '@app/api/analytics.api';
@@ -563,7 +563,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
             title={`${docType.charAt(0).toUpperCase() + docType.slice(1)} Documentation`}
             height="500px"
             onClear={handleClearTerminal}
-            onTerminate={terminateDocGen}
+            onTerminate={terminateJob}
             isProcessing={isStarted.inProgress}
             percentageCompleted={isStarted.percentage}
             terminalKey={docType}
