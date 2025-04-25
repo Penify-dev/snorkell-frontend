@@ -283,6 +283,12 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
   };
 
   // Add a handler function for status updates from the terminal
+  /**
+   * Handles status updates by setting progress and updating repository details based on the analysis report.
+   *
+   * @param {number} percentage - The current progress percentage (0-100).
+   * @param {AnalysisReport} [response] - An optional analysis report containing detailed information about the repository.
+   */
   const handleStatusUpdate = (percentage: number, response?: AnalysisReport ) => {
     setProgress(percentage);
     if (response) {
