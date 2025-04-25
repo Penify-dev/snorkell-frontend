@@ -10,7 +10,7 @@ import {
   CodeOutlined
 } from '@ant-design/icons';
 import { AnalysisReport, BasicFunctionDocAnalysis, GitAppUsageType, FunctionDetail } from '@app/api/git.api';
-import { triggerAnalysisRepo, getAdvancedRepoAnalysisDetails, terminateAnalysisRepo, getAnalysisRepoStatus, DocGenStatusReponse } from '@app/api/docgen.api';
+import { triggerAnalysisRepo, getAdvancedRepoAnalysisDetails, getAnalysisRepoStatus, terminateJob } from '@app/api/docgen.api';
 import DocumentationMetricsModal from './DocumentationMetricsModal';
 import OutdatedDocsModal from './OutdatedDocsModal'; // Import the OutdatedDocsModal
 import ReadmeAnalysisModal from './ReadmeAnalysisModal'; // Import the new ReadmeAnalysisModal
@@ -646,7 +646,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
         isModal={true}
         visible={isTerminalVisible}
         onClose={handleCloseTerminal}
-        onTerminate={terminateAnalysisRepo}
+        onTerminate={terminateJob}
          // Add the terminate function
         terminalKey={currentAnalysisType}
         jobId={lroJobId}

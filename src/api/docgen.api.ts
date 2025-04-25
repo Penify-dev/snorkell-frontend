@@ -160,19 +160,6 @@ export const getAnalysisRepoStatus = (
   return httpApi.post<DocGenStatusReponse>(url, { ...data }).then(({ data }) => data);
 };
 
-export const terminateAnalysisRepo = (
-  orgName: string, 
-  repoName: string, 
-  analysisType?: string
-): Promise<DocGenStatusReponse> => {
-  const data = buildDocGenData(orgName, repoName);
-  let url = `/v1/git/analyze/repo`;
-  // Only append analysisType to URL if it's provided and not empty
-  url = analysisType && analysisType.trim() !== '' ? `${url}/${analysisType}` : url;
-  url = `${url}/terminate`;
-  return httpApi.post<DocGenStatusReponse>(url, { ...data }).then(({ data }) => data);
-};
-
 // Function to fetch function details for a repository
 export const getAdvancedRepoAnalysisDetails = (
   orgName: string, repoName: string,
