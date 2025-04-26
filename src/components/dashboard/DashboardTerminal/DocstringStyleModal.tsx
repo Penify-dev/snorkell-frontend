@@ -121,6 +121,11 @@ const DocstringStyleModal: React.FC<DocstringStyleModalProps> = ({
       form.setFieldsValue(formValues);
   }, [repoLanguages, form]);
 
+  /**
+   * Handles the finish event by processing the values to update language style guides and confirming the changes.
+   *
+   * @param {Record<string, string | number>} values - An object containing configuration values for different languages.
+   */
   const handleFinish = (values: Record<string, string | number>) => {
     const updatedLanguages: Record<string, LanguageStyleGuide> = {};
     
