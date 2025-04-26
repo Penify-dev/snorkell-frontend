@@ -35,6 +35,7 @@ export interface LanguageStyleGuide {
   maxDocStringLength: number;
   fileExtension: string[];
   displayName: string;
+  name: string;
   supportedStyles: string[];
 }
 

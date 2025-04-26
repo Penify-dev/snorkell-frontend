@@ -131,12 +131,13 @@ const DocstringStyleModal: React.FC<DocstringStyleModalProps> = ({
     
     repoLanguages.forEach(lang => {
       const langId = lang.displayName;
-      updatedLanguages[lang.displayName.toLowerCase()] = {
+      updatedLanguages[lang.name.toLowerCase()] = {
         docstringStyle: values[`${langId}_style`] as string,
         maxDocStringLength: values[`${langId}_length`] as number,
         fileExtension: lang.fileExtension,
         displayName: lang.displayName,
-        supportedStyles: lang.supportedStyles || []
+        supportedStyles: lang.supportedStyles || [],
+        name: lang.name,
       };
     });
     
