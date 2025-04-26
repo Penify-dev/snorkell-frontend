@@ -99,6 +99,15 @@ interface DocstringStyleModalProps {
   loading?: boolean;
 }
 
+/**
+ * Props for the DocstringStyleModal component.
+ * @typedef {Object} DocstringStyleModalProps
+ * @property {boolean} visible - Indicates whether the modal is visible.
+ * @property {function} onCancel - Callback function to handle cancel action.
+ * @property {function} onConfirm - Callback function to handle confirm action with updated language style guides.
+ * @property {Array<Language>} repoLanguages - Array of repository languages.
+ * @property {boolean} [loading=false] - Indicates whether the modal is in loading state.
+ */
 const DocstringStyleModal: React.FC<DocstringStyleModalProps> = ({
   visible,
   onCancel,
