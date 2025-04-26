@@ -34,6 +34,8 @@ export interface LanguageStyleGuide {
   docstringStyle: string;
   maxDocStringLength: number;
   fileExtension: string[];
+  displayName: string;
+  supportedStyles: string[];
 }
 
 export interface DocStyleGuide {
@@ -51,50 +53,7 @@ export type DocGenInitialResponse = {
   lroJobId: string;
 };
 
-// Default docstring style configuration map
-export const defaultDocstringStyles: Record<string, LanguageStyleGuide> = {
-  "python": {
-    docstringStyle: PythonDocstringStyle.GOOGLE,
-    maxDocStringLength: 79,
-    fileExtension: [".py"]
-  },
-  "javascript": {
-    docstringStyle: JavaScriptDocstringStyle.JSDOC,
-    maxDocStringLength: 79,
-    fileExtension: [".js", ".jsx"]
-  },
-  "typescript": {
-    docstringStyle: JavaScriptDocstringStyle.JSDOC,
-    maxDocStringLength: 79,
-    fileExtension: [".ts", ".tsx"]
-  },
-  "java": {
-    docstringStyle: JavaDocstringStyle.JAVADOC,
-    maxDocStringLength: 100,
-    fileExtension: [".java"]
-  },
-  "csharp": {
-    docstringStyle: CSharpDocstringStyle.XML,
-    maxDocStringLength: 100,
-    fileExtension: [".cs"]
-  },
-  "kotlin": {
-    docstringStyle: KotlinDocstringStyle.KDOC,
-    maxDocStringLength: 100,
-    fileExtension: [".kt"]
-  },
-  "c": {
-    docstringStyle: CDocstringStyle.DOXYGEN,
-    maxDocStringLength: 100,
-    fileExtension: [".c", ".h"]
-  },
-  "cpp": {
-    docstringStyle: CDocstringStyle.DOXYGEN,
-    maxDocStringLength: 100,
-    fileExtension: [".cpp"]
-  }
-};
-
+// Helper function to build data structure for docgen requests
 function buildDocGenData( orgName: string, repoName: string) {
   return {
     git_repo: {
@@ -174,9 +133,9 @@ export const getAdvancedRepoAnalysisDetails = (
 export const getLanguage = (
   orgName: string,
   repoName: string,
-): Promise<Record<string, number>> => {
+): Promise<LanguageStyleGuide[]> => {
   // Function to fetch language details for a repository
   const data = buildDocGenData(orgName, repoName);
   const url = `/v1/git/repo/language`;
-  return httpApi.post<Record<string, number>>(url, { ...data }).then(({ data }) => data);
+  return httpApi.post<LanguageStyleGuide[]>(url, { ...data }).then(({ data }) => data);
 };

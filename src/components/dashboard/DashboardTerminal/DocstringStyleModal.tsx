@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Modal, Form, Select, InputNumber, Button, Divider, Typography, Alert, Tooltip, Space } from 'antd';
 import { CodeOutlined, InfoCircleOutlined, FileTextOutlined } from '@ant-design/icons';
 import styled from 'styled-components';
-import { DocStyleGuide, LanguageStyleGuide, defaultDocstringStyles } from '@app/api/docgen.api';
+import { DocStyleGuide, LanguageStyleGuide } from '@app/api/docgen.api';
 
 const { Title, Text } = Typography;
 const { Option } = Select;
@@ -95,7 +95,7 @@ interface DocstringStyleModalProps {
   visible: boolean;
   onCancel: () => void;
   onConfirm: (styleGuide: DocStyleGuide) => void;
-  repoLanguages?: Record<string, number>;
+  repoLanguages: LanguageStyleGuide[];
   loading?: boolean;
 }
 
@@ -103,74 +103,42 @@ const DocstringStyleModal: React.FC<DocstringStyleModalProps> = ({
   visible,
   onCancel,
   onConfirm,
-  repoLanguages = {},
+  repoLanguages,
   loading = false,
 }) => {
   const [form] = Form.useForm();
 
   useEffect(() => {
-    if (Object.keys(repoLanguages).length > 0) {
-      const initialLanguages: Record<string, LanguageStyleGuide> = {};
-      Object.keys(repoLanguages).forEach(lang => {
-        const normalizedLang = normalizeLanguageName(lang);
-        if (defaultDocstringStyles[normalizedLang]) {
-          initialLanguages[normalizedLang] = { ...defaultDocstringStyles[normalizedLang] };
-        }
-      });
       const formValues: Record<string, string | number> = {};
-      Object.entries(initialLanguages).forEach(([lang, config]) => {
-        formValues[`${lang}_style`] = config.docstringStyle;
-        formValues[`${lang}_length`] = config.maxDocStringLength;
+      repoLanguages.forEach(langObj => {
+        // Generate a safe identifier for the language
+        const langId = langObj.displayName;
+        
+        // Use backend data directly, with sensible defaults if needed
+        formValues[`${langId}_style`] = langObj.supportedStyles?.[0] || langObj.docstringStyle || 'Default';
+        formValues[`${langId}_length`] = langObj.maxDocStringLength || 80;
       });
       form.setFieldsValue(formValues);
-    }
   }, [repoLanguages, form]);
-
-  const normalizeLanguageName = (name: string): string => {
-    const lowerName = name.toLowerCase();
-    const nameMap: Record<string, string> = {
-      'python': 'python',
-      'javascript': 'javascript',
-      'typescript': 'typescript',
-      'java': 'java',
-      'c#': 'csharp',
-      'c': 'c',
-      'c++': 'cpp',
-      'kotlin': 'kotlin',
-    };
-    return nameMap[lowerName] || lowerName;
-  };
 
   const handleFinish = (values: Record<string, string | number>) => {
     const updatedLanguages: Record<string, LanguageStyleGuide> = {};
-    Object.keys(repoLanguages).forEach(lang => {
-      const normalizedLang = normalizeLanguageName(lang);
-      if (defaultDocstringStyles[normalizedLang]) {
-        updatedLanguages[normalizedLang] = {
-          docstringStyle: values[`${normalizedLang}_style`] as string,
-          maxDocStringLength: values[`${normalizedLang}_length`] as number,
-          fileExtension: defaultDocstringStyles[normalizedLang].fileExtension
-        };
-      }
+    
+    repoLanguages.forEach(lang => {
+      const langId = lang.displayName;
+      updatedLanguages[lang.displayName.toLowerCase()] = {
+        docstringStyle: values[`${langId}_style`] as string,
+        maxDocStringLength: values[`${langId}_length`] as number,
+        fileExtension: lang.fileExtension,
+        displayName: lang.displayName,
+        supportedStyles: lang.supportedStyles || []
+      };
     });
+    
     const finalStyleGuide: DocStyleGuide = {
       language: updatedLanguages
     };
     onConfirm(finalStyleGuide);
-  };
-
-  const getStyleOptions = (language: string) => {
-    const styleMap: Record<string, string[]> = {
-      'python': ['GOOGLE', 'EPYDOC', 'NUMPYDOC', 'REST'],
-      'javascript': ['JSDoc'],
-      'typescript': ['JSDoc'],
-      'java': ['JavaDoc'],
-      'csharp': ['XML'],
-      'kotlin': ['KDoc'],
-      'c': ['Doxygen', 'JavaDoc-Style'],
-      'cpp': ['Doxygen', 'JavaDoc-Style'],
-    };
-    return styleMap[language] || ['Default'];
   };
 
   return (
@@ -218,18 +186,20 @@ const DocstringStyleModal: React.FC<DocstringStyleModalProps> = ({
           initialValues={{}}
         >
           <Space direction="vertical" size={16} style={{ width: '100%' }}>
-            {Object.keys(repoLanguages).map(language => {
-              const normalizedLang = normalizeLanguageName(language);
-              if (!defaultDocstringStyles[normalizedLang]) return null;
+            {repoLanguages.map(language => {
+              const langId = language.displayName;
+              
               return (
-                <LanguageSection key={normalizedLang}>
+                <LanguageSection key={langId}>
                   <LanguageHeader>
                     <LanguageIcon />
-                    <Title level={5} style={{ margin: 0, color: '#222', fontSize: 15, fontWeight: 500 }}>{language}</Title>
+                    <Title level={5} style={{ margin: 0, color: '#222', fontSize: 15, fontWeight: 500 }}>
+                      {language.displayName}
+                    </Title>
                   </LanguageHeader>
                   <Space size={18} style={{ width: '100%' }}>
                     <StyledFormItem
-                      name={`${normalizedLang}_style`}
+                      name={`${langId}_style`}
                       label={
                         <span style={{ fontSize: 13 }}>
                           Docstring Style&nbsp;
@@ -238,20 +208,20 @@ const DocstringStyleModal: React.FC<DocstringStyleModalProps> = ({
                           </Tooltip>
                         </span>
                       }
-                      initialValue={defaultDocstringStyles[normalizedLang]?.docstringStyle}
+                      initialValue={language.supportedStyles?.[0] || language.docstringStyle || 'Default'}
                     >
                       <Select 
                         size="small" 
-                        style={{ minWidth: 150, fontSize: 12 }} // reduced font size
-                        dropdownStyle={{ fontSize: 12 }} // reduce dropdown font size
+                        style={{ minWidth: 150, fontSize: 12 }}
+                        dropdownStyle={{ fontSize: 12 }}
                       >
-                        {getStyleOptions(normalizedLang).map(style => (
+                        {language.supportedStyles.map(style => (
                           <Option key={style} value={style} style={{ fontSize: 12 }}>{style}</Option>
                         ))}
                       </Select>
                     </StyledFormItem>
                     <StyledFormItem
-                      name={`${normalizedLang}_length`}
+                      name={`${langId}_length`}
                       label={
                         <span style={{ fontSize: 13 }}>
                           Max Line Length&nbsp;
@@ -260,7 +230,7 @@ const DocstringStyleModal: React.FC<DocstringStyleModalProps> = ({
                           </Tooltip>
                         </span>
                       }
-                      initialValue={defaultDocstringStyles[normalizedLang]?.maxDocStringLength}
+                      initialValue={language.maxDocStringLength || 80}
                     >
                       <InputNumber min={40} max={120} style={{ width: 70 }} size="small" />
                     </StyledFormItem>
@@ -268,15 +238,6 @@ const DocstringStyleModal: React.FC<DocstringStyleModalProps> = ({
                 </LanguageSection>
               );
             })}
-            {Object.keys(repoLanguages).length === 0 && (
-              <Alert 
-                message="No languages detected" 
-                description="We couldn't detect any supported languages in this repository."
-                type="warning" 
-                showIcon
-                style={{ borderRadius: 6, fontSize: 13, padding: '8px 12px' }}
-              />
-            )}
           </Space>
           <Divider style={{ margin: '18px 0 10px 0' }} />
           <FooterSpace>
@@ -287,7 +248,6 @@ const DocstringStyleModal: React.FC<DocstringStyleModalProps> = ({
               type="primary" 
               htmlType="submit"
               loading={loading}
-              disabled={Object.keys(repoLanguages).length === 0}
               style={{ borderRadius: 5, minWidth: 120, fontWeight: 500, fontSize: 14, height: 28 }}
             >
               Generate
