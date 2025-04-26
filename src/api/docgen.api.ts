@@ -54,6 +54,24 @@ export type DocGenInitialResponse = {
 };
 
 // Helper function to build data structure for docgen requests
+/**
+ * Generates data for document generation related to a GitHub repository.
+ *
+ * @param {string} orgName - The name of the organization on GitHub.
+ * @param {string} repoName - The name of the repository.
+ * @returns {Object} An object containing git_repo and vendor properties.
+ * @example
+ * const data = buildDocGenData('myOrg', 'myRepo');
+ * console.log(data);
+ * // Output:
+ * // {
+ * //   git_repo: {
+ * //     repo_name: 'myRepo',
+ * //     organization_name: 'myOrg'
+ * //   },
+ * //   vendor: 'GITHUB'
+ * // }
+ */
 function buildDocGenData( orgName: string, repoName: string) {
   return {
     git_repo: {
@@ -130,6 +148,25 @@ export const getAdvancedRepoAnalysisDetails = (
   return httpApi.post<FunctionDetail[] | Record<string, string>>(url, { ...data }).then(({ data }) => data); // Extract the message 
 };
 
+/**
+ * Fetches language details for a specified repository.
+ *
+ * @async
+ * @function
+ * @param {string} orgName - The name of the organization that owns the repository.
+ * @param {string} repoName - The name of the repository to fetch language details for.
+ * @returns {Promise<LanguageStyleGuide[]>} A promise that resolves with an array of `LanguageStyleGuide` objects containing details about the languages used in the specified repository.
+ * @throws {Error} If there is a failure during the HTTP request or if the data structure does not match expectations.
+ *
+ * @example
+ * getLanguage('myOrg', 'myRepo')
+ *   .then(languages => {
+ *     console.log(languages);
+ *   })
+ *   .catch(error => {
+ *     console.error('Error fetching language details:', error);
+ *   });
+ */
 export const getLanguage = (
   orgName: string,
   repoName: string,
