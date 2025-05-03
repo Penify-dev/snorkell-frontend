@@ -3,7 +3,6 @@ import { BaseSpin } from '@app/components/common/BaseSpin/BaseSpin';
 import { Flex } from 'antd';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { DashboardInfo } from '../../DashboardInfo/DashboardInfo';
 import { VendorDropdown, VendorIconKey, vendorIcon } from '../../common/VendorDropdown/VendorDropdown';
 import { InnerBaseCard, OuterBaseCard, TransparentCard } from './ListAllRepos.Styles';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
@@ -18,27 +17,37 @@ interface GroupedReposType {
 
 const EmptyReposMessage: React.FC = () => {
   return (
-    <Flex
-      direction="column"
-      align="center"
-      justify="center"
-      style={{
-        height: '70vh',
-        textAlign: 'center',
-        padding: '0 20px',
-      }}
-    >
+    <div style={{
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      height: '70vh',
+      textAlign: 'center',
+      padding: '0 20px',
+    }}>
       <div style={{ fontSize: '90px', marginBottom: '24px', opacity: 0.8 }}>
         🔍
       </div>
+      
       <Typography.Title level={2} style={{ marginBottom: '16px' }}>
         No Repositories Found
       </Typography.Title>
-      <Typography.Paragraph style={{ fontSize: '16px', color: 'rgba(0, 0, 0, 0.45)', maxWidth: '600px', marginBottom: '32px' }}>
-        To use this feature, you need to install Penify App for your repositories. 
-        Connect your GitHub or Bitbucket account to get started.
-      </Typography.Paragraph>
-      <Flex gap="20px" wrap="wrap" justify="center">
+      
+      <div style={{ 
+        fontSize: '16px', 
+        color: 'rgba(0, 0, 0, 0.45)', 
+        maxWidth: '600px', 
+        marginBottom: '40px',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '16px'
+      }}>
+        <div>To use this feature, you need to install Penify App for your repositories.</div>
+        <div>Connect your GitHub or Bitbucket account to get started.</div>
+      </div>
+      
+      <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', justifyContent: 'center' }}>
         <Button
           type="primary"
           size="large"
@@ -59,8 +68,8 @@ const EmptyReposMessage: React.FC = () => {
         >
           Install Bitbucket App
         </Button>
-      </Flex>
-    </Flex>
+      </div>
+    </div>
   );
 };
 
@@ -127,10 +136,6 @@ export const ListAllRepos: React.FC = () => {
         <BaseSpin size="large" />
       </Flex>
     );
-  }
-
-  if (!isLoading && !watchedOnce) {
-    return <DashboardInfo />;
   }
   
   if (!isLoading && repos.length === 0) {

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Joyride, { CallBackProps, STATUS, Step } from 'react-joyride';
 import { useAppSelector } from '@app/hooks/reduxHooks';
-import { featureList } from '@app/components/dashboard/DashboardInfo/DashboardInfoList/DashboardInfoList';
+import { featureList } from '@app/components/tutorial/AppTutorialContent';
 import { FeatureCarousel } from './FeatureCarousel';
 
 // Welcome step plus the features from featureList
