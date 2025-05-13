@@ -177,7 +177,7 @@ const DocstringStyleModal: React.FC<DocstringStyleModalProps> = ({
             </ModalSubtitle>
           </div>
         </ModalHeader>
-        <InfoAlert
+        <InfoAlert style={{ margin: 5 }}
           message={
             <span>
               <BlogLink
@@ -199,6 +199,7 @@ const DocstringStyleModal: React.FC<DocstringStyleModalProps> = ({
           layout="vertical"
           onFinish={handleFinish}
           initialValues={{}}
+          style={{ margin: 5 }}
         >
           <Space direction="vertical" size={16} style={{ width: '100%' }}>
             {repoLanguages.map(language => {

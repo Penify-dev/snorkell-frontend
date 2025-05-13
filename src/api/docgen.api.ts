@@ -43,6 +43,22 @@ export interface DocStyleGuide {
   language: Record<string, LanguageStyleGuide>;
 }
 
+export interface CommitOutput {
+  commitToGit: boolean;
+  branch?: string;  // Optional field
+  path: string;
+}
+
+export interface ArchDocConfig {
+  commitOutput?: CommitOutput;
+  hostDocumentation: boolean;
+  generatePdf: boolean;
+  generateMd: boolean;
+  generateHtml: boolean;
+  generateRst: boolean;
+  generateXml: boolean;
+}
+
 export type DocGenStatusReponse = {
   messages: string[];
   percentage: number;
@@ -88,10 +104,11 @@ export const triggerDocGen = (
   repoName: string,
   genType: string,
   styleGuide?: DocStyleGuide,
+  archDocConfig?: ArchDocConfig,
 ): Promise<DocGenInitialResponse> => {
   const data = buildDocGenData(orgName, repoName);
   const url = `/v1/git/generate/${genType}/doc`;
-  return httpApi.post<DocGenInitialResponse>(url, { ...data, style_guide: styleGuide }).then(({ data }) => data);
+  return httpApi.post<DocGenInitialResponse>(url, { ...data, style_guide: styleGuide, arch_doc_config: archDocConfig }).then(({ data }) => data);
 };
 
 export const getDocGenStatus = (

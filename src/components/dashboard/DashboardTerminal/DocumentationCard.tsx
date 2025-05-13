@@ -16,7 +16,7 @@ import { useTranslation } from 'react-i18next';
 import styled, { useTheme } from 'styled-components';
 import { useSearchParams } from 'react-router-dom';
 import { getCurrencySymbol } from '@app/utils/utils';
-import { DocStyleGuide, getDocGenStatus, getLanguage, LanguageStyleGuide, terminateJob, triggerDocGen } from '@app/api/docgen.api';
+import { ArchDocConfig, DocStyleGuide, getDocGenStatus, getLanguage, LanguageStyleGuide, terminateJob, triggerDocGen } from '@app/api/docgen.api';
 import { Button } from 'antd';
 import { GitAppUsageType, PlanType } from '@app/api/git.api';
 import { exchangeRateApi, getLocationApi } from '@app/api/analytics.api';
@@ -30,6 +30,7 @@ import { BaseCard } from '@app/components/common/BaseCard/BaseCard';
 import CustomTerminal, { MessageType, TerminalMessage } from './CustomTerminal';
 import { v4 as uuidv4 } from 'uuid';
 import DocstringStyleModal from './DocstringStyleModal';
+import ArchConfigModal from './ArchConfigModal';
 
 const { Text } = Typography;
 
@@ -237,6 +238,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   const analysisDashboardHelperValue = localStorage.getItem(analysisDashboardHelperKey);
   
   const [docstringModalVisible, setDocstringModalVisible] = useState(false);
+  const [archConfigModalVisible, setArchConfigModalVisible] = useState(false);
   const [repoLanguages, setRepoLanguages] = useState<LanguageStyleGuide[]>([]);
   const [isLoadingLanguages, setIsLoadingLanguages] = useState(false);
 
@@ -280,7 +282,11 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
           setLoading(false);
           setDocstringModalVisible(true);
         });
-    } else {
+    } else if (docType === 'arch') {
+      // For 'arch' docType, show the architecture config modal
+      setArchConfigModalVisible(true);
+    }
+     else {
       // For other docTypes, proceed directly with generation
       proceedWithDocGeneration();
     }
@@ -407,9 +413,9 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     if (isStarted.inProgress) return "Generating...";
     
     switch(docType) {
-      case 'repo': return "Generate Documentation";
+      case 'repo': return "Generate Code Docs";
       case 'api': return "Generate API Docs";
-      case 'arch': return "Generate Architecture";
+      case 'arch': return "Generate Architecture Docs";
       default: return "Generate";
     }
   };
@@ -472,14 +478,28 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     proceedWithDocGeneration(styleGuide);
   };
 
+  // Handle arch config selection
+  const handleArchConfigConfirm = (archConfig: ArchDocConfig) => {
+    setArchConfigModalVisible(false);
+    
+    // Proceed with doc generation with the selected architecture configuration
+    proceedWithDocGeneration(undefined, archConfig);
+  };
+
   // Handle modal cancellation
   const handleDocstringModalCancel = () => {
     setDocstringModalVisible(false);
     setLoading(false);
   };
 
+  // Handle arch config modal cancellation
+  const handleArchConfigModalCancel = () => {
+    setArchConfigModalVisible(false);
+    setLoading(false);
+  };
+
   // Actually starts the documentation generation process
-  const proceedWithDocGeneration = useCallback((styleGuide?: DocStyleGuide) => {
+  const proceedWithDocGeneration = useCallback((styleGuide?: DocStyleGuide, archConfig?: ArchDocConfig) => {
     // Set the localStorage flag to hide the documentation helper
     localStorage.setItem(analysisDashboardHelperKey, 'true');
     
@@ -497,10 +517,39 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
         addMessage(`  ${lang}: ${config.docstringStyle} (max length: ${config.maxDocStringLength})`, MessageType.INFO);
       });
     }
+
+    // If archConfig is provided, add info about architecture doc configuration
+    if (archConfig) {
+      addMessage('Using custom architecture documentation settings:', MessageType.INFO);
+      
+      // Document generation formats
+      const formats = [];
+      if (archConfig.generateMd) formats.push('Markdown');
+      if (archConfig.generateHtml) formats.push('HTML');
+      if (archConfig.generatePdf) formats.push('PDF');
+      if (archConfig.generateRst) formats.push('reStructuredText');
+      if (archConfig.generateXml) formats.push('XML');
+      
+      if (formats.length > 0) {
+        addMessage(`  Output formats: ${formats.join(', ')}`, MessageType.INFO);
+      }
+      
+      // Hosting information
+      addMessage(`  Host documentation online: ${archConfig.hostDocumentation ? 'Yes' : 'No'}`, MessageType.INFO);
+      
+      // Git commit information
+      if (archConfig.commitOutput) {
+        addMessage(`  Commit to Git: Yes`, MessageType.INFO);
+        addMessage(`  Branch: ${archConfig.commitOutput.branch}`, MessageType.INFO);
+        addMessage(`  Path: ${archConfig.commitOutput.path}`, MessageType.INFO);
+      } else {
+        addMessage(`  Commit to Git: No`, MessageType.INFO);
+      }
+    }
     
     addMessage('Initializing...', MessageType.COMMAND);
     
-    triggerDocGen(orgName || '', repoName || '', docType, styleGuide)
+    triggerDocGen(orgName || '', repoName || '', docType, styleGuide, archConfig)
       .then((response) => {
         notification.success({ message: response.message });
         
@@ -648,6 +697,23 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
           Your repository is on a <b>Free</b> plan.<br></br><br></br>You will be able to generate &apos;Code Documentation&apos; for up to <b>3 files in Private</b> or <b>10 files in Public </b>Repo.<br/><br/>You can either pay for a <b>Pro</b> plan or generate documentation for the entire repository for a one-time fee of <b>{getCurrencySymbol(currency)}{convertPrices(docModelPricingData["price_full_repo_8_march_2025"] ,currency, exchangeRateUSDToINR)}</b>.<br/><br/>If you have any questions, please reach out to us from the &quot;Chat&quot; box in the bottom right corner.
         </p>
       </StyledModal>
+
+      {/* Docstring Style Modal */}
+      <DocstringStyleModal
+        visible={docstringModalVisible}
+        onCancel={handleDocstringModalCancel}
+        onConfirm={handleDocstringStyleConfirm}
+        repoLanguages={repoLanguages}
+        loading={isLoadingLanguages}
+      />
+
+      {/* Architecture Config Modal */}
+      <ArchConfigModal
+        visible={archConfigModalVisible}
+        onCancel={handleArchConfigModalCancel}
+        onConfirm={handleArchConfigConfirm}
+        loading={isLoading}
+      />
     </EnhancedCard>
     </>
   );

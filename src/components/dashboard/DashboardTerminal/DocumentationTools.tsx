@@ -14,8 +14,6 @@ import DocumentationCard from './DocumentationCard';
 import { GitAppUsageType, PlanType } from '@app/api/git.api';
 import { useAppSelector } from '@app/hooks/reduxHooks';
 import BeforeAfterDocSlider from './BeforeAfterDocSlider';
-import { useParams } from 'react-router-dom';
-import { getDocGenStatus, triggerDocGen } from '@app/api/docgen.api';
 
 const { Title, Paragraph, Text } = Typography;
 const { TabPane } = Tabs;
