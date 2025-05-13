@@ -402,7 +402,7 @@ function calculateMetrics(data) {
             <TabDescription>
               <div className="title">Generate Architecture Documentation</div>
               <div className="description">
-                Create high-level architecture documentation that explains the structure,
+                Create high-level architecture documentation that explains
                 components, and relationships within your codebase.
               </div>
             </TabDescription>

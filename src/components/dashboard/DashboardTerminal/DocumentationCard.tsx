@@ -289,11 +289,16 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   // Handle user click for doc generation
   const triggerDocStringGen = useCallback(() => {
     // Show loading state when button is clicked
-    setLoading(true);
+    
+
+    console.log('Starting doc generation...');
     
     if (requiresPremiumAccess) {
+      console.log('Starting doc generation... 1');
       setPremiumModalVisible(true);
     } else {
+      console.log('Starting doc generation... 2');
+      setLoading(true);
       startDocGeneration();
     }
   }, [requiresPremiumAccess, startDocGeneration]);
@@ -592,8 +597,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
         title="Pro Feature Required"
         visible={premiumModalVisible}
         onCancel={() => setPremiumModalVisible(false)}
-        footer={ isLoading ? (
-            <Loading />):( [
+        footer={ ( [
           <Button 
             key="pro" 
             type="primary" 

@@ -181,7 +181,7 @@ const DocstringStyleModal: React.FC<DocstringStyleModalProps> = ({
           message={
             <span>
               <BlogLink
-                href="https://blog.snorkell.ai/docstring-style-guides"
+                href="https://blogs.penify.dev/docs/common-docstring-format-in-python.html"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={e => e.stopPropagation()}
