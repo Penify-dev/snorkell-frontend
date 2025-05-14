@@ -55,7 +55,7 @@ export interface ArchDocConfig {
   generatePdf: boolean;
   generateMd: boolean;
   generateHtml: boolean;
-  generateRst: boolean;
+  generateRtf: boolean;
   generateXml: boolean;
 }
 

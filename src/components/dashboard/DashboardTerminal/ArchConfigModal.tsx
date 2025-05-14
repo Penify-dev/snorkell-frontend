@@ -256,12 +256,12 @@ const ArchConfigModal: React.FC<ArchConfigModalProps> = ({
                 </Checkbox>
               </StyledFormItem>
               <StyledFormItem
-                name="generateRst"
+                name="generateRtf"
                 valuePropName="checked"
               >
                 <Checkbox>
                   <span style={{ marginLeft: 8 }}>
-                    reStructuredText (.rst)
+                    Word (.rtf)
                     <Tooltip title="Generate documentation in reStructuredText format used in Sphinx docs">
                       <InfoCircleOutlined style={{ marginLeft: 6, color: '#1677ff', fontSize: 13 }} />
                     </Tooltip>
