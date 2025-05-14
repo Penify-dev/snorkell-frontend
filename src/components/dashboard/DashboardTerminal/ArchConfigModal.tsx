@@ -98,14 +98,12 @@ interface ArchConfigModalProps {
 }
 
 /**
- * A modal component for configuring architecture documentation settings.
- * 
- * @component
- * @param {object} props - Component props
- * @param {boolean} props.visible - Whether the modal is visible
- * @param {function} props.onCancel - Callback function when modal is cancelled
- * @param {function} props.onConfirm - Callback function when configuration is confirmed
- * @param {boolean} [props.loading=false] - Loading state of the modal
+ * A React component that renders a modal dialog for configuring documentation generation settings.
+ *
+ * @param {Object} props - The properties passed to the component.
+ * @param {boolean} props.visible - Whether the modal is visible or not.
+ * @param {Function} props.onCancel - Callback function invoked when the user cancels the operation.
+ * @param {Function} props.onSubmit - Callback function invoked when the user submits the form.
  */
 const ArchConfigModal: React.FC<ArchConfigModalProps> = ({
   visible,
