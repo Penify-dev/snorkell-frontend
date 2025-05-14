@@ -208,6 +208,43 @@ const docModelPricingData = {
   "price_pro_monthly_8_march_2025": "0",
 }
 
+/**
+ * A React component that provides a user interface for generating documentation
+ * for a repository's code. It includes features such as terminal output, modals
+ * for configuring docstring styles and purchasing upgrades, and buttons for
+ * triggering the generation process and managing the terminal.
+ *
+ * @component
+ * @param {Object} props - The component properties.
+ * @param {boolean} props.isTerminalOpen - Determines if the terminal should be displayed.
+ * @param {Array<Object>} props.terminalMessages - An array of messages to display in the terminal.
+ * @param {string} props.docType - The type of documentation being generated (e.g., 'code').
+ * @param {Function} props.handleClearTerminal - A function to clear the terminal messages.
+ * @param {Function} props.terminateJob - A function to terminate the documentation generation process.
+ * @param {boolean} props.isStarted.inProgress - Indicates if the documentation generation is in progress.
+ * @param {number} props.isStarted.percentage - The percentage of completion for the documentation generation.
+ * @param {string} props.lroJobId - The ID of the long-running operation (job) for documentation generation.
+ * @param {string} props.orgName - The name of the organization associated with the repository.
+ * @param {string} props.repoName - The name of the repository.
+ * @param {Function} props.getStatusCheckFn - A function to check the status of the documentation generation job.
+ * @param {Function} props.handleStatusUpdate - A function to handle updates to the status of the documentation generation job.
+ * @param {boolean} props.docstringModalVisible - Determines if the docstring style configuration modal is visible.
+ * @param {Function} props.handleDocstringModalCancel - A function to close the docstring style configuration modal.
+ * @param {Function} props.handleDocstringStyleConfirm - A function to confirm and apply the selected docstring styles.
+ * @param {Object} props.repoLanguages - An object containing information about the languages used in the repository.
+ * @param {boolean} props.isLoadingLanguages - Indicates if the language information is being loaded.
+ * @param {boolean} props.premiumModalVisible - Determines if the premium feature required modal is visible.
+ * @param {Function} props.handleBuyPro - A function to handle purchasing a Pro plan.
+ * @param {Function} props.handleBuyFullRepo - A function to handle purchasing documentation for the entire repository.
+ * @param {Function} props.handleTryFree - A function to handle trying the free plan.
+ * @param {string} props.currency - The currency code used for pricing (e.g., 'USD').
+ * @param {Object} props.docModelPricingData - An object containing pricing data for different documentation options.
+ * @param {number} props.exchangeRateUSDToINR - The exchange rate from USD to INR.
+ * @param {string} props.maxFilesForFreeRepo - The maximum number of files allowed for free in a repository.
+ * @param {boolean} props.requiresPro - Indicates if the Pro plan is required for the operation.
+ * @param {Function} props.handlePopupClick - A function to handle clicking on the terminal popup button.
+ * @param {string} props.tutorialCard - A component or element representing the tutorial card to be displayed when the terminal is not open.
+ */
 const DocumentationCard: React.FC<DocumentationCardProps> = ({
   docType,
   repoDetails,
