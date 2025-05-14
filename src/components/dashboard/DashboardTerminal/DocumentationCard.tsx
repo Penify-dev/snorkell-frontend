@@ -517,35 +517,6 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
         addMessage(`  ${lang}: ${config.docstringStyle} (max length: ${config.maxDocStringLength})`, MessageType.INFO);
       });
     }
-
-    // If archConfig is provided, add info about architecture doc configuration
-    if (archConfig) {
-      addMessage('Using custom architecture documentation settings:', MessageType.INFO);
-      
-      // Document generation formats
-      const formats = [];
-      if (archConfig.generateMd) formats.push('Markdown');
-      if (archConfig.generateHtml) formats.push('HTML');
-      if (archConfig.generatePdf) formats.push('PDF');
-      if (archConfig.generateRst) formats.push('reStructuredText');
-      if (archConfig.generateXml) formats.push('XML');
-      
-      if (formats.length > 0) {
-        addMessage(`  Output formats: ${formats.join(', ')}`, MessageType.INFO);
-      }
-      
-      // Hosting information
-      addMessage(`  Host documentation online: ${archConfig.hostDocumentation ? 'Yes' : 'No'}`, MessageType.INFO);
-      
-      // Git commit information
-      if (archConfig.commitOutput) {
-        addMessage(`  Commit to Git: Yes`, MessageType.INFO);
-        addMessage(`  Branch: ${archConfig.commitOutput.branch}`, MessageType.INFO);
-        addMessage(`  Path: ${archConfig.commitOutput.path}`, MessageType.INFO);
-      } else {
-        addMessage(`  Commit to Git: No`, MessageType.INFO);
-      }
-    }
     
     addMessage('Initializing...', MessageType.COMMAND);
     
