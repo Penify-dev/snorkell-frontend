@@ -45,6 +45,7 @@ export enum MessageType {
   FAILED = 'failed',
   TERMINATED = 'terminated',
   COMPLETE = 'complete',
+  TIMEOUT = 'timeout',
 }
 
 export interface TerminalMessage {
@@ -333,7 +334,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
     if(messages.length > 0) {
       if( messages[messages.length - 1] && messages[messages.length - 1].type) {
         const messageType = messages[messages.length - 1].type;
-        if ([MessageType.COMPLETE, MessageType.TERMINATED, MessageType.FAILED].includes(messageType)) {
+        if ([MessageType.COMPLETE, MessageType.TERMINATED, MessageType.FAILED, MessageType.TIMEOUT].includes(messageType)) {
           setLocalIsProcessing(false);
           return;
         }
@@ -366,6 +367,9 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
                   break;
                 case 'COMPLETE':
                   addMessage('Complete!', MessageType.COMPLETE);
+                  break;
+                case 'TIMEOUT':
+                  addMessage('Timeout', MessageType.TIMEOUT);
                   break;
                 case 'TERMINATED':
                   addMessage('Cancelled', MessageType.TERMINATED);
