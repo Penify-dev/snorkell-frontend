@@ -233,10 +233,15 @@ const ArchConfigModal: React.FC<ArchConfigModalProps> = ({
                 name="generateHtml"
                 valuePropName="checked"
               >
-                <Checkbox>
+                <Checkbox onChange={(e) => {
+                  // Force commitToGit to be true when HTML is unchecked
+                  if (!e.target.checked) {
+                    form.setFieldsValue({ commitToGit: true });
+                  }
+                }}>
                   <span style={{ marginLeft: 8 }}>
                     HTML (.html)
-                    <Tooltip title="Generate documentation in HTML format for web viewing">
+                    <Tooltip title="Generate documentation in HTML format for web viewing. When disabled, repository commit becomes mandatory.">
                       <InfoCircleOutlined style={{ marginLeft: 6, color: '#1677ff', fontSize: 13 }} />
                     </Tooltip>
                   </span>
@@ -286,38 +291,86 @@ const ArchConfigModal: React.FC<ArchConfigModalProps> = ({
 
           <ConfigSection>
             <SectionHeader>
-              <SectionIcon component={BranchesOutlined} />
+              <SectionIcon as={BranchesOutlined} />
               <Title level={5} style={{ margin: 0, color: '#222', fontSize: 15, fontWeight: 500 }}>
                 Storage Options
               </Title>
             </SectionHeader>
             <Space direction="vertical" size={12} style={{ width: '100%' }}>
-              <StyledFormItem
-                name="hostDocumentation"
-                valuePropName="checked"
+              <Form.Item
+                noStyle
+                shouldUpdate={(prevValues, currentValues) => 
+                  prevValues.generateHtml !== currentValues.generateHtml
+                }
               >
-                <Checkbox>
-                  <span style={{ marginLeft: 8 }}>
-                    Host Documentation Online
-                    <Tooltip title="Host the generated documentation HTML on our servers for easy access">
-                      <InfoCircleOutlined style={{ marginLeft: 6, color: '#1677ff', fontSize: 13 }} />
-                    </Tooltip>
-                  </span>
-                </Checkbox>
-              </StyledFormItem>
-              <StyledFormItem
-                name="commitToGit"
-                valuePropName="checked"
+                {({ getFieldValue, setFieldsValue }) => {
+                  const generateHtml = getFieldValue('generateHtml');
+                  
+                  // If HTML is unchecked, also uncheck the host documentation option
+                  if (!generateHtml && getFieldValue('hostDocumentation')) {
+                    setFieldsValue({ hostDocumentation: false });
+                  }
+                  
+                  return (
+                    <StyledFormItem
+                      name="hostDocumentation"
+                      valuePropName="checked"
+                    >
+                      <Checkbox disabled={!generateHtml}>
+                        <span style={{ marginLeft: 8, color: !generateHtml ? '#00000040' : undefined }}>
+                          Host Documentation Online
+                          <Tooltip title={generateHtml ? 
+                            "Host the generated documentation HTML on our servers for easy access" : 
+                            "HTML format must be selected to enable online hosting"}>
+                            <InfoCircleOutlined style={{ marginLeft: 6, color: generateHtml ? '#1677ff' : '#00000040', fontSize: 13 }} />
+                          </Tooltip>
+                        </span>
+                      </Checkbox>
+                    </StyledFormItem>
+                  );
+                }}
+              </Form.Item>
+              <Form.Item
+                noStyle
+                shouldUpdate={(prevValues, currentValues) => 
+                  prevValues.generateHtml !== currentValues.generateHtml
+                }
               >
-                <Checkbox>
-                  <span style={{ marginLeft: 8 }}>
-                    Commit to Repository
-                    <Tooltip title="Automatically commit the generated documentation to your Git repository">
-                      <InfoCircleOutlined style={{ marginLeft: 6, color: '#1677ff', fontSize: 13 }} />
-                    </Tooltip>
-                  </span>
-                </Checkbox>
-              </StyledFormItem>
+                {({ getFieldValue, setFieldsValue }) => {
+                  const generateHtml = getFieldValue('generateHtml');
+                  
+                  // If HTML is unselected and commitToGit is unchecked, make it checked
+                  if (!generateHtml && !getFieldValue('commitToGit')) {
+                    setFieldsValue({ commitToGit: true });
+                  }
+                  
+                  return (
+                    <StyledFormItem
+                      name="commitToGit"
+                      valuePropName="checked"
+                      rules={!generateHtml ? [{ required: true, validator: (_, value) => {
+                        return value ? Promise.resolve() : Promise.reject('Repository commit is required when HTML is not selected');
+                      }}] : []}
+                    >
+                      <Checkbox disabled={!generateHtml ? true : false} onChange={(e) => {
+                        // If unchecking and HTML is not selected, prevent unchecking
+                        if (!e.target.checked && !generateHtml) {
+                          setFieldsValue({ commitToGit: true });
+                        }
+                      }}>
+                        <span style={{ marginLeft: 8 }}>
+                          Commit to Repository
+                          <Tooltip title={generateHtml ? 
+                            "Automatically commit the generated documentation to your Git repository (optional with HTML)" : 
+                            "Repository commit is required when HTML is not selected"}>
+                            <InfoCircleOutlined style={{ marginLeft: 6, color: '#1677ff', fontSize: 13 }} />
+                          </Tooltip>
+                        </span>
+                      </Checkbox>
+                    </StyledFormItem>
+                  );
+                }}
+              </Form.Item>
 
               <Form.Item
                 noStyle
