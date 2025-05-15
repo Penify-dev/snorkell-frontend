@@ -291,6 +291,24 @@ const AnimatedDots = styled.span`
   }
 `;
 
+/**
+ * @function TerminalComponent
+ *
+ * @description A React component that renders a terminal interface with various functionalities such as displaying messages, copying content, auto-scrolling, toggling full screen mode, and clearing the terminal.
+ *
+ * @param {object} props - The properties passed to the component.
+ * @param {string} [props.title='Terminal'] - The title of the terminal.
+ * @param {number} [props.height=400] - The height of the terminal in pixels.
+ * @param {boolean} [props.isModal=false] - Indicates if the terminal should be displayed as a modal overlay.
+ * @param {boolean} [props.visible=true] - Indicates if the terminal is visible.
+ * @param {number} [props.percentage=0] - The progress percentage to display in the terminal header (if greater than 0).
+ * @param {boolean} [props.isProcessing=false] - Indicates if a process is currently running within the terminal.
+ * @param {string[]} [props.messages=[]] - An array of message strings to be displayed in the terminal.
+ * @param {function} [props.onClose] - A callback function triggered when the close button is clicked (only applicable if `isModal` is true).
+ * @param {function} [props.onTerminate] - A callback function triggered when the force stop button is clicked.
+ *
+ * @returns {JSX.Element} - The JSX representation of the TerminalComponent.
+ */
 const CustomTerminal: React.FC<CustomTerminalProps> = ({
   messages,
   title = "Terminal",
