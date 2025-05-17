@@ -79,6 +79,7 @@ interface CustomTerminalProps {
   statusCheckFn: (
     org_name: string,
     repo_name: string,
+    vendor: string,
     doc_type: string,
     lro_job_id: string
   ) => Promise<DocGenStatusReponse>;
@@ -305,6 +306,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
   jobId,
   orgName,
   repoName,
+  vendor,
   statusCheckFn,
   onStatusUpdate,
 }) => {
@@ -347,6 +349,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
           const response: DocGenStatusReponse = await statusCheckFn(
             orgName,
             repoName,
+            vendor,
             terminalKey,
             jobId
           );

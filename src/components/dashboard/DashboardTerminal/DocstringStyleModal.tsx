@@ -162,7 +162,7 @@ const DocstringStyleModal: React.FC<DocstringStyleModalProps> = ({
       open={visible}
       onCancel={onCancel}
       footer={null}
-      width={420}
+      width={520}
       bodyStyle={{ padding: 0, background: 'transparent' }}
       style={{ top: 32 }}
       destroyOnClose

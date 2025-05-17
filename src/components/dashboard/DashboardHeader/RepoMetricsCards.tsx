@@ -162,6 +162,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
     hasReportAnalysis(false);
     const orgName = repoDetails?.organizationName;
     const repoName = repoDetails?.repoName;
+    const vendor = repoDetails?.vendor;
     
     // Set current analysis type and show terminal
     setCurrentAnalysisType(analysisType || "coverage");
@@ -175,7 +176,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
 
     try {
       addTerminalMessage(`Triggering analysis...`, MessageType.INFO);
-      const response = await triggerAnalysisRepo(orgName || '', repoName || '', analysisType);
+      const response = await triggerAnalysisRepo(orgName, repoName, vendor, analysisType);
       setLroJobId(response.lroJobId);
       addTerminalMessage(`Analysis triggered successfully`, MessageType.SUCCESS);
     } catch (error) {
@@ -200,6 +201,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
       let details = await getAdvancedRepoAnalysisDetails(
         repoDetails.organizationName,
         repoDetails.repoName,
+        repoDetails.vendor,
         'advancedDoc'
       );
       details = details as FunctionDetail[];
@@ -225,6 +227,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
       let details = await getAdvancedRepoAnalysisDetails(
         repoDetails.organizationName,
         repoDetails.repoName,
+        repoDetails.vendor,
         'readme'
       );
       details = details as Record<string, string>;

@@ -59,7 +59,7 @@ export const DashboardContent: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    getGitApp(orgName || '', repoName || '', vendor)
+    getGitApp(orgName, repoName, vendor)
       .then((resp) => {
         setRepo(resp);
       })

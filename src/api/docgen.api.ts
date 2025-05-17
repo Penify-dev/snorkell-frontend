@@ -89,24 +89,25 @@ export type DocGenInitialResponse = {
  * //   vendor: 'GITHUB'
  * // }
  */
-function buildDocGenData( orgName: string, repoName: string) {
+function buildDocGenData( orgName: string, repoName: string, vendor: string) {
   return {
     git_repo: {
       repo_name: repoName,
       organization_name: orgName,
     },
-    vendor: 'GITHUB',
+    vendor: vendor,
   };
 }
 
 export const triggerDocGen = (
   orgName: string,
   repoName: string,
+  vendor: string,
   genType: string,
   styleGuide?: DocStyleGuide,
   archDocConfig?: ArchDocConfig,
 ): Promise<DocGenInitialResponse> => {
-  const data = buildDocGenData(orgName, repoName);
+  const data = buildDocGenData(orgName, repoName, vendor);
   const url = `/v1/git/generate/${genType}/doc`;
   return httpApi.post<DocGenInitialResponse>(url, { ...data, style_guide: styleGuide, arch_doc_config: archDocConfig }).then(({ data }) => data);
 };
@@ -114,10 +115,11 @@ export const triggerDocGen = (
 export const getDocGenStatus = (
   orgName: string,
   repoName: string,
+  vendor: string,
   genType: string,
   lroJobId: string,
 ): Promise<DocGenStatusReponse> => {
-  const data = buildDocGenData(orgName, repoName);
+  const data = buildDocGenData(orgName, repoName, vendor);
   const url = `/v1/git/generate/${genType}/doc/status?jobId=${lroJobId}`;
   return httpApi.post<DocGenStatusReponse>(url, { ...data }).then(({ data }) => data);
 };
@@ -132,9 +134,10 @@ export const terminateJob = (
 export const triggerAnalysisRepo = (
   orgName: string,
   repoName: string,
+  vendor: string,
   analysisType?: string,
 ): Promise<DocGenInitialResponse> => {
-  const data = buildDocGenData(orgName, repoName);
+  const data = buildDocGenData(orgName, repoName, vendor);
   let url = `/v1/git/analyze/repo`;
   // Only append analysisType to URL if it's provided and not empty
   url = analysisType && analysisType.trim() !== '' ? `${url}/${analysisType}` : url;
@@ -144,10 +147,11 @@ export const triggerAnalysisRepo = (
 export const getAnalysisRepoStatus = (
   orgName: string, 
   repoName: string, 
+  vendor: string,
   analysisType: string,
   lroJobId: string,
 ): Promise<DocGenStatusReponse> => {
-  const data = buildDocGenData(orgName, repoName);
+  const data = buildDocGenData(orgName, repoName, vendor);
   let url = `/v1/git/analyze/repo`;
   // Only append analysisType to URL if it's provided and not empty
   url = analysisType && analysisType.trim() !== '' ? `${url}/${analysisType}` : url;
@@ -157,10 +161,10 @@ export const getAnalysisRepoStatus = (
 
 // Function to fetch function details for a repository
 export const getAdvancedRepoAnalysisDetails = (
-  orgName: string, repoName: string,
+  orgName: string, repoName: string, vendor: string,
   analysisType: string,
 ): Promise<FunctionDetail[] | Record<string, string>> => {
-  const data = buildDocGenData(orgName, repoName);
+  const data = buildDocGenData(orgName, repoName, vendor);
   const url = `/v1/git/analyze/repo/${analysisType}/details`;
   
   return httpApi.post<FunctionDetail[] | Record<string, string>>(url, { ...data }).then(({ data }) => data); // Extract the message 
@@ -188,9 +192,10 @@ export const getAdvancedRepoAnalysisDetails = (
 export const getLanguage = (
   orgName: string,
   repoName: string,
+  vendor: string,
 ): Promise<LanguageStyleGuide[]> => {
   // Function to fetch language details for a repository
-  const data = buildDocGenData(orgName, repoName);
+  const data = buildDocGenData(orgName, repoName, vendor);
   const url = `/v1/git/repo/language`;
   return httpApi.post<LanguageStyleGuide[]>(url, { ...data }).then(({ data }) => data);
 };
