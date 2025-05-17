@@ -652,6 +652,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
         jobId={lroJobId}
         orgName={orgName}
         repoName={repoName}
+        vendor={repoDetails.vendor}
         statusCheckFn={getAnalysisRepoStatus}
         onStatusUpdate={handleStatusUpdate} // Add the new status update handler
       />

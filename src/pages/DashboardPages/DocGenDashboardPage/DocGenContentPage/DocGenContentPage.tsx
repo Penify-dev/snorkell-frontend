@@ -15,7 +15,7 @@ const DocGenContentPage: React.FC = () => {
   const { t } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
-  const { orgName, repoName } = useParams();
+  const {vendor, orgName, repoName } = useParams();
   const user = useAppSelector((state) => state.user.user);
   // Determine initial active tab based on URL
   const isLroTab = location.pathname.endsWith('/lro');
@@ -42,9 +42,9 @@ const DocGenContentPage: React.FC = () => {
     
     // Update URL based on selected tab
     if (key === '2') {
-      navigate(`/repositories/${orgName}/${repoName}/lro`);
+      navigate(`/repositories/${vendor}/${orgName}/${repoName}/lro`);
     } else {
-      navigate(`/repositories/${orgName}/${repoName}/`);
+      navigate(`/repositories/${vendor}/${orgName}/${repoName}/`);
     }
   };
   

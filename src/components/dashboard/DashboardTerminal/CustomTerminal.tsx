@@ -75,6 +75,7 @@ interface CustomTerminalProps {
   jobId: string; // jobId prop for React
   orgName: string; // orgName prop for React
   repoName: string; // repoName prop for React
+  vendor: string; // vendor prop for React
   statusCheckFn: (
     org_name: string,
     repo_name: string,
@@ -314,7 +315,6 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
   const [localPercentage, setLocalPercentage] = useState<number>(0);
   const [localIsProcessing, setLocalIsProcessing] = useState<boolean>(true);
 
-  console.log("terminalKey -- ", terminalKey)
   
   // Use a ref to store the latest messages to avoid closure issues
   const messagesRef = useRef<TerminalMessage[]>(messages);

@@ -595,6 +595,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
             jobId={lroJobId}
             orgName={orgName}
             repoName={repoName}
+            vendor={repoDetails.vendor}
             statusCheckFn={getDocGenStatus}
             onStatusUpdate={handleStatusUpdate}
           />

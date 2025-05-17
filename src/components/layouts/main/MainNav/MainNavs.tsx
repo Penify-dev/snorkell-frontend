@@ -20,7 +20,7 @@ const pathToBreadcrumbMap: Record<string, string> = {
 
 export const MainNavs: React.FC = () => {
   const location = useLocation();
-  const { repoName, orgName } = useParams();
+  const { vendor, repoName, orgName } = useParams();
   const { t } = useTranslation();
   const theme = useTheme();
   const navigate = useNavigate();
@@ -34,7 +34,7 @@ export const MainNavs: React.FC = () => {
 
   useEffect(() => {
     if (showRepoNav) {
-      getGitApp(orgName || '', repoName || '', 'GITHUB')
+      getGitApp(orgName || '', repoName || '', vendor)
         .then((resp) => {
           setRepo(resp);
           if ([PlanType.PREMIUM, PlanType.PRO].includes(resp.planType)) {

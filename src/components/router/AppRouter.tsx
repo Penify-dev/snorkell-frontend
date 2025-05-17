@@ -40,8 +40,8 @@ const Logout = React.lazy(() => import('./Logout'));
 
 export const DASHBOARD_PATH = '/';
 export const DOC_GEN_DASHBOARD_PATH = '/repositories';
-export const DOC_GEN_DASHBOARD_REPO_PATH = `${DOC_GEN_DASHBOARD_PATH}/:orgName/:repoName/`;
-export const DOC_GEN_DASHBOARD_ORG_PATH = `${DOC_GEN_DASHBOARD_PATH}/:orgName`;
+export const DOC_GEN_DASHBOARD_REPO_PATH = `${DOC_GEN_DASHBOARD_PATH}/:vendor/:orgName/:repoName/`;
+export const DOC_GEN_DASHBOARD_ORG_PATH = `${DOC_GEN_DASHBOARD_PATH}/:vendor/:orgName`;
 
 export const API_KEYS_DASHBOARD_PATH = '/penify-api-keys';
 export const COUPONS_DASHBOARD_PATH = '/redeem-coupon';
