@@ -386,7 +386,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
               }
               setTimeout(async () => {
                 setLocalIsProcessing(false);
-                const gitData = await getGitApp(orgName, repoName, 'GITHUB');
+                const gitData = await getGitApp(orgName, repoName, vendor);
                           
                 // Propagate status update to parent component
                 if (onStatusUpdate && gitData) {

@@ -23,7 +23,7 @@ interface RepoProviderProps {
 }
 
 export const RepoProvider: React.FC<RepoProviderProps> = ({ children }) => {
-  const { repoName, orgName } = useParams();
+  const { vendor, repoName, orgName } = useParams();
   const [params] = useSearchParams();
   const location = useLocation();
   const id = params.get('id');
@@ -41,7 +41,7 @@ export const RepoProvider: React.FC<RepoProviderProps> = ({ children }) => {
     setIsLoading(true);
     setError(null);
 
-    getGitApp(orgName, repoName, 'GITHUB')
+    getGitApp(orgName, repoName, vendor)
       .then((response) => {
         setRepoDetails(response);
       })
