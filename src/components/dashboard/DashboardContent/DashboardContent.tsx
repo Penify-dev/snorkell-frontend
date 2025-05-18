@@ -54,18 +54,18 @@ const PremiumContainer = styled.div<{ $planType: string }>`
 `;
 
 export const DashboardContent: React.FC = () => {
-  const { repoName, orgName } = useParams();
+  const { vendor, repoName, orgName } = useParams();
   const [repo, setRepo] = useState<GitAppUsageType>();
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    getGitApp(orgName || '', repoName || '', 'GITHUB')
+    getGitApp(orgName, repoName, vendor)
       .then((resp) => {
         setRepo(resp);
       })
       .catch((err) => console.error(err))
       .finally(() => setIsLoading(false));
-  }, [orgName, repoName]);
+  }, [orgName, repoName, vendor]);
 
   if (isLoading) {
     return (

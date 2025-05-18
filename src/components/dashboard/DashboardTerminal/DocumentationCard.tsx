@@ -218,7 +218,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
 }) => {
   const theme = useTheme();
   const { notification } = useFeedback();
-  const { repoName, organizationName: orgName } = repoDetails;
+  const { repoName, organizationName: orgName, vendor } = repoDetails;
   const [params] = useSearchParams();
   const [isLoading, setLoading] = useState(false);
   const id: number = parseInt(params.get('id') as string);
@@ -460,7 +460,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     
     setIsLoadingLanguages(true);
     try {
-      const languages = await getLanguage(orgName, repoName);
+      const languages = await getLanguage(orgName, repoName, vendor);
       setRepoLanguages(languages);
     } catch (error) {
       console.error('Failed to fetch repository languages:', error);
@@ -520,7 +520,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     
     addMessage('Initializing...', MessageType.COMMAND);
     
-    triggerDocGen(orgName || '', repoName || '', docType, styleGuide, archConfig)
+    triggerDocGen(orgName, repoName, vendor,  docType, styleGuide, archConfig)
       .then((response) => {
         notification.success({ message: response.message });
         
@@ -595,6 +595,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
             jobId={lroJobId}
             orgName={orgName}
             repoName={repoName}
+            vendor={repoDetails.vendor}
             statusCheckFn={getDocGenStatus}
             onStatusUpdate={handleStatusUpdate}
           />

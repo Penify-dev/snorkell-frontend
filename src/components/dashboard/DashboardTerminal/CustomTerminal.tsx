@@ -75,9 +75,11 @@ interface CustomTerminalProps {
   jobId: string; // jobId prop for React
   orgName: string; // orgName prop for React
   repoName: string; // repoName prop for React
+  vendor: string; // vendor prop for React
   statusCheckFn: (
     org_name: string,
     repo_name: string,
+    vendor: string,
     doc_type: string,
     lro_job_id: string
   ) => Promise<DocGenStatusReponse>;
@@ -304,6 +306,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
   jobId,
   orgName,
   repoName,
+  vendor,
   statusCheckFn,
   onStatusUpdate,
 }) => {
@@ -314,7 +317,6 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
   const [localPercentage, setLocalPercentage] = useState<number>(0);
   const [localIsProcessing, setLocalIsProcessing] = useState<boolean>(true);
 
-  console.log("terminalKey -- ", terminalKey)
   
   // Use a ref to store the latest messages to avoid closure issues
   const messagesRef = useRef<TerminalMessage[]>(messages);
@@ -347,6 +349,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
           const response: DocGenStatusReponse = await statusCheckFn(
             orgName,
             repoName,
+            vendor,
             terminalKey,
             jobId
           );
@@ -383,7 +386,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
               }
               setTimeout(async () => {
                 setLocalIsProcessing(false);
-                const gitData = await getGitApp(orgName, repoName, 'GITHUB');
+                const gitData = await getGitApp(orgName, repoName, vendor);
                           
                 // Propagate status update to parent component
                 if (onStatusUpdate && gitData) {

@@ -7,6 +7,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { MainBreadcrumb, MainBreadcrumbWrapper, RepoActionsContainer } from './MainNavs.Styles';
 import { useTranslation } from 'react-i18next';
+import { BitBucketOutlined } from '@app/components/dashboard/common/VendorDropdown/vendorIcons/VendorIcons';
+// import { AzureOutlined, BitBucketOutlined } from './vendorIcons/VendorIcons';
+
 
 const pathToBreadcrumbMap: Record<string, string> = {
   '/repositories': 'Repositories',
@@ -18,9 +21,26 @@ const pathToBreadcrumbMap: Record<string, string> = {
   '/redeem-coupon': 'Coupons',
 };
 
+const getVendorDetails = (vendor: string, orgName: string, repoName: string) => {
+
+  switch (vendor) {
+    case 'BITBUCKET':
+      return {
+        url: `https://bitbucket.org/${orgName}/${repoName}`,
+        icon: <BitBucketOutlined className="repo-action-icon git-icon" />,
+      };
+    case 'GIHUB':
+    default:
+      return {
+        url: `https://github.com/${orgName}/${repoName}`,
+        icon: <GithubOutlined className="repo-action-icon git-icon" />,
+      };
+  }
+};
+
 export const MainNavs: React.FC = () => {
   const location = useLocation();
-  const { repoName, orgName } = useParams();
+  const { vendor, repoName, orgName } = useParams();
   const { t } = useTranslation();
   const theme = useTheme();
   const navigate = useNavigate();
@@ -34,7 +54,7 @@ export const MainNavs: React.FC = () => {
 
   useEffect(() => {
     if (showRepoNav) {
-      getGitApp(orgName || '', repoName || '', 'GITHUB')
+      getGitApp(orgName, repoName, vendor)
         .then((resp) => {
           setRepo(resp);
           if ([PlanType.PREMIUM, PlanType.PRO].includes(resp.planType)) {
@@ -130,16 +150,18 @@ export const MainNavs: React.FC = () => {
             </BaseTooltip>
           )}
 
-          <BaseTooltip placement="bottom" title={t('dashboard.gitUrl')} color={theme.primary}>
-            <BaseButton
-              type="text"
-              href={`https://github.com/${orgName}/${repoName}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              size="middle"
-              icon={<GithubOutlined className="repo-action-icon git-icon" />}
-            />
-          </BaseTooltip>
+          {repo && (
+            <BaseTooltip placement="bottom" title={t('dashboard.gitUrl')} color={theme.primary}>
+              <BaseButton
+                type="text"
+                href={getVendorDetails(vendor || '', orgName || '', repoName || '').url}
+                target="_blank"
+                rel="noopener noreferrer"
+                size="middle"
+                icon={getVendorDetails(vendor || '', orgName || '', repoName || '').icon}
+              />
+            </BaseTooltip>
+          )}
         </RepoActionsContainer>
       )}
     </MainBreadcrumbWrapper>

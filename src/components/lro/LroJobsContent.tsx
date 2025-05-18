@@ -305,6 +305,7 @@ export const LroJobsContent: React.FC = () => {
           jobId={selectedJob.id?.toString() || ''}
           orgName={orgName}
           repoName={repoName}
+          vendor={selectedJob.vendor}
           statusCheckFn={(org_name, repo_name, doc_type, lro_job_id) => {
             // Mock status check function - implement with actual API
             return Promise.resolve({

@@ -45,12 +45,8 @@ export const ListOrgs: React.FC = () => {
 
   const handleViewUsageDetails = useCallback(
     (repoDetails: GitAppUsageType) => {
-      const queryParams = new URLSearchParams({
-        id: repoDetails.installationId.toString(),
-        ...(repoDetails.planType === 'PREMIUM' && { premium: '' }),
-      });
 
-      navigate(`/repositories/${orgName}/${repoDetails.repoName}?${queryParams.toString()}`);
+      navigate(`/repositories/${repoDetails.vendor}/${orgName}/${repoDetails.repoName}`);
     },
     [navigate, orgName],
   );

@@ -9,13 +9,123 @@ import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
 import { EyeOutlined, GithubOutlined } from '@ant-design/icons';
 import { SearchDropdown } from '../../common/SearchDropdown/SearchDropdown';
-import { Button, Typography } from 'antd';
+import { Button, Typography, Modal } from 'antd';
+import { v4 as uuidv4 } from 'uuid';
+import CustomTerminal, { MessageType, TerminalMessage } from '../../DashboardTerminal/CustomTerminal';
+import EventSourceWithAuth from '@app/utils/EventSourceWithAuth';
+import { readToken } from '@app/services/localStorage.service';
 
 interface GroupedReposType {
   [key: string]: GitAppUsageType[];
 }
 
 const EmptyReposMessage: React.FC = () => {
+  // BitBucket App installation modal state
+  const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
+  const [terminalMessages, setTerminalMessages] = useState<TerminalMessage[]>([]);
+  const [isInstallationComplete, setIsInstallationComplete] = useState<boolean>(false);
+  const [isInstalling, setIsInstalling] = useState<boolean>(false); // <-- Add this state
+  let eventSourceWithAuth: EventSourceWithAuth | null = null;
+
+  // Function to handle BitBucket App installation
+  const handleBitbucketInstall = () => {
+    if (isInstalling) return; // Prevent multiple calls
+    setIsInstalling(true);
+    // Show modal with terminal
+    setIsModalVisible(true);
+    setTerminalMessages([]);
+    setIsInstallationComplete(false);
+    
+    // Initial message
+    addMessage('Starting BitBucket App installation...', MessageType.SYSTEM);
+    addMessage('Connecting to server...', MessageType.INFO);
+    
+    try {
+      // Create EventSource to connect to streaming endpoint with auth headers
+      const baseUrl = import.meta.env.VITE_BASE_URL || 'https://production-gateway.snorkell.ai/api';
+      const url = `${baseUrl}/v2/bitbucket/reinstall`;
+      
+      // Get authentication token
+      const token = readToken();
+      
+      // Create a new EventSource with authorization header
+      eventSourceWithAuth = new EventSourceWithAuth(url, {
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      });
+      
+      eventSourceWithAuth.onopen = () => {
+        addMessage('Connection established. Starting installation process.', MessageType.SUCCESS);
+      };
+      
+      eventSourceWithAuth.onmessage = (event) => {
+        try {
+          const data = JSON.parse(event.data);
+          if (data.message) {
+            addMessage(data.message, MessageType.INFO);
+          }
+          
+          // Check if installation is complete
+          if (data.message === 'COMPLETE') {
+            addMessage('Installation complete!', MessageType.COMPLETE);
+            window.location.reload();
+          }
+        } catch {
+           
+          addMessage(event.data, MessageType.INFO);
+        }
+      };
+      
+      eventSourceWithAuth.onerror = (error) => {
+        addMessage(`Error: Connection to server failed or was interrupted. Please check your authentication.`, MessageType.ERROR);
+        setIsInstalling(false); // <-- Reset installing state
+        console.error('EventSource error:', error);
+      };
+    } catch (error) {
+      console.error('Failed to start BitBucket installation:', error);
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      addMessage(`Failed to start installation: ${errorMessage}`, MessageType.ERROR);
+      setIsInstalling(false); // <-- Reset installing state
+    }
+  };
+  
+  // Helper function to add a message to the terminal
+  const addMessage = (content: string, type: MessageType = MessageType.INFO) => {
+    const newMessage: TerminalMessage = {
+      content,
+      type,
+      timestamp: new Date(),
+      id: uuidv4()
+    };
+    
+    setTerminalMessages(prev => [...prev, newMessage]);
+  };
+  
+  // Close the terminal modal
+  const handleCloseModal = () => {
+    setIsModalVisible(false);
+    setIsInstalling(false);
+    eventSourceWithAuth?.close(); // <-- Close the EventSource instance
+  };
+  
+  // Function to handle termination (required by CustomTerminal, but not used)
+  const handleTerminate = async () => {
+    addMessage('Installation process terminated by user.', MessageType.TERMINATED);
+    return { message: 'terminated' };
+  };
+  
+  // Dummy function for status check (required by CustomTerminal)
+  const dummyStatusCheck = async () => {
+    return { percentage: 0, messages: [] };
+  };
+
+  useEffect(() => {
+    return () => {
+      eventSourceWithAuth?.close(); // <-- Cleanup on component unmount
+    };
+  }, []);
+
   return (
     <div style={{
       display: 'flex',
@@ -61,14 +171,44 @@ const EmptyReposMessage: React.FC = () => {
         </Button>
         <Button
           size="large"
-          href="https://production-gateway.snorkell.ai/api/bitbucket/installation-link"
-          target="_blank"
-          rel="noopener noreferrer"
+          onClick={handleBitbucketInstall}
           style={{ height: '48px', padding: '0 24px', fontSize: '16px' }}
+          disabled={isInstalling} // <-- Disable while installing
         >
           Install Bitbucket App
         </Button>
       </div>
+
+      <Modal
+        title="Bitbucket App Installation"
+        visible={isModalVisible}
+        onCancel={handleCloseModal}
+        footer={[
+          <Button key="close" onClick={handleCloseModal}>
+            {isInstallationComplete ? 'Close' : 'Cancel'}
+          </Button>
+        ]}
+        width={800}
+        centered
+        destroyOnClose
+      >
+        <CustomTerminal
+          messages={terminalMessages}
+          title="Bitbucket App Installation"
+          height="400px"
+          onClear={() => setTerminalMessages([])}
+          isModal={false}
+          visible={true}
+          onClose={handleCloseModal}
+          onTerminate={handleTerminate}
+          terminalKey="bitbucket-install"
+          jobId=""
+          orgName=""
+          repoName=""
+          vendor=""
+          statusCheckFn={dummyStatusCheck}
+        />
+      </Modal>
     </div>
   );
 };
@@ -81,9 +221,8 @@ export const ListAllRepos: React.FC = () => {
 
   const [selectedVendor, setSelectedVendor] = useState('all');
   const [vendorOptions, setVendorOptions] = useState<string[]>([]);
-  const watchedOnce = localStorage.getItem('watchedOnce');
 
-  useEffect(() => {
+  const fetchRepos = useCallback(() => {
     getGitAppUsage()
       .then((resp) => {
         setRepos(resp);
@@ -96,6 +235,10 @@ export const ListAllRepos: React.FC = () => {
       })
       .finally(() => setIsLoading(false));
   }, []);
+
+  useEffect(() => {
+    fetchRepos();
+  }, [fetchRepos]);
 
   const filteredRepos = useMemo(() => {
     if (selectedVendor === 'all') {
@@ -124,7 +267,7 @@ export const ListAllRepos: React.FC = () => {
   const handleViewUsageDetails = useCallback(
     (repoDetails: GitAppUsageType) => {
       navigate(
-        `/repositories/${repoDetails.organizationName}/${repoDetails.repoName}`,
+        `/repositories/${repoDetails.vendor}/${repoDetails.organizationName}/${repoDetails.repoName}`,
       );
     },
     [navigate],
@@ -197,6 +340,7 @@ export const ListAllRepos: React.FC = () => {
             </BaseCol>
           ))}
       </BaseRow>
+
     </>
   );
 };
