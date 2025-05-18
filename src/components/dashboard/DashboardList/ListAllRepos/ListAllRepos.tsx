@@ -67,7 +67,7 @@ const EmptyReposMessage: React.FC = () => {
           }
           
           // Check if installation is complete
-          if (data.status === 'COMPLETE') {
+          if (data.message === 'COMPLETE') {
             addMessage('Installation complete!', MessageType.COMPLETE);
             window.location.reload();
           }
