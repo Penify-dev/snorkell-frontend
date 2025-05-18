@@ -61,7 +61,7 @@ const EmptyReposMessage: React.FC = () => {
       
       eventSourceWithAuth.onmessage = (event) => {
         try {
-          const data = JSON.parse(event.data);
+          const data = JSON.parse(event.data);          
           if (data.message) {
             addMessage(data.message, MessageType.INFO);
           }
@@ -72,8 +72,13 @@ const EmptyReposMessage: React.FC = () => {
             window.location.reload();
           }
         } catch {
-           
-          addMessage(event.data, MessageType.INFO);
+           if (event.data == 'COMPLETE') {
+            setIsInstallationComplete(true);
+            addMessage('Installation complete!', MessageType.COMPLETE);
+            window.location.reload();
+           } else {
+            addMessage(event.data, MessageType.INFO);
+          }
         }
       };
       
