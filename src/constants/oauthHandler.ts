@@ -10,8 +10,8 @@ export const GITHUB_OAUTH_URL = '/oauth/github/login';
 export const GOOGLE_OAUTH_URL = '/oauth/google/login';
 export const GITHUB_CONNECTOR_URL = '/api/oauth/github/connect';
 export const GOOGLE_CONNECTOR_URL = '/api/oauth/google/connect';
-export const GITLAB_OAUTH_URL = `${BASE_URL}/api/v1/gitlab/install`;
-export const BITBUCKET_OAUTH_URL = `${BASE_URL}/api/v2/bitbucket/install`;
+export const GITLAB_OAUTH_URL = `${BASE_URL}/v1/gitlab/install`;
+export const BITBUCKET_OAUTH_URL = `${BASE_URL}/v2/bitbucket/install`;
 
 // Types
 type OAuthParams = Record<string, string>;
