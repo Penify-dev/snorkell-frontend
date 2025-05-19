@@ -117,6 +117,7 @@
     "forgotPasswordInfo": "Enter your email address and we'll send a verification code to reset your password",
     "incorrectCode": "The entered code is incorrect. Please check and try again.",
     "login": {
+      "gitlabLink": "Continue with GitLab",
       "bitbucketLink": "Continue with Bitbucket",
       "bitbucketTitle": "Bitbucket",
       "githubLink": "Continue with GitHub",

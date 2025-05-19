@@ -7,43 +7,61 @@ import { VendorDropdown, VendorIconKey, vendorIcon } from '../../common/VendorDr
 import { InnerBaseCard, OuterBaseCard, TransparentCard } from './ListAllRepos.Styles';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
-import { EyeOutlined, GithubOutlined } from '@ant-design/icons';
+import { EyeOutlined, GithubOutlined, GitlabOutlined } from '@ant-design/icons';
 import { SearchDropdown } from '../../common/SearchDropdown/SearchDropdown';
 import { Button, Typography, Modal } from 'antd';
 import { v4 as uuidv4 } from 'uuid';
 import CustomTerminal, { MessageType, TerminalMessage } from '../../DashboardTerminal/CustomTerminal';
 import EventSourceWithAuth from '@app/utils/EventSourceWithAuth';
 import { readToken } from '@app/services/localStorage.service';
+import { BitBucketOutlined } from '../../common/VendorDropdown/vendorIcons/VendorIcons';
 
 interface GroupedReposType {
   [key: string]: GitAppUsageType[];
 }
 
 const EmptyReposMessage: React.FC = () => {
-  // BitBucket App installation modal state
+  // BitBucket and GitLab App installation modal state
   const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
   const [terminalMessages, setTerminalMessages] = useState<TerminalMessage[]>([]);
   const [isInstallationComplete, setIsInstallationComplete] = useState<boolean>(false);
-  const [isInstalling, setIsInstalling] = useState<boolean>(false); // <-- Add this state
+  const [isInstalling, setIsInstalling] = useState<boolean>(false);
+  const [installationType, setInstallationType] = useState<'bitbucket' | 'gitlab'>('bitbucket');
   let eventSourceWithAuth: EventSourceWithAuth | null = null;
 
   // Function to handle BitBucket App installation
   const handleBitbucketInstall = () => {
     if (isInstalling) return; // Prevent multiple calls
+    setInstallationType('bitbucket');
+    startInstallation('bitbucket');
+  };
+
+  // Function to handle GitLab App installation
+  const handleGitlabInstall = () => {
+    if (isInstalling) return; // Prevent multiple calls
+    setInstallationType('gitlab');
+    startInstallation('gitlab');
+  };
+
+  // Common installation function
+  const startInstallation = (vendor: 'bitbucket' | 'gitlab') => {
     setIsInstalling(true);
-    // Show modal with terminal
     setIsModalVisible(true);
     setTerminalMessages([]);
     setIsInstallationComplete(false);
     
     // Initial message
-    addMessage('Starting BitBucket App installation...', MessageType.SYSTEM);
+    addMessage(`Starting ${vendor === 'bitbucket' ? 'BitBucket' : 'GitLab'} App installation...`, MessageType.SYSTEM);
     addMessage('Connecting to server...', MessageType.INFO);
     
     try {
       // Create EventSource to connect to streaming endpoint with auth headers
       const baseUrl = import.meta.env.VITE_BASE_URL || 'https://production-gateway.snorkell.ai/api';
-      const url = `${baseUrl}/v2/bitbucket/reinstall`;
+      let url = `${baseUrl}/v2/${vendor}/install`;
+      if (vendor === 'gitlab') {
+        url = `${baseUrl}/v1/${vendor}/reinstall`;
+      }
+      
       
       // Get authentication token
       const token = readToken();
@@ -84,14 +102,14 @@ const EmptyReposMessage: React.FC = () => {
       
       eventSourceWithAuth.onerror = (error) => {
         addMessage(`Error: Connection to server failed or was interrupted. Please check your authentication.`, MessageType.ERROR);
-        setIsInstalling(false); // <-- Reset installing state
+        setIsInstalling(false);
         console.error('EventSource error:', error);
       };
     } catch (error) {
-      console.error('Failed to start BitBucket installation:', error);
+      console.error(`Failed to start ${vendor} installation:`, error);
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
       addMessage(`Failed to start installation: ${errorMessage}`, MessageType.ERROR);
-      setIsInstalling(false); // <-- Reset installing state
+      setIsInstalling(false);
     }
   };
   
@@ -159,7 +177,7 @@ const EmptyReposMessage: React.FC = () => {
         gap: '16px'
       }}>
         <div>To use this feature, you need to install Penify App for your repositories.</div>
-        <div>Connect your GitHub or Bitbucket account to get started.</div>
+        <div>Connect your GitHub or Bitbucket or GitLab account to get started.</div>
       </div>
       
       <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', justifyContent: 'center' }}>
@@ -180,12 +198,20 @@ const EmptyReposMessage: React.FC = () => {
           style={{ height: '48px', padding: '0 24px', fontSize: '16px' }}
           disabled={isInstalling} // <-- Disable while installing
         >
-          Install Bitbucket App
+          <BitBucketOutlined></BitBucketOutlined> Install Bitbucket App
+        </Button>
+        <Button
+          size="large"
+          onClick={handleGitlabInstall}
+          style={{ height: '48px', padding: '0 24px', fontSize: '16px' }}
+          disabled={isInstalling} // <-- Disable while installing
+        >
+          <GitlabOutlined></GitlabOutlined> Install GitLab App
         </Button>
       </div>
 
       <Modal
-        title="Bitbucket App Installation"
+        title={`${installationType === 'bitbucket' ? 'BitBucket' : 'GitLab'} App Installation`}
         visible={isModalVisible}
         onCancel={handleCloseModal}
         footer={[
@@ -199,14 +225,14 @@ const EmptyReposMessage: React.FC = () => {
       >
         <CustomTerminal
           messages={terminalMessages}
-          title="Bitbucket App Installation"
+          title={`${installationType === 'bitbucket' ? 'BitBucket' : 'GitLab'} App Installation`}
           height="400px"
           onClear={() => setTerminalMessages([])}
           isModal={false}
           visible={true}
           onClose={handleCloseModal}
           onTerminate={handleTerminate}
-          terminalKey="bitbucket-install"
+          terminalKey={`${installationType}-install`}
           jobId=""
           orgName=""
           repoName=""

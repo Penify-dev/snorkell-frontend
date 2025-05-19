@@ -11,12 +11,14 @@ import * as Auth from '@app/components/layouts/AuthLayout/AuthLayout.styles';
 import { useResponsive } from '@app/hooks/useResponsive';
 import {
   BITBUCKET_OAUTH2_URL,
+  BITBUCKET_OAUTH_URL,
   GITHUB_OAUTH_URL,
+  GITLAB_OAUTH_URL,
   GOOGLE_OAUTH_URL,
   handleOauth2Submit,
   handleOauthSubmit,
 } from '@app/constants/oauthHandler';
-import { GithubOutlined } from '@ant-design/icons';
+import { GithubOutlined, GitlabOutlined } from '@ant-design/icons';
 import { BitBucketOutlined } from '@app/components/dashboard/common/VendorDropdown/vendorIcons/VendorIcons';
 
 interface LoginFormData {
@@ -77,10 +79,14 @@ export const LoginForm: React.FC = () => {
     [isDesktop, pageState]
   );
 
-  const handleBitbucketLogin = useCallback(
-    async () => handleOauth2Submit(BITBUCKET_OAUTH2_URL, pageState ? false : isDesktop),
-    [isDesktop, pageState]
-  );
+  const handleBitbucketLogin = () => {
+      window.location.href = BITBUCKET_OAUTH_URL;
+  };  
+  
+
+  const handleGitlabLogin = () => {
+    window.location.href = GITLAB_OAUTH_URL;
+  };
 
   return (
     <Auth.FormWrapper>
@@ -116,6 +122,14 @@ export const LoginForm: React.FC = () => {
               <BitBucketOutlined />
             </Auth.SocialIconWrapper>
             {t('auth.login.bitbucketLink')}
+          </Auth.SocialButton>
+        </BaseForm.Item>
+        <BaseForm.Item noStyle>
+          <Auth.SocialButton type="default" htmlType="button" onClick={handleGitlabLogin}>
+            <Auth.SocialIconWrapper>
+              <GitlabOutlined />
+            </Auth.SocialIconWrapper>
+            {t('auth.login.gitlabLink')}
           </Auth.SocialButton>
         </BaseForm.Item>
         <Auth.FooterWrapper>

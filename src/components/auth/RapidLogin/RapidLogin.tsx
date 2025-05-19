@@ -41,7 +41,7 @@ export const RapidLogin: React.FC = () => {
       if (redirectUrl) {
         window.location.href = `${redirectUrl}?token=${token}`;
       } else {
-        navigate('/');
+        navigate('/repositories');
       }
     } catch (error) {
       notification.error({ message: error instanceof Error ? error.message : 'Login failed' });
