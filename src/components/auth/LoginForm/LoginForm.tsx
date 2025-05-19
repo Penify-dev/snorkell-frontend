@@ -40,6 +40,10 @@ export const LoginForm: React.FC = () => {
   const pageState = searchParams.get('state');
 
   const [isLoading, setLoading] = useState(false);
+  const [isGoogleLoading, setGoogleLoading] = useState(false);
+  const [isGithubLoading, setGithubLoading] = useState(false);
+  const [isBitbucketLoading, setBitbucketLoading] = useState(false);
+  const [isGitlabLoading, setGitlabLoading] = useState(false);
 
   useEffect(() => {
     if (!pageState && user) {
@@ -70,21 +74,30 @@ export const LoginForm: React.FC = () => {
   );
 
   const handleGoogleLogin = useCallback(
-    async () => handleOauthSubmit({}, GOOGLE_OAUTH_URL, pageState ? false : isDesktop),
+    async () => {
+      setGoogleLoading(true);
+      await handleOauthSubmit({}, GOOGLE_OAUTH_URL, pageState ? false : isDesktop);
+      // Note: We don't set loading to false here since the page will redirect or popup will open
+    },
     [isDesktop, pageState]
   );
 
   const handleGithubLogin = useCallback(
-    async () => handleOauthSubmit({}, GITHUB_OAUTH_URL, pageState ? false : isDesktop),
+    async () => {
+      setGithubLoading(true);
+      await handleOauthSubmit({}, GITHUB_OAUTH_URL, pageState ? false : isDesktop);
+      // Note: We don't set loading to false here since the page will redirect or popup will open
+    },
     [isDesktop, pageState]
   );
 
   const handleBitbucketLogin = () => {
-      window.location.href = BITBUCKET_OAUTH_URL;
+    setBitbucketLoading(true);
+    window.location.href = BITBUCKET_OAUTH_URL;
   };  
   
-
   const handleGitlabLogin = () => {
+    setGitlabLoading(true);
     window.location.href = GITLAB_OAUTH_URL;
   };
 
@@ -101,7 +114,7 @@ export const LoginForm: React.FC = () => {
       >
         <Auth.FormTitle>{t('auth.common.login')}</Auth.FormTitle>
         <BaseForm.Item noStyle>
-          <Auth.SocialButton type="default" htmlType="button" onClick={handleGoogleLogin}>
+          <Auth.SocialButton type="default" htmlType="button" onClick={handleGoogleLogin} loading={isGoogleLoading} disabled={isGoogleLoading}>
             <Auth.SocialIconWrapper>
               <GoogleIcon />
             </Auth.SocialIconWrapper>
@@ -109,7 +122,7 @@ export const LoginForm: React.FC = () => {
           </Auth.SocialButton>
         </BaseForm.Item>
         <BaseForm.Item noStyle>
-          <Auth.SocialButton type="default" htmlType="button" onClick={handleGithubLogin}>
+          <Auth.SocialButton type="default" htmlType="button" onClick={handleGithubLogin} loading={isGithubLoading} disabled={isGithubLoading}>
             <Auth.SocialIconWrapper>
               <GithubOutlined />
             </Auth.SocialIconWrapper>
@@ -117,7 +130,7 @@ export const LoginForm: React.FC = () => {
           </Auth.SocialButton>
         </BaseForm.Item>
         <BaseForm.Item noStyle>
-          <Auth.SocialButton type="default" htmlType="button" onClick={handleBitbucketLogin}>
+          <Auth.SocialButton type="default" htmlType="button" onClick={handleBitbucketLogin} loading={isBitbucketLoading} disabled={isBitbucketLoading}>
             <Auth.SocialIconWrapper>
               <BitBucketOutlined />
             </Auth.SocialIconWrapper>
@@ -125,7 +138,7 @@ export const LoginForm: React.FC = () => {
           </Auth.SocialButton>
         </BaseForm.Item>
         <BaseForm.Item noStyle>
-          <Auth.SocialButton type="default" htmlType="button" onClick={handleGitlabLogin}>
+          <Auth.SocialButton type="default" htmlType="button" onClick={handleGitlabLogin} loading={isGitlabLoading} disabled={isGitlabLoading}>
             <Auth.SocialIconWrapper>
               <GitlabOutlined />
             </Auth.SocialIconWrapper>
