@@ -2,7 +2,7 @@
 const POPUP_WIDTH = 600;
 const POPUP_HEIGHT = 600;
 const POPUP_CHECK_INTERVAL = 500;
-
+const BASE_URL = import.meta.env.VITE_BASE_URL
 // URLs
 export const BITBUCKET_OAUTH2_URL =
   'https://bitbucket.org/site/oauth2/authorize?client_id=aVJr7bcsrbJ83ZefDP&response_type=code';
@@ -10,8 +10,8 @@ export const GITHUB_OAUTH_URL = '/oauth/github/login';
 export const GOOGLE_OAUTH_URL = '/oauth/google/login';
 export const GITHUB_CONNECTOR_URL = '/api/oauth/github/connect';
 export const GOOGLE_CONNECTOR_URL = '/api/oauth/google/connect';
-export const GITLAB_OAUTH_URL = 'https://production-gateway.snorkell.ai/api/v1/gitlab/install';
-export const BITBUCKET_OAUTH_URL = 'https://production-gateway.snorkell.ai/api/v2/bitbucket/install';
+export const GITLAB_OAUTH_URL = `${BASE_URL}/api/v1/gitlab/install`;
+export const BITBUCKET_OAUTH_URL = `${BASE_URL}/api/v2/bitbucket/install`;
 
 // Types
 type OAuthParams = Record<string, string>;
