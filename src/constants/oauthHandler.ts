@@ -11,7 +11,7 @@ export const GOOGLE_OAUTH_URL = '/oauth/google/login';
 export const GITHUB_CONNECTOR_URL = '/api/oauth/github/connect';
 export const GOOGLE_CONNECTOR_URL = '/api/oauth/google/connect';
 export const GITLAB_OAUTH_URL = 'https://production-gateway.snorkell.ai/api/v1/gitlab/install';
-export const BITBUCKET_OAUTH_URL = 'https://production-gateway.snorkell.ai/api/v1/bitbucket/install';
+export const BITBUCKET_OAUTH_URL = 'https://production-gateway.snorkell.ai/api/v2/bitbucket/install';
 
 // Types
 type OAuthParams = Record<string, string>;
