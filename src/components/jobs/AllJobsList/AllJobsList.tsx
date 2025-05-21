@@ -34,6 +34,21 @@ const FilterContainer = styled.div`
   border: 1px solid #f0f0f0;
 `;
 
+/**
+ * React component for displaying and managing all long-running operations (LROs) across repositories.
+ *
+ * @component JobsTable
+ * @description This component fetches, filters, sorts, and displays a list of LROs with various details such as ID,
+ *              job type, repository, status, creation time, and total time. It also provides functionality to view logs,
+ *              filter jobs based on different criteria, and terminate running jobs.
+ *
+ * @props {Object} props - The component's properties
+ * @prop {string} props.token - Authentication token required for API requests
+ * @prop {boolean} props.loading - Indicates whether the data is currently being loaded
+ * @prop {function} props.history - History object for navigation (from react-router)
+ *
+ * @returns {JSX.Element} - The rendered component
+ */
 export const AllJobsList: React.FC = () => {
   const [jobs, setJobs] = useState<ExtendedLroJob[]>([]);
   const [loading, setLoading] = useState(true);
@@ -59,6 +74,13 @@ export const AllJobsList: React.FC = () => {
   const location = useLocation();
   const { jobId } = useParams<{ jobId: string }>();
 
+  /**
+   * Fetches and processes job data from an API.
+   *
+   * This function retrieves jobs using the `getLroJobs` API, sorts them by their creation time in descending order,
+   * and updates the state with the sorted job list. If a specific job ID is present in the URL parameters,
+   * it attempts to open that job's terminal.
+   */
   const fetchJobs = async () => {
     try {
       setLoading(true);
@@ -82,6 +104,15 @@ export const AllJobsList: React.FC = () => {
   };
   
   // Mock function to get all jobs
+  /**
+   * Fetches all LRO jobs from the API.
+   *
+   * This function makes an asynchronous HTTP GET request to retrieve a list of all
+   * extended LRO (Long Running Operations) jobs, regardless of organization or repository.
+   * It handles potential errors by logging them and returning an empty array if the fetch fails.
+   *
+   * @returns A promise that resolves to an array of ExtendedLroJob objects.
+   */
   const getAllLroJobs = async (): Promise<ExtendedLroJob[]> => {
     try {
       // Call the API to get all jobs irrespective of organization or repository
@@ -94,6 +125,15 @@ export const AllJobsList: React.FC = () => {
     }
   };
   
+  /**
+   * Refreshes the status of running jobs by updating their state from an external API.
+   *
+   * This function first filters out jobs that are in the RUNNING, QUEUED, VALIDATING, or START states,
+   * retrieves their IDs, and then makes an API call to get the updated statuses of these jobs.
+   * It updates the local job list with the new statuses received from the API.
+   *
+   * @returns A promise that resolves when the refresh operation is complete.
+   */
   const refreshRunningJobs = async () => {
     try {
       // Find jobs in running state
@@ -137,6 +177,16 @@ export const AllJobsList: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [jobId]);
 
+  /**
+   * Handles opening a terminal to view logs for a given job.
+   *
+   * This function sets the selected job and displays a modal. It updates the URL without reloading,
+   * initializes the terminal with an initial message, fetches logs for the job, and processes each log entry.
+   * If the job is in progress, it starts polling for updates. Errors during log fetching are handled by logging
+   * the error and displaying an error message in the terminal.
+   *
+   * @param job - The extended LRO job object containing job details.
+   */
   const handleOpenTerminal = async (job: ExtendedLroJob) => {
     setSelectedJob(job);
     setIsModalVisible(true);
@@ -195,6 +245,16 @@ export const AllJobsList: React.FC = () => {
   };
 
   // Start polling for job status updates
+  /**
+   * Starts a polling interval to monitor the status of a job and updates the UI accordingly.
+   *
+   * This function initiates a polling process that checks the job's status every 5 seconds using the `getLroJobStatus` method.
+   * It updates the selected job with the latest data, including progress, and fetches new logs using `getLroJobLogs`.
+   * Logs are processed into terminal messages, avoiding duplicates, and displayed in the UI. If the job reaches a final state
+   * (COMPLETE, FAILED, CANCELLED, or TIMEOUT), polling stops, and a final status message is added to the terminal.
+   *
+   * @param jobId - The ID of the job to monitor. If null, polling does not start.
+   */
   const startJobPolling = (jobId: number | null) => {
     if (!jobId) return;
     
@@ -272,6 +332,9 @@ export const AllJobsList: React.FC = () => {
   };
   
   // Stop polling for job status updates
+  /**
+   * Stops the job polling by clearing the interval and resetting the ID to null.
+   */
   const stopJobPolling = () => {
     if (pollingIntervalId) {
       clearInterval(pollingIntervalId);
@@ -280,6 +343,9 @@ export const AllJobsList: React.FC = () => {
   };
 
   // Close terminal modal
+  /**
+   * Handles closing the terminal and resetting related states.
+   */
   const handleCloseTerminal = () => {
     setIsModalVisible(false);
     setSelectedJob(null);
@@ -291,11 +357,24 @@ export const AllJobsList: React.FC = () => {
   };
   
   // Clear terminal messages
+  /**
+   * Clears terminal messages by setting them to an empty array.
+   */
   const handleClearTerminal = () => {
     setTerminalMessages([]);
   };
   
   // Handle job termination
+  /**
+   * Handles the termination of a job by attempting to cancel it and updating terminal messages accordingly.
+   *
+   * This function first adds a warning message indicating that job termination is being attempted.
+   * It then calls `terminateJob` to request job cancellation. Upon success, it logs a success message
+   * and fetches updated jobs. In case of an error, it handles specific error messages and logs an error
+   * message with the details.
+   *
+   * @param lro_job_id - The ID of the long-running operation (LRO) job to be terminated.
+   */
   const handleTerminateJob = async (
     lro_job_id: string
   ): Promise<Record<string, string>> => {
@@ -343,6 +422,12 @@ export const AllJobsList: React.FC = () => {
     }    
   };
 
+  /**
+   * Retrieves a Tag component based on the given LroJobState.
+   *
+   * The function maps an LroJobState to its corresponding configuration,
+   * which includes a color and label, and returns a Tag component with these properties.
+   */
   const getStateTag = (state: LroJobState) => {
     const stateConfig = {
       [LroJobState.START]: { color: 'blue', label: 'Start' },
@@ -360,6 +445,15 @@ export const AllJobsList: React.FC = () => {
   };
 
   // Function to filter jobs based on search term, status, type, and date range
+  /**
+   * Filters a list of jobs based on various criteria including search term, status, type, and date range.
+   *
+   * The function filters jobs by checking if they match the search term in jobType, organizationName,
+   * repoName, or id. It also checks if the job's state matches the selected status filter, if the
+   * job type matches the selected type filter, and if the job's creation time falls within the specified date range.
+   *
+   * @returns An array of filtered jobs that meet all the specified criteria.
+   */
   const getFilteredJobs = () => {
     return jobs.filter(job => {
       // Filter by search term
