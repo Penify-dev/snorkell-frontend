@@ -10,6 +10,7 @@ import RequireAuth from '@app/components/router/RequireAuth';
 import { withLoading } from '@app/hocs/withLoading.hoc';
 import CouponsPage from '@app/pages/DashboardPages/CouponPage/CouponsPage';
 import ApiKeysPage from '@app/pages/DashboardPages/ApiKeyPage/ApiKeysPage';
+import JobsPage from '@app/pages/DashboardPages/JobsPage/JobsPage';
 import LoginPage from '@app/pages/AuthPages/LoginPage/LoginPage';
 import SignUpPage from '@app/pages/AuthPages/SignUpPage/SignUpPage';
 import ForgotPasswordPage from '@app/pages/AuthPages/ForgotPasswordPage/ForgotPasswordPage';
@@ -43,6 +44,7 @@ export const DOC_GEN_DASHBOARD_PATH = '/repositories';
 export const DOC_GEN_DASHBOARD_REPO_PATH = `${DOC_GEN_DASHBOARD_PATH}/:vendor/:orgName/:repoName/`;
 export const DOC_GEN_DASHBOARD_ORG_PATH = `${DOC_GEN_DASHBOARD_PATH}/:vendor/:orgName`;
 
+export const JOBS_DASHBOARD_PATH = '/jobs';
 export const API_KEYS_DASHBOARD_PATH = '/penify-api-keys';
 export const COUPONS_DASHBOARD_PATH = '/redeem-coupon';
 
@@ -60,6 +62,7 @@ const DocGenContent = withLoading(DocGenContentPage);
 const DocGenListOrgs = withLoading(DocGenOrgPage);
 const ApiKeys = withLoading(ApiKeysPage);
 const Coupons = withLoading(CouponsPage);
+const Jobs = withLoading(JobsPage);
 
 // Auth
 const AuthLayoutFallback = withLoading(AuthLayout);
@@ -154,6 +157,24 @@ export const AppRouter: React.FC = () => {
               element={
                 <RequireAuth>
                   <Coupons />
+                </RequireAuth>
+              }
+            />
+            
+            <Route
+              path={JOBS_DASHBOARD_PATH}
+              element={
+                <RequireAuth>
+                  <Jobs />
+                </RequireAuth>
+              }
+            />
+            
+            <Route
+              path={`${JOBS_DASHBOARD_PATH}/:jobId`}
+              element={
+                <RequireAuth>
+                  <Jobs />
                 </RequireAuth>
               }
             />

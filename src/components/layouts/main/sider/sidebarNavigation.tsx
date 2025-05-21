@@ -1,5 +1,5 @@
 import React from 'react';
-import { UserOutlined, DashboardOutlined, KeyOutlined, DollarOutlined, GiftOutlined } from '@ant-design/icons';
+import { UserOutlined, DashboardOutlined, KeyOutlined, DollarOutlined, ScheduleOutlined } from '@ant-design/icons';
 
 export interface SidebarNavigationItem {
   title: string;
@@ -21,6 +21,12 @@ export const sidebarNavigation: SidebarNavigationItem[] = [
         url: '/repositories',
       },
     ],
+  },
+  {
+    title: 'sidebar.jobs',
+    key: 'jobs',
+    url: '/jobs',
+    icon: <ScheduleOutlined />,
   },
   {
     title: 'sidebar.apiKeys',

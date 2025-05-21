@@ -41,8 +41,15 @@ export interface LroJob {
   totalTime?: number;
 }
 
-export const getLroJobs = (orgName: string, repoName: string): Promise<LroJob[]> => {
-  return httpApi.get<LroJob[]>(`/v1/lro/list?orgName=${orgName}&repoName=${repoName}`).then(({ data }) => data);
+export const getLroJobs = (orgName?: string, repoName?: string): Promise<LroJob[]> => {
+  let baseUrl = '/v1/lro/list';
+  if (orgName) {
+    baseUrl += `?orgName=${orgName}`;
+  }
+  if (orgName && repoName) {
+    baseUrl += `&repoName=${repoName}`;
+  }
+  return httpApi.get<LroJob[]>(`${baseUrl}`).then(({ data }) => data);
 };
 
 export const getMultipleLroJobStatus = (jobIds: number[]): Promise<LroJob[]> => {
