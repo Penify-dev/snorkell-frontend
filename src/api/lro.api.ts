@@ -41,6 +41,9 @@ export interface LroJob {
   totalTime?: number;
 }
 
+/**
+ * Fetches LRO jobs with optional organization and repository filters.
+ */
 export const getLroJobs = (orgName?: string, repoName?: string): Promise<LroJob[]> => {
   let baseUrl = '/v1/lro/list';
   if (orgName) {
