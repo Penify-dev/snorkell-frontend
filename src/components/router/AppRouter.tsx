@@ -94,6 +94,9 @@ const Redirector: React.FC<{ to: string }> = ({ to }) => {
   return null;
 };
 
+/**
+ * Defines the main application router with protected and public routes.
+ */
 export const AppRouter: React.FC = () => {
   const protectedLayout = (
     <RequireAuth>
