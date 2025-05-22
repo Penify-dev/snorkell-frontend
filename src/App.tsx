@@ -38,7 +38,7 @@ const App: React.FC = () => {
     console.log('User:');
 
     reloadUserProfile().then((data) => {
-      dispatch(setUser(data));
+      setUser(data);
     });
       
     const tutorialShown = localStorage.getItem('showTutorial');
