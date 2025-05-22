@@ -61,14 +61,14 @@ const ProfileLayout: React.FC = () => {
 
       <BaseRow gutter={[20, 20]}>
         {isTitleShown && (
-          <BaseCol xs={24} md={24} xl={7}>
+          <BaseCol xs={24} md={24} xl={6}>
             <ProfileCard>
               <BaseRow gutter={[20, 20]}>
-                <BaseCol xs={24} md={12} xl={24}>
+                <BaseCol xs={24} md={10} xl={24}>
                   <ProfileInfo profileData={user} />
                 </BaseCol>
 
-                <BaseCol xs={24} md={12} xl={24}>
+                <BaseCol xs={24} md={14} xl={24}>
                   <ProfileNav />
                 </BaseCol>
               </BaseRow>
@@ -77,7 +77,7 @@ const ProfileLayout: React.FC = () => {
         )}
 
         {isMenuShown && (
-          <BaseCol xs={24} md={24} xl={17}>
+          <BaseCol xs={24} md={24} xl={18}>
             <Outlet />
           </BaseCol>
         )}
