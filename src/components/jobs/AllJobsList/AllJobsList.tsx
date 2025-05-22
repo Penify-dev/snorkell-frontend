@@ -164,7 +164,7 @@ export const AllJobsList: React.FC = () => {
         const [logType, ts, msg] = log.split('::');
         const message: TerminalMessage = {
           content: msg,
-          type: logType as MessageType,
+          type: MessageType[logType.toUpperCase() as keyof typeof MessageType] || MessageType.INFO,
           timestamp: new Date(ts),
           id: uuidv4(),
           lroJobId: job.id?.toString()
@@ -229,7 +229,7 @@ export const AllJobsList: React.FC = () => {
           const [logType, ts, msg] = log.split('::');
           const message: TerminalMessage = {
             content: msg,
-            type: logType as MessageType,
+            type: MessageType[logType.toUpperCase() as keyof typeof MessageType] || MessageType.INFO,
             timestamp: new Date(ts),
             id: uuidv4(),
             lroJobId: jobId.toString()

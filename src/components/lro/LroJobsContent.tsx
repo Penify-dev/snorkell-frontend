@@ -96,7 +96,7 @@ export const LroJobsContent: React.FC = () => {
       const [logType,ts, msg ] = log.split('::');
       const message: TerminalMessage = {
         content: msg,
-        type: logType,
+        type: MessageType[logType.toUpperCase() as keyof typeof MessageType] || MessageType.INFO,
         timestamp: new Date(ts),
         id: uuidv4(),
         lroJobId: job.id?.toString()
