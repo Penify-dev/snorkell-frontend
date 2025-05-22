@@ -55,14 +55,7 @@ export const sidebarNavigation: SidebarNavigationItem[] = [
     title: 'sidebar.upgrade',
     key: 'upgrade-plan',
     url: '/profile/upgrade-plan',
-    icon: <ShoppingOutlined />,
-    section: 'user',
-  },
-  {
-    title: 'sidebar.payments',
-    key: 'transactions',
-    url: '/profile/transactions',
     icon: <DollarOutlined />,
     section: 'user',
-  },
+  }
 ];
