@@ -16,7 +16,8 @@ import { trackClicks } from './config/mixpanel';
 import { trackGAClicks } from './config/ga';
 import { AppTutorial } from './components/tutorial/AppTutorial';
 import { reloadUserProfile } from './api/user.api';
-import { doUpdateUserProfile, setUser } from './store/slices/userSlice';
+import { setUser } from './store/slices/userSlice';
+import { I18nInitializer } from './components/common/I18nInitializer';
 
 const App: React.FC = () => {
   const { language } = useLanguage();
@@ -44,7 +45,7 @@ const App: React.FC = () => {
     if (!tutorialShown) {
       setShowTutorial(true);
     }
-  }, [dispatch]);
+  }, [dispatch, user]);
 
   const handleTutorialClose = () => {
     setShowTutorial(false);
@@ -79,8 +80,10 @@ const App: React.FC = () => {
           locale={language === 'en' ? enUS : deDe}
         >
           <FeedbackProvider>
-            <AppRouter />
-            <AppTutorial isOpen={showTutorial} onClose={handleTutorialClose} />
+            <I18nInitializer>
+              <AppRouter />
+              <AppTutorial isOpen={showTutorial} onClose={handleTutorialClose} />
+            </I18nInitializer>
           </FeedbackProvider>
         </ConfigProvider>
       </HelmetProvider>
