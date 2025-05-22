@@ -362,7 +362,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
 
   // Modal button handlers
   const handleBuyPro = () => {
-    window.open(`/profile/payments?accept_payment=${orgName}/${repoName}`, '_blank', 'noopener,noreferrer');
+    window.open(`/profile/upgrade-plan?accept_payment=${orgName}/${repoName}`, '_blank', 'noopener,noreferrer');
   };
 
   useEffect(() => {

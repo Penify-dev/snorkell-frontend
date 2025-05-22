@@ -13,9 +13,18 @@ export default styled.createGlobalStyle`
     transition: none !important;
   }
 
+  body {
+    font-family: ${({ theme }) => theme.fontFamilies.main}, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "liga", "kern";
+    font-synthesis: none;
+  }
+  
   button,
   input {
-    font-family: ${({ theme }) => theme.fontFamilies.main}, sans-serif;
+    font-family: inherit;
   }
 
   .ant-menu-vertical {

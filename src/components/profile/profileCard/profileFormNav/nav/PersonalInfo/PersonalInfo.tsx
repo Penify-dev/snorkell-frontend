@@ -123,39 +123,39 @@ export const PersonalInfo: React.FC = () => {
         onFieldsChange={() => setFieldsChanged(true)}
         onFinish={onFinish}
       >
-        <BaseRow gutter={{ xs: 10, md: 15, xl: 30 }}>
+        <BaseRow gutter={{ xs: 8, md: 12, xl: 20 }}>
           <BaseCol span={24}>
             <BaseButtonsForm.Item>
               <BaseButtonsForm.Title>{t('profilePage.heading.personalInfo')}</BaseButtonsForm.Title>
             </BaseButtonsForm.Item>
           </BaseCol>
 
-          <BaseCol xs={24} md={12}>
+          <BaseCol xs={24} md={12} lg={8}>
             <UserIdItem />
           </BaseCol>
 
-          <BaseCol xs={24} md={12}>
+          <BaseCol xs={24} md={12} lg={8}>
             <EmailItem emailId={user?.email} />
           </BaseCol>
 
-          <BaseCol xs={24} md={12}>
+          <BaseCol xs={24} md={12} lg={8}>
+            <LanguageItem />
+          </BaseCol>
+
+          <BaseCol xs={24} md={12} lg={8}>
             <FirstNameItem />
           </BaseCol>
 
-          <BaseCol xs={24} md={12}>
+          <BaseCol xs={24} md={12} lg={8}>
             <LastNameItem />
           </BaseCol>
 
-          <BaseCol xs={24} md={12}>
+          <BaseCol xs={24} md={12} lg={8}>
             <SexItem />
           </BaseCol>
 
-          <BaseCol xs={24} md={12}>
+          <BaseCol xs={24} md={12} lg={8}>
             <BirthdayItem />
-          </BaseCol>
-
-          <BaseCol xs={24} md={12}>
-            <LanguageItem />
           </BaseCol>
 
           <BaseCol span={24}>
@@ -174,19 +174,19 @@ export const PersonalInfo: React.FC = () => {
             </BaseButtonsForm.Item>
           </BaseCol>
 
-          <BaseCol xs={24} md={12}>
+          <BaseCol xs={24} md={12} lg={6}>
             <CountriesItem />
           </BaseCol>
 
-          <BaseCol xs={24} md={12}>
+          <BaseCol xs={24} md={12} lg={6}>
             <CitiesItem />
           </BaseCol>
 
-          <BaseCol xs={24} md={12}>
+          <BaseCol xs={24} md={12} lg={6}>
             <AddressItem />
           </BaseCol>
 
-          <BaseCol xs={24} md={12}>
+          <BaseCol xs={24} md={12} lg={6}>
             <ZipcodeItem />
           </BaseCol>
 

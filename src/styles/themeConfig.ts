@@ -5,7 +5,7 @@ import { themeObject } from './themes/themeVariables';
 const remToPixels = (s: `${number}rem`) => parseFloat(s) * 16;
 
 export const getThemeConfig = (theme: DefaultTheme): ThemeConfig => {
-  const fontFamily = `'${theme.fontFamilies.main}', sans-serif`;
+  const fontFamily = `'${theme.fontFamilies.main}', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif`;
   const borderRadius = parseInt(theme.borderRadius);
 
   const colorFillAlter = `rgba(${theme.rgb.primary}, 0.05)`;

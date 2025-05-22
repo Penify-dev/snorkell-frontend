@@ -21,7 +21,15 @@ export const SiderLogo: React.FC<SiderLogoProps> = ({ isSiderCollapsed, toggleSi
   return (
     <S.SiderLogoDiv>
       <S.SiderLogoLink to="/">
-        <img src={logo} alt="brand icon" height={48} />
+        <img src={logo} alt="brand icon" height={40} />
+        {!isSiderCollapsed && <span style={{ 
+          marginLeft: '8px', 
+          fontSize: '16px', 
+          fontWeight: 600, 
+          color: isDark ? '#fff' : 'rgba(0, 0, 0, 0.85)' 
+        }}>
+          {t('sidebar.title')}
+        </span>}
       </S.SiderLogoLink>
       {tabletOnly && (
         <S.CollapseButton

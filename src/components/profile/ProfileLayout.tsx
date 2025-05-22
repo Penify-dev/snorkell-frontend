@@ -16,6 +16,10 @@ import { BaseCol } from '../common/BaseCol/BaseCol';
 
 const ProfileCard = styled(BaseCard)`
   height: unset;
+  
+  .ant-card-body {
+    padding: 16px;
+  }
 `;
 
 const Btn = styled(BaseButton)`
@@ -41,7 +45,9 @@ const ProfileLayout: React.FC = () => {
   const isMenuShown = isTabletOrHigher || (mobileOnly && location.pathname !== '/profile');
 
   useEffect(() => {
-    isTablet && location.pathname === '/profile' && navigate('personal-info');
+    if (isTablet && location.pathname === '/profile') {
+      navigate('personal-info');
+    }
   }, [isTablet, location.pathname, navigate]);
 
   return (
@@ -53,11 +59,11 @@ const ProfileLayout: React.FC = () => {
         </Btn>
       )}
 
-      <BaseRow gutter={[30, 30]}>
+      <BaseRow gutter={[20, 20]}>
         {isTitleShown && (
-          <BaseCol xs={24} md={24} xl={8}>
+          <BaseCol xs={24} md={24} xl={7}>
             <ProfileCard>
-              <BaseRow gutter={[30, 30]}>
+              <BaseRow gutter={[20, 20]}>
                 <BaseCol xs={24} md={12} xl={24}>
                   <ProfileInfo profileData={user} />
                 </BaseCol>
@@ -71,7 +77,7 @@ const ProfileLayout: React.FC = () => {
         )}
 
         {isMenuShown && (
-          <BaseCol xs={24} md={24} xl={16}>
+          <BaseCol xs={24} md={24} xl={17}>
             <Outlet />
           </BaseCol>
         )}

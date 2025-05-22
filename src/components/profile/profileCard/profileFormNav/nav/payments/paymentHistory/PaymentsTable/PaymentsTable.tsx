@@ -102,9 +102,11 @@ export const PaymentsTable: React.FC<PaymentsTableProps> = ({ payments }) => {
       columns={columns}
       dataSource={dataSource}
       locale={customMsg}
+      size="small"
       pagination={{
-        pageSize: 5,
+        pageSize: 8,
         total: payments.length,
+        size: "small"
       }}
     />
   );

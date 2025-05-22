@@ -6,10 +6,10 @@ export const PaymentSwitcher = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  column-gap: 1rem;
+  column-gap: 0.75rem;
 
   span {
-    font-size: 1rem;
+    font-size: 0.9rem;
     font-weight: 600;
   }
 
@@ -19,6 +19,7 @@ export const PaymentSwitcher = styled.div`
 
   .ant-switch {
     background-color: ${({ theme }) => theme.primary6};
+    transform: scale(0.9);
   }
 
   .ant-switch-checked:focus {
@@ -34,58 +35,61 @@ export const PricingCard = styled(BaseCard)`
   background: ${({ theme }) => theme.priceBg};
 
   .ant-card-body {
-    padding: 1.75rem;
+    padding: 1.5rem;
 
     h5.ant-typography {
-      font-size: 1.25rem;
+      font-size: 1.125rem;
       font-weight: 700;
       text-transform: capitalize;
-      margin: 0 0 12px;
+      margin: 0 0 8px;
       color: ${({ theme }) => theme.pricingTitle};
     }
 
     .price-amount {
       font-weight: 600;
-      font-size: 1.25rem;
+      font-size: 1.125rem;
 
       strong {
-        font-size: 2.5rem;
+        font-size: 2.125rem;
         font-weight: 600;
       }
     }
 
     p.mb {
-      margin-bottom: 28px;
+      margin-bottom: 20px;
     }
 
     .elite-plan {
-      font-size: 1.25rem;
+      font-size: 1.125rem;
       font-weight: 500;
     }
 
     h3 {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 500;
     }
 
     ul {
       list-style: none;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 400;
+      padding-left: 0;
+      margin-bottom: 10px;
 
       li {
         display: flex;
         align-items: center;
-        column-gap: 12px;
+        column-gap: 8px;
+        margin-bottom: 4px;
 
         &.add-space {
-          padding: 4px 0;
+          padding: 2px 0;
         }
       }
     }
 
     .mini-wrap {
-      padding: 28px 0;
+      padding: 16px 0;
       position: relative;
 
       &::before {
@@ -94,13 +98,18 @@ export const PricingCard = styled(BaseCard)`
         top: 0;
         left: 0;
         right: 0;
-        height: 2px;
+        height: 1px;
         background: ${({ theme }) => theme.priceLine};
       }
 
       &.mt {
-        margin-top: 28px;
+        margin-top: 16px;
       }
+    }
+
+    button {
+      padding: 4px 15px;
+      height: 32px;
     }
 
     button:hover,

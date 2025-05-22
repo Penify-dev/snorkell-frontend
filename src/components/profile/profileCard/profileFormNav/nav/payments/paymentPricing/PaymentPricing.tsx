@@ -82,15 +82,15 @@ export const PaymentPricing = () => {
   }, []);
 
   const content = (
-    <BaseRow gutter={[32, 32]}>
+    <BaseRow gutter={[24, 24]}>
       <BaseCol span={24}>
         <BaseForm.Title>{t('common.subscription')}</BaseForm.Title>
 
-        <Flex align="center" justify="center" wrap="wrap" gap={24} style={{ margin: '1.5rem 0' }}>
+        <Flex align="center" justify="space-between" wrap="wrap" gap={16} style={{ margin: '1rem 0' }}>
           <PaymentSwitcher>
             <span className={!switchState ? 'active' : ''}>{t('time.monthly')}</span>
             <BaseSwitch checked={switchState} onChange={() => setSwithState(!switchState)} />
-            <span className={switchState ? 'active' : ''}>{t('time.annually')}(10% discount)</span>
+            <span className={switchState ? 'active' : ''}>{t('time.annually')}(10% off)</span>
           </PaymentSwitcher>
 
           <BaseDropdown
@@ -98,7 +98,7 @@ export const PaymentPricing = () => {
             trigger={['click']}
             placement="bottomLeft"
           >
-            <BaseButton>
+            <BaseButton size="small">
               {t('common.currency')} - {currency} <DownOutlined />
             </BaseButton>
           </BaseDropdown>
@@ -106,7 +106,7 @@ export const PaymentPricing = () => {
       </BaseCol>
 
       <BaseCol span={24}>
-        <BaseRow gutter={[24, 24]}>
+        <BaseRow gutter={[16, 16]}>
           {pricingData.map((items) => (
             <PaymentPricingContent
               {...items}
