@@ -9,7 +9,7 @@ import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
 import { EyeOutlined, GithubOutlined, GitlabOutlined, CloudOutlined } from '@ant-design/icons';
 import { SearchDropdown } from '../../common/SearchDropdown/SearchDropdown';
-import { Button, Typography, Modal } from 'antd';
+import { Button, Typography, Modal, Form, Input, Select } from 'antd';
 import ConnectMoreVendors from './ConnectMoreVendors';
 import { v4 as uuidv4 } from 'uuid';
 import CustomTerminal, { MessageType, TerminalMessage } from '../../DashboardTerminal/CustomTerminal';
@@ -24,12 +24,14 @@ interface GroupedReposType {
 }
 
 const EmptyReposMessage: React.FC = () => {
-  // BitBucket and GitLab App installation modal state
+  // BitBucket, GitLab and Azure DevOps installation modal state
   const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
   const [terminalMessages, setTerminalMessages] = useState<TerminalMessage[]>([]);
   const [isInstallationComplete, setIsInstallationComplete] = useState<boolean>(false);
   const [isInstalling, setIsInstalling] = useState<boolean>(false);
   const [installationType, setInstallationType] = useState<'bitbucket' | 'gitlab' | 'azure'>('bitbucket');
+  const [isAzureFormVisible, setIsAzureFormVisible] = useState<boolean>(false);
+  const [form] = Form.useForm();
   let eventSourceWithAuth: EventSourceWithAuth | null = null;
 
   // Function to handle BitBucket App installation
@@ -50,11 +52,13 @@ const EmptyReposMessage: React.FC = () => {
   const handleAzureDevopsInstall = () => {
     if (isInstalling) return; // Prevent multiple calls
     setInstallationType('azure');
-    startInstallation('azure');
+    // Show the Azure form instead of starting installation directly
+    setIsAzureFormVisible(true);
+    setIsModalVisible(true);
   };
 
   // Common installation function
-  const startInstallation = (vendor: 'bitbucket' | 'gitlab' | 'azure') => {
+  const startInstallation = (vendor: 'bitbucket' | 'gitlab' | 'azure', azureOrgName?: string, azurePAT?: string) => {
     setIsInstalling(true);
     setIsModalVisible(true);
     setTerminalMessages([]);
@@ -75,18 +79,30 @@ const EmptyReposMessage: React.FC = () => {
       if (vendor === 'gitlab') {
         url = `${baseUrl}/v1/${vendor}/reinstall`;
       } else if (vendor === 'azure') {
-        url = `${baseUrl}/v1/${vendor}/install`;
+        url = `${baseUrl}/v1/${vendor}/reinstall`;
+        // If organization name is provided, add it as a query parameter
+        if (azureOrgName) {
+          url += `?organizations=${azureOrgName}`;
+        }
       }
       
       
       // Get authentication token
       const token = readToken();
       
-      // Create a new EventSource with authorization header
+      // Create headers for EventSource
+      const headers: Record<string, string> = {
+        'Authorization': `Bearer ${token}`
+      };
+      
+      // Add PAT to headers for Azure DevOps
+      if (vendor === 'azure' && azurePAT) {
+        headers['X-Azure-DevOps-PAT'] = azurePAT;
+      }
+      
+      // Create a new EventSource with headers
       eventSourceWithAuth = new EventSourceWithAuth(url, {
-        headers: {
-          'Authorization': `Bearer ${token}`
-        }
+        headers
       });
       
       eventSourceWithAuth.onopen = () => {
@@ -261,37 +277,96 @@ const EmptyReposMessage: React.FC = () => {
         } App Installation`}
         visible={isModalVisible}
         onCancel={handleCloseModal}
-        footer={[
-          <Button key="close" onClick={handleCloseModal}>
-            {isInstallationComplete ? 'Close' : 'Cancel'}
-          </Button>
-        ]}
+        footer={
+          installationType === 'azure' && isAzureFormVisible
+            ? [
+                <Button key="back" onClick={handleCloseModal}>
+                  Cancel
+                </Button>,
+                <Button 
+                  key="submit" 
+                  type="primary" 
+                  onClick={() => {
+                    form.validateFields()
+                      .then(values => {
+                        setIsAzureFormVisible(false);
+                        // Convert array of org names to comma-separated string
+                        const orgNamesString = Array.isArray(values.organizationName) 
+                          ? values.organizationName.join(',') 
+                          : values.organizationName;
+                        startInstallation('azure', orgNamesString, values.pat);
+                      })
+                      .catch(info => {
+                        console.log('Validate Failed:', info);
+                      });
+                  }}
+                >
+                  Connect
+                </Button>
+              ]
+            : [
+                <Button key="close" onClick={handleCloseModal}>
+                  {isInstallationComplete ? 'Close' : 'Cancel'}
+                </Button>
+              ]
+        }
         width={800}
         centered
         destroyOnClose
       >
-        <CustomTerminal
-          messages={terminalMessages}
-          title={`${
-            installationType === 'bitbucket' 
-              ? 'BitBucket' 
-              : installationType === 'gitlab' 
-                ? 'GitLab' 
-                : 'Azure DevOps'
-          } App Installation`}
-          height="400px"
-          onClear={() => setTerminalMessages([])}
-          isModal={false}
-          visible={true}
-          onClose={handleCloseModal}
-          onTerminate={handleTerminate}
-          terminalKey={`${installationType}-install`}
-          jobId=""
-          orgName=""
-          repoName=""
-          vendor=""
-          statusCheckFn={dummyStatusCheck}
-        />
+        {installationType === 'azure' && isAzureFormVisible ? (
+          <Form
+            form={form}
+            layout="vertical"
+            name="azure_connection_form"
+            initialValues={{ remember: true }}
+          >
+            <Form.Item
+              name="organizationName"
+              label="Organization Names"
+              rules={[{ required: true, message: 'Please enter at least one Azure DevOps organization name' }]}
+              help="Enter organization names separated by commas (e.g., org1, org2)"
+            >
+              <Select
+                mode="tags"
+                style={{ width: '100%' }}
+                placeholder="Enter organization names"
+                tokenSeparators={[',']}
+              />
+            </Form.Item>
+            <Form.Item
+              name="pat"
+              label="Personal Access Token (PAT)"
+              rules={[{ required: true, message: 'Please enter your Azure DevOps PAT' }]}
+              help="Create a PAT with 'Code (read)' scope at: https://dev.azure.com/your-organization/_usersSettings/tokens"
+            >
+              <Input.Password placeholder="Enter your PAT" />
+            </Form.Item>
+          </Form>
+        ) : (
+          <CustomTerminal
+            messages={terminalMessages}
+            title={`${
+              installationType === 'bitbucket' 
+                ? 'BitBucket' 
+                : installationType === 'gitlab' 
+                  ? 'GitLab' 
+                  : 'Azure DevOps'
+            } App Installation`}
+            height="400px"
+            onClear={() => setTerminalMessages([])}
+            isModal={false}
+            visible={true}
+            onClose={handleCloseModal}
+            onTerminate={handleTerminate}
+            terminalKey={`${installationType}-install`}
+            jobId=""
+            orgName=""
+            repoName=""
+            vendor=""
+            statusCheckFn={dummyStatusCheck}
+          />
+        )}
       </Modal>
     </div>
   );

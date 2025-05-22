@@ -610,7 +610,6 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
   };
 
   const getMessageIcon = (type: MessageType) => {
-    console.log('getMessageIcon', typeof(type));
     switch (type) {
       case MessageType.ERROR:
         return <CloseCircleFilled style={{ color: '#ff4d4f' }} />;

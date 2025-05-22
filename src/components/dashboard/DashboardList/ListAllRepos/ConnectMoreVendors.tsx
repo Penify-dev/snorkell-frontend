@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
-import { Typography, Drawer, Popover, Button, Flex } from 'antd';
-import { PlusOutlined, GithubOutlined, GitlabOutlined, CloudOutlined } from '@ant-design/icons';
+import { Typography, Popover, Button, Flex, Form, Input, Select, Modal } from 'antd';
+import { PlusOutlined, GithubOutlined, GitlabOutlined } from '@ant-design/icons';
 import { BitBucketOutlined } from '../../common/VendorDropdown/vendorIcons/VendorIcons';
 import EventSourceWithAuth from '@app/utils/EventSourceWithAuth';
 import { readToken } from '@app/services/localStorage.service';
 import { v4 as uuidv4 } from 'uuid';
 import CustomTerminal, { MessageType, TerminalMessage } from '../../DashboardTerminal/CustomTerminal';
 import './IntegrationButtons.css';
-import { text } from 'stream/consumers';
 import { AzureOutlined } from '../../common/VendorDropdown/vendorIcons/VendorIcons';
 
 interface ConnectMoreVendorsProps {
@@ -16,16 +15,36 @@ interface ConnectMoreVendorsProps {
 }
 
 const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors, onVendorConnected }) => {
-  const [isDrawerVisible, setIsDrawerVisible] = useState(false);
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [terminalMessages, setTerminalMessages] = useState<TerminalMessage[]>([]);
   const [isInstallationComplete, setIsInstallationComplete] = useState(false);
   const [isInstalling, setIsInstalling] = useState(false);
   const [installationType, setInstallationType] = useState<'bitbucket' | 'gitlab' | 'azure'>('bitbucket');
+  const [isAzureModalVisible, setIsAzureModalVisible] = useState(false);
+  const [azureForm] = Form.useForm();
   let eventSourceWithAuth: EventSourceWithAuth | null = null;
+  
+  // Function to show the Azure connection modal
+  const showAzureConnectionModal = () => {
+    setIsAzureModalVisible(true);
+  };
+  
+  // Function to handle the Azure form submission
+  const handleAzureFormSubmit = () => {
+    azureForm.validateFields().then(values => {
+      setIsAzureModalVisible(false);
+      // Convert array of org names to comma-separated string if needed
+      const orgNamesString = Array.isArray(values.organizationName) 
+        ? values.organizationName.join(',') 
+        : values.organizationName;
+      startInstallation('azure', orgNamesString, values.pat);
+    }).catch(info => {
+      console.log('Validate Failed:', info);
+    });
+  };
 
   // Common installation function
-  const startInstallation = (vendor: 'bitbucket' | 'gitlab' | 'azure') => {
+  const startInstallation = (vendor: 'bitbucket' | 'gitlab' | 'azure', azureOrgName?: string, azurePAT?: string) => {
     setIsInstalling(true);
     setIsModalVisible(true);
     setTerminalMessages([]);
@@ -45,17 +64,29 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
       if (vendor === 'gitlab') {
         url = `${baseUrl}/v1/${vendor}/reinstall`;
       } else if (vendor === 'azure') {
-        url = `${baseUrl}/v1/${vendor}/install`;
+        url = `${baseUrl}/v1/${vendor}/reinstall`;
+        // If organization name is provided, add it as a query parameter
+        if (azureOrgName) {
+          url += `?organizations=${encodeURIComponent(azureOrgName)}`;
+        }
       }
       
       // Get authentication token
       const token = readToken();
       
-      // Create a new EventSource with authorization header
+      // Create headers for EventSource
+      const headers: Record<string, string> = {
+        'Authorization': `Bearer ${token}`
+      };
+      
+      // Add PAT to headers for Azure DevOps
+      if (vendor === 'azure' && azurePAT) {
+        headers['X-Azure-DevOps-PAT'] = azurePAT;
+      }
+      
+      // Create a new EventSource with headers
       eventSourceWithAuth = new EventSourceWithAuth(url, {
-        headers: {
-          'Authorization': `Bearer ${token}`
-        }
+        headers
       });
       
       eventSourceWithAuth.onopen = () => {
@@ -117,7 +148,8 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
   const handleAzureDevopsInstall = () => {
     if (isInstalling) return;
     setInstallationType('azure');
-    startInstallation('azure');
+    // Show Azure form modal instead of starting installation directly
+    showAzureConnectionModal();
   };
   
   // Helper function to add a message to the terminal
@@ -282,6 +314,57 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
           Connect More
         </Button>
       </Popover>
+
+      {/* Azure DevOps connection modal */}
+      <Modal
+        title="Connect Azure DevOps"
+        visible={isAzureModalVisible}
+        onCancel={() => setIsAzureModalVisible(false)}
+        footer={[
+          <Button key="back" onClick={() => setIsAzureModalVisible(false)}>
+            Cancel
+          </Button>,
+          <Button 
+            key="submit" 
+            type="primary" 
+            onClick={handleAzureFormSubmit}
+          >
+            Connect
+          </Button>
+        ]}
+        width={600}
+        centered
+        destroyOnClose
+      >
+        <Form
+          form={azureForm}
+          layout="vertical"
+          name="azure_connection_form"
+          initialValues={{ remember: true }}
+        >
+          <Form.Item
+            name="organizationName"
+            label="Organization Names"
+            rules={[{ required: true, message: 'Please enter at least one Azure DevOps organization name' }]}
+            help="Enter organization names separated by commas (e.g., org1, org2)"
+          >
+            <Select
+              mode="tags"
+              style={{ width: '100%' }}
+              placeholder="Enter organization names"
+              tokenSeparators={[',']}
+            />
+          </Form.Item>
+          <Form.Item
+            name="pat"
+            label="Personal Access Token (PAT)"
+            rules={[{ required: true, message: 'Please enter your Azure DevOps PAT' }]}
+            help="Create a PAT with 'Code (read)' scope at: https://dev.azure.com/your-organization/_usersSettings/tokens"
+          >
+            <Input.Password placeholder="Enter your PAT" />
+          </Form.Item>
+        </Form>
+      </Modal>
     </>
   );
 };
