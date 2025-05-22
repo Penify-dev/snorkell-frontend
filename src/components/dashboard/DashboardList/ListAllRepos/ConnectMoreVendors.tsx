@@ -7,6 +7,7 @@ import { readToken } from '@app/services/localStorage.service';
 import { v4 as uuidv4 } from 'uuid';
 import CustomTerminal, { MessageType, TerminalMessage } from '../../DashboardTerminal/CustomTerminal';
 import './IntegrationButtons.css';
+import { text } from 'stream/consumers';
 
 interface ConnectMoreVendorsProps {
   existingVendors: string[];
@@ -158,10 +159,6 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
   
   const content = (
     <Flex vertical gap="md" style={{ padding: '16px 12px' }}>
-      <Typography.Title level={5} style={{ textAlign: 'center', margin: '0 0 12px 0', fontSize: '16px' }}>
-        Connect Additional Vendors
-      </Typography.Title>
-      
       <div className="popover-integration-grid">
         {!hasGithub && (
           <div className={`popover-integration-container ${isInstalling ? 'disabled-integration' : ''}`}>
@@ -267,10 +264,10 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
     <>
       <Popover 
         content={content} 
-        title="Connect More Repositories" 
+        title="Connect Git Vendors" 
         trigger="click"
         placement="bottomRight"
-        overlayStyle={{ width: '400px' }}
+        overlayStyle={{ width: '400px', textAlign: 'center' }}
       >
         <Button 
           type="dashed" 
