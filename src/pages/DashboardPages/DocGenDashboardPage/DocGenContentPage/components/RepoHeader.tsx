@@ -220,7 +220,7 @@ export const RepoHeader: React.FC<RepoHeaderProps> = ({
             
             <Button 
               type="link" 
-              icon={<CloudDownloadOutlined />}
+              icon={<AzureOutlined />}
               style={{ marginTop: 8 }}
             >
               Export Analysis Report

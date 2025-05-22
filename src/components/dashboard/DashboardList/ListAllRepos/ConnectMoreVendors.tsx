@@ -8,6 +8,7 @@ import { v4 as uuidv4 } from 'uuid';
 import CustomTerminal, { MessageType, TerminalMessage } from '../../DashboardTerminal/CustomTerminal';
 import './IntegrationButtons.css';
 import { text } from 'stream/consumers';
+import { AzureOutlined } from '../../common/VendorDropdown/vendorIcons/VendorIcons';
 
 interface ConnectMoreVendorsProps {
   existingVendors: string[];
@@ -209,7 +210,7 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
             onClick={isInstalling ? undefined : handleAzureDevopsInstall}
           >
             <div className="popover-integration-icon-container azure-bg">
-              <CloudOutlined style={{ fontSize: '32px', color: 'white' }} />
+              <AzureOutlined style={{ fontSize: '32px', color: 'white' }} />
             </div>
             <div className="popover-integration-label azure-color">
               Azure DevOps

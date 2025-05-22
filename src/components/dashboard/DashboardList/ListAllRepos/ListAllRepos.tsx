@@ -17,6 +17,7 @@ import EventSourceWithAuth from '@app/utils/EventSourceWithAuth';
 import { readToken } from '@app/services/localStorage.service';
 import { BitBucketOutlined } from '../../common/VendorDropdown/vendorIcons/VendorIcons';
 import './IntegrationButtons.css';
+import { AzureOutlined } from '../../common/VendorDropdown/vendorIcons/VendorIcons';
 
 interface GroupedReposType {
   [key: string]: GitAppUsageType[];
@@ -242,7 +243,7 @@ const EmptyReposMessage: React.FC = () => {
           onClick={isInstalling ? undefined : handleAzureDevopsInstall}
         >
           <div className="integration-icon-container azure-bg">
-            <CloudOutlined style={{ fontSize: '60px', color: 'white' }} />
+            <AzureOutlined style={{ fontSize: '60px', color: 'white' }} />
           </div>
           <div className="integration-label azure-color">
             Azure DevOps
