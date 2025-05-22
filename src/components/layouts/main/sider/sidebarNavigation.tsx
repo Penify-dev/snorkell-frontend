@@ -8,6 +8,7 @@ import {
   UpOutlined,
   ShoppingOutlined
 } from '@ant-design/icons';
+import { GitOutlined } from '@app/components/dashboard/common/VendorDropdown/vendorIcons/VendorIcons';
 
 export interface SidebarNavigationItem {
   title: string;
@@ -24,7 +25,7 @@ export const sidebarNavigation: SidebarNavigationItem[] = [
   {
     title: 'sidebar.gitRepositories',
     key: 'git-repositories',
-    icon: <GithubOutlined />,
+    icon: <GitOutlined />,
     url: '/repositories',
     section: 'app',
   },

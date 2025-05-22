@@ -3,7 +3,7 @@ import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseDropdown } from '@app/components/common/BaseDropdown/BaseDropdown';
 import { MenuProps } from 'antd';
 import { useTranslation } from 'react-i18next';
-import { AzureOutlined, BitBucketOutlined } from './vendorIcons/VendorIcons';
+import { AzureOutlined, BitBucketOutlined, GitOutlined } from './vendorIcons/VendorIcons';
 
 type VendorDropdownProps = {
   setSelectedVendor: (vendor: string) => void;
@@ -16,6 +16,7 @@ export const vendorIcon = {
   gitlab: <GitlabOutlined style={{ fontSize: '1.5rem', verticalAlign: 'middle' }} />,
   bitbucket: <BitBucketOutlined style={{ fontSize: '1.5rem', verticalAlign: 'middle' }} />,
   azuredevops: <AzureOutlined style={{ fontSize: '1.5rem', verticalAlign: 'middle' }} />,
+  git: <GitOutlined style={{ fontSize: '1.5rem', verticalAlign: 'middle' }} />,
 };
 
 export type VendorIconKey = keyof typeof vendorIcon;
@@ -28,6 +29,7 @@ export const VendorDropdown: React.FC<VendorDropdownProps> = ({ setSelectedVendo
     GITLAB: 'GitLab',
     BITBUCKET: 'BitBucket',
     AZUREDEVOPS: 'AzureDevOps',
+    GIT: 'Git',
   };
 
   const updatedVendors = vendorOptions.map((vendor) => vendorNameFormatted[vendor] || vendor);
