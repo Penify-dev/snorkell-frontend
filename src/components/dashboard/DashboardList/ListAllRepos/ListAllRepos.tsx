@@ -10,6 +10,7 @@ import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
 import { EyeOutlined, GithubOutlined, GitlabOutlined, CloudOutlined } from '@ant-design/icons';
 import { SearchDropdown } from '../../common/SearchDropdown/SearchDropdown';
 import { Button, Typography, Modal } from 'antd';
+import ConnectMoreVendors from './ConnectMoreVendors';
 import { v4 as uuidv4 } from 'uuid';
 import CustomTerminal, { MessageType, TerminalMessage } from '../../DashboardTerminal/CustomTerminal';
 import EventSourceWithAuth from '@app/utils/EventSourceWithAuth';
@@ -376,11 +377,17 @@ export const ListAllRepos: React.FC = () => {
           </div>
         )}
 
-        <VendorDropdown
-          setSelectedVendor={setSelectedVendor}
-          selectedVendor={selectedVendor}
-          vendorOptions={vendorOptions}
-        />
+        <Flex align="center" gap="small">
+          <ConnectMoreVendors 
+            existingVendors={vendorOptions.filter(v => v !== 'All')} 
+            onVendorConnected={fetchRepos} 
+          />
+          <VendorDropdown
+            setSelectedVendor={setSelectedVendor}
+            selectedVendor={selectedVendor}
+            vendorOptions={vendorOptions}
+          />
+        </Flex>
       </Flex>
 
       <BaseRow gutter={[10, 10]}>
