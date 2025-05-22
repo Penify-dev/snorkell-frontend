@@ -21,17 +21,25 @@ const ApiKeysPage: React.FC = () => {
           <BaseRow gutter={[16, 16]} justify="space-between" align="middle">
             <BaseCol xs={24} md={12}>
               <PageTitle>{t('sidebar.apiKeys')}</PageTitle>
-              <Typography.Paragraph type="secondary" style={{ margin: '0.5rem 0 0' }}>
+              <Typography.Paragraph 
+                type="secondary" 
+                style={{ 
+                  margin: '0.25rem 0 0',
+                  fontSize: '12px',
+                  lineHeight: '1.2',
+                  maxWidth: '90%'
+                }}
+              >
                 {t('apiKeys.description', 'Securely manage access to our API with these unique keys')}
               </Typography.Paragraph>
             </BaseCol>
             <BaseCol xs={24} md={12} style={{ display: 'flex', justifyContent: 'flex-end' }}>
               <BaseButton
                 type="primary"
-                size="large"
+                size="middle"
                 icon={<PlusCircleOutlined />}
                 onClick={() => setShowCreateModal(true)}
-                style={{ borderRadius: '8px' }}
+                style={{ borderRadius: '6px', fontSize: '13px', height: '32px' }}
               >
                 {t('apiKeys.generateNew')}
               </BaseButton>
@@ -48,8 +56,8 @@ const ApiKeysPage: React.FC = () => {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 allowClear
-                size="large"
-                style={{ borderRadius: '8px' }}
+                size="middle"
+                style={{ borderRadius: '6px', height: '32px' }}
               />
             </BaseCol>
           </BaseRow>

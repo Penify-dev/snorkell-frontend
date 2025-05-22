@@ -29,16 +29,16 @@ const KeyBox = styled.div`
   background-color: #f5f5f5;
   border: 1px solid #d9d9d9;
   border-radius: 4px;
-  padding: 12px;
+  padding: 8px 10px;
   position: relative;
   display: flex;
   align-items: center;
-  margin: 16px 0;
+  margin: 12px 0;
 `;
 
 const KeyText = styled(Input)`
   font-family: monospace;
-  font-size: 14px;
+  font-size: 12px;
   padding: 0;
   border: none;
   background-color: transparent;
@@ -54,9 +54,9 @@ const SuccessContainer = styled.div`
 `;
 
 const SuccessIcon = styled(CheckCircleOutlined)`
-  font-size: 48px;
+  font-size: 36px;
   color: #52c41a;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 `;
 
 const ButtonsContainer = styled.div`
@@ -121,13 +121,12 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({ visible, onClose }) =>
 
   const renderStep1 = () => (
     <StepContent>
-      <Space direction="vertical" size="middle" style={{ width: '100%' }}>
-        <div style={{ textAlign: 'center', marginBottom: '8px' }}>
-          <KeyOutlined style={{ fontSize: '36px', color: '#1890ff' }} />
-          <Title level={4} style={{ marginTop: '12px', marginBottom: '8px' }}>
+      <Space direction="vertical" size="middle" style={{ width: '100%' }}>          <div style={{ textAlign: 'center', marginBottom: '6px' }}>
+          <KeyOutlined style={{ fontSize: '28px', color: '#1890ff' }} />
+          <Title level={4} style={{ marginTop: '10px', marginBottom: '6px', fontSize: '18px' }}>
             {t('apiKeys.readyToGenerate', 'Generate New API Key')}
           </Title>
-          <Paragraph style={{ maxWidth: '450px', margin: '0 auto' }}>
+          <Paragraph style={{ maxWidth: '450px', margin: '0 auto', fontSize: '13px' }}>
             {t('apiKeys.generateDescription', 'Create an API key to access our services programmatically.')}
           </Paragraph>
         </div>
@@ -137,7 +136,7 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({ visible, onClose }) =>
           description={t('apiKeys.securityNoteDesc', 'Keep your API key secure. Anyone with your key has the same access as you.')}
           type="warning"
           showIcon
-          style={{ marginBottom: '16px' }}
+          style={{ marginBottom: '12px', fontSize: '12px' }}
         />
       </Space>
     </StepContent>
@@ -145,12 +144,12 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({ visible, onClose }) =>
 
   const renderStep2 = () => (
     <StepContent>
-      <Space direction="vertical" size="middle" style={{ width: '100%' }}>
-        <Alert
+      <Space direction="vertical" size="middle" style={{ width: '100%' }}>          <Alert
           message={t('apiKeys.importantNote', 'Important')}
           description={t('apiKeys.showOnce', 'This API key will only be shown once. Copy it now and store it securely.')}
           type="warning"
           showIcon
+          style={{ fontSize: '12px' }}
         />
         
         <div>
@@ -166,13 +165,13 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({ visible, onClose }) =>
               type="primary"
               icon={copied ? <CheckOutlined /> : <CopyOutlined />}
               onClick={copyToClipboard}
-              style={{ marginLeft: '8px' }}
+              style={{ marginLeft: '6px', height: '24px', fontSize: '11px', padding: '0 8px' }}
             >
               {copied ? t('apiKeys.copied', 'Copied') : t('apiKeys.copy', 'Copy')}
             </BaseButton>
           </KeyBox>
           
-          <Text type="secondary">
+          <Text type="secondary" style={{ fontSize: '11px' }}>
             {t('apiKeys.copyPrompt', 'Please copy this key now as you won\'t be able to see it again.')}
           </Text>
         </div>
@@ -183,10 +182,10 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({ visible, onClose }) =>
   const renderStep3 = () => (
     <SuccessContainer>
       <SuccessIcon />
-      <Title level={4} style={{ marginBottom: '8px' }}>
+      <Title level={4} style={{ marginBottom: '6px', fontSize: '18px' }}>
         {t('apiKeys.success', 'API Key Created Successfully')}
       </Title>
-      <Paragraph>
+      <Paragraph style={{ fontSize: '13px' }}>
         {t('apiKeys.successDesc', 'Your new API key has been created and is ready to use.')}
       </Paragraph>
     </SuccessContainer>
@@ -220,6 +219,7 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({ visible, onClose }) =>
               type="primary"
               onClick={() => setCurrentStep(2)}
               disabled={!copied}
+              style={{ fontSize: '12px', height: '28px' }}
             >
               {t('apiKeys.nextStep', 'I\'ve Copied My Key')}
             </BaseButton>
@@ -228,7 +228,7 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({ visible, onClose }) =>
       case 2:
         return (
           <ButtonsContainer style={{ justifyContent: 'center' }}>
-            <BaseButton type="primary" onClick={handleClose}>
+            <BaseButton type="primary" onClick={handleClose} style={{ fontSize: '12px', height: '28px' }}>
               {t('apiKeys.done', 'Done')}
             </BaseButton>
           </ButtonsContainer>
@@ -273,7 +273,7 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({ visible, onClose }) =>
         current={currentStep} 
         items={steps.map(item => ({ title: item.title }))}
         size="small"
-        style={{ marginBottom: '16px', padding: '0 12px' }}
+        style={{ marginBottom: '12px', padding: '0 8px', fontSize: '12px' }}
       />
       
       <div className="steps-content">
