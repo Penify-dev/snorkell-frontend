@@ -37,6 +37,8 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
       const orgNamesString = Array.isArray(values.organizationName) 
         ? values.organizationName.join(',') 
         : values.organizationName;
+      // Ensure terminal modal opens for Azure installation
+      setInstallationType('azure');
       startInstallation('azure', orgNamesString, values.pat);
     }).catch(info => {
       console.log('Validate Failed:', info);
@@ -265,31 +267,6 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
           <span style={{ marginRight: '5px' }}>✓</span> All available vendor integrations are connected!
         </Typography.Text>
       )}
-      
-      {isModalVisible && (
-        <CustomTerminal
-          messages={terminalMessages}
-          title={`${
-            installationType === 'bitbucket' 
-              ? 'BitBucket' 
-              : installationType === 'gitlab' 
-                ? 'GitLab' 
-                : 'Azure DevOps'
-          } App Installation`}
-          height="400px"
-          onClear={() => setTerminalMessages([])}
-          isModal={false}
-          visible={isModalVisible}
-          onClose={handleCloseModal}
-          onTerminate={handleTerminate}
-          terminalKey={`${installationType}-connect-more`}
-          jobId=""
-          orgName=""
-          repoName=""
-          vendor=""
-          statusCheckFn={dummyStatusCheck}
-        />
-      )}
     </Flex>
   );
 
@@ -314,6 +291,32 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
           Connect More
         </Button>
       </Popover>
+
+      {/* Terminal Modal - moved outside popover */}
+      {isModalVisible && (
+        <CustomTerminal
+          messages={terminalMessages}
+          title={`${
+            installationType === 'bitbucket' 
+              ? 'BitBucket' 
+              : installationType === 'gitlab' 
+                ? 'GitLab' 
+                : 'Azure DevOps'
+          } App Installation`}
+          height="400px"
+          onClear={() => setTerminalMessages([])}
+          isModal={true}
+          visible={isModalVisible}
+          onClose={handleCloseModal}
+          onTerminate={handleTerminate}
+          terminalKey={`${installationType}-connect-more`}
+          jobId=""
+          orgName=""
+          repoName=""
+          vendor=""
+          statusCheckFn={dummyStatusCheck}
+        />
+      )}
 
       {/* Azure DevOps connection modal */}
       <Modal
