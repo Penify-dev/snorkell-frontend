@@ -24,11 +24,19 @@ export type VendorIconKey = keyof typeof vendorIcon;
 export const VendorDropdown: React.FC<VendorDropdownProps> = ({ setSelectedVendor, selectedVendor, vendorOptions }) => {
   const { t } = useTranslation();
 
+  // Filter out 'All' to count actual vendors
+  const actualVendors = vendorOptions.filter(vendor => vendor !== 'All');
+  
+  // If there's only one or zero vendors, don't show the dropdown
+  if (actualVendors.length <= 1) {
+    return null;
+  }
+
   const vendorNameFormatted: { [key: string]: string } = {
     GITHUB: 'GitHub',
     GITLAB: 'GitLab',
     BITBUCKET: 'BitBucket',
-    AZUREDEVOPS: 'AzureDevOps',
+    AZUREDEVOPS: 'AzureDevops',
     GIT: 'Git',
   };
 

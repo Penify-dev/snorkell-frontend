@@ -158,15 +158,6 @@ export const PersonalInfo: React.FC = () => {
             <BirthdayItem />
           </BaseCol>
 
-          <BaseCol span={24}>
-            <BaseButtonsForm.Item>
-              <BaseButtonsForm.Title>{t('profilePage.heading.connectAccount')}</BaseButtonsForm.Title>
-            </BaseButtonsForm.Item>
-          </BaseCol>
-
-          <BaseCol span={24}>
-            <ConnectAccountItems />
-          </BaseCol>
 
           <BaseCol span={24}>
             <BaseButtonsForm.Item>

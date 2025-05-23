@@ -327,6 +327,11 @@ export const ListAllRepos: React.FC = () => {
 
         const uniqueVendors = Array.from(new Set(resp.map((item) => item.vendor)));
         setVendorOptions(['All', ...uniqueVendors]);
+        
+        // If there's only one vendor, automatically select it
+        if (uniqueVendors.length === 1) {
+          setSelectedVendor(uniqueVendors[0].toLowerCase());
+        }
       })
       .catch((err) => {
         console.error(err);
@@ -397,11 +402,13 @@ export const ListAllRepos: React.FC = () => {
             existingVendors={vendorOptions.filter(v => v !== 'All')} 
             onVendorConnected={fetchRepos} 
           />
-          <VendorDropdown
-            setSelectedVendor={setSelectedVendor}
-            selectedVendor={selectedVendor}
-            vendorOptions={vendorOptions}
-          />
+          {vendorOptions.filter(v => v !== 'All').length > 1 && (
+            <VendorDropdown
+              setSelectedVendor={setSelectedVendor}
+              selectedVendor={selectedVendor}
+              vendorOptions={vendorOptions}
+            />
+          )}
         </Flex>
       </Flex>
 
