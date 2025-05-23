@@ -151,8 +151,8 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
   const handleAzureDevopsInstall = () => {
     if (isInstalling) return;
     setInstallationType('azure');
-    // Show Azure form modal instead of starting installation directly
-    showAzureConnectionModal();
+    // Directly start installation for Azure (no form)
+    startInstallation('azure');
   };
   
   // Helper function to add a message to the terminal
@@ -346,56 +346,7 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
         </div>
       )}
 
-      {/* Azure DevOps connection modal */}
-      <Modal
-        title="Connect Azure DevOps"
-        visible={isAzureModalVisible}
-        onCancel={() => setIsAzureModalVisible(false)}
-        footer={[
-          <Button key="back" onClick={() => setIsAzureModalVisible(false)}>
-            Cancel
-          </Button>,
-          <Button 
-            key="submit" 
-            type="primary" 
-            onClick={handleAzureFormSubmit}
-          >
-            Connect
-          </Button>
-        ]}
-        width={600}
-        centered
-        destroyOnClose
-      >
-        <Form
-          form={azureForm}
-          layout="vertical"
-          name="azure_connection_form"
-          initialValues={{ remember: true }}
-        >
-          <Form.Item
-            name="organizationName"
-            label="Organization Names"
-            rules={[{ required: true, message: 'Please enter at least one Azure DevOps organization name' }]}
-            help="Enter organization names separated by commas (e.g., org1, org2)"
-          >
-            <Select
-              mode="tags"
-              style={{ width: '100%' }}
-              placeholder="Enter organization names"
-              tokenSeparators={[',']}
-            />
-          </Form.Item>
-          <Form.Item
-            name="pat"
-            label="Personal Access Token (PAT)"
-            rules={[{ required: true, message: 'Please enter your Azure DevOps PAT' }]}
-            help="Create a PAT with 'Code (read)' scope at: https://dev.azure.com/your-organization/_usersSettings/tokens"
-          >
-            <Input.Password placeholder="Enter your PAT" />
-          </Form.Item>
-        </Form>
-      </Modal>
+      {/* Removed Azure DevOps connection modal and form */}
     </>
   );
 };

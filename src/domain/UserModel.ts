@@ -26,4 +26,5 @@ export interface UserModel {
   referredBy: number | null;
   isVerified?: boolean;
   countRepoGen: number;
+  connectedVendors: string[]; // the values are GITHUB, GITLAB, BITBUCKET, AZUREDEVOPS
 }

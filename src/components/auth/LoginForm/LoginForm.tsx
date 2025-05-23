@@ -11,6 +11,7 @@ import * as Auth from '@app/components/layouts/AuthLayout/AuthLayout.styles';
 import { useResponsive } from '@app/hooks/useResponsive';
 import { BrandLogo } from '@app/components/auth/BrandLogo/BrandLogo';
 import {
+  AZURE_DEVOPS_OAUTH_URL,
   BITBUCKET_OAUTH2_URL,
   BITBUCKET_OAUTH_URL,
   GITHUB_OAUTH_URL,
@@ -20,7 +21,7 @@ import {
   handleOauthSubmit,
 } from '@app/constants/oauthHandler';
 import { GithubOutlined, GitlabOutlined } from '@ant-design/icons';
-import { BitBucketOutlined } from '@app/components/dashboard/common/VendorDropdown/vendorIcons/VendorIcons';
+import { AzureOutlined, BitBucketOutlined } from '@app/components/dashboard/common/VendorDropdown/vendorIcons/VendorIcons';
 
 interface LoginFormData {
   email: string;
@@ -46,6 +47,7 @@ export const LoginForm: React.FC = () => {
   const [isGithubLoading, setGithubLoading] = useState(false);
   const [isBitbucketLoading, setBitbucketLoading] = useState(false);
   const [isGitlabLoading, setGitlabLoading] = useState(false);
+  const [isAzureDevOpsLoading, setAzureDevOpsLoading] = useState(false);
 
   useEffect(() => {
     if (!pageState && user) {
@@ -101,7 +103,13 @@ export const LoginForm: React.FC = () => {
   const handleGitlabLogin = () => {
     setGitlabLoading(true);
     window.location.href = GITLAB_OAUTH_URL;
-  };
+  };  
+  
+  const handleAzureDevOpsLogin = () => {
+      setAzureDevOpsLoading(true);
+      window.location.href = AZURE_DEVOPS_OAUTH_URL;
+      // Note: We don't set loading to false here since the page will redirect or popup will open
+    };
 
   return (
     <Auth.FormWrapper>
@@ -120,27 +128,7 @@ export const LoginForm: React.FC = () => {
           <BrandLogo size="large" />
           <Auth.FormTitle>{t('auth.common.login')}</Auth.FormTitle>
         </div>
-        <BaseForm.Item noStyle>
-          <Auth.SocialButton 
-            type="default" 
-            htmlType="button" 
-            onClick={handleGoogleLogin} 
-            loading={isGoogleLoading} 
-            disabled={isGoogleLoading}
-            style={{
-              borderColor: '#dadce0',
-              background: '#ffffff',
-              color: '#3c4043',
-              fontSize: '16px',
-              letterSpacing: '0.25px'
-            }}
-          >
-            <Auth.SocialIconWrapper>
-              <GoogleIcon />
-            </Auth.SocialIconWrapper>
-            {t('auth.login.googleLink')}
-          </Auth.SocialButton>
-        </BaseForm.Item>
+
         <BaseForm.Item noStyle>
           <Auth.SocialButton 
             type="default" 
@@ -202,6 +190,27 @@ export const LoginForm: React.FC = () => {
               <GitlabOutlined />
             </Auth.SocialIconWrapper>
             {t('auth.login.gitlabLink')}
+          </Auth.SocialButton>
+        </BaseForm.Item>
+        <BaseForm.Item noStyle>
+          <Auth.SocialButton 
+            type="default" 
+            htmlType="button" 
+            onClick={handleAzureDevOpsLogin} 
+            loading={isAzureDevOpsLoading} 
+            disabled={isAzureDevOpsLoading}
+            style={{
+              borderColor: '#0078D7',
+              background: '#0078D7',
+              color: '#ffffff',
+              fontSize: '16px',
+              letterSpacing: '0.25px'
+            }}
+          >
+            <Auth.SocialIconWrapper>
+              <AzureOutlined />
+            </Auth.SocialIconWrapper>
+            {t('auth.login.azureDevOpsLink')}
           </Auth.SocialButton>
         </BaseForm.Item>
       </BaseForm>
