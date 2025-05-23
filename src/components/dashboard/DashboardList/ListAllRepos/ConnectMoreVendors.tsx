@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Typography, Popover, Button, Flex, Form, Input, Select, Modal } from 'antd';
-import { PlusOutlined, GithubOutlined, GitlabOutlined } from '@ant-design/icons';
+import { Typography, Popover, Button, Flex } from 'antd';
+import { SyncOutlined, GithubOutlined, GitlabOutlined } from '@ant-design/icons';
 import { BitBucketOutlined } from '../../common/VendorDropdown/vendorIcons/VendorIcons';
 import EventSourceWithAuth from '@app/utils/EventSourceWithAuth';
 import { readToken } from '@app/services/localStorage.service';
@@ -17,47 +17,24 @@ interface ConnectMoreVendorsProps {
 const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors, onVendorConnected }) => {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [terminalMessages, setTerminalMessages] = useState<TerminalMessage[]>([]);
-  const [isInstallationComplete, setIsInstallationComplete] = useState(false);
-  const [isInstalling, setIsInstalling] = useState(false);
-  const [installationType, setInstallationType] = useState<'bitbucket' | 'gitlab' | 'azure'>('bitbucket');
-  const [isAzureModalVisible, setIsAzureModalVisible] = useState(false);
-  const [azureForm] = Form.useForm();
+  const [isSyncComplete, setIsSyncComplete] = useState(false);
+  const [isSyncing, setIsSyncing] = useState(false);
+  const [vendorType, setVendorType] = useState<'bitbucket' | 'gitlab' | 'azure'>('bitbucket');
   const [isTerminalFullscreen, setIsTerminalFullscreen] = useState(false);
   let eventSourceWithAuth: EventSourceWithAuth | null = null;
-  
-  // Function to show the Azure connection modal
-  const showAzureConnectionModal = () => {
-    setIsAzureModalVisible(true);
-  };
-  
-  // Function to handle the Azure form submission
-  const handleAzureFormSubmit = () => {
-    azureForm.validateFields().then(values => {
-      setIsAzureModalVisible(false);
-      // Convert array of org names to comma-separated string if needed
-      const orgNamesString = Array.isArray(values.organizationName) 
-        ? values.organizationName.join(',') 
-        : values.organizationName;
-      // Ensure terminal modal opens for Azure installation
-      setInstallationType('azure');
-      startInstallation('azure', orgNamesString, values.pat);
-    }).catch(info => {
-      console.log('Validate Failed:', info);
-    });
-  };
 
-  // Common installation function
+  // Common sync function
   const startInstallation = (vendor: 'bitbucket' | 'gitlab' | 'azure', azureOrgName?: string, azurePAT?: string) => {
-    setIsInstalling(true);
+    setIsSyncing(true);
     setIsModalVisible(true);
     setTerminalMessages([]);
-    setIsInstallationComplete(false);
+    setIsSyncComplete(false);
     
     let vendorName = 'BitBucket';
     if (vendor === 'gitlab') vendorName = 'GitLab';
     if (vendor === 'azure') vendorName = 'Azure DevOps';
     
-    addMessage(`Starting ${vendorName} App installation...`, MessageType.SYSTEM);
+    addMessage(`Starting ${vendorName} sync process...`, MessageType.SYSTEM);
     addMessage('Connecting to server...', MessageType.INFO);
     
     try {
@@ -93,7 +70,7 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
       });
       
       eventSourceWithAuth.onopen = () => {
-        addMessage('Connection established. Starting installation process.', MessageType.SUCCESS);
+        addMessage('Connection established. Starting sync process.', MessageType.SUCCESS);
       };
       
       eventSourceWithAuth.onmessage = (event) => {
@@ -103,16 +80,16 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
             addMessage(data.message, MessageType.INFO);
           }
           
-          // Check if installation is complete
+          // Check if sync is complete
           if (data.message === 'COMPLETE') {
-            addMessage('Installation complete!', MessageType.COMPLETE);
-            setIsInstallationComplete(true);
+            addMessage('Sync complete!', MessageType.COMPLETE);
+            setIsSyncComplete(true);
             onVendorConnected();
           }
         } catch {
            if (event.data == 'COMPLETE') {
-            setIsInstallationComplete(true);
-            addMessage('Installation complete!', MessageType.COMPLETE);
+            setIsSyncComplete(true);
+            addMessage('Sync complete!', MessageType.COMPLETE);
             onVendorConnected();
            } else {
             addMessage(event.data, MessageType.INFO);
@@ -122,36 +99,36 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
       
       eventSourceWithAuth.onerror = (error) => {
         addMessage(`Error: Connection to server failed or was interrupted. Please check your authentication.`, MessageType.ERROR);
-        setIsInstalling(false);
+        setIsSyncing(false);
         console.error('EventSource error:', error);
       };
     } catch (error) {
-      console.error(`Failed to start ${vendor} installation:`, error);
+      console.error(`Failed to start ${vendor} sync:`, error);
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-      addMessage(`Failed to start installation: ${errorMessage}`, MessageType.ERROR);
-      setIsInstalling(false);
+      addMessage(`Failed to start sync: ${errorMessage}`, MessageType.ERROR);
+      setIsSyncing(false);
     }
   };
 
-  // Function to handle BitBucket App installation
+  // Function to handle BitBucket sync
   const handleBitbucketInstall = () => {
-    if (isInstalling) return;
-    setInstallationType('bitbucket');
+    if (isSyncing) return;
+    setVendorType('bitbucket');
     startInstallation('bitbucket');
   };
 
-  // Function to handle GitLab App installation
+  // Function to handle GitLab sync
   const handleGitlabInstall = () => {
-    if (isInstalling) return;
-    setInstallationType('gitlab');
+    if (isSyncing) return;
+    setVendorType('gitlab');
     startInstallation('gitlab');
   };
   
-  // Function to handle Azure DevOps App installation
+  // Function to handle Azure DevOps sync
   const handleAzureDevopsInstall = () => {
-    if (isInstalling) return;
-    setInstallationType('azure');
-    // Directly start installation for Azure (no form)
+    if (isSyncing) return;
+    setVendorType('azure');
+    // Directly start sync for Azure (no form)
     startInstallation('azure');
   };
   
@@ -170,13 +147,13 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
   // Close the terminal modal
   const handleCloseModal = () => {
     setIsModalVisible(false);
-    setIsInstalling(false);
+    setIsSyncing(false);
     eventSourceWithAuth?.close();
   };
   
   // Function to handle termination
   const handleTerminate = async () => {
-    addMessage('Installation process terminated by user.', MessageType.TERMINATED);
+    addMessage('Sync process terminated by user.', MessageType.TERMINATED);
     return { message: 'terminated' };
   };
   
@@ -185,19 +162,19 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
     return { percentage: 0, messages: [] };
   };
 
-  // Determine which vendors are not yet connected
+  // Determine which vendors are connected
   const hasGithub = existingVendors.some(v => v.toLowerCase() === 'github');
   const hasBitbucket = existingVendors.some(v => v.toLowerCase() === 'bitbucket');
   const hasGitlab = existingVendors.some(v => v.toLowerCase() === 'gitlab');  
-  const hasAzure = existingVendors.some(v => v.toLowerCase() === 'azure');
+  const hasAzure = existingVendors.some(v => v.toLowerCase() === 'azuredevops');
 
-  const anyVendorsAvailable = !hasGithub || !hasBitbucket || !hasGitlab || !hasAzure;
+  const anyVendorsConnected = hasGithub || hasBitbucket || hasGitlab || hasAzure;
   
   const content = (
     <Flex vertical gap="md" style={{ padding: '16px 12px' }}>
       <div className="popover-integration-grid">
-        {!hasGithub && (
-          <div className={`popover-integration-container ${isInstalling ? 'disabled-integration' : ''}`}>
+        {hasGithub && (
+          <div className={`popover-integration-container ${isSyncing ? 'disabled-integration' : ''}`}>
             <a 
               href="https://github.com/apps/penify-dev/installations/select_target"
               target="_blank"
@@ -205,67 +182,67 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
               style={{ textDecoration: 'none' }}
             >
               <div className="popover-integration-icon-container github-bg">
-                <GithubOutlined style={{ fontSize: '32px', color: 'white' }} />
+                <GithubOutlined style={{ fontSize: '24px', color: 'white' }} />
               </div>
               <div className="popover-integration-label github-color">
-                GitHub
+                Sync GitHub
               </div>
             </a>
           </div>
         )}
         
-        {!hasBitbucket && (
-          <div className={`popover-integration-container ${isInstalling ? 'disabled-integration' : ''}`}
-            onClick={isInstalling ? undefined : handleBitbucketInstall}
+        {hasBitbucket && (
+          <div className={`popover-integration-container ${isSyncing ? 'disabled-integration' : ''}`}
+            onClick={isSyncing ? undefined : handleBitbucketInstall}
           >
             <div className="popover-integration-icon-container bitbucket-bg">
-              <BitBucketOutlined style={{ fontSize: '32px', color: 'white' }} />
+              <BitBucketOutlined style={{ fontSize: '24px', color: 'white' }} />
             </div>
             <div className="popover-integration-label bitbucket-color">
-              Bitbucket
+              Sync Bitbucket
             </div>
           </div>
         )}
         
-        {!hasGitlab && (
-          <div className={`popover-integration-container ${isInstalling ? 'disabled-integration' : ''}`}
-            onClick={isInstalling ? undefined : handleGitlabInstall}
+        {hasGitlab && (
+          <div className={`popover-integration-container ${isSyncing ? 'disabled-integration' : ''}`}
+            onClick={isSyncing ? undefined : handleGitlabInstall}
           >
             <div className="popover-integration-icon-container gitlab-bg">
-              <GitlabOutlined style={{ fontSize: '32px', color: 'white' }} />
+              <GitlabOutlined style={{ fontSize: '24px', color: 'white' }} />
             </div>
             <div className="popover-integration-label gitlab-color">
-              GitLab
+              Sync GitLab
             </div>
           </div>
         )}
         
-        {!hasAzure && (
-          <div className={`popover-integration-container ${isInstalling ? 'disabled-integration' : ''}`}
-            onClick={isInstalling ? undefined : handleAzureDevopsInstall}
+        {hasAzure && (
+          <div className={`popover-integration-container ${isSyncing ? 'disabled-integration' : ''}`}
+            onClick={isSyncing ? undefined : handleAzureDevopsInstall}
           >
             <div className="popover-integration-icon-container azure-bg">
-              <AzureOutlined style={{ fontSize: '32px', color: 'white' }} />
+              <AzureOutlined style={{ fontSize: '24px', color: 'white' }} />
             </div>
             <div className="popover-integration-label azure-color">
-              Azure DevOps
+              Sync Azure DevOps
             </div>
           </div>
         )}
       </div>
       
-      {/* Show when all vendors are connected */}
-      {!anyVendorsAvailable && (
+      {/* Show when no vendors are connected */}
+      {!anyVendorsConnected && (
         <Typography.Text style={{ 
           textAlign: 'center', 
           marginTop: '16px',
           fontSize: '14px',
-          color: '#52c41a',
+          color: '#ff4d4f',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center'
         }}>
-          <span style={{ marginRight: '5px' }}>✓</span> All available vendor integrations are connected!
+          <span style={{ marginRight: '5px' }}>⚠️</span> No vendor integrations are connected yet!
         </Typography.Text>
       )}
     </Flex>
@@ -275,21 +252,21 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
     <>
       <Popover 
         content={content} 
-        title="Connect Git Vendors" 
+        title="Sync Git Vendors" 
         trigger="click"
         placement="bottomRight"
         overlayStyle={{ width: '400px', textAlign: 'center' }}
       >
         <Button 
           type="dashed" 
-          icon={<PlusOutlined />} 
+          icon={<SyncOutlined />} 
           style={{ 
             borderColor: '#1677ff', 
             color: '#1677ff',
             marginLeft: '16px'
           }}
         >
-          Connect More
+          Refresh Vendors
         </Button>
       </Popover>
 
@@ -322,19 +299,19 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
             <CustomTerminal
               messages={terminalMessages}
               title={`${
-                installationType === 'bitbucket' 
+                vendorType === 'bitbucket' 
                   ? 'BitBucket' 
-                  : installationType === 'gitlab' 
+                  : vendorType === 'gitlab' 
                     ? 'GitLab' 
                     : 'Azure DevOps'
-              } App Installation`}
+              } Sync Process`}
               height={isTerminalFullscreen ? "100vh" : "400px"}
               onClear={() => setTerminalMessages([])}
               isModal={true}
               visible={isModalVisible}
               onClose={handleCloseModal}
               onTerminate={handleTerminate}
-              terminalKey={`${installationType}-connect-more`}
+              terminalKey={`${vendorType}-connect-more`}
               jobId=""
               orgName=""
               repoName=""
