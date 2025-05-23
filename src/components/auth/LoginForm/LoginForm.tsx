@@ -9,6 +9,7 @@ import GoogleIcon from '@app/assets/icons/google.svg';
 import * as S from './LoginForm.styles';
 import * as Auth from '@app/components/layouts/AuthLayout/AuthLayout.styles';
 import { useResponsive } from '@app/hooks/useResponsive';
+import { BrandLogo } from '@app/components/auth/BrandLogo/BrandLogo';
 import {
   BITBUCKET_OAUTH2_URL,
   BITBUCKET_OAUTH_URL,
@@ -24,6 +25,7 @@ import { BitBucketOutlined } from '@app/components/dashboard/common/VendorDropdo
 interface LoginFormData {
   email: string;
   password: string;
+  termOfUse: boolean;
 }
 
 export const LoginForm: React.FC = () => {
@@ -55,7 +57,7 @@ export const LoginForm: React.FC = () => {
   }, [navigate, pageState, token, user]);
 
   const handleSubmit = useCallback(
-    async (values: LoginFormData) => {
+    async (values: LoginFormData & { termOfUse: boolean }) => {
       setLoading(true);
 
       try {
@@ -112,9 +114,27 @@ export const LoginForm: React.FC = () => {
           password: '',
         }}
       >
-        <Auth.FormTitle>{t('auth.common.login')}</Auth.FormTitle>
+        <div style={{ 
+          textAlign: 'center'
+        }}>
+          <BrandLogo size="large" />
+          <Auth.FormTitle>{t('auth.common.login')}</Auth.FormTitle>
+        </div>
         <BaseForm.Item noStyle>
-          <Auth.SocialButton type="default" htmlType="button" onClick={handleGoogleLogin} loading={isGoogleLoading} disabled={isGoogleLoading}>
+          <Auth.SocialButton 
+            type="default" 
+            htmlType="button" 
+            onClick={handleGoogleLogin} 
+            loading={isGoogleLoading} 
+            disabled={isGoogleLoading}
+            style={{
+              borderColor: '#dadce0',
+              background: '#ffffff',
+              color: '#3c4043',
+              fontSize: '16px',
+              letterSpacing: '0.25px'
+            }}
+          >
             <Auth.SocialIconWrapper>
               <GoogleIcon />
             </Auth.SocialIconWrapper>
@@ -122,7 +142,20 @@ export const LoginForm: React.FC = () => {
           </Auth.SocialButton>
         </BaseForm.Item>
         <BaseForm.Item noStyle>
-          <Auth.SocialButton type="default" htmlType="button" onClick={handleGithubLogin} loading={isGithubLoading} disabled={isGithubLoading}>
+          <Auth.SocialButton 
+            type="default" 
+            htmlType="button" 
+            onClick={handleGithubLogin} 
+            loading={isGithubLoading} 
+            disabled={isGithubLoading}
+            style={{
+              borderColor: '#2d333b',
+              background: '#2d333b',
+              color: '#ffffff',
+              fontSize: '16px',
+              letterSpacing: '0.25px'
+            }}
+          >
             <Auth.SocialIconWrapper>
               <GithubOutlined />
             </Auth.SocialIconWrapper>
@@ -130,7 +163,20 @@ export const LoginForm: React.FC = () => {
           </Auth.SocialButton>
         </BaseForm.Item>
         <BaseForm.Item noStyle>
-          <Auth.SocialButton type="default" htmlType="button" onClick={handleBitbucketLogin} loading={isBitbucketLoading} disabled={isBitbucketLoading}>
+          <Auth.SocialButton 
+            type="default" 
+            htmlType="button" 
+            onClick={handleBitbucketLogin} 
+            loading={isBitbucketLoading} 
+            disabled={isBitbucketLoading}
+            style={{
+              borderColor: '#0747a6',
+              background: '#0747a6',
+              color: '#ffffff',
+              fontSize: '16px',
+              letterSpacing: '0.25px'
+            }}
+          >
             <Auth.SocialIconWrapper>
               <BitBucketOutlined />
             </Auth.SocialIconWrapper>
@@ -138,22 +184,48 @@ export const LoginForm: React.FC = () => {
           </Auth.SocialButton>
         </BaseForm.Item>
         <BaseForm.Item noStyle>
-          <Auth.SocialButton type="default" htmlType="button" onClick={handleGitlabLogin} loading={isGitlabLoading} disabled={isGitlabLoading}>
+          <Auth.SocialButton 
+            type="default" 
+            htmlType="button" 
+            onClick={handleGitlabLogin} 
+            loading={isGitlabLoading} 
+            disabled={isGitlabLoading}
+            style={{
+              borderColor: '#e24329',
+              background: '#e24329',
+              color: '#ffffff',
+              fontSize: '16px',
+              letterSpacing: '0.25px'
+            }}
+          >
             <Auth.SocialIconWrapper>
               <GitlabOutlined />
             </Auth.SocialIconWrapper>
             {t('auth.login.gitlabLink')}
           </Auth.SocialButton>
         </BaseForm.Item>
-        <Auth.FooterWrapper>
-          <Auth.Text>
-            {t('auth.login.noAccount')}{' '}
-            <Link to="/auth/sign-up">
-              <Auth.LinkText>{t('auth.common.here')}</Auth.LinkText>
-            </Link>
-          </Auth.Text>
-        </Auth.FooterWrapper>
       </BaseForm>
+      
+      <div style={{ 
+        textAlign: 'center', 
+        marginTop: '24px',
+        padding: '0 16px'
+      }}>
+        <Auth.Text style={{ 
+          fontSize: '11px', 
+          color: '#999',
+          lineHeight: '1.4'
+        }}>
+          By continuing, you agree to our{' '}
+          <Link to={`${import.meta.env.VITE_BASE_URL}/toc`} target="_blank" style={{ color: '#666' }}>
+            Terms of Use
+          </Link>{' '}
+          and{' '}
+          <Link to={`${import.meta.env.VITE_BASE_URL}/privacy-policy`} target="_blank" style={{ color: '#666' }}>
+            Privacy Policy
+          </Link>
+        </Auth.Text>
+      </div>
     </Auth.FormWrapper>
   );
 };
