@@ -22,6 +22,7 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
   const [installationType, setInstallationType] = useState<'bitbucket' | 'gitlab' | 'azure'>('bitbucket');
   const [isAzureModalVisible, setIsAzureModalVisible] = useState(false);
   const [azureForm] = Form.useForm();
+  const [isTerminalFullscreen, setIsTerminalFullscreen] = useState(false);
   let eventSourceWithAuth: EventSourceWithAuth | null = null;
   
   // Function to show the Azure connection modal
@@ -292,30 +293,57 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
         </Button>
       </Popover>
 
-      {/* Terminal Modal - moved outside popover */}
+      {/* Terminal Modal - moved outside popover with proper modal styling */}
       {isModalVisible && (
-        <CustomTerminal
-          messages={terminalMessages}
-          title={`${
-            installationType === 'bitbucket' 
-              ? 'BitBucket' 
-              : installationType === 'gitlab' 
-                ? 'GitLab' 
-                : 'Azure DevOps'
-          } App Installation`}
-          height="400px"
-          onClear={() => setTerminalMessages([])}
-          isModal={true}
-          visible={isModalVisible}
-          onClose={handleCloseModal}
-          onTerminate={handleTerminate}
-          terminalKey={`${installationType}-connect-more`}
-          jobId=""
-          orgName=""
-          repoName=""
-          vendor=""
-          statusCheckFn={dummyStatusCheck}
-        />
+        <div 
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundColor: 'rgba(0, 0, 0, 0.45)',
+            zIndex: isTerminalFullscreen ? 10000 : 999,
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            padding: isTerminalFullscreen ? 0 : undefined
+          }}
+          onClick={handleCloseModal}
+        >
+          <div 
+            onClick={(e) => e.stopPropagation()} 
+            style={{ 
+              width: isTerminalFullscreen ? '100%' : '80%', 
+              maxWidth: isTerminalFullscreen ? '100%' : '800px',
+              height: isTerminalFullscreen ? '100vh' : 'auto'
+            }}
+          >
+            <CustomTerminal
+              messages={terminalMessages}
+              title={`${
+                installationType === 'bitbucket' 
+                  ? 'BitBucket' 
+                  : installationType === 'gitlab' 
+                    ? 'GitLab' 
+                    : 'Azure DevOps'
+              } App Installation`}
+              height={isTerminalFullscreen ? "100vh" : "400px"}
+              onClear={() => setTerminalMessages([])}
+              isModal={true}
+              visible={isModalVisible}
+              onClose={handleCloseModal}
+              onTerminate={handleTerminate}
+              terminalKey={`${installationType}-connect-more`}
+              jobId=""
+              orgName=""
+              repoName=""
+              vendor=""
+              statusCheckFn={dummyStatusCheck}
+              onFullscreenChange={setIsTerminalFullscreen}
+            />
+          </div>
+        </div>
       )}
 
       {/* Azure DevOps connection modal */}

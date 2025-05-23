@@ -84,6 +84,7 @@ interface CustomTerminalProps {
     lro_job_id: string
   ) => Promise<DocGenStatusReponse>;
   onStatusUpdate?: (percentage: number, response?: AnalysisReport, currentStatus?: MessageType) => void; // New prop to handle status updates
+  onFullscreenChange?: (isFullscreen: boolean) => void; // New prop to notify fullscreen changes
 }
 
 // Update the TerminalWrapper styled component to handle modal mode
@@ -103,22 +104,25 @@ const TerminalWrapper = styled.div<{ height?: string; fullscreen?: string; $isMo
   box-shadow: ${props => props.$isModal === 'true' ? '0 4px 25px rgba(0, 0, 0, 0.3)' : '0 4px 12px rgba(0, 0, 0, 0.15)'};
   border: 1px solid #333;
   position: ${props => {
+    if (props.fullscreen === 'true' && props.$isModal === 'true') return 'relative';
     if (props.fullscreen === 'true') return 'fixed';
     if (props.$isModal === 'true') return 'fixed';
     return 'relative';
   }};
   top: ${props => {
+    if (props.fullscreen === 'true' && props.$isModal === 'true') return 'auto';
     if (props.fullscreen === 'true') return '0';
     if (props.$isModal === 'true') return '50%';
     return 'auto';
   }};
   left: ${props => {
+    if (props.fullscreen === 'true' && props.$isModal === 'true') return 'auto';
     if (props.fullscreen === 'true') return '0';
     if (props.$isModal === 'true') return '50%';
     return 'auto';
   }};
-  right: ${props => props.fullscreen === 'true' ? '0' : 'auto'};
-  bottom: ${props => props.fullscreen === 'true' ? '0' : 'auto'};
+  right: ${props => props.fullscreen === 'true' && props.$isModal !== 'true' ? '0' : 'auto'};
+  bottom: ${props => props.fullscreen === 'true' && props.$isModal !== 'true' ? '0' : 'auto'};
   z-index: ${props => {
     if (props.fullscreen === 'true') return '9999';
     if (props.$isModal === 'true') return '1000';
@@ -126,12 +130,12 @@ const TerminalWrapper = styled.div<{ height?: string; fullscreen?: string; $isMo
   }};
   width: ${props => {
     if (props.fullscreen === 'true') return '100%';
-    if (props.$isModal === 'true') return '800px';
+    if (props.$isModal === 'true' && props.fullscreen !== 'true') return '800px';
     return 'auto';
   }};
-  transform: ${props => props.$isModal === 'true' ? 'translate(-50%, -50%)' : 'none'};
-  max-height: ${props => props.$isModal === 'true' ? '90vh' : 'none'};
-  max-width: ${props => props.$isModal === 'true' ? '90vw' : 'none'};
+  transform: ${props => props.$isModal === 'true' && props.fullscreen !== 'true' ? 'translate(-50%, -50%)' : 'none'};
+  max-height: ${props => props.$isModal === 'true' && props.fullscreen !== 'true' ? '90vh' : 'none'};
+  max-width: ${props => props.$isModal === 'true' && props.fullscreen !== 'true' ? '90vw' : 'none'};
 `;
 
 const TerminalHeader = styled.div`
@@ -309,6 +313,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
   vendor,
   statusCheckFn,
   onStatusUpdate,
+  onFullscreenChange,
 }) => {
   const contentRef = useRef<HTMLDivElement>(null);
   const [isAutoScroll, setIsAutoScroll] = useState(true);
@@ -576,6 +581,9 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
       if (event.key === 'Escape') {
         if (isFullscreen) {
           setIsFullscreen(false);
+          if (onFullscreenChange) {
+            onFullscreenChange(false);
+          }
         } else if (isModal && onClose) {
           onClose();
         }
@@ -586,7 +594,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isFullscreen, isModal, onClose]);
+  }, [isFullscreen, isModal, onClose, onFullscreenChange]);
 
   const handleCopy = () => {
     const text = localMessages.map(msg => `[${formatTime(msg.timestamp)}] [${msg.type.toUpperCase()}] ${msg.content}`).join('\n');
@@ -606,7 +614,11 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
   };
 
   const toggleFullscreen = () => {
-    setIsFullscreen(!isFullscreen);
+    const newFullscreenState = !isFullscreen;
+    setIsFullscreen(newFullscreenState);
+    if (onFullscreenChange) {
+      onFullscreenChange(newFullscreenState);
+    }
   };
 
   const getMessageIcon = (type: MessageType) => {
@@ -704,7 +716,7 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
 
   return (
     <>
-      {isModal && visible && (
+      {isModal && visible ? (
         <div 
           onClick={handleBackdropClick}
           style={{
@@ -719,136 +731,269 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
             justifyContent: 'center',
             alignItems: 'center'
           }}
-        />
-      )}
-      <TerminalWrapper 
-        height={height} 
-        fullscreen={isFullscreen ? 'true' : 'false'}
-        $isModal={isModal ? 'true' : 'false'}
-        visible={visible ? 'true' : 'false'}
-      >
-        <TerminalHeader>
-          <TerminalTitle>
-            {title} {localPercentage > 0 ? `(${localPercentage}%)` : ''}
-          </TerminalTitle>
-          <HeaderButtons>
-            {/* Force Stop Button - Only show when a process is running and onTerminate is provided */}
-            {localIsProcessing && localMessages.length > 0 && (
-              <Tooltip title="Force stop process">
+        >
+          <div style={{ width: '80%', maxWidth: '800px' }}>
+            <TerminalWrapper 
+              height={height} 
+              fullscreen={isFullscreen ? 'true' : 'false'}
+              $isModal={isModal ? 'true' : 'false'}
+              visible={visible ? 'true' : 'false'}
+              onClick={(e) => e.stopPropagation()} // Prevent backdrop click when clicking on terminal
+            >
+              <TerminalHeader>
+                <TerminalTitle>
+                  {title} {localPercentage > 0 ? `(${localPercentage}%)` : ''}
+                </TerminalTitle>
+                <HeaderButtons>
+                  {/* Force Stop Button - Only show when a process is running and onTerminate is provided */}
+                  {localIsProcessing && localMessages.length > 0 && (
+                    <Tooltip title="Force stop process">
+                      <Button 
+                        type="text" 
+                        icon={<StopOutlined />} 
+                        size="small" 
+                        onClick={handleTerminate}
+                        style={{ color: '#ff4d4f' }}
+                      />
+                    </Tooltip>
+                  )}
+                  <Tooltip title="Copy all content">
+                    <Button 
+                      type="text" 
+                      icon={<CopyOutlined />} 
+                      size="small" 
+                      onClick={handleCopy}
+                      style={{ color: '#e0e0e0' }}
+                    />
+                  </Tooltip>
+                  <Tooltip title={isAutoScroll ? 'Disable auto-scroll' : 'Enable auto-scroll'}>
+                    <Button 
+                      type="text" 
+                      icon={isAutoScroll ? <DownOutlined /> : <UpOutlined />} 
+                      size="small"
+                      onClick={toggleAutoScroll}
+                      style={{ color: isAutoScroll ? '#1890ff' : '#e0e0e0' }}
+                    />
+                  </Tooltip>
+                  <Tooltip title={isFullscreen ? 'Exit full screen' : 'Full screen mode'}>
+                    <Button 
+                      type="text" 
+                      icon={isFullscreen ? <FullscreenExitOutlined /> : <FullscreenOutlined />} 
+                      size="small"
+                      onClick={toggleFullscreen}
+                      style={{ color: '#e0e0e0' }}
+                    />
+                  </Tooltip>
+                  <Tooltip title="Clear terminal">
+                    <Button 
+                      type="text" 
+                      icon={<ClearOutlined />} 
+                      size="small"
+                      onClick={handleClear}
+                      style={{ color: '#e0e0e0' }}
+                    />
+                  </Tooltip>
+                  {isModal && onClose && (
+                    <Tooltip title="Close">
+                      <Button 
+                        type="text" 
+                        icon={<CloseOutlined />} 
+                        size="small"
+                        onClick={onClose}
+                        style={{ color: '#e0e0e0' }}
+                      />
+                    </Tooltip>
+                  )}
+                </HeaderButtons>
+              </TerminalHeader>
+              
+              {localPercentage > 0 && (
+                <ProgressIndicator $percentage={localPercentage} />
+              )}
+              
+              <TerminalContent ref={contentRef}>
+                {localMessages.length > 0 ? (
+                  localMessages.map((msg, idx) => (
+                    shouldShowMessage(msg.content, localMessages, idx) &&
+                    <MessageRow key={idx} type={msg.type}>
+                      <MessageIcon>
+                        {getMessageIcon(msg.type)}
+                      </MessageIcon>
+                      {isDotsOnlyMessage(msg.content) ? (
+                        <MessageContent type={msg.type}>
+                          Processing<AnimatedDots/>
+                        </MessageContent>
+                      ) : msg.type === MessageType.JSON ? (
+                        <MessageContent type={msg.type}>
+                          <SyntaxHighlighter
+                            language="json"
+                            style={atomOneDark}
+                            customStyle={{
+                              background: 'transparent',
+                              margin: 0,
+                              padding: '6px 0',
+                              borderRadius: '4px'
+                            }}
+                          >
+                            {msg.content}
+                          </SyntaxHighlighter>
+                        </MessageContent>
+                      ) : (
+                        <MessageContent type={msg.type} dangerouslySetInnerHTML={{ __html: msg.content }} />
+                      )}
+                      <MessageTimestamp>
+                        {formatTime(msg.timestamp)}
+                      </MessageTimestamp>
+                    </MessageRow>
+                  ))
+                ) : (
+                  <NoMessagesIndicator>
+                    Welcome to &apos;{title}&apos; terminal!<br />
+                  </NoMessagesIndicator>
+                )}
+              </TerminalContent>
+              
+              <TerminalFooter>
+                <div>
+                  {localMessages.length} message{localMessages.length !== 1 ? 's' : ''}
+                </div>
+                <div>
+                  {isAutoScroll ? 'Auto-scroll enabled' : 'Auto-scroll disabled'}
+                </div>
+              </TerminalFooter>
+            </TerminalWrapper>
+          </div>
+        </div>
+      ) : (
+        <TerminalWrapper 
+          height={height} 
+          fullscreen={isFullscreen ? 'true' : 'false'}
+          $isModal={isModal ? 'true' : 'false'}
+          visible={visible ? 'true' : 'false'}
+        >
+          <TerminalHeader>
+            <TerminalTitle>
+              {title} {localPercentage > 0 ? `(${localPercentage}%)` : ''}
+            </TerminalTitle>
+            <HeaderButtons>
+              {/* Force Stop Button - Only show when a process is running and onTerminate is provided */}
+              {localIsProcessing && localMessages.length > 0 && (
+                <Tooltip title="Force stop process">
+                  <Button 
+                    type="text" 
+                    icon={<StopOutlined />} 
+                    size="small" 
+                    onClick={handleTerminate}
+                    style={{ color: '#ff4d4f' }}
+                  />
+                </Tooltip>
+              )}
+              <Tooltip title="Copy all content">
                 <Button 
                   type="text" 
-                  icon={<StopOutlined />} 
+                  icon={<CopyOutlined />} 
                   size="small" 
-                  onClick={handleTerminate}
-                  style={{ color: '#ff4d4f' }}
-                />
-              </Tooltip>
-            )}
-            <Tooltip title="Copy all content">
-              <Button 
-                type="text" 
-                icon={<CopyOutlined />} 
-                size="small" 
-                onClick={handleCopy}
-                style={{ color: '#e0e0e0' }}
-              />
-            </Tooltip>
-            <Tooltip title={isAutoScroll ? 'Disable auto-scroll' : 'Enable auto-scroll'}>
-              <Button 
-                type="text" 
-                icon={isAutoScroll ? <DownOutlined /> : <UpOutlined />} 
-                size="small"
-                onClick={toggleAutoScroll}
-                style={{ color: isAutoScroll ? '#1890ff' : '#e0e0e0' }}
-              />
-            </Tooltip>
-            <Tooltip title={isFullscreen ? 'Exit full screen' : 'Full screen mode'}>
-              <Button 
-                type="text" 
-                icon={isFullscreen ? <FullscreenExitOutlined /> : <FullscreenOutlined />} 
-                size="small"
-                onClick={toggleFullscreen}
-                style={{ color: '#e0e0e0' }}
-              />
-            </Tooltip>
-            <Tooltip title="Clear terminal">
-              <Button 
-                type="text" 
-                icon={<ClearOutlined />} 
-                size="small"
-                onClick={handleClear}
-                style={{ color: '#e0e0e0' }}
-              />
-            </Tooltip>
-            {isModal && onClose && (
-              <Tooltip title="Close">
-                <Button 
-                  type="text" 
-                  icon={<CloseOutlined />} 
-                  size="small"
-                  onClick={onClose}
+                  onClick={handleCopy}
                   style={{ color: '#e0e0e0' }}
                 />
               </Tooltip>
-            )}
-          </HeaderButtons>
-        </TerminalHeader>
-        
-        {localPercentage > 0 && (
-          <ProgressIndicator $percentage={localPercentage} />
-        )}
-        
-        <TerminalContent ref={contentRef}>
-          {localMessages.length > 0 ? (
-            localMessages.map((msg, idx) => (
-              shouldShowMessage(msg.content, localMessages, idx) &&
-              <MessageRow key={idx} type={msg.type}>
-                <MessageIcon>
-                  {getMessageIcon(msg.type)}
-                </MessageIcon>
-                {isDotsOnlyMessage(msg.content) ? (
-                  <MessageContent type={msg.type}>
-                    Processing<AnimatedDots/>
-                  </MessageContent>
-                ) : msg.type === MessageType.JSON ? (
-                  <MessageContent type={msg.type}>
-                    <SyntaxHighlighter
-                      language="json"
-                      style={atomOneDark}
-                      customStyle={{
-                        background: 'transparent',
-                        margin: 0,
-                        padding: '6px 0',
-                        borderRadius: '4px'
-                      }}
-                    >
-                      {msg.content}
-                    </SyntaxHighlighter>
-                  </MessageContent>
-                ) : (
-                  <MessageContent type={msg.type} dangerouslySetInnerHTML={{ __html: msg.content }} />
-                )}
-                <MessageTimestamp>
-                  {formatTime(msg.timestamp)}
-                </MessageTimestamp>
-              </MessageRow>
-            ))
-          ) : (
-            <NoMessagesIndicator>
-              Welcome to &apos;{title}&apos; terminal!<br />
-            </NoMessagesIndicator>
+              <Tooltip title={isAutoScroll ? 'Disable auto-scroll' : 'Enable auto-scroll'}>
+                <Button 
+                  type="text" 
+                  icon={isAutoScroll ? <DownOutlined /> : <UpOutlined />} 
+                  size="small"
+                  onClick={toggleAutoScroll}
+                  style={{ color: isAutoScroll ? '#1890ff' : '#e0e0e0' }}
+                />
+              </Tooltip>
+              <Tooltip title={isFullscreen ? 'Exit full screen' : 'Full screen mode'}>
+                <Button 
+                  type="text" 
+                  icon={isFullscreen ? <FullscreenExitOutlined /> : <FullscreenOutlined />} 
+                  size="small"
+                  onClick={toggleFullscreen}
+                  style={{ color: '#e0e0e0' }}
+                />
+              </Tooltip>
+              <Tooltip title="Clear terminal">
+                <Button 
+                  type="text" 
+                  icon={<ClearOutlined />} 
+                  size="small"
+                  onClick={handleClear}
+                  style={{ color: '#e0e0e0' }}
+                />
+              </Tooltip>
+              {isModal && onClose && (
+                <Tooltip title="Close">
+                  <Button 
+                    type="text" 
+                    icon={<CloseOutlined />} 
+                    size="small"
+                    onClick={onClose}
+                    style={{ color: '#e0e0e0' }}
+                  />
+                </Tooltip>
+              )}
+            </HeaderButtons>
+          </TerminalHeader>
+          
+          {localPercentage > 0 && (
+            <ProgressIndicator $percentage={localPercentage} />
           )}
-        </TerminalContent>
-        
-        <TerminalFooter>
-          <div>
-            {localMessages.length} message{localMessages.length !== 1 ? 's' : ''}
-          </div>
-          <div>
-            {isAutoScroll ? 'Auto-scroll enabled' : 'Auto-scroll disabled'}
-          </div>
-        </TerminalFooter>
-      </TerminalWrapper>
+          
+          <TerminalContent ref={contentRef}>
+            {localMessages.length > 0 ? (
+              localMessages.map((msg, idx) => (
+                shouldShowMessage(msg.content, localMessages, idx) &&
+                <MessageRow key={idx} type={msg.type}>
+                  <MessageIcon>
+                    {getMessageIcon(msg.type)}
+                  </MessageIcon>
+                  {isDotsOnlyMessage(msg.content) ? (
+                    <MessageContent type={msg.type}>
+                      Processing<AnimatedDots/>
+                    </MessageContent>
+                  ) : msg.type === MessageType.JSON ? (
+                    <MessageContent type={msg.type}>
+                      <SyntaxHighlighter
+                        language="json"
+                        style={atomOneDark}
+                        customStyle={{
+                          background: 'transparent',
+                          margin: 0,
+                          padding: '6px 0',
+                          borderRadius: '4px'
+                        }}
+                      >
+                        {msg.content}
+                      </SyntaxHighlighter>
+                    </MessageContent>
+                  ) : (
+                    <MessageContent type={msg.type} dangerouslySetInnerHTML={{ __html: msg.content }} />
+                  )}
+                  <MessageTimestamp>
+                    {formatTime(msg.timestamp)}
+                  </MessageTimestamp>
+                </MessageRow>
+              ))
+            ) : (
+              <NoMessagesIndicator>
+                Welcome to &apos;{title}&apos; terminal!<br />
+              </NoMessagesIndicator>
+            )}
+          </TerminalContent>
+          
+          <TerminalFooter>
+            <div>
+              {localMessages.length} message{localMessages.length !== 1 ? 's' : ''}
+            </div>
+            <div>
+              {isAutoScroll ? 'Auto-scroll enabled' : 'Auto-scroll disabled'}
+            </div>
+          </TerminalFooter>
+        </TerminalWrapper>
+      )}
     </>
   );
 };
