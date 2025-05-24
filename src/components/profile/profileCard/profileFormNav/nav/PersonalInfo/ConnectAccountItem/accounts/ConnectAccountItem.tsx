@@ -16,6 +16,19 @@ interface ConnectAccountItemProps extends ConfigConnector {
   isCompact?: boolean;
 }
 
+/**
+ * ConnectAccountItem component for displaying and managing account connections.
+ *
+ * This component renders a card displaying an account's image, icon, and connection status.
+ * It determines if a connection is already created using OAuth details fetched from the user state.
+ * If no connection exists, it provides a button to initiate the OAuth process.
+ *
+ * @param title - The translation key for the account title.
+ * @param image - The URL of the account's image.
+ * @param Icon - The icon component to display alongside the account name.
+ * @param name - The name of the account provider (e.g., 'google', 'github').
+ * @param isCompact - A boolean indicating whether to render the card in compact mode.
+ */
 export const ConnectAccountItem: React.FC<ConnectAccountItemProps> = ({ title, image, Icon, name, isCompact = false }) => {
   const { t } = useTranslation();
   const { isDesktop } = useResponsive();
