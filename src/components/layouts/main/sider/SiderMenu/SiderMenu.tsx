@@ -1,10 +1,11 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import * as S from './SiderMenu.styles';
 import { sidebarNavigation, SidebarNavigationItem } from '../sidebarNavigation';
 import { Divider } from 'antd';
 import { useAppSelector } from '@app/hooks/reduxHooks';
+import RepoNav from './RepoNav';
 
 interface SiderContentProps {
   setCollapsed: (isCollapsed: boolean) => void;
@@ -19,6 +20,7 @@ const sidebarNavFlat = sidebarNavigation.reduce(
 const SiderMenu: React.FC<SiderContentProps> = ({ setCollapsed }) => {
   const { t } = useTranslation();
   const location = useLocation();
+  const { vendor, orgName, repoName } = useParams();
   const user = useAppSelector((state) => state.user.user);
 
   const currentMenuItem = sidebarNavFlat.find(({ url }) => url === location.pathname);
@@ -32,6 +34,9 @@ const SiderMenu: React.FC<SiderContentProps> = ({ setCollapsed }) => {
   // Group navigation items by section
   const appItems = sidebarNavigation.filter(item => item.section === 'app');
   const userItems = sidebarNavigation.filter(item => item.section === 'user');
+
+  // Check if we're in a repository context
+  const isRepoContext = Boolean(vendor && orgName && repoName);
 
   // Function to create menu items
   const createMenuItems = (navItems: SidebarNavigationItem[]) => {
@@ -58,6 +63,25 @@ const SiderMenu: React.FC<SiderContentProps> = ({ setCollapsed }) => {
   return (
     <>
       <S.MainMenuWrapper>
+        {/* Repository-specific navigation when in repo context */}
+        {isRepoContext && vendor && orgName && repoName && (
+          <>
+            <RepoNav 
+              vendor={vendor} 
+              orgName={orgName} 
+              repoName={repoName} 
+            />
+            <Divider 
+              style={{ 
+                margin: '4px 16px 16px', 
+                borderColor: 'rgba(255, 255, 255, 0.06)',
+                borderWidth: '0.5px' 
+              }} 
+            />
+          </>
+        )}
+        
+        {/* Main app navigation */}
         <S.Menu
           mode="inline"
           defaultSelectedKeys={defaultSelectedKeys}
