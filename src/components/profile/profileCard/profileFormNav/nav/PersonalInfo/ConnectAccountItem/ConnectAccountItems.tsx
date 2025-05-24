@@ -6,6 +6,14 @@ import { SectionWrapper } from './accounts/ConnectAccountItem.styles';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
 
+/**
+ * Connects and displays account items using Google connector data.
+ *
+ * This component fetches all connectors, filters to include only the Google connector,
+ * and then renders the account items differently based on whether the device is mobile or tablet.
+ * It uses React hooks for state management and side effects, and leverages useMemo for memoization
+ * of the account list rendering logic.
+ */
 export const ConnectAccountItems: React.FC = () => {
   const [connectors, setConnectors] = useState<ConfigConnector[]>([]);
 
