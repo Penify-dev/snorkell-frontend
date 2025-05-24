@@ -93,13 +93,18 @@ const AzurePATModal: React.FC<AzurePATModalProps> = ({
 
     setSubmitting(true);
     try {
-        await storeAzurePAT(orgName || '', patToken);
-        notification.success({ message: 'Azure DevOps PAT verified successfully!' });
-        setPatToken('');
-        onPATSubmit();
+        const response = await storeAzurePAT(orgName || '', patToken);
+        if (response.isValid) {
+          
+            notification.success({ message: 'Azure Devops PAT verified successfully!' });
+            setPatToken('');
+            onPATSubmit();
+        } else {
+            notification.error({ message: `Invalid PAT. Please try again or check if the PAT has access to '${orgName}'.` });
+        }
       
     } catch (err) {
-      notification.error({ message: 'Failed to verify PAT token. Please try again.' });
+      notification.error({ message: `Invalid PAT. Please try again or check if the PAT has access to '${orgName}'.` });
       console.error('PAT verification error:', err);
     } finally {
       setSubmitting(false);
@@ -112,7 +117,7 @@ const AzurePATModal: React.FC<AzurePATModalProps> = ({
 
   const openSecurityBlog = () => {
     // Replace with your actual blog URL
-    window.open('https://blog.snorkell.ai/secure-pat-storage', '_blank');
+    window.open('https://blogs.penify.dev/docs/how-to-secure-keys.html', '_blank');
   };
 
   const openRevokePatDocs = () => {
