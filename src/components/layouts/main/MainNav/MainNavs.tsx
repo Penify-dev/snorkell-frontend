@@ -1,4 +1,4 @@
-import { CrownOutlined, GithubOutlined, HomeOutlined, LinkOutlined, RightOutlined } from '@ant-design/icons';
+import { CrownOutlined, GithubOutlined, HomeOutlined, LinkOutlined, RightOutlined, GitlabOutlined } from '@ant-design/icons';
 import { BaseButton } from '@app/components/common/BaseButton/BaseButton';
 import { BaseTooltip } from '@app/components/common/BaseTooltip/BaseTooltip';
 import { GitAppUsageType, PlanType, getGitApp } from '@app/api/git.api';
@@ -7,8 +7,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { MainBreadcrumb, MainBreadcrumbWrapper, RepoActionsContainer } from './MainNavs.Styles';
 import { useTranslation } from 'react-i18next';
-import { BitBucketOutlined } from '@app/components/dashboard/common/VendorDropdown/vendorIcons/VendorIcons';
-// import { AzureOutlined, BitBucketOutlined } from './vendorIcons/VendorIcons';
+import { AzureOutlined, BitBucketOutlined } from '@app/components/dashboard/common/VendorDropdown/vendorIcons/VendorIcons';
 
 
 const pathToBreadcrumbMap: Record<string, string> = {
@@ -31,7 +30,17 @@ const getVendorDetails = (vendor: string, orgName: string, repoName: string) => 
         url: `https://bitbucket.org/${orgName}/${repoName}`,
         icon: <BitBucketOutlined className="repo-action-icon git-icon" />,
       };
-    case 'GIHUB':
+    case 'GITLAB':
+      return {
+        url: `https://gitlab.com/${orgName}/${repoName}`,
+        icon: <GitlabOutlined className="repo-action-icon git-icon" />,
+      };
+    case 'AZUREDEVOPS':
+      return {
+        url: `https://dev.azure.com/${orgName}/_git/${repoName}`,
+        icon: <AzureOutlined className="repo-action-icon git-icon" />,
+      };
+    case 'GITHUB':
     default:
       return {
         url: `https://github.com/${orgName}/${repoName}`,
@@ -65,7 +74,7 @@ export const MainNavs: React.FC = () => {
         })
         .catch((err) => console.error(err));
     }
-  }, [orgName, repoName, showRepoNav]);
+  }, [orgName, repoName, showRepoNav, vendor]);
 
   const handleRouteChange = () => {
     navigate(`/profile/upgrade-plan?accept_payment=${orgName}/${repoName}`);
@@ -153,7 +162,7 @@ export const MainNavs: React.FC = () => {
           )}
 
           {repo && (
-            <BaseTooltip placement="bottom" title={t('dashboard.gitUrl')} color={theme.primary}>
+            <BaseTooltip placement="bottom" title={`${vendor || 'Git'} Repository`} color={theme.primary}>
               <BaseButton
                 type="text"
                 href={getVendorDetails(vendor || '', orgName || '', repoName || '').url}
