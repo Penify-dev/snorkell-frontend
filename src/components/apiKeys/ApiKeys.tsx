@@ -112,8 +112,8 @@ export const ApiKeys: React.FC<ApiKeysProps> = ({ searchTerm = '', onCreateClick
       <BaseCol xs={24} lg={17}>
         <BaseRow gutter={[0, 16]}>
           <BaseCol span={24} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-            <Title level={5} style={{ margin: 0 }}>
-              <KeyOutlined style={{ marginRight: '8px' }} />
+            <Title level={5} style={{ margin: 0, fontSize: '15px' }}>
+              <KeyOutlined style={{ marginRight: '6px' }} />
               {t('apiKeys.yourKeys')}
             </Title>
             <Segmented

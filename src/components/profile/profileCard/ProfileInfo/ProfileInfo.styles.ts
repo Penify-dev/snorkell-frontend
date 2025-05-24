@@ -47,6 +47,7 @@ export const Title = styled(BaseTypography.Text)`
   font-size: ${({ theme }) => theme.fontSizes.lg};
   font-weight: ${({ theme }) => theme.fontWeights.bold};
   margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
 
   @media only screen and (${media('xl')}) {
     font-size: ${({ theme }) => theme.fontSizes.xxl};
@@ -56,6 +57,7 @@ export const Title = styled(BaseTypography.Text)`
 
 export const Subtitle = styled(BaseTypography.Text)`
   margin-bottom: 2rem;
+  letter-spacing: -0.005em;
 
   @media only screen and (${media('xl')}) {
     font-weight: ${({ theme }) => theme.fontWeights.semibold};
@@ -86,6 +88,7 @@ export const FullnessLine = styled.div<FullnessLineProps>`
   width: ${(props) => props.width}%;
   background: ${({ theme }) => `linear-gradient(90deg, ${theme.warning} 0%, ${theme.error} 100%)`};
   color: ${({ theme }) => theme.textSecondary};
+  font-weight: ${({ theme }) => theme.fontWeights.medium};
 
   @media only screen and (${media('xl')}) {
     font-size: ${({ theme }) => theme.fontSizes.md};

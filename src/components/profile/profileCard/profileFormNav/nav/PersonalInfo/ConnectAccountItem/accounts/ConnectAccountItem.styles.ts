@@ -6,20 +6,21 @@ import { media } from '@app/utils/utils';
 
 interface CardInternalProps {
   $img: string;
+  $isCompact?: boolean;
 }
 
-export const AccountImage = styled.img`
+export const AccountImage = styled.img<{ $isCompact?: boolean }>`
   animation: imgOut 0.5s;
   width: 100%;
-  height: 120px;
+  height: ${props => props.$isCompact ? '90px' : '120px'};
   object-fit: cover;
   border-top-left-radius: ${({ theme }) => theme.borderRadius};
   border-top-right-radius: ${({ theme }) => theme.borderRadius};
 `;
 
-export const AccountInfo = styled.div`
+export const AccountInfo = styled.div<{ $isCompact?: boolean }>`
   position: relative;
-  padding: 2rem 1.25rem 1.5rem;
+  padding: ${props => props.$isCompact ? '1.5rem 1rem 1rem' : '2rem 1.25rem 1.5rem'};
 `;
 
 export const InfoRow = styled.div`
@@ -41,19 +42,19 @@ export const Title = styled(BaseTypography.Title)`
   }
 `;
 
-export const IconAvatarWrapper = styled.div`
+export const IconAvatarWrapper = styled.div<{ $isCompact?: boolean }>`
   transition: all 0.5s ease;
   position: absolute;
-  top: -45px;
+  top: ${props => props.$isCompact ? '-35px' : '-45px'};
   border-radius: 50%;
 `;
 
-export const ConnectButton = styled(BaseButton)`
+export const ConnectButton = styled(BaseButton)<{ $isCompact?: boolean }>`
   transition: all 0.5s ease;
   position: absolute;
-  top: 40px;
-  right: 40px;
-  padding: 10px 14px;
+  top: ${props => props.$isCompact ? '30px' : '40px'};
+  right: ${props => props.$isCompact ? '30px' : '40px'};
+  padding: ${props => props.$isCompact ? '8px 12px' : '10px 14px'};
   font-size: ${({ theme }) => theme.fontSizes.md};
   border-style: solid;
 `;

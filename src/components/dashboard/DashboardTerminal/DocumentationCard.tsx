@@ -31,6 +31,8 @@ import CustomTerminal, { MessageType, TerminalMessage } from './CustomTerminal';
 import { v4 as uuidv4 } from 'uuid';
 import DocstringStyleModal from './DocstringStyleModal';
 import ArchConfigModal from './ArchConfigModal';
+import { checkAzurePAT } from '@app/api/azure.api';
+import AzurePATModal from '../AzurePATModal/AzurePATModal';
 
 const { Text } = Typography;
 
@@ -233,6 +235,10 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   // Controls the "premium required" modal
   const [premiumModalVisible, setPremiumModalVisible] = useState(false);
   const [currency, setCurrency] = useState('USD');
+  
+  // Controls the Azure PAT modal
+  const [azurePATModalVisible, setAzurePATModalVisible] = useState(false);
+  const [isPATValidationPending, setPATValidationPending] = useState(false);
 
   const analysisDashboardHelperKey = `hideAnalysisDashboardHelper.docgen.${repoName}.${orgName}`;
   const analysisDashboardHelperValue = localStorage.getItem(analysisDashboardHelperKey);
@@ -271,50 +277,11 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
   }, [orgName, repoName, docType, analysisDashboardHelperValue]);
 
 
-  // The actual doc generation call
-  const startDocGeneration = useCallback(() => {
-    // For 'repo' docType, show the docstring style modal first
-    if (docType === 'repo') {
-      setLoading(true);
-      // Fetch languages in the repository
-      fetchRepositoryLanguages()
-        .then(() => {
-          setLoading(false);
-          setDocstringModalVisible(true);
-        });
-    } else if (docType === 'arch') {
-      // For 'arch' docType, show the architecture config modal
-      setArchConfigModalVisible(true);
-    }
-     else {
-      // For other docTypes, proceed directly with generation
-      proceedWithDocGeneration();
-    }
-  }, [docType, orgName, repoName]);
-
-  // Handle user click for doc generation
-  const triggerDocStringGen = useCallback(() => {
-    // Show loading state when button is clicked
-    
-
-    console.log('Starting doc generation...');
-    
-    if (requiresPremiumAccess) {
-      console.log('Starting doc generation... 1');
-      setPremiumModalVisible(true);
-    } else {
-      console.log('Starting doc generation... 2');
-      setLoading(true);
-      startDocGeneration();
-    }
-  }, [requiresPremiumAccess, startDocGeneration]);
-
   // Helper to add new messages to the terminal
   const addMessage = (content: string, type: MessageType = MessageType.INFO, timeS: Date = new Date()) => {
     const newMessage: TerminalMessage = {
       content,
       type,
-
       timestamp: timeS,
       id: uuidv4(),
       lroJobId: lroJobId,
@@ -332,6 +299,115 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     setTerminalMessages([]);
   };
   
+  // fetchRepositoryLanguages function removed to fix circular dependency
+
+  // Actually starts the documentation generation process
+  const proceedWithDocGeneration = useCallback((styleGuide?: DocStyleGuide, archConfig?: ArchDocConfig) => {
+    // Set the localStorage flag to hide the documentation helper
+    localStorage.setItem(analysisDashboardHelperKey, 'true');
+    
+    initTerminalData();
+    setIsStarted({ message: '', inProgress: true, percentage: 0 });
+    
+    addMessage('Starting documentation generation...', MessageType.SYSTEM);
+    addMessage(`Repository: ${orgName}/${repoName}`, MessageType.INFO);
+    addMessage(`Documentation type: ${docType}`, MessageType.INFO);
+    
+    // If styleGuide is provided, add info about selected styles
+    if (styleGuide && Object.keys(styleGuide.language).length > 0) {
+      addMessage('Using custom docstring styles:', MessageType.INFO);
+      Object.entries(styleGuide.language).forEach(([lang, config]) => {
+        addMessage(`  ${lang}: ${config.docstringStyle} (max length: ${config.maxDocStringLength})`, MessageType.INFO);
+      });
+    }
+    
+    addMessage('Initializing...', MessageType.COMMAND);
+    
+    triggerDocGen(orgName, repoName, vendor,  docType, styleGuide, archConfig)
+      .then((response) => {
+        notification.success({ message: response.message });
+        
+        setLroJobId(response.lroJobId);
+        setIsTerminalOpen(true);
+        
+        setIsStarted({ message: '', inProgress: true, percentage: 0 });
+        // Hide loading overlay once generation starts
+        setLoading(false);
+      })
+      .catch((err) => {
+        notification.error({ message: err });
+        setIsStarted({ message: '', inProgress: false, percentage: 0 });
+        setLroJobId('');
+        addMessage(`Error: ${err}`, MessageType.ERROR);
+        // Hide loading overlay on error
+        setLoading(false);
+      });
+  }, [orgName, repoName, vendor, docType, analysisDashboardHelperKey, notification, addMessage]);
+
+  // The actual doc generation call
+  const startDocGeneration = useCallback(() => {
+    // For 'repo' docType, show the docstring style modal first
+    if (docType === 'repo') {
+      setLoading(true);
+      
+      // Directly use getLanguage instead of fetchRepositoryLanguages to avoid circular dependency
+      getLanguage(orgName, repoName, vendor)
+        .then((languages) => {
+          setRepoLanguages(languages);
+          setLoading(false);
+          setDocstringModalVisible(true);
+        })
+        .catch((error) => {
+          console.error('Failed to fetch repository languages:', error);
+          notification.error({ message: 'Failed to fetch repository languages' });
+          setLoading(false);
+        });
+    } else if (docType === 'arch') {
+      // For 'arch' docType, show the architecture config modal
+      setArchConfigModalVisible(true);
+    }
+     else {
+      // For other docTypes, proceed directly with generation
+      proceedWithDocGeneration();
+    }
+  }, [docType, orgName, repoName, vendor, notification, setLoading, setRepoLanguages, setDocstringModalVisible, setArchConfigModalVisible, proceedWithDocGeneration]);
+
+  // Handle user click for doc generation
+  const triggerDocStringGen = useCallback(() => {
+    // Show loading state when button is clicked
+    console.log('Starting doc generation...');
+    
+    if (requiresPremiumAccess) {
+      console.log('Starting doc generation... 1');
+      setPremiumModalVisible(true);
+    } else {
+      // Check if this is an Azure DevOps repository
+      if (vendor === 'AZUREDEVOPS') {
+        console.log('Azure DevOps repository detected, checking PAT validity...');
+        setLoading(true);
+        setPATValidationPending(true);
+        
+        // Check if the Azure DevOps PAT is valid
+        checkAzurePAT(orgName)
+          .then(() => {
+            console.log('Azure PAT is valid, proceeding with doc generation');
+            setPATValidationPending(false);
+            startDocGeneration();
+            
+          })
+          .catch(() => {
+            console.log('Azure PAT is missing or invalid, showing PAT modal');
+            setLoading(false);
+            setAzurePATModalVisible(true);
+          });
+      } else {
+        console.log('Starting doc generation... 2');
+        setLoading(true);
+        startDocGeneration();
+      }
+    }
+  }, [requiresPremiumAccess, startDocGeneration, vendor, notification, setLoading, setAzurePATModalVisible, setPATValidationPending]);
+
   useEffect(() => {
     exchangeRateApi()
       .then((data) => {
@@ -362,7 +438,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
 
   // Modal button handlers
   const handleBuyPro = () => {
-    window.open(`/profile/payments?accept_payment=${orgName}/${repoName}`, '_blank', 'noopener,noreferrer');
+    window.open(`/profile/upgrade-plan?accept_payment=${orgName}/${repoName}`, '_blank', 'noopener,noreferrer');
   };
 
   useEffect(() => {
@@ -454,21 +530,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     );
   };
 
-  // Function to fetch languages used in the repository
-  const fetchRepositoryLanguages = useCallback(async () => {
-    if (!orgName || !repoName) return;
-    
-    setIsLoadingLanguages(true);
-    try {
-      const languages = await getLanguage(orgName, repoName, vendor);
-      setRepoLanguages(languages);
-    } catch (error) {
-      console.error('Failed to fetch repository languages:', error);
-      notification.error({ message: 'Failed to fetch repository languages' });
-    } finally {
-      setIsLoadingLanguages(false);
-    }
-  }, [orgName, repoName, notification]);
+  // Handle docstring style selection
 
   // Handle docstring style selection
   const handleDocstringStyleConfirm = (styleGuide: DocStyleGuide) => {
@@ -498,48 +560,20 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
     setLoading(false);
   };
 
-  // Actually starts the documentation generation process
-  const proceedWithDocGeneration = useCallback((styleGuide?: DocStyleGuide, archConfig?: ArchDocConfig) => {
-    // Set the localStorage flag to hide the documentation helper
-    localStorage.setItem(analysisDashboardHelperKey, 'true');
-    
-    initTerminalData();
-    setIsStarted({ message: '', inProgress: true, percentage: 0 });
-    
-    addMessage('Starting documentation generation...', MessageType.SYSTEM);
-    addMessage(`Repository: ${orgName}/${repoName}`, MessageType.INFO);
-    addMessage(`Documentation type: ${docType}`, MessageType.INFO);
-    
-    // If styleGuide is provided, add info about selected styles
-    if (styleGuide && Object.keys(styleGuide.language).length > 0) {
-      addMessage('Using custom docstring styles:', MessageType.INFO);
-      Object.entries(styleGuide.language).forEach(([lang, config]) => {
-        addMessage(`  ${lang}: ${config.docstringStyle} (max length: ${config.maxDocStringLength})`, MessageType.INFO);
-      });
-    }
-    
-    addMessage('Initializing...', MessageType.COMMAND);
-    
-    triggerDocGen(orgName, repoName, vendor,  docType, styleGuide, archConfig)
-      .then((response) => {
-        notification.success({ message: response.message });
-        
-        setLroJobId(response.lroJobId);
-        setIsTerminalOpen(true);
-        
-        setIsStarted({ message: '', inProgress: true, percentage: 0 });
-        // Hide loading overlay once generation starts
-        setLoading(false);
-      })
-      .catch((err) => {
-        notification.error({ message: err });
-        setIsStarted({ message: '', inProgress: false, percentage: 0 });
-        setLroJobId('');
-        addMessage(`Error: ${err}`, MessageType.ERROR);
-        // Hide loading overlay on error
-        setLoading(false);
-      });
-  }, [orgName, repoName, docType, analysisDashboardHelperKey, notification]);
+  // Handle the PAT modal submission
+  const handlePATSubmitSuccess = useCallback(() => {
+    setAzurePATModalVisible(false);
+    setLoading(true);
+    setPATValidationPending(false);
+    startDocGeneration();
+  }, [startDocGeneration]);
+
+  // Handle PAT modal cancellation
+  const handlePATModalCancel = useCallback(() => {
+    setAzurePATModalVisible(false);
+    setPATValidationPending(false);
+    setLoading(false); // Also reset the main loading state
+  }, []);
 
   return (
     <>
@@ -685,6 +719,14 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
         onCancel={handleArchConfigModalCancel}
         onConfirm={handleArchConfigConfirm}
         loading={isLoading}
+      />
+      
+      {/* Azure DevOps PAT Modal */}
+      <AzurePATModal
+        visible={azurePATModalVisible}
+        onCancel={handlePATModalCancel}
+        onPATSubmit={handlePATSubmitSuccess}
+        loading={isPATValidationPending}
       />
     </EnhancedCard>
     </>

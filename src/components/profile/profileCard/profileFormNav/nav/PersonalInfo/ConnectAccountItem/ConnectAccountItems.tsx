@@ -12,16 +12,20 @@ export const ConnectAccountItems: React.FC = () => {
   const { mobileOnly, isTablet: isTabletOrHigher } = useResponsive();
 
   useEffect(() => {
-    getAllConnectors().then((res) => setConnectors(res));
+    getAllConnectors().then((res) => {
+      // Filter to only show Google connector
+      const googleConnector = res.filter(connector => connector.name === 'google');
+      setConnectors(googleConnector);
+    });
   }, []);
 
   const accountList = useMemo(() => {
     return {
-      mobile: connectors.map((item, index) => <ConnectAccountItem key={index} {...item} />).slice(0, 3),
+      mobile: connectors.map((item, index) => <ConnectAccountItem key={index} {...item} />),
       tablet: connectors.map((item, index) => (
-        <BaseCol key={index} span={12}>
+        <BaseCol key={index} span={8}>
           <div style={{ margin: '0 0.625rem' }}>
-            <ConnectAccountItem {...item} />
+            <ConnectAccountItem {...item} isCompact={true} />
           </div>
         </BaseCol>
       )),

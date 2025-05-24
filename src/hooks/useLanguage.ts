@@ -15,7 +15,14 @@ export const useLanguage = (): { language: LanguageType; setLanguage: (locale: L
       try {
         Dates.setLocale(locale);
         localStorage.setItem('lng', locale);
-        await i18n.changeLanguage(locale);
+        
+        // Check if i18n and changeLanguage are properly initialized before calling
+        if (i18n && typeof i18n.changeLanguage === 'function') {
+          await i18n.changeLanguage(locale);
+        } else {
+          console.warn('i18n.changeLanguage is not available yet');
+        }
+        
         setLanguageState(locale);
       } catch (error) {
         console.error('Error changing language:', error);
@@ -25,7 +32,7 @@ export const useLanguage = (): { language: LanguageType; setLanguage: (locale: L
   );
 
   useEffect(() => {
-    if (i18n && localLanguage) {
+    if (i18n && typeof i18n.changeLanguage === 'function' && localLanguage) {
       handleChangeLanguage(localLanguage);
     }
   }, [handleChangeLanguage, i18n]);

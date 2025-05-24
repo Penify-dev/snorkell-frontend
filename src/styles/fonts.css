@@ -1,0 +1,24 @@
+/* Inter font is loaded via @fontsource/inter in index.tsx */
+
+/* Font smoothing for better rendering across browsers */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Adjust letter spacing for better readability */
+body {
+  letter-spacing: -0.011em;
+}
+
+/* Headings with tighter letter spacing for a more professional look */
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.022em;
+}
+
+/* For code and monospaced content */
+code, pre, .monospace {
+  font-family: 'SF Mono', SFMono-Regular, ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  font-size: 0.9em; /* Slightly smaller than body text */
+}

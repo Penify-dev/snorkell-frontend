@@ -13,14 +13,18 @@ import styled from 'styled-components';
 const { Title, Text } = Typography;
 
 const IconWrapper = styled.div`
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: 12px;
+  margin-right: 10px;
   color: #fff;
+  
+  svg {
+    font-size: 14px;
+  }
 `;
 
 const StyledCard = styled(Card)`
@@ -61,24 +65,25 @@ export const SecurityTips: React.FC = () => {
   return (
     <StyledCard bordered={false}>
       <Space direction="vertical" size="middle" style={{ width: '100%' }}>
-        <Title level={5} style={{ margin: 0 }}>
-          <SecurityScanOutlined style={{ marginRight: 8 }} />
+        <Title level={5} style={{ margin: 0, fontSize: '14px' }}>
+          <SecurityScanOutlined style={{ marginRight: 6, fontSize: '14px' }} />
           {t('apiKeys.securityBestPractices')}
         </Title>
         
         <List
           itemLayout="horizontal"
           dataSource={securityTips}
+          size="small"
           renderItem={item => (
-            <List.Item>
+            <List.Item style={{ padding: '8px 0' }}>
               <List.Item.Meta
                 avatar={
                   <IconWrapper style={{ backgroundColor: item.color }}>
                     {item.icon}
                   </IconWrapper>
                 }
-                title={<Text strong>{item.title}</Text>}
-                description={<Text type="secondary">{item.description}</Text>}
+                title={<Text strong style={{ fontSize: '13px' }}>{item.title}</Text>}
+                description={<Text type="secondary" style={{ fontSize: '11px', lineHeight: '1.4' }}>{item.description}</Text>}
               />
             </List.Item>
           )}

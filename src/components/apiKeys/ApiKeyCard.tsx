@@ -30,15 +30,15 @@ interface ApiKeyCardProps {
 }
 
 const StyledCard = styled(Card)`
-  border-radius: 8px;
+  border-radius: 6px;
   transition: all 0.2s ease;
   
   .ant-card-body {
-    padding: 16px;
+    padding: 12px;
   }
   
   &:hover {
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   }
   
   ${props => !props.data?.isActive && `
@@ -49,11 +49,11 @@ const StyledCard = styled(Card)`
 
 const KeyDisplay = styled.div`
   font-family: monospace;
-  font-size: 15px;
+  font-size: 13px;
   background-color: #f5f5f5;
   border-radius: 4px;
-  padding: 8px 12px;
-  margin: 12px 0;
+  padding: 6px 10px;
+  margin: 10px 0;
   position: relative;
   display: flex;
   align-items: center;
@@ -66,7 +66,7 @@ const KeyDisplay = styled.div`
   }
   
   .key-action {
-    margin-left: 8px;
+    margin-left: 6px;
     flex-shrink: 0;
   }
 `;
@@ -75,16 +75,19 @@ const TimeInfo = styled.div`
   display: flex;
   align-items: center;
   color: #8c8c8c;
-  font-size: 12px;
-  margin-bottom: 4px;
+  font-size: 11px;
+  margin-bottom: 3px;
   
   svg {
-    margin-right: 6px;
+    margin-right: 5px;
   }
 `;
 
 const ActionButton = styled(BaseButton)`
-  margin-right: 8px;
+  margin-right: 6px;
+  font-size: 12px;
+  height: 24px;
+  padding: 0 8px;
   
   &:last-child {
     margin-right: 0;

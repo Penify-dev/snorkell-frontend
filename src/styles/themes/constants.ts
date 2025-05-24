@@ -27,19 +27,19 @@ export const LAYOUT = {
 } as const;
 
 export const FONT_FAMILY = {
-  main: 'Montserrat',
-  secondary: 'Lato',
+  main: 'Inter',
+  secondary: 'system-ui',
 } as const satisfies Partial<NamedIndexes>;
 
 export const FONT_SIZE = {
-  xxs: '0.75rem',
-  xs: '0.875rem',
-  md: '1rem',
-  lg: '1.125rem',
-  xl: '1.25rem',
-  xxl: '1.5rem',
-  xxxl: '1.625rem',
-  xxxxl: '2rem',
+  xxs: '0.75rem',   // 12px
+  xs: '0.875rem',   // 14px
+  md: '1rem',       // 16px
+  lg: '1.125rem',   // 18px
+  xl: '1.25rem',    // 20px
+  xxl: '1.5rem',    // 24px
+  xxxl: '1.75rem',  // 28px
+  xxxxl: '2rem',    // 32px
 } as const satisfies Partial<RelativeSizes>;
 
 export const FONT_WEIGHT = {

@@ -107,6 +107,7 @@
     "forgotPasswordInfo": "Enter your email address and we'll send a verification code to reset your password",
     "incorrectCode": "The entered code is incorrect. Please check and try again.",
     "login": {
+      "azureDevOpsLink": "Continue with AzureDevops",
       "gitlabLink": "Continue with GitLab",
       "bitbucketLink": "Continue with Bitbucket",
       "bitbucketTitle": "Bitbucket",
@@ -168,6 +169,7 @@
     "copied": "Copied to clipboard",
     "copy": "Copy",
     "currency": "Currency",
+    "enterpriseEdition": "Enterprise Edition",
     "docGenChartTitle": "Usage Analytics",
     "firstName": "First Name",
     "generatedLogs": "Doc Generating Logs...",
@@ -421,11 +423,14 @@
   "sidebar": {
     "apiKeys": "API Keys",
     "coupons": "Coupons",
-    "dashboard": "Dashboard",
+    "gitRepositories": "Git Repositories",
     "dashboardMenu": "Repositories",
+    "jobs": "Jobs",
     "payments": "Payments",
-    "profilePage": "Profile Page",
-    "title": "Penify"
+    "profilePage": "Mein Profil",
+    "title": "Penify",
+    "upgrade": "Plan Upgraden",
+    "userSection": "Mein Konto"
   },
   "time": {
     "annually": "Annually",

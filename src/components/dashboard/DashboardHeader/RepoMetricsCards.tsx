@@ -12,6 +12,8 @@ import {
 import { AnalysisReport, BasicFunctionDocAnalysis, GitAppUsageType, FunctionDetail } from '@app/api/git.api';
 import { triggerAnalysisRepo, getAdvancedRepoAnalysisDetails, getAnalysisRepoStatus, terminateJob } from '@app/api/docgen.api';
 import DocumentationMetricsModal from './DocumentationMetricsModal';
+import { checkAzurePAT } from '@app/api/azure.api';
+import AzurePATModal from '../AzurePATModal/AzurePATModal';
 import OutdatedDocsModal from './OutdatedDocsModal'; // Import the OutdatedDocsModal
 import ReadmeAnalysisModal from './ReadmeAnalysisModal'; // Import the new ReadmeAnalysisModal
 import CustomTerminal, { MessageType, TerminalMessage } from '../DashboardTerminal/CustomTerminal';
@@ -73,6 +75,14 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
   const [isTerminalVisible, setIsTerminalVisible] = useState(false);
   const [terminalMessages, setTerminalMessages] = useState<TerminalMessage[]>([]);
   const [currentAnalysisType, setCurrentAnalysisType] = useState<string>("");
+
+  // Azure PAT modal state
+  const [azurePATModalVisible, setAzurePATModalVisible] = useState(false);
+  const [pendingAnalysis, setPendingAnalysis] = useState<{
+    setIsAnalyzing: React.Dispatch<React.SetStateAction<boolean>>;
+    hasReportAnalysis: React.Dispatch<React.SetStateAction<boolean>>;
+    analysisType?: string;
+  } | null>(null);
 
   // Use state for metrics instead of variables
   const [totalFunctions, setTotalFunctions] = useState(-1);
@@ -175,6 +185,38 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
     addTerminalMessage(`Analysis Type: ${analysisType || "coverage"}`, MessageType.INFO);
 
     try {
+      // Check if this is an Azure DevOps repository
+      if (vendor === 'AZURE') {
+        addTerminalMessage(`Checking Azure DevOps credentials...`, MessageType.INFO);
+        
+        try {
+          // Check if the Azure DevOps PAT is valid
+          const patResponse = await checkAzurePAT();
+          
+          if (!patResponse.isValid) {
+            // Store the current analysis request for resuming after PAT is provided
+            setPendingAnalysis({
+              setIsAnalyzing,
+              hasReportAnalysis,
+              analysisType
+            });
+            
+            // Show PAT input modal
+            setAzurePATModalVisible(true);
+            
+            addTerminalMessage(`Azure DevOps Personal Access Token required`, MessageType.WARNING);
+            return;
+          }
+          
+          addTerminalMessage(`Azure DevOps credentials validated`, MessageType.SUCCESS);
+        } catch (patError) {
+          console.error('Error checking Azure PAT:', patError);
+          addTerminalMessage(`Error checking Azure credentials: ${patError}`, MessageType.ERROR);
+          setIsAnalyzing(false);
+          return;
+        }
+      }
+      
       addTerminalMessage(`Triggering analysis...`, MessageType.INFO);
       const response = await triggerAnalysisRepo(orgName, repoName, vendor, analysisType);
       setLroJobId(response.lroJobId);
@@ -326,6 +368,36 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
         setIsReadMeAnalyzing(false);
       }
     
+    }
+  };
+
+  // Handle PAT modal submission success
+  const handlePATSubmitSuccess = () => {
+    setAzurePATModalVisible(false);
+    
+    // Resume the pending analysis if there is one
+    if (pendingAnalysis) {
+      runAnalysis(
+        pendingAnalysis.setIsAnalyzing,
+        pendingAnalysis.hasReportAnalysis,
+        pendingAnalysis.analysisType
+      );
+      
+      // Clear the pending analysis
+      setPendingAnalysis(null);
+    }
+  };
+  
+  // Handle PAT modal cancellation
+  const handlePATModalCancel = () => {
+    setAzurePATModalVisible(false);
+    
+    // If there was a pending analysis, mark it as not analyzing anymore
+    if (pendingAnalysis) {
+      pendingAnalysis.setIsAnalyzing(false);
+      setPendingAnalysis(null);
+      
+      addTerminalMessage(`Analysis cancelled: Azure DevOps credentials required`, MessageType.ERROR);
     }
   };
 
@@ -658,6 +730,13 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
         vendor={repoDetails.vendor}
         statusCheckFn={getAnalysisRepoStatus}
         onStatusUpdate={handleStatusUpdate} // Add the new status update handler
+      />
+
+      {/* Azure PAT Modal */}
+      <AzurePATModal
+        visible={azurePATModalVisible}
+        onPATSubmit={handlePATSubmitSuccess}
+        onCancel={handlePATModalCancel}
       />
     </>
   );

@@ -5,19 +5,19 @@ import { ThemeProvider } from 'styled-components';
 import deDe from 'antd/lib/locale/de_DE';
 import enUS from 'antd/lib/locale/en_US';
 import GlobalStyle from './styles/GlobalStyle';
-import 'typeface-montserrat';
-import 'typeface-lato';
 import { AppRouter } from './components/router/AppRouter';
 import { useLanguage } from './hooks/useLanguage';
 import { useThemeWatcher } from './hooks/useThemeWatcher';
 import { useAppDispatch, useAppSelector } from './hooks/reduxHooks';
 import { themeObject } from './styles/themes/themeVariables';
 import { getThemeConfig } from './styles/themeConfig';
+import { getAntdTypographyOverrides } from './styles/antdTypographyOverrides';
 import { trackClicks } from './config/mixpanel';
 import { trackGAClicks } from './config/ga';
 import { AppTutorial } from './components/tutorial/AppTutorial';
 import { reloadUserProfile } from './api/user.api';
-import { doUpdateUserProfile, setUser } from './store/slices/userSlice';
+import { setUser } from './store/slices/userSlice';
+import { I18nInitializer } from './components/common/I18nInitializer';
 
 const App: React.FC = () => {
   const { language } = useLanguage();
@@ -38,14 +38,14 @@ const App: React.FC = () => {
     console.log('User:');
 
     reloadUserProfile().then((data) => {
-      dispatch(setUser(data));
+      setUser(data);
     });
       
     const tutorialShown = localStorage.getItem('showTutorial');
     if (!tutorialShown) {
       setShowTutorial(true);
     }
-  }, [dispatch]);
+  }, [dispatch, user]);
 
   const handleTutorialClose = () => {
     setShowTutorial(false);
@@ -72,10 +72,18 @@ const App: React.FC = () => {
       <meta name="theme-color" content={currentTheme.primary} />
       <GlobalStyle />
       <HelmetProvider>
-        <ConfigProvider theme={themeConfig} locale={language === 'en' ? enUS : deDe}>
+        <ConfigProvider 
+          theme={{
+            ...themeConfig,
+            ...getAntdTypographyOverrides()
+          }} 
+          locale={language === 'en' ? enUS : deDe}
+        >
           <FeedbackProvider>
-            <AppRouter />
-            <AppTutorial isOpen={showTutorial} onClose={handleTutorialClose} />
+            <I18nInitializer>
+              <AppRouter />
+              <AppTutorial isOpen={showTutorial} onClose={handleTutorialClose} />
+            </I18nInitializer>
           </FeedbackProvider>
         </ConfigProvider>
       </HelmetProvider>

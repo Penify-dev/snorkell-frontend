@@ -18,6 +18,8 @@ const pathToBreadcrumbMap: Record<string, string> = {
   '/profile/personal-info': 'Account',
   '/profile/security-settings': 'Security Settings',
   '/profile/payments': 'Payments',
+  '/profile/upgrade-plan': 'Upgrade Plan',
+  '/profile/transactions': 'Transactions',
   '/redeem-coupon': 'Coupons',
 };
 
@@ -66,7 +68,7 @@ export const MainNavs: React.FC = () => {
   }, [orgName, repoName, showRepoNav]);
 
   const handleRouteChange = () => {
-    navigate(`/profile/payments?accept_payment=${orgName}/${repoName}`);
+    navigate(`/profile/upgrade-plan?accept_payment=${orgName}/${repoName}`);
   };
 
   const breadcrumbItems = useMemo(() => {

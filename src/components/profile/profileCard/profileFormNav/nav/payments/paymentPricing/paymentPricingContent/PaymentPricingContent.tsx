@@ -87,7 +87,7 @@ export const PaymentPricingContent: React.FC<PaymentContentProps> = ({
     if (openCheckoutModel && redirectToPayment) {
       setIsCheckoutModalOpen(true);
     }
-  }, [redirectToPayment]);
+  }, [redirectToPayment, planNameFromUrl, planName]);
 
   const providerValues = {
     isCheckoutModelOpen,
@@ -114,7 +114,7 @@ export const PaymentPricingContent: React.FC<PaymentContentProps> = ({
 
   return (
     <PaymentContext.Provider value={{ ...providerValues }}>
-      <BaseCol span={24} md={12} xxl={8}>
+      <BaseCol span={24} sm={12} md={8} lg={8}>
         <PlanCheckoutModal />
         <PlanPricingCard />
       </BaseCol>

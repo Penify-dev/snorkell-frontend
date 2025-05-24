@@ -117,6 +117,7 @@
     "forgotPasswordInfo": "Enter your email address and we'll send a verification code to reset your password",
     "incorrectCode": "The entered code is incorrect. Please check and try again.",
     "login": {
+      "azureDevOpsLink": "Continue with AzureDevops",
       "gitlabLink": "Continue with GitLab",
       "bitbucketLink": "Continue with Bitbucket",
       "bitbucketTitle": "Bitbucket",
@@ -191,7 +192,8 @@
     "serverError": "Server Error",
     "serverErrorMsg": "Internal server error",
     "subscription": "Subscriptions",
-    "verify": "Verify"
+    "verify": "Verify",
+    "enterpriseEdition": "Enterprise Edition"
   },
   "coupons": {
     "amazonPay": "Amazon Pay",
@@ -423,7 +425,9 @@
     "nav": {
       "payment": "Payments",
       "personalInfo": "Personal Info",
-      "security": "Security Settings"
+      "security": "Security Settings",
+      "upgradePlan": "Upgrade Plan",
+      "transactions": "Transactions"
     },
     "success": "Success",
     "title": "Profile"
@@ -431,12 +435,14 @@
   "sidebar": {
     "apiKeys": "API Keys",
     "coupons": "Coupons",
-    "dashboard": "Dashboard",
+    "gitRepositories": "Git Repositories",
     "dashboardMenu": "Repositories",
     "jobs": "Jobs",
     "payments": "Payments",
-    "profilePage": "Profile Page",
-    "title": "Penify"
+    "profilePage": "My Profile",
+    "title": "Penify",
+    "upgrade": "Upgrade Plan",
+    "userSection": "My Account"
   },
   "time": {
     "annually": "Annually",

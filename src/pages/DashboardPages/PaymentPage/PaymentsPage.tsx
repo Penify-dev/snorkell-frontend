@@ -1,17 +1,19 @@
-import React from 'react';
-import { useTranslation } from 'react-i18next';
-import { PageTitle } from '@app/components/common/PageTitle/PageTitle';
-import { Payments } from '@app/components/profile/profileCard/profileFormNav/nav/payments/Payments';
+import React, { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 
+/**
+ * The PaymentsPage component is now deprecated and redirects users to the new UpgradePlanPage.
+ */
 const PaymentsPage: React.FC = () => {
-  const { t } = useTranslation();
-
-  return (
-    <>
-      <PageTitle>{t('profilePage.nav.payment')}</PageTitle>
-      <Payments />
-    </>
-  );
+  const navigate = useNavigate();
+  
+  // Redirect to UpgradePlanPage
+  useEffect(() => {
+    navigate('/profile/upgrade-plan', { replace: true });
+  }, [navigate]);
+  
+  // This component doesn't render anything as it redirects
+  return null;
 };
 
 export default PaymentsPage;
