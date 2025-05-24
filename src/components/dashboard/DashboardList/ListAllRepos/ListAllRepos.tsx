@@ -22,6 +22,15 @@ interface GroupedReposType {
   [key: string]: GitAppUsageType[];
 }
 
+/**
+ * React functional component to display an empty repositories message and handle app installations.
+ *
+ * This component manages the installation process for BitBucket, GitLab, and Azure DevOps apps. It includes state management for modal visibility,
+ * terminal messages, installation status, and type. The component handles installation start by connecting to a streaming endpoint using EventSource,
+ * displaying real-time messages, and managing errors. It also provides UI elements for selecting the integration platform and closing the installation modal.
+ *
+ * @returns A React functional component.
+ */
 const EmptyReposMessage: React.FC = () => {
   // BitBucket and GitLab App installation modal state
   const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
@@ -46,6 +55,9 @@ const EmptyReposMessage: React.FC = () => {
   };
   
   // Function to handle Azure DevOps App installation
+  /**
+   * Handles Azure DevOps installation by setting type and starting the process.
+   */
   const handleAzureDevopsInstall = () => {
     if (isInstalling) return; // Prevent multiple calls
     setInstallationType('azure');
@@ -53,6 +65,15 @@ const EmptyReposMessage: React.FC = () => {
   };
 
   // Common installation function
+  /**
+   * Initiates the installation process for a specified vendor application.
+   *
+   * This function handles the installation process by connecting to the server,
+   * managing authentication, and listening for events to update the terminal messages.
+   * It sets various state flags to indicate the progress and status of the installation.
+   *
+   * @param vendor - The vendor type for which the installation is being initiated ('bitbucket', 'gitlab', or 'azure').
+   */
   const startInstallation = (vendor: 'bitbucket' | 'gitlab' | 'azure') => {
     setIsInstalling(true);
     setIsModalVisible(true);
@@ -296,6 +317,21 @@ const EmptyReposMessage: React.FC = () => {
   );
 };
 
+/**
+ * A React component that lists all repositories fetched from the GitAppUsage API.
+ *
+ * This component handles fetching repository data, filtering it by vendor, and displaying it in an organized manner grouped by organization. It also provides functionality to view usage details of individual repositories and supports connecting more vendors.
+ *
+ * The main steps include:
+ * 1. Fetching repository data using the `getGitAppUsage` function.
+ * 2. Setting up state for repositories, loading status, selected vendor, and vendor options.
+ * 3. Filtering and grouping the fetched repositories based on the selected vendor and organization name.
+ * 4. Rendering a loading spinner while fetching data.
+ * 5. Displaying an empty message if no repositories are found after filtering.
+ * 6. Providing UI elements for searching, connecting more vendors, and selecting vendors.
+ *
+ * @returns A React component that renders a list of repositories with additional controls for interaction and organization.
+ */
 export const ListAllRepos: React.FC = () => {
   const navigate = useNavigate();
 
