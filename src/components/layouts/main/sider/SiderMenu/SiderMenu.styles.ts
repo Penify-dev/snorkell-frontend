@@ -4,7 +4,7 @@ import { BaseMenu } from '@app/components/common/BaseMenu/BaseMenu';
 export const MainMenuWrapper = styled.div`
   flex: 1;
   overflow-y: auto;
-  padding-top: 12px;
+  padding-top: 8px;
   
   &::-webkit-scrollbar {
     width: 4px;
@@ -42,12 +42,13 @@ export const Menu = styled(BaseMenu)`
     width: 100%;
     display: block;
     color: #E2E8F0 !important;
-    font-weight: 500;
+    font-weight: 400;
+    font-size: 13px;
   }
 
   .ant-menu-item.ant-menu-item-selected {
     background-color: rgba(56, 189, 248, 0.15);
-    font-weight: 600;
+    font-weight: 500;
     color: #ffffff !important;
     position: relative;
     box-sizing: border-box;
@@ -86,19 +87,20 @@ export const Menu = styled(BaseMenu)`
   }
 
   .ant-menu-item {
-    border-radius: 8px;
+    border-radius: 6px;
     transition: all 0.3s ease;
     margin: 4px 10px;
-    padding: 0 14px !important;
-    height: 40px;
-    line-height: 40px;
+    padding: 0 12px !important;
+    height: 36px;
+    line-height: 36px;
     color: #E2E8F0 !important;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.2px;
     text-align: left;
+    font-size: 13px;
     
     .anticon {
-      font-size: 18px;
-      margin-right: 12px;
+      font-size: 16px;
+      margin-right: 8px;
       color: #94A3B8;
       transition: all 0.2s ease;
     }
@@ -120,7 +122,7 @@ export const Menu = styled(BaseMenu)`
     
     // Reset unwanted padding from ant design
     &.ant-menu-item-selected {
-      padding: 0 14px !important;
+      padding: 0 12px !important;
     }
   }
 
@@ -136,10 +138,11 @@ export const Menu = styled(BaseMenu)`
       background: rgba(15, 23, 42, 0.6);
       margin: 2px 10px;
       border-radius: 6px;
-      padding: 0 14px !important;
+      padding: 0 12px !important;
+      font-size: 13px;
       
       .anticon {
-        font-size: 15px;
+        font-size: 14px;
         color: #94A3B8;
       }
 
@@ -157,8 +160,8 @@ export const SectionDivider = styled.div`
   .ant-divider {
     color: #64748B;
     font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.8px;
+    font-weight: 500;
+    letter-spacing: 0.6px;
     text-transform: uppercase;
     margin: 6px 0;
     
@@ -171,7 +174,7 @@ export const SectionDivider = styled.div`
 
 export const SectionFooter = styled.div`
   margin-top: 12px;
-  padding: 10px;
+  padding: 8px;
   text-align: center;
   font-size: 11px;
   color: #64748B;
@@ -183,6 +186,6 @@ export const SectionFooter = styled.div`
     margin-left: 6px;
     color: #475569;
     font-size: 10px;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
   }
 `;

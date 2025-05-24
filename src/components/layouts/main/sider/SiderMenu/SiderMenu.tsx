@@ -73,7 +73,7 @@ const SiderMenu: React.FC<SiderContentProps> = ({ setCollapsed }) => {
             />
             <Divider 
               style={{ 
-                margin: '4px 16px 16px', 
+                margin: '4px 10px 12px', 
                 borderColor: 'rgba(255, 255, 255, 0.06)',
                 borderWidth: '0.5px' 
               }} 

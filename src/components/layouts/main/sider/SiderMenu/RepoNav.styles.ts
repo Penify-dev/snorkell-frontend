@@ -2,14 +2,14 @@ import styled, { css } from 'styled-components';
 
 export const RepoSectionContainer = styled.div`
   margin: 0 0 8px 0;
-  padding: 2px 0;
+  padding: 0;
 `;
 
 export const RepoHeader = styled.div`
   display: flex;
   align-items: center;
-  padding: 8px 16px;
-  border-radius: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
   margin: 0 10px 8px;
   background-color: rgba(56, 189, 248, 0.1);
   border-left: 3px solid #38BDF8;
@@ -40,8 +40,8 @@ export const RepoInfo = styled.div`
 `;
 
 export const RepoName = styled.div`
-  font-weight: 600;
-  font-size: 14px;
+  font-weight: 500;
+  font-size: 13px;
   color: white;
   white-space: nowrap;
   overflow: hidden;
@@ -49,7 +49,7 @@ export const RepoName = styled.div`
 `;
 
 export const RepoOrg = styled.div`
-  font-size: 12px;
+  font-size: 11px;
   color: #94a3b8;
   white-space: nowrap;
   overflow: hidden;
@@ -69,6 +69,9 @@ export const RepoNavItem = styled.div<{ isActive?: boolean }>`
   margin-bottom: 4px;
   cursor: pointer;
   transition: all 0.2s ease;
+  font-size: 13px;
+  height: 36px;
+  line-height: 20px;
   
   ${props => props.isActive && css`
     background-color: rgba(56, 189, 248, 0.15);
