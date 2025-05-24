@@ -7,14 +7,16 @@ import { VendorDropdown, VendorIconKey, vendorIcon } from '../../common/VendorDr
 import { InnerBaseCard, OuterBaseCard, TransparentCard } from './ListAllRepos.Styles';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
-import { EyeOutlined, GithubOutlined, GitlabOutlined } from '@ant-design/icons';
+import { EyeOutlined, GithubOutlined, GitlabOutlined, CloudOutlined } from '@ant-design/icons';
 import { SearchDropdown } from '../../common/SearchDropdown/SearchDropdown';
 import { Button, Typography, Modal } from 'antd';
+import ConnectMoreVendors from './ConnectMoreVendors';
 import { v4 as uuidv4 } from 'uuid';
 import CustomTerminal, { MessageType, TerminalMessage } from '../../DashboardTerminal/CustomTerminal';
 import EventSourceWithAuth from '@app/utils/EventSourceWithAuth';
 import { readToken } from '@app/services/localStorage.service';
 import { BitBucketOutlined } from '../../common/VendorDropdown/vendorIcons/VendorIcons';
+import './IntegrationButtons.css';
 
 interface GroupedReposType {
   [key: string]: GitAppUsageType[];
@@ -26,7 +28,7 @@ const EmptyReposMessage: React.FC = () => {
   const [terminalMessages, setTerminalMessages] = useState<TerminalMessage[]>([]);
   const [isInstallationComplete, setIsInstallationComplete] = useState<boolean>(false);
   const [isInstalling, setIsInstalling] = useState<boolean>(false);
-  const [installationType, setInstallationType] = useState<'bitbucket' | 'gitlab'>('bitbucket');
+  const [installationType, setInstallationType] = useState<'bitbucket' | 'gitlab' | 'azure'>('bitbucket');
   let eventSourceWithAuth: EventSourceWithAuth | null = null;
 
   // Function to handle BitBucket App installation
@@ -42,16 +44,27 @@ const EmptyReposMessage: React.FC = () => {
     setInstallationType('gitlab');
     startInstallation('gitlab');
   };
+  
+  // Function to handle Azure DevOps App installation
+  const handleAzureDevopsInstall = () => {
+    if (isInstalling) return; // Prevent multiple calls
+    setInstallationType('azure');
+    startInstallation('azure');
+  };
 
   // Common installation function
-  const startInstallation = (vendor: 'bitbucket' | 'gitlab') => {
+  const startInstallation = (vendor: 'bitbucket' | 'gitlab' | 'azure') => {
     setIsInstalling(true);
     setIsModalVisible(true);
     setTerminalMessages([]);
     setIsInstallationComplete(false);
     
     // Initial message
-    addMessage(`Starting ${vendor === 'bitbucket' ? 'BitBucket' : 'GitLab'} App installation...`, MessageType.SYSTEM);
+    let vendorName = 'BitBucket';
+    if (vendor === 'gitlab') vendorName = 'GitLab';
+    if (vendor === 'azure') vendorName = 'Azure DevOps';
+    
+    addMessage(`Starting ${vendorName} App installation...`, MessageType.SYSTEM);
     addMessage('Connecting to server...', MessageType.INFO);
     
     try {
@@ -60,6 +73,8 @@ const EmptyReposMessage: React.FC = () => {
       let url = `${baseUrl}/v2/${vendor}/install`;
       if (vendor === 'gitlab') {
         url = `${baseUrl}/v1/${vendor}/reinstall`;
+      } else if (vendor === 'azure') {
+        url = `${baseUrl}/v1/${vendor}/install`;
       }
       
       
@@ -147,7 +162,7 @@ const EmptyReposMessage: React.FC = () => {
     return () => {
       eventSourceWithAuth?.close(); // <-- Cleanup on component unmount
     };
-  }, []);
+  }, [eventSourceWithAuth]);
 
   return (
     <div style={{
@@ -163,55 +178,86 @@ const EmptyReposMessage: React.FC = () => {
         🔍
       </div>
       
-      <Typography.Title level={2} style={{ marginBottom: '16px' }}>
-        No Repositories Found
+      <Typography.Title level={2} style={{ marginBottom: '16px', fontSize: '32px', fontWeight: 600 }}>
+        Connect Your Repositories
       </Typography.Title>
       
       <div style={{ 
-        fontSize: '16px', 
-        color: 'rgba(0, 0, 0, 0.45)', 
+        fontSize: '17px', 
+        color: 'rgba(0, 0, 0, 0.65)', 
         maxWidth: '600px', 
-        marginBottom: '40px',
+        marginBottom: '45px',
         display: 'flex',
         flexDirection: 'column',
-        gap: '16px'
+        gap: '16px',
+        lineHeight: '1.6'
       }}>
-        <div>To use this feature, you need to install Penify App for your repositories.</div>
-        <div>Connect your GitHub or Bitbucket or GitLab account to get started.</div>
+        <div>To get started with Penify, select a platform to connect your repositories.</div>
+        <div style={{ fontWeight: 500 }}>Choose your preferred integration:</div>
       </div>
       
-      <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', justifyContent: 'center' }}>
-        <Button
-          type="primary"
-          size="large"
-          icon={<GithubOutlined />}
-          href="https://github.com/apps/penify-dev/installations/select_target"
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ height: '48px', padding: '0 24px', fontSize: '16px' }}
+      <div className="integration-grid">
+        <div className={`integration-container ${isInstalling ? 'disabled-integration' : ''}`}>
+          <a 
+            href="https://github.com/apps/penify-dev/installations/select_target"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ textDecoration: 'none' }}
+          >
+            <div className="integration-icon-container github-bg">
+              <GithubOutlined style={{ fontSize: '60px', color: 'white' }} />
+            </div>
+            <div className="integration-label github-color">
+              GitHub
+            </div>
+          </a>
+        </div>
+        
+        <div 
+          className={`integration-container ${isInstalling ? 'disabled-integration' : ''}`}
+          onClick={isInstalling ? undefined : handleBitbucketInstall}
         >
-          Install GitHub App
-        </Button>
-        <Button
-          size="large"
-          onClick={handleBitbucketInstall}
-          style={{ height: '48px', padding: '0 24px', fontSize: '16px' }}
-          disabled={isInstalling} // <-- Disable while installing
+          <div className="integration-icon-container bitbucket-bg">
+            <BitBucketOutlined style={{ fontSize: '60px', color: 'white' }} />
+          </div>
+          <div className="integration-label bitbucket-color">
+            Bitbucket
+          </div>
+        </div>
+        
+        <div 
+          className={`integration-container ${isInstalling ? 'disabled-integration' : ''}`}
+          onClick={isInstalling ? undefined : handleGitlabInstall}
         >
-          <BitBucketOutlined></BitBucketOutlined> Install Bitbucket App
-        </Button>
-        <Button
-          size="large"
-          onClick={handleGitlabInstall}
-          style={{ height: '48px', padding: '0 24px', fontSize: '16px' }}
-          disabled={isInstalling} // <-- Disable while installing
+          <div className="integration-icon-container gitlab-bg">
+            <GitlabOutlined style={{ fontSize: '60px', color: 'white' }} />
+          </div>
+          <div className="integration-label gitlab-color">
+            GitLab
+          </div>
+        </div>
+        
+        <div 
+          className={`integration-container ${isInstalling ? 'disabled-integration' : ''}`}
+          onClick={isInstalling ? undefined : handleAzureDevopsInstall}
         >
-          <GitlabOutlined></GitlabOutlined> Install GitLab App
-        </Button>
+          <div className="integration-icon-container azure-bg">
+            <CloudOutlined style={{ fontSize: '60px', color: 'white' }} />
+          </div>
+          <div className="integration-label azure-color">
+            Azure DevOps
+          </div>
+        </div>
       </div>
 
       <Modal
-        title={`${installationType === 'bitbucket' ? 'BitBucket' : 'GitLab'} App Installation`}
+        title={`${
+          installationType === 'bitbucket' 
+            ? 'BitBucket' 
+            : installationType === 'gitlab' 
+              ? 'GitLab' 
+              : 'Azure DevOps'
+        } App Installation`}
         visible={isModalVisible}
         onCancel={handleCloseModal}
         footer={[
@@ -225,7 +271,13 @@ const EmptyReposMessage: React.FC = () => {
       >
         <CustomTerminal
           messages={terminalMessages}
-          title={`${installationType === 'bitbucket' ? 'BitBucket' : 'GitLab'} App Installation`}
+          title={`${
+            installationType === 'bitbucket' 
+              ? 'BitBucket' 
+              : installationType === 'gitlab' 
+                ? 'GitLab' 
+                : 'Azure DevOps'
+          } App Installation`}
           height="400px"
           onClear={() => setTerminalMessages([])}
           isModal={false}
@@ -325,11 +377,17 @@ export const ListAllRepos: React.FC = () => {
           </div>
         )}
 
-        <VendorDropdown
-          setSelectedVendor={setSelectedVendor}
-          selectedVendor={selectedVendor}
-          vendorOptions={vendorOptions}
-        />
+        <Flex align="center" gap="small">
+          <ConnectMoreVendors 
+            existingVendors={vendorOptions.filter(v => v !== 'All')} 
+            onVendorConnected={fetchRepos} 
+          />
+          <VendorDropdown
+            setSelectedVendor={setSelectedVendor}
+            selectedVendor={selectedVendor}
+            vendorOptions={vendorOptions}
+          />
+        </Flex>
       </Flex>
 
       <BaseRow gutter={[10, 10]}>
