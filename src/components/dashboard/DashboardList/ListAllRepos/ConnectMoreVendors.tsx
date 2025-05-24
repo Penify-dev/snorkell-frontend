@@ -14,6 +14,16 @@ interface ConnectMoreVendorsProps {
   onVendorConnected: () => void;
 }
 
+/**
+ * Connects more vendors by providing a UI to start installations and monitoring their progress.
+ *
+ * This component manages the state of vendor connections, including installation types,
+ * message logging, and event handling for successful, failed, or terminated installations.
+ * It uses EventSource with authentication headers to connect to streaming endpoints for real-time updates.
+ *
+ * @param existingVendors - An array of strings representing vendors already connected.
+ * @param onVendorConnected - A callback function invoked when a vendor installation is complete.
+ */
 const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors, onVendorConnected }) => {
   const [isDrawerVisible, setIsDrawerVisible] = useState(false);
   const [isModalVisible, setIsModalVisible] = useState(false);
@@ -24,6 +34,16 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
   let eventSourceWithAuth: EventSourceWithAuth | null = null;
 
   // Common installation function
+  /**
+   * Initiates the installation process for a specified vendor application.
+   *
+   * This function sets up the necessary state variables, determines the correct API endpoint based on the vendor,
+   * and establishes a connection to the server using EventSource with authentication headers. It handles messages
+   * received during the installation process, updates the terminal messages accordingly, and manages the completion
+   * of the installation. If any errors occur, it logs them and updates the state to reflect the failure.
+   *
+   * @param vendor - The vendor for which the installation is being initiated. Can be 'bitbucket', 'gitlab', or 'azure'.
+   */
   const startInstallation = (vendor: 'bitbucket' | 'gitlab' | 'azure') => {
     setIsInstalling(true);
     setIsModalVisible(true);
@@ -99,6 +119,9 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
   };
 
   // Function to handle BitBucket App installation
+  /**
+   * Handles Bitbucket installation process.
+   */
   const handleBitbucketInstall = () => {
     if (isInstalling) return;
     setInstallationType('bitbucket');
@@ -106,6 +129,9 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
   };
 
   // Function to handle GitLab App installation
+  /**
+   * Handles the GitLab installation process.
+   */
   const handleGitlabInstall = () => {
     if (isInstalling) return;
     setInstallationType('gitlab');
@@ -113,6 +139,9 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
   };
   
   // Function to handle Azure DevOps App installation
+  /**
+   * Handles Azure DevOps installation by setting type and starting the process.
+   */
   const handleAzureDevopsInstall = () => {
     if (isInstalling) return;
     setInstallationType('azure');
@@ -120,6 +149,9 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
   };
   
   // Helper function to add a message to the terminal
+  /**
+   * Adds a message to the terminal with a specified content and type.
+   */
   const addMessage = (content: string, type: MessageType = MessageType.INFO) => {
     const newMessage: TerminalMessage = {
       content,
@@ -132,6 +164,9 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
   };
   
   // Close the terminal modal
+  /**
+   * Closes the modal and stops installation.
+   */
   const handleCloseModal = () => {
     setIsModalVisible(false);
     setIsInstalling(false);
@@ -139,12 +174,18 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
   };
   
   // Function to handle termination
+  /**
+   * Handles the termination of the installation process.
+   */
   const handleTerminate = async () => {
     addMessage('Installation process terminated by user.', MessageType.TERMINATED);
     return { message: 'terminated' };
   };
   
   // Dummy function for status check
+  /**
+   * Returns an object with a status percentage of 0 and an empty messages array.
+   */
   const dummyStatusCheck = async () => {
     return { percentage: 0, messages: [] };
   };
