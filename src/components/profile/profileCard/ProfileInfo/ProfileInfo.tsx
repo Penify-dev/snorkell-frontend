@@ -34,6 +34,15 @@ const countKeys = (obj: { [key: string]: any }): KeyCountResult => {
   return { totalKeys, emptyKeys };
 };
 
+/**
+ * Render profile information component.
+ *
+ * This component displays user profile details such as name, username, and a visual representation of profile completion.
+ * It calculates the percentage of completed profile fields based on provided data and updates the UI accordingly.
+ *
+ * @param props - An object containing `profileData` which includes user profile information.
+ * @returns A React functional component rendering the profile information or null if no data is available.
+ */
 export const ProfileInfo: React.FC<ProfileInfoProps> = ({ profileData }) => {
   const { t } = useTranslation();
 
