@@ -20,7 +20,7 @@ export const CurrencyWrapper = styled.div`
 export const CurrencyTitle = styled.h4`
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--text-main-color);
+  color: ${({ theme }) => theme.heading};
   margin: 0 0 0.75rem 0;
   padding: 0 0.5rem;
 `;
@@ -42,12 +42,12 @@ export const CurrencyOption = styled.div<ActiveProps>`
   border-left: 3px solid transparent;
   
   ${props => props.$isActive && css`
-    background-color: rgba(var(--primary-rgb), 0.08);
-    border-left-color: var(--primary-color);
+    background-color: ${({ theme }) => `rgba(${theme.rgb.primary}, 0.15)`};
+    border-left-color: ${({ theme }) => theme.primary};
   `}
   
   &:hover {
-    background-color: rgba(var(--primary-rgb), 0.05);
+    background-color: ${({ theme }) => `rgba(${theme.rgb.primary}, 0.08)`};
   }
 `;
 
@@ -56,12 +56,16 @@ export const CurrencyRadio = styled.div<SelectedProps>`
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  border: 2px solid ${props => props.$isSelected ? 'var(--primary-color)' : 'var(--border-color)'};
+  border: 2px solid ${props => props.$isSelected 
+    ? ({ theme }) => theme.primary 
+    : ({ theme }) => theme.borderBase};
   display: flex;
   align-items: center;
   justify-content: center;
   margin-right: 12px;
-  background: ${props => props.$isSelected ? 'var(--primary-color)' : 'transparent'};
+  background: ${props => props.$isSelected 
+    ? ({ theme }) => theme.primary
+    : 'transparent'};
   color: white;
   font-size: 0.75rem;
   transition: all 0.2s ease;
@@ -74,10 +78,10 @@ export const CurrencyIconWrapper = styled.div`
   justify-content: center;
   width: 32px;
   height: 32px;
-  background-color: rgba(var(--primary-rgb), 0.1);
+  background-color: ${({ theme }) => `rgba(${theme.rgb.primary}, 0.1)`};
   border-radius: 8px;
   margin-right: 12px;
-  color: var(--primary-color);
+  color: ${({ theme }) => theme.primary};
   
   & span[role='img'] {
     font-size: 1rem;
@@ -94,13 +98,13 @@ export const CurrencyDetail = styled.div`
 export const CurrencyName = styled.span`
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--text-main-color);
+  color: ${({ theme }) => theme.textMain};
 `;
 
 // Currency code styling
 export const CurrencyCode = styled.span`
   font-size: 0.75rem;
-  color: var(--text-light-color);
+  color: ${({ theme }) => theme.textSecondary};
   margin-top: 2px;
 `;
 
