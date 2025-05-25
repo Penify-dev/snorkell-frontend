@@ -65,6 +65,7 @@ const createUserProperties = (user?: UserModel | null) => {
 }
 
 export const trackEvent = (event_name: string, properties?: Dict, user?: UserModel | null) => {
+  
   if (isLocalhost) return;
   try {
     ensureInit();
