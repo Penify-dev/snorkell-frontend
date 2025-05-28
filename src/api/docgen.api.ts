@@ -108,7 +108,7 @@ export const triggerDocGen = (
   archDocConfig?: ArchDocConfig,
 ): Promise<DocGenInitialResponse> => {
   const data = buildDocGenData(orgName, repoName, vendor);
-  const url = `/v1/git/generate/${genType}/doc`;
+  const url = `/v1/git/job/${genType}/start`;
   return httpApi.post<DocGenInitialResponse>(url, { ...data, style_guide: styleGuide, arch_doc_config: archDocConfig }).then(({ data }) => data);
 };
 
@@ -120,14 +120,14 @@ export const getDocGenStatus = (
   lroJobId: string,
 ): Promise<DocGenStatusReponse> => {
   const data = buildDocGenData(orgName, repoName, vendor);
-  const url = `/v1/git/generate/${genType}/doc/status?jobId=${lroJobId}`;
+  const url = `/v1/git/job/${genType}/status?jobId=${lroJobId}`;
   return httpApi.post<DocGenStatusReponse>(url, { ...data }).then(({ data }) => data);
 };
 
 export const terminateJob = (
   lroJobId: string,
 ): Promise<Record<string, string>> => {
-  const url = `/v1/git/lro/${lroJobId}/terminate`;
+  const url = `/v1/git/job/${lroJobId}/terminate`;
   return httpApi.post<Record<string, string>>(url).then(({ data }) => data);
 };
 

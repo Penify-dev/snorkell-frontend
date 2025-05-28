@@ -10,7 +10,7 @@ import {
   CodeOutlined
 } from '@ant-design/icons';
 import { AnalysisReport, BasicFunctionDocAnalysis, GitAppUsageType, FunctionDetail } from '@app/api/git.api';
-import { triggerAnalysisRepo, getAdvancedRepoAnalysisDetails, getAnalysisRepoStatus, terminateJob } from '@app/api/docgen.api';
+import { triggerDocGen, getAdvancedRepoAnalysisDetails, getAnalysisRepoStatus, terminateJob } from '@app/api/docgen.api';
 import DocumentationMetricsModal from './DocumentationMetricsModal';
 import { checkAzurePAT } from '@app/api/azure.api';
 import AzurePATModal from '../AzurePATModal/AzurePATModal';
@@ -218,7 +218,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
       }
       
       addTerminalMessage(`Triggering analysis...`, MessageType.INFO);
-      const response = await triggerAnalysisRepo(orgName, repoName, vendor, analysisType);
+      const response = await triggerDocGen(orgName, repoName, vendor, analysisType || '');
       setLroJobId(response.lroJobId);
       addTerminalMessage(`Analysis triggered successfully`, MessageType.SUCCESS);
     } catch (error) {
