@@ -119,9 +119,8 @@ export const getDocGenStatus = (
   genType: string,
   lroJobId: string,
 ): Promise<DocGenStatusReponse> => {
-  const data = buildDocGenData(orgName, repoName, vendor);
-  const url = `/v1/git/job/${genType}/status?jobId=${lroJobId}`;
-  return httpApi.post<DocGenStatusReponse>(url, { ...data }).then(({ data }) => data);
+  const url = `/v1/git/job/${lroJobId}/status`;
+  return httpApi.get<DocGenStatusReponse>(url).then(({ data }) => data);
 };
 
 export const terminateJob = (
