@@ -10,7 +10,7 @@ import {
   CodeOutlined
 } from '@ant-design/icons';
 import { AnalysisReport, BasicFunctionDocAnalysis, GitAppUsageType, FunctionDetail } from '@app/api/git.api';
-import { triggerDocGen, getAdvancedRepoAnalysisDetails, getAnalysisRepoStatus, terminateJob } from '@app/api/docgen.api';
+import { triggerDocGen, getAdvancedRepoAnalysisDetails, getDocGenStatus, terminateJob } from '@app/api/docgen.api';
 import DocumentationMetricsModal from './DocumentationMetricsModal';
 import { checkAzurePAT } from '@app/api/azure.api';
 import AzurePATModal from '../AzurePATModal/AzurePATModal';
@@ -728,7 +728,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
         orgName={orgName}
         repoName={repoName}
         vendor={repoDetails.vendor}
-        statusCheckFn={getAnalysisRepoStatus}
+        statusCheckFn={getDocGenStatus}
         onStatusUpdate={handleStatusUpdate} // Add the new status update handler
       />
 
