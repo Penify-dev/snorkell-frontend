@@ -93,7 +93,7 @@ const DocumentationInsights: React.FC<DocumentationInsightsProps> = ({ repoDetai
   const [hasData, setHasData] = useState(false);
   
   // Extract data from repoDetails if available
-  const analysisReport = repoDetails?.gitAppMetaData?.analysisReport;
+  const analysisReport = repoDetails?.gitAppAdvancedMetaData?.analysisReport;
   const basicFuncDocAnalysis = analysisReport?.basicFuncDocAnalysis;
   const advancedFuncDocAnalysis = analysisReport?.advancedFuncDocAnalysis;
   const readmeAnalysis = analysisReport?.readmeAnalysis;

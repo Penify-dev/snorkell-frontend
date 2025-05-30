@@ -146,8 +146,8 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
   };
 
   useEffect(() => {
-    if (repoDetails?.gitAppMetaData?.analysisReport) {
-      const report = repoDetails.gitAppMetaData.analysisReport;
+    if (repoDetails?.gitAppAdvancedMetaData?.analysisReport) {
+      const report = repoDetails.gitAppAdvancedMetaData.analysisReport;
       updateMetricsFromReport(report);
       
       if (report.basicFuncDocAnalysis?.totalFunctions > 0) {
@@ -337,13 +337,12 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
       // Update the analysis report with the new data
       const newAnalysisReport = response;
       
-      if(!updatedRepoDetails.gitAppMetaData) {
-        updatedRepoDetails.gitAppMetaData = {
-          siteUrl: '',
+      if(!updatedRepoDetails.gitAppAdvancedMetaData) {
+        updatedRepoDetails.gitAppAdvancedMetaData = {
           analysisReport: {} as AnalysisReport
         };
       }
-      updatedRepoDetails.gitAppMetaData.analysisReport = newAnalysisReport;
+      updatedRepoDetails.gitAppAdvancedMetaData.analysisReport = newAnalysisReport;
       
       // Update the local metrics based on the new report
       updateMetricsFromReport(newAnalysisReport);
@@ -706,7 +705,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
       <ReadmeAnalysisModal
         visible={isReadmeModalVisible}
         onClose={() => setIsReadmeModalVisible(false)}
-        readmeAnalysis={repoDetails?.gitAppMetaData?.analysisReport?.readmeAnalysis}
+        readmeAnalysis={repoDetails?.gitAppAdvancedMetaData?.analysisReport?.readmeAnalysis}
         repoName={repoDetails?.repoName}
         orgName={repoDetails?.organizationName}
         readmeSuggestion={readMeDetails}

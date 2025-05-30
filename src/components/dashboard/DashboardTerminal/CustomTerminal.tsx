@@ -395,8 +395,8 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
                           
                 // Propagate status update to parent component
                 if (onStatusUpdate && gitData) {
-                  if(gitData.gitAppMetaData && gitData.gitAppMetaData.analysisReport) {
-                    onStatusUpdate(100, gitData.gitAppMetaData.analysisReport);
+                  if(gitData.gitAppAdvancedMetaData && gitData.gitAppAdvancedMetaData.analysisReport) {
+                    onStatusUpdate(100, gitData.gitAppAdvancedMetaData.analysisReport);
                   } else {
                     onStatusUpdate(100, undefined);
                   }

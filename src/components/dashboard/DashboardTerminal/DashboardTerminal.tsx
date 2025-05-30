@@ -60,7 +60,7 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
   const user = useAppSelector((state) => state.user.user);
   const { t } = useTranslation();
   let hasAnalysisReport = false;
-  if (repoDetails?.gitAppMetaData?.analysisReport) {
+  if (repoDetails?.gitAppAdvancedMetaData?.analysisReport) {
     hasAnalysisReport = true;
   }
   const [hasRunAnalysis, setHasRunAnalysis] = useState(true);
@@ -84,7 +84,7 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
   if (!user) return null;
 
   // Get language data from repoDetails if available
-  const languageData = repoDetails?.gitAppMetaData?.analysisReport?.programmingLanguages || {};
+  const languageData = repoDetails?.gitAppAdvancedMetaData?.analysisReport?.programmingLanguages || {};
 
   return (
     <TerminalContainer>

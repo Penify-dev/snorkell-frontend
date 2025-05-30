@@ -126,6 +126,11 @@ export type GitAppMetaData = {
   analysisReport: AnalysisReport;
 };
 
+export type GitAppAdvancedMetaData = {
+  analysisReport: AnalysisReport;
+};
+
+
 export enum PlanType {
   FREE = "FREE",
   PREMIUM = "PREMIUM",
@@ -140,11 +145,11 @@ export type GitAppUsageType = {
   vendor: string;
   planType: PlanType;
   gitAppMetaData: GitAppMetaData;
+  gitAppAdvancedMetaData: GitAppAdvancedMetaData;
   isActive: boolean;
   isPrivate: boolean;
   isInstalled: boolean;
   userId: number;
-  full_repo_count: number;
 };
 
 export const getGitAppUsageForRepository = (
