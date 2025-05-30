@@ -88,7 +88,7 @@ const OutdatedDocsModal: React.FC<OutdatedDocsModalProps> = ({
   
   // Filter for outdated and urgent docs
   const outdatedFunctions = functionDetails?.filter(
-    func => func.outdatedStatus?.status === FunctionOutdatedStatusEnum.OUTDATED
+    func => func.outdatedDocstring
   ) || [];
   
   const urgentFunctions = functionDetails?.filter(
@@ -135,7 +135,7 @@ const OutdatedDocsModal: React.FC<OutdatedDocsModalProps> = ({
   
   // Outdated by language chart data
   const outdatedByLanguage = outdatedFunctions.reduce((acc, func) => {
-    const lang = func.languageType;
+    const lang = func.plName;
     acc[lang] = (acc[lang] || 0) + 1;
     return acc;
   }, {} as Record<string, number>);
@@ -236,8 +236,8 @@ const OutdatedDocsModal: React.FC<OutdatedDocsModalProps> = ({
   const outdatedColumns = [
     {
       title: 'Function Name',
-      dataIndex: 'name',
-      key: 'name',
+      dataIndex: 'methodName',
+      key: 'methodName',
       render: (text: string, record: FunctionDetail) => (
         <Tooltip title={record.gitLocation}>
           <Text strong>{text}</Text>
@@ -273,20 +273,20 @@ const OutdatedDocsModal: React.FC<OutdatedDocsModalProps> = ({
     },
     {
       title: 'Language',
-      dataIndex: 'languageType',
+      dataIndex: 'plName',
       key: 'language',
       render: (text: string) => <Tag>{text}</Tag>
     },
     {
       title: 'Issue',
-      dataIndex: 'outdatedStatus',
+      dataIndex: 'outdatedDocstring',
       key: 'issue',
-      render: (status: FunctionDetail['outdatedStatus']) => {
+      render: (status: FunctionDetail['outdatedDocstring'], record: FunctionDetail) => {
         if (!status) return '-';
         return (
-          <Tooltip title={status.explanation}>
+          <Tooltip title={record.suggestedDocstring || 'No suggested docstring'}>
             <Tag icon={<WarningOutlined />} color="warning">
-              {status.grammarError ? 'Grammar Error' : 'Outdated'}
+              {record.grammarError ? 'Grammar Error' : 'Outdated'}
             </Tag>
           </Tooltip>
         );
@@ -377,24 +377,16 @@ const OutdatedDocsModal: React.FC<OutdatedDocsModalProps> = ({
                       </>
                     )}
                     
-                    {record.outdatedStatus?.docstring && (
+                    {record.suggestedDocstring && (
                       <>
                         <Text type="secondary">Suggested Docstring:</Text>
-                        <SuggestedDocBlock>{record.outdatedStatus.docstring}</SuggestedDocBlock>
+                        <SuggestedDocBlock>{record.suggestedDocstring}</SuggestedDocBlock>
                       </>
                     )}
                     
                     <Text type="secondary">Function Code:</Text>
                     <CodeBlock>{record.content}</CodeBlock>
-                    
-                    {record.outdatedStatus?.explanation && (
-                      <>
-                        <Text type="secondary">Issue Explanation:</Text>
-                        <Paragraph style={{ fontSize: 13 }}>
-                          {record.outdatedStatus.explanation}
-                        </Paragraph>
-                      </>
-                    )}
+
                   </div>
                 ),
               }}
@@ -418,18 +410,26 @@ const OutdatedDocsModal: React.FC<OutdatedDocsModalProps> = ({
                         <DocStringBlock>{record.docstring}</DocStringBlock>
                       </>
                     )}
+
+                    {record.suggestedDocstring && (
+                      <>
+                        <Text type="secondary">Suggested Docstring:</Text>
+                        <SuggestedDocBlock>{record.suggestedDocstring}</SuggestedDocBlock>
+                      </>
+                    )}
+                    
                     
                     <Text type="secondary">Function Code:</Text>
                     <CodeBlock>{record.content}</CodeBlock>
                     
-                    {record.outdatedStatus?.explanation && (
+                    {/* {record.suggestedDocstring && (
                       <>
                         <Text type="secondary">Issue Explanation:</Text>
                         <Paragraph style={{ fontSize: 13 }}>
-                          {record.outdatedStatus.explanation}
+                          {record.suggestedDocstring}
                         </Paragraph>
                       </>
-                    )}
+                    )} */}
                   </div>
                 ),
               }}

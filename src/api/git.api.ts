@@ -49,12 +49,6 @@ export enum FunctionOutdatedStatusEnum {
   CURRENT = "CURRENT"
 }
 
-export type FunctionOutdatedResponseSchema = {
-  status: FunctionOutdatedStatusEnum;
-  explanation: string;
-  docstring?: string;
-  grammarError?: boolean;
-}
 
 export type FunctionDetail = {
   name: string;
@@ -69,10 +63,14 @@ export type FunctionDetail = {
   halsteadVolume?: number;
   halsteadDifficulty?: number;
   halsteadEffort?: number;
+  grammarError: boolean;
+  funStartLine: number;
+  funEndLine: number;
+  suggestedDocstring?: string;
   
   complexityCategory?: ComplexityCategory;
-  languageType: string;
-  outdatedStatus?: FunctionOutdatedResponseSchema;
+  plName: string;
+  outdatedDocstring?: boolean;
   urgentDocumentation?: boolean;
   
   hasDocstring: boolean;
