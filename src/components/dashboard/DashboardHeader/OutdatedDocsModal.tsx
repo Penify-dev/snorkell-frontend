@@ -76,6 +76,27 @@ const SuggestedDocBlock = styled.pre`
   word-break: break-all;
 `;
 
+const HoverLink = styled.div`
+  display: none;
+  position: absolute;
+  background: #f0f0f0;
+  border: 1px solid #d9d9d9;
+  padding: 4px 8px;
+  border-radius: 4px;
+  z-index: 1000;
+  margin-top: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  font-size: 12px;
+  
+  .link-container:hover & {
+    display: block;
+  }
+`;
+
+const LinkContainer = styled.div`
+  position: relative;
+`;
+
 const OutdatedDocsModal: React.FC<OutdatedDocsModalProps> = ({
   visible,
   onClose,
@@ -239,11 +260,23 @@ const OutdatedDocsModal: React.FC<OutdatedDocsModalProps> = ({
       dataIndex: 'methodName',
       key: 'methodName',
       render: (text: string, record: FunctionDetail) => (
-        <Tooltip title={record.gitLocation}>
-          <Text strong>{text}</Text>
+        <LinkContainer className="link-container">
+          <a 
+            href={record.gitLocation} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            title="Click to open in new tab"
+          >
+            <Text strong>{text}</Text>
+          </a>
           <br />
           <Text type="secondary">{record.fileName}</Text>
-        </Tooltip>
+          <HoverLink>
+            <a href={record.gitLocation} target="_blank" rel="noopener noreferrer">
+              {record.gitLocation}
+            </a>
+          </HoverLink>
+        </LinkContainer>
       ),
     },
     {
@@ -253,7 +286,7 @@ const OutdatedDocsModal: React.FC<OutdatedDocsModalProps> = ({
       render: (text: ComplexityCategory, record: FunctionDetail) => {
         const color = text === ComplexityCategory.HIGH ? 'red' : 
                     text === ComplexityCategory.MEDIUM ? 'orange' : 'green';
-        return <Tag color={color}>{text}</Tag>;
+        return <><Tag color={color}>{text}</Tag> </>;
       },
       sorter: (a: FunctionDetail, b: FunctionDetail) => {
         const order = { [ComplexityCategory.HIGH]: 3, [ComplexityCategory.MEDIUM]: 2, [ComplexityCategory.LOW]: 1 };
@@ -292,6 +325,21 @@ const OutdatedDocsModal: React.FC<OutdatedDocsModalProps> = ({
         );
       }
     },
+    // {
+    //   title: 'CP',
+    //   dataIndex: 'cyclomaticComplexity',
+    //   key: 'cyclomaticComplexity',
+    //   render: (status: FunctionDetail['cyclomaticComplexity'], record: FunctionDetail) => {
+    //     if (!status) return '-';
+    //     return (
+    //       <Tooltip title={record.suggestedDocstring || 'No suggested docstring'}>
+    //         <Tag icon={<WarningOutlined />} >
+    //           {record.grammarError ? 'Grammar Error' : 'Outdated'}
+    //         </Tag>
+    //       </Tooltip>
+    //     );
+    //   }
+    // },
     {
       title: 'Urgent',
       dataIndex: 'urgentDocumentation',
