@@ -164,7 +164,7 @@ export const getAdvancedRepoAnalysisDetails = (
   analysisType: string,
 ): Promise<FunctionDetail[] | Record<string, string>> => {
   const data = buildDocGenData(orgName, repoName, vendor);
-  const url = `/v1/git/analyze/repo/${analysisType}/details`;
+  const url = `/v1/git/job/${analysisType}/details`;
   
   return httpApi.post<FunctionDetail[] | Record<string, string>>(url, { ...data }).then(({ data }) => data); // Extract the message 
 };

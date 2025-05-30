@@ -145,7 +145,7 @@ export type GitAppUsageType = {
   vendor: string;
   planType: PlanType;
   gitAppMetaData: GitAppMetaData;
-  gitAppAdvancedMetaData: GitAppAdvancedMetaData;
+  gitAppAdvancedMeta: GitAppAdvancedMetaData;
   isActive: boolean;
   isPrivate: boolean;
   isInstalled: boolean;

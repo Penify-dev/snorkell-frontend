@@ -146,11 +146,14 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
   };
 
   useEffect(() => {
-    if (repoDetails?.gitAppAdvancedMetaData?.analysisReport) {
-      const report = repoDetails.gitAppAdvancedMetaData.analysisReport;
+    console.log('RepoMetricsCards mounted with repoDetails:', repoDetails.organizationName);
+    if (repoDetails?.gitAppAdvancedMeta?.analysisReport) {
+      console.log('Basic function doc analysis found11111:');
+      const report = repoDetails.gitAppAdvancedMeta.analysisReport;
       updateMetricsFromReport(report);
       
       if (report.basicFuncDocAnalysis?.totalFunctions > 0) {
+        console.log('Basic function doc analysis found:', report.basicFuncDocAnalysis);
         setHasRepoAnalysis(true);
       }
       
@@ -337,12 +340,12 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
       // Update the analysis report with the new data
       const newAnalysisReport = response;
       
-      if(!updatedRepoDetails.gitAppAdvancedMetaData) {
-        updatedRepoDetails.gitAppAdvancedMetaData = {
+      if(!updatedRepoDetails.gitAppAdvancedMeta) {
+        updatedRepoDetails.gitAppAdvancedMeta = {
           analysisReport: {} as AnalysisReport
         };
       }
-      updatedRepoDetails.gitAppAdvancedMetaData.analysisReport = newAnalysisReport;
+      updatedRepoDetails.gitAppAdvancedMeta.analysisReport = newAnalysisReport;
       
       // Update the local metrics based on the new report
       updateMetricsFromReport(newAnalysisReport);
@@ -705,7 +708,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
       <ReadmeAnalysisModal
         visible={isReadmeModalVisible}
         onClose={() => setIsReadmeModalVisible(false)}
-        readmeAnalysis={repoDetails?.gitAppAdvancedMetaData?.analysisReport?.readmeAnalysis}
+        readmeAnalysis={repoDetails?.gitAppAdvancedMeta?.analysisReport?.readmeAnalysis}
         repoName={repoDetails?.repoName}
         orgName={repoDetails?.organizationName}
         readmeSuggestion={readMeDetails}
