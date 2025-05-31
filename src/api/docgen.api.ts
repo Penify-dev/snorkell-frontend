@@ -112,6 +112,9 @@ export const triggerDocGen = (
   return httpApi.post<DocGenInitialResponse>(url, { ...data, style_guide: styleGuide, arch_doc_config: archDocConfig }).then(({ data }) => data);
 };
 
+\**
+['* /** Fetches the document generation status from the specified API endpoint. */']
+\*
 export const getDocGenStatus = (
   orgName: string,
   repoName: string,
