@@ -719,6 +719,7 @@ const DocumentationCard: React.FC<DocumentationCardProps> = ({
         onCancel={handleArchConfigModalCancel}
         onConfirm={handleArchConfigConfirm}
         loading={isLoading}
+        isPrivate={repoDetails.isPrivate}
       />
       
       {/* Azure DevOps PAT Modal */}

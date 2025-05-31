@@ -155,14 +155,14 @@ const ReadmeAnalysisModal: React.FC<ReadmeAnalysisModalProps> = ({
               <StatCard>
                 <Statistic 
                   title="Word Count" 
-                  value={readmeAnalysis.textStatistics.wordCount} 
+                  value={readmeAnalysis.textStatistics?.wordCount || 0} 
                   prefix={<FileTextOutlined />}
                   suffix={`words`}
                 />
                 <Divider style={{ margin: '12px 0' }} />
                 <Statistic 
                   title="Line Count" 
-                  value={readmeAnalysis.textStatistics.lines} 
+                  value={readmeAnalysis.textStatistics?.lines||0} 
                   prefix={<BookOutlined />}
                   suffix={`lines`}
                 />
@@ -180,15 +180,15 @@ const ReadmeAnalysisModal: React.FC<ReadmeAnalysisModalProps> = ({
               <StatCard>
                 <Statistic 
                   title="Average Sentence Length" 
-                  value={readmeAnalysis.textStatistics.avgSentenceLength || 0} 
+                  value={Math.round(readmeAnalysis?.textStatistics?.avgSentenceLength || 0) || 0} 
                   prefix={<FileWordOutlined />}
                 />
                 <Divider style={{ margin: '12px 0' }} />
                 <Statistic 
                   title="Broken Links" 
-                  value={readmeAnalysis.brokenLinks.length} 
+                  value={readmeAnalysis?.brokenLinks?.length} 
                   prefix={<LinkOutlined />}
-                  valueStyle={{ color: readmeAnalysis.brokenLinks.length > 0 ? '#f5222d' : '#52c41a' }}
+                  valueStyle={{ color: readmeAnalysis?.brokenLinks?.length > 0 ? '#f5222d' : '#52c41a' }}
                 />
                 <Divider style={{ margin: '12px 0' }} />
                 <Statistic 
@@ -216,36 +216,36 @@ const ReadmeAnalysisModal: React.FC<ReadmeAnalysisModalProps> = ({
                 </div>
                 <div>
                   <Text strong>Flesch Reading Ease: </Text>
-                  <Text>{(readmeAnalysis.textStatistics.fleschReadingEase||0).toFixed(1)}%</Text>
+                  <Text>{(readmeAnalysis?.textStatistics?.fleschReadingEase||0).toFixed(1)}%</Text>
                   <Tooltip title="Higher score indicates easier reading (90-100: Very Easy, 0-30: Very Difficult)">
                     <MetricProgress 
-                      percent={readmeAnalysis.textStatistics.fleschReadingEase||0} 
+                      percent={readmeAnalysis?.textStatistics?.fleschReadingEase||0} 
                       size="small" 
-                      strokeColor={(readmeAnalysis.textStatistics.fleschReadingEase || 0) >= 70 ? '#52c41a' : '#faad14'} 
+                      strokeColor={(readmeAnalysis?.textStatistics?.fleschReadingEase || 0) >= 70 ? '#52c41a' : '#faad14'} 
                       showInfo={false}
                     />
                   </Tooltip>
                 </div>
                 <div>
                   <Text strong>Flesch-Kincaid Grade: </Text>
-                  <Text>{(readmeAnalysis.textStatistics.fleschKincaidGrade||0).toFixed(1)}%</Text>
+                  <Text>{(readmeAnalysis?.textStatistics?.fleschKincaidGrade||0).toFixed(1)}%</Text>
                   <Tooltip title="Estimated US grade level needed to understand the text">
                     <MetricProgress 
-                      percent={readmeAnalysis.textStatistics.fleschKincaidGrade||0} 
+                      percent={readmeAnalysis?.textStatistics?.fleschKincaidGrade||0} 
                       size="small" 
-                      strokeColor={(readmeAnalysis.textStatistics.fleschKincaidGrade || 0) >= 70 ? '#52c41a' : '#faad14'} 
+                      strokeColor={(readmeAnalysis?.textStatistics?.fleschKincaidGrade || 0) >= 70 ? '#52c41a' : '#faad14'} 
                       showInfo={false}
                     />
                   </Tooltip>
                 </div>
                 <div>
                   <Text strong>SMOG Index: </Text>
-                  <Text>{(readmeAnalysis.textStatistics.smogIndex||0).toFixed(1)}%</Text>
+                  <Text>{(readmeAnalysis?.textStatistics?.smogIndex||0).toFixed(1)}%</Text>
                   <Tooltip title="Years of education needed to understand the text">
                     <MetricProgress 
-                      percent={readmeAnalysis.textStatistics.smogIndex||0} 
+                      percent={readmeAnalysis?.textStatistics?.smogIndex||0} 
                       size="small" 
-                      strokeColor={(readmeAnalysis.textStatistics.smogIndex || 0) >= 70 ? '#52c41a' : '#faad14'} 
+                      strokeColor={(readmeAnalysis?.textStatistics?.smogIndex || 0) >= 70 ? '#52c41a' : '#faad14'} 
                       showInfo={false}
                     />
                   </Tooltip>

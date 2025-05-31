@@ -37,6 +37,7 @@ const StyledTabs = styled(Tabs)`
 
     .ant-tabs-tab-btn {
       font-weight: 500;
+      font-size: 13px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -100,7 +101,8 @@ const CardTitle = styled.div`
 
   h4 {
     margin: 0;
-    font-weight: 600;
+    font-weight: 500;
+    font-size: 16px;
   }
 
   .badge-container {
@@ -119,8 +121,8 @@ const TabDescription = styled(Paragraph)`
   border-left: 4px solid #1890ff;
 
   .title {
-    font-weight: 600;
-    font-size: 16px;
+    font-weight: 500;
+    font-size: 15px;
     margin-bottom: 8px;
     color: #111;
   }
@@ -128,14 +130,16 @@ const TabDescription = styled(Paragraph)`
   .description {
     margin: 0;
     color: rgba(0, 0, 0, 0.65);
+    font-size: 13px;
   }
 `;
 
 const StyledTag = styled(Tag)`
   margin-left: 8px;
-  font-weight: 500;
+  font-weight: 400;
   padding: 2px 8px;
   border-radius: 4px;
+  font-size: 12px;
 `;
 
 const ValueProposition = styled.div`
@@ -154,6 +158,7 @@ const ValuePoint = styled.div`
     color: #52c41a;
     margin-right: 10px;
     margin-top: 2px;
+    font-size: 14px;
   }
 
   .content {
@@ -163,14 +168,18 @@ const ValuePoint = styled.div`
   .title {
     font-weight: 500;
     margin-bottom: 2px;
+    font-size: 14px;
   }
 
   .description {
     color: rgba(0, 0, 0, 0.65);
-    font-size: 13px;
+    font-size: 12px;
   }
 `;
 
+// These styled components might be used in the future
+// Temporarily commented out to avoid unused component warnings
+/*
 const BeforeAfterPanel = styled.div`
   margin: 20px 0;
 `;
@@ -223,6 +232,7 @@ const GradientBadge = styled.div`
     margin-right: 4px;
   }
 `;
+*/
 
 interface DocumentationToolsProps {
   repoDetails: GitAppUsageType;
@@ -230,7 +240,8 @@ interface DocumentationToolsProps {
 
 const DocumentationTools: React.FC<DocumentationToolsProps> = ({ repoDetails }) => {
   const user = useAppSelector((state) => state.user.user);
-  const [activeTab, setActiveTab] = useState('code');
+  // Track active tab for future use
+  const [, setActiveTab] = useState('code');
 
   if (!user) return null;
 
@@ -278,7 +289,7 @@ function calculateMetrics(data) {
   const tutorialCardForDocGen = (
     <>
       <div style={{ marginTop: 24, marginBottom: 24, marginLeft: 16, marginRight: 16 }}>
-        <Typography.Title level={5} style={{ marginBottom: 16 }}>
+        <Typography.Title level={5} style={{ marginBottom: 16, fontSize: '15px', fontWeight: 500 }}>
           How it looks like?
         </Typography.Title>
         <BeforeAfterDocSlider
@@ -291,7 +302,7 @@ function calculateMetrics(data) {
       </div>
 
       <ValueProposition>
-        <Title level={5} style={{ marginTop: 0, marginBottom: 16 }}>
+        <Title level={5} style={{ marginTop: 0, marginBottom: 16, fontSize: '15px', fontWeight: 500 }}>
           Why document your code?
         </Title>
         <Row gutter={[16, 16]}>
@@ -333,7 +344,7 @@ function calculateMetrics(data) {
     <EnhancedCard
       title={
         <CardTitle>
-          <Title level={4}>Repository Documentation Tools</Title>
+          <Title level={4} style={{ fontSize: '16px', fontWeight: 500 }}>Repository Documentation Tools</Title>
           {/* <div className="badge-container">
             {user.countRepoGen > 0 && (
               <Tooltip title="Full repository documentation generations available">
@@ -365,7 +376,7 @@ function calculateMetrics(data) {
           key="code"
         >
           <div>
-            <TabDescription>
+            <TabDescription style={{ fontSize: '13px', lineHeight: '1.5' }}>
               <div className="description">
                 Create comprehensive docstrings for functions and classes throughout your codebase.
                 
@@ -397,7 +408,7 @@ function calculateMetrics(data) {
           key="architecture"
         >
           <div>
-            <TabDescription>
+            <TabDescription style={{ fontSize: '13px', lineHeight: '1.5' }}>
               <div className="title">Generate Architecture Documentation</div>
               <div className="description">
                 Create high-level architecture documentation that explains
@@ -423,7 +434,7 @@ function calculateMetrics(data) {
           key="api"
         >
           <div>
-            <TabDescription>
+            <TabDescription style={{ fontSize: '13px', lineHeight: '1.5' }}>
               <div className="title">Generate API Documentation</div>
               <div className="description">
                 Generate detailed API documentation for endpoints, request/response formats, and

@@ -95,6 +95,7 @@ interface ArchConfigModalProps {
   onCancel: () => void;
   onConfirm: (archConfig: ArchDocConfig) => void;
   loading?: boolean;
+  isPrivate?: boolean;
 }
 
 /**
@@ -112,6 +113,7 @@ const ArchConfigModal: React.FC<ArchConfigModalProps> = ({
   onCancel,
   onConfirm,
   loading = false,
+  isPrivate = false,
 }) => {
   const [form] = Form.useForm();
 
@@ -119,7 +121,8 @@ const ArchConfigModal: React.FC<ArchConfigModalProps> = ({
     // Set default values when modal becomes visible
     if (visible) {
       form.setFieldsValue({
-        hostDocumentation: true,
+        // For private repositories, hostDocumentation should be false by default
+        hostDocumentation: !isPrivate,
         generatePdf: true,
         generateMd: true,
         generateHtml: true,
@@ -130,12 +133,23 @@ const ArchConfigModal: React.FC<ArchConfigModalProps> = ({
         path: 'docs'
       });
     }
-  }, [visible, form]);
+  }, [visible, form, isPrivate]);
 
   /**
    * Handle form submission and pass the config to the parent component
    */
-  const handleFinish = (values: any) => {
+  const handleFinish = (values: {
+    hostDocumentation: boolean;
+    generatePdf: boolean;
+    generateMd: boolean;
+    generateHtml: boolean;
+    generateRst: boolean;
+    generateRtf: boolean;
+    generateXml: boolean;
+    commitToGit: boolean;
+    branch: string;
+    path: string;
+  }) => {
     const { commitToGit, branch, path, ...rest } = values;
     
     const archConfig: ArchDocConfig = {
@@ -306,8 +320,8 @@ const ArchConfigModal: React.FC<ArchConfigModalProps> = ({
                 {({ getFieldValue, setFieldsValue }) => {
                   const generateHtml = getFieldValue('generateHtml');
                   
-                  // If HTML is unchecked, also uncheck the host documentation option
-                  if (!generateHtml && getFieldValue('hostDocumentation')) {
+                  // If HTML is unchecked or it's a private repository, also uncheck the host documentation option
+                  if ((!generateHtml || isPrivate) && getFieldValue('hostDocumentation')) {
                     setFieldsValue({ hostDocumentation: false });
                   }
                   
@@ -316,13 +330,17 @@ const ArchConfigModal: React.FC<ArchConfigModalProps> = ({
                       name="hostDocumentation"
                       valuePropName="checked"
                     >
-                      <Checkbox disabled={!generateHtml}>
-                        <span style={{ marginLeft: 8, color: !generateHtml ? '#00000040' : undefined }}>
+                      <Checkbox disabled={!generateHtml || isPrivate}>
+                        <span style={{ marginLeft: 8, color: (!generateHtml || isPrivate) ? '#00000040' : undefined }}>
                           Host Documentation Online
-                          <Tooltip title={generateHtml ? 
+                          <Tooltip title={
+                            isPrivate ? 
+                            "Hosting is disabled for Private Repositories" :
+                            generateHtml ? 
                             "Host the generated documentation HTML on our servers for easy access" : 
-                            "HTML format must be selected to enable online hosting"}>
-                            <InfoCircleOutlined style={{ marginLeft: 6, color: generateHtml ? '#1677ff' : '#00000040', fontSize: 13 }} />
+                            "HTML format must be selected to enable online hosting"
+                          }>
+                            <InfoCircleOutlined style={{ marginLeft: 6, color: (generateHtml && !isPrivate) ? '#1677ff' : '#00000040', fontSize: 13 }} />
                           </Tooltip>
                         </span>
                       </Checkbox>
