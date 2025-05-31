@@ -3,14 +3,14 @@ import { Menu as AntMenu } from 'antd';
 
 export const Menu = styled(AntMenu)`
   &.ant-menu .ant-menu-item-icon {
-    font-size: ${({ theme }) => theme.fontSizes.xl};
-    width: 1.25rem;
+    font-size: ${({ theme }) => theme.fontSizes.md};
+    width: 1rem;
   }
 
   .ant-menu-item,
   .ant-menu-submenu {
     font-size: ${({ theme }) => theme.fontSizes.xs};
-    border-radius: 0;
+    border-radius: 6px;
   }
 
   .ant-menu-item {
