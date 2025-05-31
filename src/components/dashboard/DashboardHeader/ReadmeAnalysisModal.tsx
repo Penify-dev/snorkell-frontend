@@ -180,7 +180,7 @@ const ReadmeAnalysisModal: React.FC<ReadmeAnalysisModalProps> = ({
               <StatCard>
                 <Statistic 
                   title="Average Sentence Length" 
-                  value={readmeAnalysis.textStatistics.avgSentenceLength || 0} 
+                  value={Math.round(readmeAnalysis.textStatistics.avgSentenceLength || 0) || 0} 
                   prefix={<FileWordOutlined />}
                 />
                 <Divider style={{ margin: '12px 0' }} />
