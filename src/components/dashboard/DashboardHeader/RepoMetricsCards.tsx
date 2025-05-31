@@ -584,7 +584,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
                 </IconWrapper>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                   <div>
-                    <MetricValue level={3}>{outdatedDocs}/{documentedFunctions}</MetricValue>
+                    <MetricValue level={3}>{outdatedDocs+(totalFunctions-documentedFunctions)}/{totalFunctions}</MetricValue>
                     <MetricLabel>Outdated Docs</MetricLabel>
                   </div>
                   <div>
@@ -666,7 +666,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
                 <IconWrapper style={{ color: '#52c41a' }}>
                   <BookOutlined />
                 </IconWrapper>
-                <MetricValue level={3}>{readmeScore.toFixed(1)}%/100</MetricValue>
+                <MetricValue level={3}>{readmeScore.toFixed(1)}%</MetricValue>
                 <MetricLabel>Readme Quality Score</MetricLabel>
                 <Tooltip title="Quality assessment of readme documentation">
                   <Progress 

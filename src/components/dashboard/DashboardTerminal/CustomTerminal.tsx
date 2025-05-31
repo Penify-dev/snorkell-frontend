@@ -440,6 +440,19 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
     }
   };
 
+  const parseTimestamp = (timestamp: string): Date => {
+    // Attempt to parse the timestamp string directly
+    const date = new Date(timestamp);
+    
+    // If the date is invalid, return current date
+    if (isNaN(date.getTime())) {
+      console.error('Invalid timestamp format:', timestamp);
+      return new Date();
+    }
+    
+    return date;
+  }
+
   // Parse messages from the status response
   const parseAndAddMessage = (message: string) => {
     // Skip empty messages
@@ -451,62 +464,59 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
     // If we have at least 3 parts, we have a properly formatted message
     if (parts.length >= 3) {
       const messageType = parts[0];
-      let timestamp = new Date();
-      let content = parts.slice(2).join('::'); // Join the rest back in case message itself contains ::
+      const timestamp = parseTimestamp(parts[1]); // Parse the timestamp from the second part
+      const contentList = parts.slice(2).join('::').split('\n');
+    
+      for (let content of contentList) {
+        if( !content || content.trim() === '') continue; // Skip empty lines
       
-      // Try to parse the timestamp
-      try {
-        timestamp = new Date(parts[1]);
-      } catch (error) {
-        console.error('Error parsing timestamp:', error);
-      }
-      
-      // Determine message type
-      let type = MessageType.INFO;
-      
-      switch (messageType) {
-        case 'ERROR':
-          type = MessageType.ERROR;
-          break;
-        case 'WARNING':
-          type = MessageType.WARNING;
-          break;
-        case 'INFO':
-          type = MessageType.INFO;
-          break;
-        case 'SUCCESS':
-          type = MessageType.SUCCESS;
-          break;
-        case 'DEBUG':
-          type = MessageType.DEBUG;
-          break;
-        case 'COMMAND':
-          type = MessageType.COMMAND;
-          break;
-        case 'JSON':
-          try {
-            // Parse JSON to validate and then stringify for formatting
-            const jsonContent = JSON.parse(content);
-            // Instead of just adding <pre> tags, create a message with special JSON formatting
-            addJsonMessage(jsonContent);
-            return; // Return early as we're handling this message separately
-          } catch (error) {
-            console.error('Error parsing JSON:', error);
-            content = `<pre>${content}</pre>`;
+        // Determine message type
+        let type = MessageType.INFO;
+        
+        switch (messageType) {
+          case 'ERROR':
+            type = MessageType.ERROR;
+            break;
+          case 'WARNING':
+            type = MessageType.WARNING;
+            break;
+          case 'INFO':
             type = MessageType.INFO;
-          }
-          break;
-        case 'URL':
-          // Make URLs clickable with HTML links
-          const urlRegex = /(https?:\/\/[^\s]+)/g;
-          content = content.replace(urlRegex, (url) => `<a href="${url}" target="_blank">${url}</a>`);
-          type = MessageType.URL;
-          break;
-        default:
-          type = MessageType.INFO;
+            break;
+          case 'SUCCESS':
+            type = MessageType.SUCCESS;
+            break;
+          case 'DEBUG':
+            type = MessageType.DEBUG;
+            break;
+          case 'COMMAND':
+            type = MessageType.COMMAND;
+            break;
+          case 'JSON':
+            try {
+              // Parse JSON to validate and then stringify for formatting
+              const jsonContent = JSON.parse(content);
+              // Instead of just adding <pre> tags, create a message with special JSON formatting
+              addJsonMessage(jsonContent);
+              return; // Return early as we're handling this message separately
+            } catch (error) {
+              console.error('Error parsing JSON:', error);
+              content = `<pre>${content}</pre>`;
+              type = MessageType.INFO;
+            }
+            break;
+          case 'URL':
+            // Make URLs clickable with HTML links
+            const urlRegex = /(https?:\/\/[^\s]+)/g;
+            content = content.replace(urlRegex, (url) => `<a href="${url}" target="_blank">${url}</a>`);
+            type = MessageType.URL;
+            break;
+          default:
+            type = MessageType.INFO;
+        }
+        
+        addMessage(content, type, timestamp);
       }
-      
-      addMessage(content, type, timestamp);
     } else {
       // If the message doesn't match the expected format, add it as-is
 
