@@ -666,11 +666,11 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
                 <IconWrapper style={{ color: '#52c41a' }}>
                   <BookOutlined />
                 </IconWrapper>
-                <MetricValue level={3}>{readmeScore.toFixed(1)}%</MetricValue>
+                <MetricValue level={3}>{readmeScore?.toFixed(1)|| 0}%</MetricValue>
                 <MetricLabel>Readme Quality Score</MetricLabel>
                 <Tooltip title="Quality assessment of readme documentation">
                   <Progress 
-                    percent={readmeScore.toFixed(1)} 
+                    percent={readmeScore?.toFixed(1)|| 0} 
                     size="small" 
                     strokeColor={readmeScore > 70 ? '#52c41a' : readmeScore > 40 ? '#faad14' : '#f5222d'} 
                   />
