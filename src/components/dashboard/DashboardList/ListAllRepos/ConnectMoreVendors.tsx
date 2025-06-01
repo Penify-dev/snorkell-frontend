@@ -14,6 +14,16 @@ interface ConnectMoreVendorsProps {
   onVendorConnected: () => void;
 }
 
+/**
+ * Connects more vendors by managing synchronization processes through modals and terminal messages.
+ *
+ * This function manages state for vendor connections, handles different vendor installations,
+ * and communicates with a server using EventSource for real-time updates. It also includes
+ * logic for handling user interactions, error management, and UI updates based on the sync status.
+ *
+ * @param existingVendors - An array of vendors already connected.
+ * @param onVendorConnected - A callback function triggered when a vendor is successfully connected.
+ */
 const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors, onVendorConnected }) => {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [terminalMessages, setTerminalMessages] = useState<TerminalMessage[]>([]);
