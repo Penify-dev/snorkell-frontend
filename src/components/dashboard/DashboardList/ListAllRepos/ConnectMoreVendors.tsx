@@ -250,7 +250,7 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
 
   return (
     <>
-      {/* <Popover 
+      <Popover 
         content={content} 
         title="Sync Git Vendors" 
         trigger="click"
@@ -268,7 +268,7 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
         >
           Refresh Vendors
         </Button>
-      </Popover> */}
+      </Popover>
 
       {/* Terminal Modal - moved outside popover with proper modal styling */}
       {isModalVisible && (
