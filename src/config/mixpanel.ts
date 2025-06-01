@@ -64,6 +64,14 @@ const createUserProperties = (user?: UserModel | null) => {
   }
 }
 
+/**
+ * Tracks an event with optional properties and user information.
+ *
+ * This function checks if the environment is localhost and skips tracking if true.
+ * It ensures that the tracking system is initialized, combines provided properties
+ * with user-specific properties, and then sends the event to Mixpanel.
+ * If any error occurs during this process, it logs an error message.
+ */
 export const trackEvent = (event_name: string, properties?: Dict, user?: UserModel | null) => {
   
   if (isLocalhost) return;
