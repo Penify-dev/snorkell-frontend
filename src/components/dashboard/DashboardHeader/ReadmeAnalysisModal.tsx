@@ -3,7 +3,6 @@ import { Modal, Typography, Row, Col, Card, Alert, Progress, Tabs, Tooltip, Badg
 import { ReadmeAnalysis } from '@app/api/git.api';
 import { LinkOutlined, WarningOutlined, ClockCircleOutlined, FileTextOutlined, CheckCircleOutlined, InfoCircleOutlined } from '@ant-design/icons';
 import styled from 'styled-components';
-import MarkdownRenderer from './MarkdownRenderer';
 
 const { Text } = Typography;
 const { TabPane } = Tabs;
@@ -433,7 +432,7 @@ const ReadmeAnalysisModal: React.FC<ReadmeAnalysisModalProps> = ({
               <StyledCard 
                 title={
                   <span>
-                    AI Recommendations
+                    AI Assessment
                     <Tooltip title="AI-powered suggestions to improve your README quality">
                       <InfoCircleOutlined style={{ marginLeft: 6, color: '#94a3b8', cursor: 'help' }} />
                     </Tooltip>
@@ -503,30 +502,13 @@ const ReadmeAnalysisModal: React.FC<ReadmeAnalysisModalProps> = ({
                 {/* LLM Interpretation Section */}
                 {readmeAnalysis.llmInterpretation && (
                   <div style={{ marginTop: 12 }}>
+                  
                     
-                    {readmeAnalysis.llmInterpretation.overall_evaluation && (
-                      <div style={{ fontSize: 13, color: '#334155', marginBottom: 8 }}>
-                        {readmeAnalysis.llmInterpretation.overall_evaluation}
-                      </div>
-                    )}
-                    
-                    {readmeAnalysis.llmInterpretation.strengths.length > 0 && (
+                    {readmeAnalysis.llmInterpretation.overallEvaluation.length > 0 && (
                       <div style={{ marginBottom: 8 }}>
-                        <div style={{ fontSize: 13, fontWeight: 500, color: '#52c41a', marginBottom: 4 }}>Strengths:</div>
                         <ul style={{ fontSize: 13, margin: 0, paddingLeft: 16 }}>
-                          {readmeAnalysis.llmInterpretation.strengths.slice(0, 2).map((strength, i) => (
+                          {readmeAnalysis.llmInterpretation.overallEvaluation.map((strength, i) => (
                             <li key={i} style={{ marginBottom: 2 }}>{strength}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                    
-                    {readmeAnalysis.llmInterpretation.weaknesses.length > 0 && (
-                      <div style={{ marginBottom: 8 }}>
-                        <div style={{ fontSize: 13, fontWeight: 500, color: '#f5222d', marginBottom: 4 }}>Areas to Improve:</div>
-                        <ul style={{ fontSize: 13, margin: 0, paddingLeft: 16 }}>
-                          {readmeAnalysis.llmInterpretation.weaknesses.slice(0, 2).map((weakness, i) => (
-                            <li key={i} style={{ marginBottom: 2 }}>{weakness}</li>
                           ))}
                         </ul>
                       </div>
@@ -539,16 +521,163 @@ const ReadmeAnalysisModal: React.FC<ReadmeAnalysisModalProps> = ({
         </TabPane>
         
         <TabPane tab="Suggestions" key="2">
-          {readmeAnalysis.llmInterpretation?.recommendations ? (
+          {readmeAnalysis.llmInterpretation ? (
             <div>
               <QualityAlert 
                 message="README Improvement Suggestions" 
-                description="AI-generated improvements to enhance your README structure and content."
+                description=""
                 type="info" 
                 showIcon
                 style={{ marginBottom: 12 }}
               />
-              <MarkdownRenderer markdown={readmeAnalysis.llmInterpretation?.recommendations} />
+              
+              {readmeAnalysis.llmInterpretation.overall_evaluation && (
+                <StyledCard 
+                  title="Overall Evaluation"
+                  bodyStyle={{ padding: '12px' }}
+                  style={{ marginBottom: '16px' }}
+                >
+                  <div style={{ 
+                    fontFamily: "'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif",
+                    fontSize: '14px',
+                    lineHeight: '1.5',
+                    color: '#334155'
+                  }}>
+                    {readmeAnalysis.llmInterpretation.overall_evaluation}
+                  </div>
+                </StyledCard>
+              )}
+              
+              <Row gutter={[16, 16]}>
+                {readmeAnalysis.llmInterpretation.strengths && readmeAnalysis.llmInterpretation.strengths.length > 0 && (
+                  <Col xs={24} md={12}>
+                    <StyledCard 
+                      title={
+                        <span style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#16a34a' }}>
+                          <CheckCircleOutlined />
+                          Strengths
+                        </span>
+                      }
+                      bodyStyle={{ padding: '12px' }}
+                      style={{ height: '100%', borderTop: '3px solid #16a34a' }}
+                    >
+                      <ul style={{ 
+                        padding: '0 0 0 16px',
+                        margin: '0',
+                        fontFamily: "'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif"
+                      }}>
+                        {Array.isArray(readmeAnalysis.llmInterpretation.strengths) ? 
+                          readmeAnalysis.llmInterpretation.strengths.map((strength, i) => (
+                            <li key={i} style={{ 
+                              marginBottom: '8px',
+                              fontSize: '14px',
+                              lineHeight: '1.5',
+                              color: '#334155'
+                            }}>
+                              {strength}
+                            </li>
+                          )) : 
+                          <li style={{ 
+                            marginBottom: '8px',
+                            fontSize: '14px',
+                            lineHeight: '1.5',
+                            color: '#334155'
+                          }}>
+                            {readmeAnalysis.llmInterpretation.strengths}
+                          </li>
+                        }
+                      </ul>
+                    </StyledCard>
+                  </Col>
+                )}
+                
+                {readmeAnalysis.llmInterpretation.weaknesses && readmeAnalysis.llmInterpretation.weaknesses.length > 0 && (
+                  <Col xs={24} md={12}>
+                    <StyledCard 
+                      title={
+                        <span style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#dc2626' }}>
+                          <WarningOutlined />
+                          Areas to Improve
+                        </span>
+                      }
+                      bodyStyle={{ padding: '12px' }}
+                      style={{ height: '100%', borderTop: '3px solid #dc2626' }}
+                    >
+                      <ul style={{ 
+                        padding: '0 0 0 16px',
+                        margin: '0',
+                        fontFamily: "'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif"
+                      }}>
+                        {Array.isArray(readmeAnalysis.llmInterpretation.weaknesses) ?
+                          readmeAnalysis.llmInterpretation.weaknesses.map((weakness, i) => (
+                            <li key={i} style={{ 
+                              marginBottom: '8px',
+                              fontSize: '14px',
+                              lineHeight: '1.5',
+                              color: '#334155'
+                            }}>
+                              {weakness}
+                            </li>
+                          )) : 
+                          <li style={{ 
+                            marginBottom: '8px',
+                            fontSize: '14px',
+                            lineHeight: '1.5',
+                            color: '#334155'
+                          }}>
+                            {readmeAnalysis.llmInterpretation.weaknesses}
+                          </li>
+                        }
+                      </ul>
+                    </StyledCard>
+                  </Col>
+                )}
+              </Row>
+              
+              {readmeAnalysis.llmInterpretation.recommendations && (
+                <StyledCard 
+                  title={
+                    <span style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#0369a1' }}>
+                      <InfoCircleOutlined />
+                      Detailed Recommendations
+                    </span>
+                  }
+                  bodyStyle={{ padding: '16px' }}
+                  style={{ marginTop: '16px', borderTop: '3px solid #0369a1' }}
+                >
+                  <div style={{ 
+                    padding: '0',
+                    margin: '0',
+                    fontFamily: "'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif"
+                  }}>
+                    {Array.isArray(readmeAnalysis.llmInterpretation.recommendations) ? (
+                      <ul style={{ 
+                        padding: '0 0 0 16px',
+                        margin: '0'
+                      }}>
+                        {readmeAnalysis.llmInterpretation.recommendations.map((recommendation, i) => (
+                          <li key={i} style={{ 
+                            marginBottom: '12px',
+                            fontSize: '14px',
+                            lineHeight: '1.5',
+                            color: '#334155'
+                          }}>
+                            {recommendation}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <div style={{ 
+                        fontSize: '14px',
+                        lineHeight: '1.5',
+                        color: '#334155'
+                      }}>
+                        {readmeAnalysis.llmInterpretation.recommendations}
+                      </div>
+                    )}
+                  </div>
+                </StyledCard>
+              )}
             </div>
           ) : (
             <QualityAlert

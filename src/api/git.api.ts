@@ -101,7 +101,7 @@ export type TextStatistics = {
 }
 
 export type LLMReadmeAnalysisResponse = {
-  overall_evaluation?: string;
+  overallEvaluation: string[];
   strengths: string[];
   weaknesses: string[];
   recommendations: string[];
