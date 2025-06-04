@@ -18,7 +18,9 @@ interface ReadmeAnalysisModalProps {
 
 // Enterprise-grade styled components
 const EnterpriseModal = styled(Modal)`
+  
   .ant-modal-content {
+    padding: 10px 12px;
     border-radius: 12px;
     box-shadow: 0 20px 64px rgba(0, 0, 0, 0.15), 0 8px 32px rgba(0, 0, 0, 0.08);
     overflow: hidden;
@@ -41,12 +43,11 @@ const EnterpriseModal = styled(Modal)`
   }
   
   .ant-modal-body {
-    padding: 12px;
     background: #ffffff;
   }
   
   .ant-modal-close {
-    top: 20px;
+    top: 10px;
     right: 20px;
     
     .ant-modal-close-x {
