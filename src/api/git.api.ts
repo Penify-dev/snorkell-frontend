@@ -99,6 +99,14 @@ export type TextStatistics = {
   wordCount?: number;
   readmeScore?: number;
 }
+
+export type LLMReadmeAnalysisResponse = {
+  overall_evaluation?: string;
+  strengths: string[];
+  weaknesses: string[];
+  recommendations: string[];
+  score: number; // LLM interpretation score
+}
   
 export type ReadmeAnalysis = {
   lines: number;
@@ -108,7 +116,7 @@ export type ReadmeAnalysis = {
   url: string;
   brokenLinks: string[];
   grammarError: number;
-  llmInterpretationScore: number;
+  llmInterpretation: LLMReadmeAnalysisResponse;
   calculatedQualityScore: number;
 }
 

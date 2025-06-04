@@ -105,9 +105,9 @@ const ReadmeAnalysisModal: React.FC<ReadmeAnalysisModalProps> = ({
               // Convert various metrics to a 0-100 scale
               Math.min(100, ((textStats.fleschReadingEase || 0) / 100) * 100),
               Math.min(100, ((readmeAnalysis.wordCount || 0) / 1000) * 100),
-              Math.min(100, ((readmeAnalysis.llmInterpretationScore || 0))),
+              Math.min(100, ((readmeAnalysis.llmInterpretation?.score || 0))),
               Math.min(100, 100 - ((readmeAnalysis.grammarError || 0) / 10) * 100),
-              Math.min(100, 100 - ((readmeAnalysis.brokenLinks || 0) / 5) * 100)
+              Math.min(100, 100 - ((readmeAnalysis?.brokenLinks.length || 0) / 5) * 100)
             ],
             name: 'Score',
             areaStyle: {
@@ -204,12 +204,12 @@ const ReadmeAnalysisModal: React.FC<ReadmeAnalysisModalProps> = ({
               <StatCard>
                 <div>
                   <Text strong>LLM Interpretation Score: </Text>
-                  <Text>{(readmeAnalysis.llmInterpretationScore*10).toFixed(1)}%</Text>
+                  <Text>{((readmeAnalysis.llmInterpretation?.score|| 0) *10).toFixed(1)}%</Text>
                   <Tooltip title="How well AI can understand your README">
                     <MetricProgress 
-                      percent={readmeAnalysis.llmInterpretationScore*10} 
+                      percent={(readmeAnalysis.llmInterpretation?.score || 0) *10} 
                       size="small" 
-                      strokeColor={readmeAnalysis.llmInterpretationScore >= 70 ? '#52c41a' : '#faad14'} 
+                      strokeColor={readmeAnalysis.llmInterpretation?.score || 0 >= 70 ? '#52c41a' : '#faad14'} 
                       showInfo={false}
                     />
                   </Tooltip>
@@ -299,7 +299,7 @@ const ReadmeAnalysisModal: React.FC<ReadmeAnalysisModalProps> = ({
                       />
                     )}
                     
-                    {readmeAnalysis.llmInterpretationScore < 70 && (
+                    {readmeAnalysis.llmInterpretation < 70 && (
                       <Alert
                         message="Improve Clarity"
                         description="The README structure could be improved for better interpretation by both humans and AI tools."

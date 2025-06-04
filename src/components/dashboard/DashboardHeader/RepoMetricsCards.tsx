@@ -135,6 +135,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
       
       
       if(report.readmeAnalysis) {
+        console.log('Readme analysis found:', report.readmeAnalysis);
         setReadmeScore(report.readmeAnalysis.calculatedQualityScore);
       }
       
