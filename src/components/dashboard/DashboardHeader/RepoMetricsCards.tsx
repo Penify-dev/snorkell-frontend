@@ -597,10 +597,10 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
                   <div style={{ marginTop: '8px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
                       <Text type="secondary">Outdated</Text>
-                      <Text>{parseFloat(((outdatedDocs / totalFunctions) * 100).toFixed(1))}%</Text>
+                      <Text>{parseFloat((((outdatedDocs+(totalFunctions-documentedFunctions)) / totalFunctions) * 100).toFixed(1))}%</Text>
                     </div>
                     <Progress 
-                      percent={parseFloat(((outdatedDocs / totalFunctions) * 100).toFixed(0))} 
+                      percent={parseFloat((((outdatedDocs+(totalFunctions-documentedFunctions)) / totalFunctions) * 100).toFixed(1))} 
                       size="small" 
                       strokeColor="#fa8c16" 
                       showInfo={false}

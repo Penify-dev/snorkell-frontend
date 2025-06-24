@@ -155,6 +155,7 @@ const OutdatedDocsModal: React.FC<OutdatedDocsModalProps> = ({
   // Prepare data for charts
   
   // Outdated by language chart data
+  console.log('Outdated Functions:', outdatedFunctions);
   const outdatedByLanguage = outdatedFunctions.reduce((acc, func) => {
     const lang = func.plName;
     acc[lang] = (acc[lang] || 0) + 1;
