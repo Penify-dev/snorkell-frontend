@@ -23,27 +23,27 @@ const RepoNav: React.FC<RepoNavProps> = ({ vendor, orgName, repoName }) => {
 
   // Define navigation items
   const navItems = useMemo(() => [
-    // {
-    //   key: 'analyze',
-    //   title: t('sidebar.analyze'),
-    //   icon: <AreaChartOutlined />,
-    //   url: `/repositories/${vendor}/${orgName}/${repoName}/analyze`,
-    //   badge: null
-    // },
-    // {
-    //   key: 'docufy',
-    //   title: t('sidebar.docufy'),
-    //   icon: <FileTextOutlined />,
-    //   url: `/repositories/${vendor}/${orgName}/${repoName}/docufy`,
-    //   badge: null
-    // },
-    // {
-    //   key: 'security',
-    //   title: t('sidebar.security'),
-    //   icon: <SafetyOutlined />,
-    //   url: `/repositories/${vendor}/${orgName}/${repoName}/security`,
-    //   badge: null
-    // }
+    {
+      key: 'analyze',
+      title: t('sidebar.analyze'),
+      icon: <AreaChartOutlined />,
+      url: `/repositories/${vendor}/${orgName}/${repoName}/analyze`,
+      badge: null
+    },
+    {
+      key: 'docufy',
+      title: t('sidebar.docufy'),
+      icon: <FileTextOutlined />,
+      url: `/repositories/${vendor}/${orgName}/${repoName}/docufy`,
+      badge: null
+    },
+    {
+      key: 'security',
+      title: t('sidebar.security'),
+      icon: <SafetyOutlined />,
+      url: `/repositories/${vendor}/${orgName}/${repoName}/security`,
+      badge: null
+    }
   ], [t, vendor, orgName, repoName]);
 
   return (
