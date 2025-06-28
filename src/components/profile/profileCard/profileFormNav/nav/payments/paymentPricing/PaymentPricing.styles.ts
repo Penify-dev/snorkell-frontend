@@ -33,6 +33,24 @@ export const PaymentSwitcher = styled.div`
 
 export const PricingCard = styled(BaseCard)`
   background: ${({ theme }) => theme.priceBg};
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  &.selected-plan {
+    border: 2px solid ${({ theme }) => theme.primary6};
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+  }
+
+  &.active-subscription {
+    border: 2px solid ${({ theme }) => theme.success};
+    background: ${({ theme }) => theme.success}10;
+  }
+
+  &:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+  }
 
   .ant-card-body {
     padding: 1.5rem;
@@ -116,6 +134,28 @@ export const PricingCard = styled(BaseCard)`
     button.active-plan {
       border-color: ${({ theme }) => theme.pricingTitle} !important;
       color: ${({ theme }) => theme.pricingTitle};
+    }
+
+    button.selected-plan {
+      background-color: ${({ theme }) => theme.primary6};
+      color: white;
+      border-color: ${({ theme }) => theme.primary6} !important;
+    }
+
+    button.selected-plan:hover {
+      background-color: ${({ theme }) => theme.primary7};
+      border-color: ${({ theme }) => theme.primary7} !important;
+    }
+
+    button:disabled {
+      cursor: default !important;
+      opacity: 1;
+    }
+
+    button.active-plan:disabled {
+      background-color: transparent;
+      color: ${({ theme }) => theme.pricingTitle};
+      border-color: ${({ theme }) => theme.pricingTitle} !important;
     }
   }
 `;
