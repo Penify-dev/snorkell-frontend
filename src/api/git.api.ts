@@ -1,4 +1,3 @@
-import exp from 'constants';
 import httpApi from './http.api';
 
 
@@ -147,6 +146,11 @@ export type GitAppUsageType = {
   full_repo_count: number;
 };
 
+export type InstallationStatus = {
+  status: string;
+  message: string;
+} | null;
+
 export const getGitAppUsageForRepository = (
   id: number,
   orgName: string,
@@ -167,4 +171,9 @@ export const getGitAppUsage = (orgName?: string): Promise<GitAppUsageType[]> => 
 export const getGitApp = (orgName?: string, repoName?: string, vendor?: string): Promise<GitAppUsageType> => {
   const url = `/app/github/get/repo?orgName=${orgName}&repoName=${repoName}&vendor=${vendor}`;
   return httpApi.get<GitAppUsageType>(url).then(({ data }) => data);
+};
+
+export const getInstallationStatus = (vendor: 'gitlab' | 'bitbucket' | 'azuredevops'): Promise<InstallationStatus> => {
+  const url = `/git/${vendor}/install/status`;
+  return httpApi.get<InstallationStatus>(url).then(({ data }) => data);
 };

@@ -1,4 +1,4 @@
-import { GitAppUsageType, getGitAppUsage } from '@app/api/git.api';
+import { GitAppUsageType, getGitAppUsage, getInstallationStatus, InstallationStatus } from '@app/api/git.api';
 import { BaseSpin } from '@app/components/common/BaseSpin/BaseSpin';
 import { Flex } from 'antd';
 import { useCallback, useEffect, useMemo, useState, useRef } from 'react';
@@ -18,18 +18,24 @@ import { readToken } from '@app/services/localStorage.service';
 import { BitBucketOutlined } from '../../common/VendorDropdown/vendorIcons/VendorIcons';
 import './IntegrationButtons.css';
 import { AzureOutlined } from '../../common/VendorDropdown/vendorIcons/VendorIcons';
+import { useAppSelector } from '@app/hooks/reduxHooks';
 
 interface GroupedReposType {
   [key: string]: GitAppUsageType[];
 }
 
-const EmptyReposMessage: React.FC = () => {
+interface EmptyReposMessageProps {
+  connectedVendors: string[];
+}
+
+const EmptyReposMessage: React.FC<EmptyReposMessageProps> = ({ connectedVendors }) => {
   // BitBucket, GitLab and Azure DevOps installation modal state
   const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
   const [terminalMessages, setTerminalMessages] = useState<TerminalMessage[]>([]);
   const [isInstallationComplete, setIsInstallationComplete] = useState<boolean>(false);
   const [isInstalling, setIsInstalling] = useState<boolean>(false);
   const [installationType, setInstallationType] = useState<'bitbucket' | 'gitlab' | 'azure'>('bitbucket');
+  
   let eventSourceWithAuth: EventSourceWithAuth | null = null;
 
   // Function to handle BitBucket App installation
@@ -142,6 +148,14 @@ const EmptyReposMessage: React.FC = () => {
     }
   };
   
+  // Function to scroll to providers section
+  const scrollToProviders = () => {
+    const providersSection = document.querySelector('.integration-grid');
+    if (providersSection) {
+      providersSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   // Helper function to add a message to the terminal
   const addMessage = (content: string, type: MessageType = MessageType.INFO) => {
     const newMessage: TerminalMessage = {
@@ -188,81 +202,194 @@ const EmptyReposMessage: React.FC = () => {
       textAlign: 'center',
       padding: '0 20px',
     }}>
-      <div style={{ fontSize: '90px', marginBottom: '24px', opacity: 0.8 }}>
-        🔍
+      <div style={{ fontSize: '90px', marginBottom: '24px', opacity: 0.8, height: '90px' }}>
+        &nbsp;
       </div>
       
       <Typography.Title level={2} style={{ marginBottom: '16px', fontSize: '32px', fontWeight: 600 }}>
-        Connect Your Repositories
+        Connect Vendors
       </Typography.Title>
       
       <div style={{ 
         fontSize: '17px', 
         color: 'rgba(0, 0, 0, 0.65)', 
-        maxWidth: '600px', 
-        marginBottom: '45px',
+        maxWidth: '700px', 
+        marginBottom: '40px',
         display: 'flex',
         flexDirection: 'column',
-        gap: '16px',
+        gap: '20px',
         lineHeight: '1.6'
       }}>
-        <div>To get started with Penify, select a platform to connect your repositories.</div>
-        <div style={{ fontWeight: 500 }}>Choose your preferred integration:</div>
+        <div>Get started by connecting your Git repositories or syncing existing connections.</div>
+        
+        {/* Action Options */}
+        <div style={{
+          display: 'flex',
+          justifyContent: 'center',
+          gap: '24px',
+          marginTop: '16px',
+          flexWrap: 'wrap'
+        }}>
+          <Button 
+            type="primary" 
+            size="large"
+            icon={<SyncOutlined />}
+            style={{ 
+              height: '48px', 
+              paddingLeft: '24px', 
+              paddingRight: '24px',
+              fontSize: '16px',
+              fontWeight: 500
+            }}
+            onClick={() => window.location.reload()}
+          >
+            Sync {connectedVendors.length > 0 ? connectedVendors[0].charAt(0).toUpperCase() + connectedVendors[0].slice(1) : ''} Repositories
+          </Button>
+          
+        </div>
+        
+        <div style={{ 
+          fontWeight: 500, 
+          marginTop: '32px',
+          fontSize: '18px',
+          color: 'rgba(0, 0, 0, 0.85)',
+          position: 'relative'
+        }}>
+          <div style={{
+            height: '1px',
+            backgroundColor: 'rgba(0, 0, 0, 0.1)',
+            margin: '0 auto 16px',
+            width: '60%'
+          }}></div>
+          Available Git Providers:
+        </div>
       </div>
       
-      <div className="integration-grid">
-        <div className={`integration-container ${isInstalling ? 'disabled-integration' : ''}`}>
-          <a 
-            href="https://github.com/apps/penify-dev/installations/select_target"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ textDecoration: 'none' }}
-          >
-            <div className="integration-icon-container github-bg">
-              <GithubOutlined style={{ fontSize: '60px', color: 'white' }} />
+      <div className="integration-grid" style={{ 
+        marginTop: '0',
+        display: 'flex',
+        justifyContent: 'center',
+        gap: '20px',
+        flexWrap: 'wrap',
+        maxWidth: '800px',
+        margin: '0 auto'
+      }}>
+        {/* Check if all vendors are already connected */}
+        {connectedVendors.length >= 4 ? (
+          <div style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '16px',
+            padding: '40px 20px',
+            backgroundColor: '#f8f9fa',
+            borderRadius: '12px',
+            border: '2px dashed #e9ecef',
+            width: '100%',
+            maxWidth: '500px',
+            margin: '0 auto'
+          }}>
+            <div style={{ fontSize: '48px', opacity: 0.6 }}>✅</div>
+            <div style={{ 
+              fontSize: '18px', 
+              fontWeight: 600, 
+              color: '#28a745',
+              marginBottom: '8px'
+            }}>
+              All Git Providers Connected!
             </div>
-            <div className="integration-label github-color">
-              GitHub
+            <div style={{ 
+              fontSize: '14px', 
+              color: 'rgba(0, 0, 0, 0.65)',
+              textAlign: 'center',
+              lineHeight: '1.5'
+            }}>
+              You&apos;ve successfully connected all available Git providers. Use the &quot;Sync Repositories&quot; button above to refresh your repository list.
             </div>
-          </a>
-        </div>
-        
-        <div 
-          className={`integration-container ${isInstalling ? 'disabled-integration' : ''}`}
-          onClick={isInstalling ? undefined : handleBitbucketInstall}
-        >
-          <div className="integration-icon-container bitbucket-bg">
-            <BitBucketOutlined style={{ fontSize: '60px', color: 'white' }} />
           </div>
-          <div className="integration-label bitbucket-color">
-            Bitbucket
-          </div>
-        </div>
-        
-        <div 
-          className={`integration-container ${isInstalling ? 'disabled-integration' : ''}`}
-          onClick={isInstalling ? undefined : handleGitlabInstall}
-        >
-          <div className="integration-icon-container gitlab-bg">
-            <GitlabOutlined style={{ fontSize: '60px', color: 'white' }} />
-          </div>
-          <div className="integration-label gitlab-color">
-            GitLab
-          </div>
-        </div>
-        
-        <div 
-          className={`integration-container ${isInstalling ? 'disabled-integration' : ''}`}
-          onClick={isInstalling ? undefined : handleAzureDevopsInstall}
-        >
-          <div className="integration-icon-container azure-bg">
-            <AzureOutlined style={{ fontSize: '60px', color: 'white' }} />
-          </div>
-          <div className="integration-label azure-color">
-            Azure DevOps
-          </div>
-        </div>
+        ) : (
+          <>
+            {/* Only show GitHub if not connected */}
+            {!connectedVendors.includes('github') && (
+              <div className={`integration-container ${isInstalling ? 'disabled-integration' : ''}`} style={{ flex: 'none' }}>
+                <a 
+                  href="https://github.com/apps/penify-dev/installations/select_target"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ textDecoration: 'none' }}
+                >
+                  <div className="integration-icon-container github-bg">
+                    <GithubOutlined style={{ fontSize: '48px', color: 'white' }} />
+                  </div>
+                  <div className="integration-label github-color">
+                    GitHub
+                  </div>
+                </a>
+              </div>
+            )}
+            
+            {/* Only show Bitbucket if not connected */}
+            {!connectedVendors.includes('bitbucket') && (
+              <div 
+                className={`integration-container ${isInstalling ? 'disabled-integration' : ''}`}
+                style={{ flex: 'none' }}
+                onClick={isInstalling ? undefined : handleBitbucketInstall}
+              >
+                <div className="integration-icon-container bitbucket-bg">
+                  <BitBucketOutlined style={{ fontSize: '48px', color: 'white' }} />
+                </div>
+                <div className="integration-label bitbucket-color">
+                  Bitbucket
+                </div>
+              </div>
+            )}
+            
+            {/* Only show GitLab if not connected */}
+            {!connectedVendors.includes('gitlab') && (
+              <div 
+                className={`integration-container ${isInstalling ? 'disabled-integration' : ''}`}
+                style={{ flex: 'none' }}
+                onClick={isInstalling ? undefined : handleGitlabInstall}
+              >
+                <div className="integration-icon-container gitlab-bg">
+                  <GitlabOutlined style={{ fontSize: '48px', color: 'white' }} />
+                </div>
+                <div className="integration-label gitlab-color">
+                  GitLab
+                </div>
+              </div>
+            )}
+            
+            {/* Only show Azure DevOps if not connected */}
+            {!connectedVendors.includes('azure') && (
+              <div 
+                className={`integration-container ${isInstalling ? 'disabled-integration' : ''}`}
+                style={{ flex: 'none' }}
+                onClick={isInstalling ? undefined : handleAzureDevopsInstall}
+              >
+                <div className="integration-icon-container azure-bg">
+                  <AzureOutlined style={{ fontSize: '48px', color: 'white' }} />
+                </div>
+                <div className="integration-label azure-color">
+                  Azure DevOps
+                </div>
+              </div>
+            )}
+          </>
+        )}
       </div>
+
+      {/* Show help text only if there are providers to connect */}
+      {connectedVendors.length < 4 && (
+        <div style={{
+          marginTop: '32px',
+          fontSize: '14px',
+          color: 'rgba(0, 0, 0, 0.45)',
+          fontStyle: 'italic'
+        }}>
+          Click on any provider above to connect your repositories
+        </div>
+      )}
 
       <Modal
         title={`${
@@ -312,12 +439,29 @@ const EmptyReposMessage: React.FC = () => {
 
 export const ListAllRepos: React.FC = () => {
   const navigate = useNavigate();
+  const user = useAppSelector((state) => state.user.user);
 
   const [repos, setRepos] = useState<GitAppUsageType[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   const [selectedVendor, setSelectedVendor] = useState('all');
   const [vendorOptions, setVendorOptions] = useState<string[]>([]);
+
+  // Get connected vendors from user data and normalize them
+  const connectedVendors = useMemo(() => {
+    if (!user?.connectedVendors) return [];
+    
+    // Convert from user format (GITHUB, GITLAB, etc.) to lowercase format used by API
+    return user.connectedVendors.map(vendor => {
+      switch (vendor.toUpperCase()) {
+        case 'GITHUB': return 'github';
+        case 'GITLAB': return 'gitlab';
+        case 'BITBUCKET': return 'bitbucket';
+        case 'AZUREDEVOPS': return 'azure';
+        default: return vendor.toLowerCase();
+      }
+    });
+  }, [user?.connectedVendors]);
 
   // Sync functionality state
   const [isSyncModalVisible, setIsSyncModalVisible] = useState<boolean>(false);
@@ -487,16 +631,164 @@ export const ListAllRepos: React.FC = () => {
     return { percentage: 0, messages: [] };
   };
 
+  // Component to handle installation status checking when repos are empty
+  interface EmptyReposHandlerProps {
+    connectedVendors: string[];
+  }
+
+  const EmptyReposHandler: React.FC<EmptyReposHandlerProps> = ({ connectedVendors }) => {
+    const [installationStatuses, setInstallationStatuses] = useState<Record<string, InstallationStatus>>({});
+    const [hasActiveInstallation, setHasActiveInstallation] = useState<boolean>(false);
+    const [shouldStopPolling, setShouldStopPolling] = useState<boolean>(false);
+
+    // Function to check installation status for connected vendors only
+    const checkInstallationStatuses = useCallback(async () => {
+      // If polling should be stopped, don't make any API calls
+      if (shouldStopPolling) {
+        return;
+      }
+
+      // If no connected vendors specified, check all possible vendors to detect ongoing installations
+      const vendorsToCheck = connectedVendors.length > 0 ? connectedVendors : ['gitlab', 'bitbucket', 'azure'];
+
+      try {
+        const statusPromises = vendorsToCheck.map(async (vendor) => {
+          const vendorKey = vendor.toLowerCase();
+          // Map vendor names to API endpoint names
+          let apiVendor: 'gitlab' | 'bitbucket' | 'azuredevops';
+          
+          if (vendorKey === 'gitlab') {
+            apiVendor = 'gitlab';
+          } else if (vendorKey === 'bitbucket') {
+            apiVendor = 'bitbucket';
+          } else if (vendorKey === 'azure' || vendorKey === 'azuredevops') {
+            apiVendor = 'azuredevops';
+          } else {
+            return { vendor: vendorKey, status: null };
+          }
+          
+          try {
+            const status = await getInstallationStatus(apiVendor);
+            return { vendor: vendorKey, status };
+          } catch {
+            return { vendor: vendorKey, status: null };
+          }
+        });
+
+        const results = await Promise.all(statusPromises);
+        const statusMap: Record<string, InstallationStatus> = {};
+        
+        results.forEach(({ vendor, status }) => {
+          statusMap[vendor] = status;
+        });
+
+        setInstallationStatuses(statusMap);
+
+        // Check if any status returned "no_status" - if so, stop polling immediately
+        const hasNoStatus = results.some(({ status }) => status && status.status === 'no_status');
+        if (hasNoStatus) {
+          setShouldStopPolling(true);
+          setHasActiveInstallation(false);
+          return;
+        }
+
+        // Check if any installation is in progress (status is not null and not "no_status")
+        const hasActive = results.some(({ status }) => status !== null && status.status !== 'no_status');
+        setHasActiveInstallation(hasActive);
+      } catch (error) {
+        console.error('Error checking installation statuses:', error);
+      }
+    }, [connectedVendors, shouldStopPolling]);
+
+    // Effect to check installation status on mount and every 5 seconds
+    useEffect(() => {
+      checkInstallationStatuses();
+      
+      const interval = setInterval(() => {
+        checkInstallationStatuses();
+      }, 5000);
+
+      return () => clearInterval(interval);
+    }, [checkInstallationStatuses]);
+
+    // Show installation status if any installation is in progress and polling hasn't been stopped
+    if (hasActiveInstallation && !shouldStopPolling) {
+      return (
+        <div style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          height: '70vh',
+          textAlign: 'center',
+          padding: '0 20px',
+        }}>
+          <div style={{ fontSize: '90px', marginBottom: '24px', opacity: 0.8 }}>
+            ⚙️
+          </div>
+          
+          <Typography.Title level={2} style={{ marginBottom: '16px', fontSize: '32px', fontWeight: 600 }}>
+            Installation in Progress
+          </Typography.Title>
+          
+          <div style={{ 
+            fontSize: '17px', 
+            color: 'rgba(0, 0, 0, 0.65)', 
+            maxWidth: '600px', 
+            marginBottom: '45px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '16px',
+            lineHeight: '1.6'
+          }}>
+            <div>We&apos;re setting up your repository connections. This may take a few moments.</div>
+            
+            {/* Show active installation messages for connected vendors (excluding no_status) */}
+            {Object.entries(installationStatuses).map(([vendor, status]) => {
+              if (!status || status.status === 'no_status') return null;
+              
+              const getVendorDisplayName = (vendorKey: string) => {
+                switch (vendorKey.toLowerCase()) {
+                  case 'gitlab': return 'GitLab';
+                  case 'bitbucket': return 'Bitbucket';
+                  case 'azure':
+                  case 'azuredevops': return 'Azure DevOps';
+                  default: return vendorKey;
+                }
+              };
+              
+              return (
+                <div key={vendor} style={{ 
+                  padding: '12px 16px', 
+                  backgroundColor: '#f0f9ff', 
+                  border: '1px solid #0ea5e9', 
+                  borderRadius: '8px',
+                  color: '#0c4a6e'
+                }}>
+                  <strong>{getVendorDisplayName(vendor)}:</strong> {status.message}
+                </div>
+              );
+            })}
+            
+            <div style={{ 
+              fontSize: '14px', 
+              color: 'rgba(0, 0, 0, 0.45)',
+              fontStyle: 'italic'
+            }}>
+              Status updates every 5 seconds automatically...
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // If polling was stopped due to "no_status" or no active installation, show the regular "Connect Your Repositories" screen
+    return <EmptyReposMessage connectedVendors={connectedVendors} />;
+  };
+
   useEffect(() => {
     fetchRepos();
   }, [fetchRepos]);
-
-  // Cleanup event sources on unmount
-  useEffect(() => {
-    return () => {
-      syncEventSourcesRef.current.forEach(source => source.close());
-    };
-  }, []);
 
   const filteredRepos = useMemo(() => {
     if (selectedVendor === 'all') {
@@ -540,7 +832,7 @@ export const ListAllRepos: React.FC = () => {
   }
   
   if (!isLoading && repos.length === 0) {
-    return <EmptyReposMessage />;
+    return <EmptyReposHandler connectedVendors={connectedVendors} />;
   }
 
   return (
