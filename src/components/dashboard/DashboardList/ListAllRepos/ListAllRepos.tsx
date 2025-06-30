@@ -1,15 +1,15 @@
 import { GitAppUsageType, getGitAppUsage } from '@app/api/git.api';
 import { BaseSpin } from '@app/components/common/BaseSpin/BaseSpin';
 import { Flex } from 'antd';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { VendorDropdown, VendorIconKey, vendorIcon } from '../../common/VendorDropdown/VendorDropdown';
 import { InnerBaseCard, OuterBaseCard, TransparentCard } from './ListAllRepos.Styles';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
-import { EyeOutlined, GithubOutlined, GitlabOutlined, CloudOutlined } from '@ant-design/icons';
+import { EyeOutlined, GithubOutlined, GitlabOutlined, SyncOutlined } from '@ant-design/icons';
 import { SearchDropdown } from '../../common/SearchDropdown/SearchDropdown';
-import { Button, Typography, Modal, Form, Input, Select } from 'antd';
+import { Button, Typography, Modal, Tooltip } from 'antd';
 import ConnectMoreVendors from './ConnectMoreVendors';
 import { v4 as uuidv4 } from 'uuid';
 import CustomTerminal, { MessageType, TerminalMessage } from '../../DashboardTerminal/CustomTerminal';
@@ -30,7 +30,6 @@ const EmptyReposMessage: React.FC = () => {
   const [isInstallationComplete, setIsInstallationComplete] = useState<boolean>(false);
   const [isInstalling, setIsInstalling] = useState<boolean>(false);
   const [installationType, setInstallationType] = useState<'bitbucket' | 'gitlab' | 'azure'>('bitbucket');
-  const [form] = Form.useForm();
   let eventSourceWithAuth: EventSourceWithAuth | null = null;
 
   // Function to handle BitBucket App installation
@@ -320,6 +319,13 @@ export const ListAllRepos: React.FC = () => {
   const [selectedVendor, setSelectedVendor] = useState('all');
   const [vendorOptions, setVendorOptions] = useState<string[]>([]);
 
+  // Sync functionality state
+  const [isSyncModalVisible, setIsSyncModalVisible] = useState<boolean>(false);
+  const [syncTerminalMessages, setSyncTerminalMessages] = useState<TerminalMessage[]>([]);
+  const [isSyncing, setIsSyncing] = useState<boolean>(false);
+  const [isSyncComplete, setIsSyncComplete] = useState<boolean>(false);
+  const syncEventSourcesRef = useRef<EventSourceWithAuth[]>([]);
+
   const fetchRepos = useCallback(() => {
     getGitAppUsage()
       .then((resp) => {
@@ -339,9 +345,158 @@ export const ListAllRepos: React.FC = () => {
       .finally(() => setIsLoading(false));
   }, []);
 
+  // Helper function to add a message to the sync terminal
+  const addSyncMessage = (content: string, type: MessageType = MessageType.INFO) => {
+    const newMessage: TerminalMessage = {
+      content,
+      type,
+      timestamp: new Date(),
+      id: uuidv4()
+    };
+    
+    setSyncTerminalMessages(prev => [...prev, newMessage]);
+  };
+
+  // Function to sync all connected vendors
+  const handleSyncAllVendors = useCallback(() => {
+    if (isSyncing) return; // Prevent multiple calls
+    
+    const connectedVendors = vendorOptions.filter(v => v !== 'All');
+    if (connectedVendors.length === 0) {
+      return;
+    }
+
+    setIsSyncing(true);
+    setIsSyncModalVisible(true);
+    setSyncTerminalMessages([]);
+    setIsSyncComplete(false);
+    
+    addSyncMessage('Starting sync for all connected vendors...', MessageType.SYSTEM);
+    addSyncMessage(`Found ${connectedVendors.length} connected vendor(s): ${connectedVendors.join(', ')}`, MessageType.INFO);
+    
+    const baseUrl = import.meta.env.VITE_BASE_URL || 'https://production-gateway.snorkell.ai/api';
+    const token = readToken();
+    
+    let completedSyncs = 0;
+    const totalSyncs = connectedVendors.length;
+
+    // Clear existing event sources
+    syncEventSourcesRef.current.forEach(source => source.close());
+    syncEventSourcesRef.current = [];
+
+    connectedVendors.forEach((vendor) => {
+      const vendorLower = vendor.toLowerCase();
+      addSyncMessage(`Initiating sync for ${vendor}...`, MessageType.INFO);
+      
+      let url = `${baseUrl}/v2/${vendorLower}/reinstall`;
+      if (vendorLower === 'gitlab') {
+        url = `${baseUrl}/v1/${vendorLower}/reinstall`;
+      } else if (vendorLower === 'azure') {
+        url = `${baseUrl}/v1/${vendorLower}/reinstall`;
+      }
+
+      try {
+        const eventSource = new EventSourceWithAuth(url, {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+
+        syncEventSourcesRef.current.push(eventSource);
+
+        eventSource.onopen = () => {
+          addSyncMessage(`✓ Connected to ${vendor} sync stream`, MessageType.SUCCESS);
+        };
+
+        eventSource.onmessage = (event) => {
+          try {
+            const data = JSON.parse(event.data);
+            if (data.message) {
+              addSyncMessage(`[${vendor}] ${data.message}`, MessageType.INFO);
+            }
+
+            if (data.message === 'COMPLETE') {
+              completedSyncs++;
+              addSyncMessage(`✓ ${vendor} sync completed!`, MessageType.COMPLETE);
+              eventSource.close();
+              
+              if (completedSyncs === totalSyncs) {
+                addSyncMessage('🎉 All vendor syncs completed successfully!', MessageType.COMPLETE);
+                setIsSyncComplete(true);
+                // Refresh repos after successful sync
+                fetchRepos();
+              }
+            }
+          } catch {
+            if (event.data === 'COMPLETE') {
+              completedSyncs++;
+              addSyncMessage(`✓ ${vendor} sync completed!`, MessageType.COMPLETE);
+              eventSource.close();
+              
+              if (completedSyncs === totalSyncs) {
+                addSyncMessage('🎉 All vendor syncs completed successfully!', MessageType.COMPLETE);
+                setIsSyncComplete(true);
+                // Refresh repos after successful sync
+                fetchRepos();
+              }
+            } else {
+              addSyncMessage(`[${vendor}] ${event.data}`, MessageType.INFO);
+            }
+          }
+        };
+
+        eventSource.onerror = (error) => {
+          addSyncMessage(`❌ Error syncing ${vendor}: Connection failed or was interrupted`, MessageType.ERROR);
+          console.error(`EventSource error for ${vendor}:`, error);
+          completedSyncs++;
+          
+          if (completedSyncs === totalSyncs) {
+            setIsSyncing(false);
+          }
+        };
+      } catch (error) {
+        console.error(`Failed to start sync for ${vendor}:`, error);
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+        addSyncMessage(`❌ Failed to start ${vendor} sync: ${errorMessage}`, MessageType.ERROR);
+        completedSyncs++;
+        
+        if (completedSyncs === totalSyncs) {
+          setIsSyncing(false);
+        }
+      }
+    });
+  }, [vendorOptions, isSyncing, fetchRepos]);
+
+  // Close the sync modal
+  const handleCloseSyncModal = () => {
+    setIsSyncModalVisible(false);
+    setIsSyncing(false);
+    syncEventSourcesRef.current.forEach(source => source.close());
+    syncEventSourcesRef.current = [];
+  };
+
+  // Function to handle termination (required by CustomTerminal)
+  const handleSyncTerminate = async () => {
+    addSyncMessage('Sync process terminated by user.', MessageType.TERMINATED);
+    syncEventSourcesRef.current.forEach(source => source.close());
+    return { message: 'terminated' };
+  };
+
+  // Dummy function for status check (required by CustomTerminal)
+  const dummySyncStatusCheck = async () => {
+    return { percentage: 0, messages: [] };
+  };
+
   useEffect(() => {
     fetchRepos();
   }, [fetchRepos]);
+
+  // Cleanup event sources on unmount
+  useEffect(() => {
+    return () => {
+      syncEventSourcesRef.current.forEach(source => source.close());
+    };
+  }, []);
 
   const filteredRepos = useMemo(() => {
     if (selectedVendor === 'all') {
@@ -392,9 +547,24 @@ export const ListAllRepos: React.FC = () => {
     <>
       <Flex align="center" justify="space-between" wrap="wrap" gap="14px">
         {repos.length > 0 && (
-          <div style={{ flex: 'auto' }}>
-            <SearchDropdown repos={repos} />
-          </div>
+          <Flex align="center" gap="small" style={{ flex: 'auto' }}>
+            <div style={{ flex: 'auto' }}>
+              <SearchDropdown repos={repos} />
+            </div>
+            {vendorOptions.filter(v => v !== 'All').length > 0 && (
+              <Tooltip title="Sync all connected vendors">
+                <Button 
+                  type="default"
+                  icon={<SyncOutlined />}
+                  onClick={handleSyncAllVendors}
+                  loading={isSyncing}
+                  disabled={isSyncing}
+                >
+                  Sync All
+                </Button>
+              </Tooltip>
+            )}
+          </Flex>
         )}
 
         <Flex align="center" gap="small">
@@ -451,6 +621,38 @@ export const ListAllRepos: React.FC = () => {
             </BaseCol>
           ))}
       </BaseRow>
+
+      {/* Sync Modal */}
+      <Modal
+        title="Sync All Vendors"
+        visible={isSyncModalVisible}
+        onCancel={handleCloseSyncModal}
+        footer={[
+          <Button key="close" onClick={handleCloseSyncModal}>
+            {isSyncComplete ? 'Close' : 'Cancel'}
+          </Button>
+        ]}
+        width={800}
+        centered
+        destroyOnClose
+      >
+        <CustomTerminal
+          messages={syncTerminalMessages}
+          title="Vendor Sync Progress"
+          height="400px"
+          onClear={() => setSyncTerminalMessages([])}
+          isModal={false}
+          visible={true}
+          onClose={handleCloseSyncModal}
+          onTerminate={handleSyncTerminate}
+          terminalKey="vendor-sync"
+          jobId=""
+          orgName=""
+          repoName=""
+          vendor=""
+          statusCheckFn={dummySyncStatusCheck}
+        />
+      </Modal>
 
     </>
   );

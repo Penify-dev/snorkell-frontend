@@ -21,6 +21,7 @@ export const vendorIcon = {
 
 export type VendorIconKey = keyof typeof vendorIcon;
 
+
 export const VendorDropdown: React.FC<VendorDropdownProps> = ({ setSelectedVendor, selectedVendor, vendorOptions }) => {
   const { t } = useTranslation();
 
