@@ -19,6 +19,7 @@ import { BitBucketOutlined } from '../../common/VendorDropdown/vendorIcons/Vendo
 import './IntegrationButtons.css';
 import { AzureOutlined } from '../../common/VendorDropdown/vendorIcons/VendorIcons';
 import { useAppSelector } from '@app/hooks/reduxHooks';
+import PropTypes from 'prop-types';
 
 interface GroupedReposType {
   [key: string]: GitAppUsageType[];
@@ -26,9 +27,29 @@ interface GroupedReposType {
 
 interface EmptyReposMessageProps {
   connectedVendors: string[];
+  handleSyncAllVendors: () => void;
+  // Add sync modal props
+  isSyncModalVisible: boolean;
+  syncTerminalMessages: TerminalMessage[];
+  isSyncing: boolean;
+  isSyncComplete: boolean;
+  handleCloseSyncModal: () => void;
+  handleSyncTerminate: () => Promise<{ message: string }>;
+  dummySyncStatusCheck: () => Promise<{ percentage: number; messages: string[] }>;
+  setSyncTerminalMessages: (messages: TerminalMessage[]) => void;
 }
 
-const EmptyReposMessage: React.FC<EmptyReposMessageProps> = ({ connectedVendors }) => {
+const EmptyReposMessage: React.FC<EmptyReposMessageProps> = ({ 
+  connectedVendors, 
+  handleSyncAllVendors,
+  isSyncModalVisible,
+  syncTerminalMessages,
+  isSyncComplete,
+  handleCloseSyncModal,
+  handleSyncTerminate,
+  dummySyncStatusCheck,
+  setSyncTerminalMessages
+}) => {
   // BitBucket, GitLab and Azure DevOps installation modal state
   const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
   const [terminalMessages, setTerminalMessages] = useState<TerminalMessage[]>([]);
@@ -148,14 +169,6 @@ const EmptyReposMessage: React.FC<EmptyReposMessageProps> = ({ connectedVendors 
     }
   };
   
-  // Function to scroll to providers section
-  const scrollToProviders = () => {
-    const providersSection = document.querySelector('.integration-grid');
-    if (providersSection) {
-      providersSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   // Helper function to add a message to the terminal
   const addMessage = (content: string, type: MessageType = MessageType.INFO) => {
     const newMessage: TerminalMessage = {
@@ -241,7 +254,11 @@ const EmptyReposMessage: React.FC<EmptyReposMessageProps> = ({ connectedVendors 
               fontSize: '16px',
               fontWeight: 500
             }}
-            onClick={() => window.location.reload()}
+            onClick={() => {
+              console.log('Sync button clicked in EmptyReposMessage');
+              console.log('Connected vendors:', connectedVendors);
+              handleSyncAllVendors();
+            }}
           >
             Sync {connectedVendors.length > 0 ? connectedVendors[0].charAt(0).toUpperCase() + connectedVendors[0].slice(1) : ''} Repositories
           </Button>
@@ -433,8 +450,55 @@ const EmptyReposMessage: React.FC<EmptyReposMessageProps> = ({ connectedVendors 
           statusCheckFn={dummyStatusCheck}
         />
       </Modal>
+
+      {/* Sync Modal */}
+      <Modal
+        title="Sync All Vendors"
+        visible={isSyncModalVisible}
+        onCancel={handleCloseSyncModal}
+        footer={[
+          <Button key="close" onClick={handleCloseSyncModal}>
+            {isSyncComplete ? 'Close' : 'Cancel'}
+          </Button>
+        ]}
+        width={800}
+        centered
+        destroyOnClose
+      >
+        <CustomTerminal
+          messages={syncTerminalMessages}
+          title="Vendor Sync Progress"
+          height="400px"
+          onClear={() => setSyncTerminalMessages([])}
+          isModal={false}
+          visible={true}
+          onClose={handleCloseSyncModal}
+          onTerminate={handleSyncTerminate}
+          terminalKey="vendor-sync"
+          jobId=""
+          orgName=""
+          repoName=""
+          vendor=""
+          statusCheckFn={dummySyncStatusCheck}
+        />
+      </Modal>
     </div>
   );
+};
+
+// PropTypes for EmptyReposMessage - disabled in favor of TypeScript interfaces
+// eslint-disable-next-line react/no-unused-prop-types
+EmptyReposMessage.propTypes = {
+  connectedVendors: PropTypes.array.isRequired,
+  handleSyncAllVendors: PropTypes.func.isRequired,
+  isSyncModalVisible: PropTypes.bool.isRequired,
+  syncTerminalMessages: PropTypes.array.isRequired,
+  isSyncing: PropTypes.bool,
+  isSyncComplete: PropTypes.bool.isRequired,
+  handleCloseSyncModal: PropTypes.func.isRequired,
+  handleSyncTerminate: PropTypes.func.isRequired,
+  dummySyncStatusCheck: PropTypes.func.isRequired,
+  setSyncTerminalMessages: PropTypes.func.isRequired,
 };
 
 export const ListAllRepos: React.FC = () => {
@@ -490,7 +554,7 @@ export const ListAllRepos: React.FC = () => {
   }, []);
 
   // Helper function to add a message to the sync terminal
-  const addSyncMessage = (content: string, type: MessageType = MessageType.INFO) => {
+  const addSyncMessage = useCallback((content: string, type: MessageType = MessageType.INFO) => {
     const newMessage: TerminalMessage = {
       content,
       type,
@@ -499,7 +563,129 @@ export const ListAllRepos: React.FC = () => {
     };
     
     setSyncTerminalMessages(prev => [...prev, newMessage]);
-  };
+  }, []);
+
+  // Function to sync all connected vendors (modified for empty state)
+  const handleSyncAllVendorsEmptyState = useCallback(() => {
+    console.log('handleSyncAllVendorsEmptyState called');
+    console.log('isSyncing:', isSyncing);
+    console.log('connectedVendors:', connectedVendors);
+    
+    if (isSyncing) {
+      console.log('Already syncing, returning early');
+      return; // Prevent multiple calls
+    }
+    
+    // Use connectedVendors from user data instead of vendorOptions
+    const vendorsToSync = connectedVendors.length > 0 ? connectedVendors : [];
+    console.log('vendorsToSync:', vendorsToSync);
+    
+    if (vendorsToSync.length === 0) {
+      console.log('No connected vendors to sync');
+      return;
+    }
+
+    console.log('Starting sync process...');
+    setIsSyncing(true);
+    setIsSyncModalVisible(true);
+    setSyncTerminalMessages([]);
+    setIsSyncComplete(false);
+    
+    addSyncMessage('Starting sync for all connected vendors...', MessageType.SYSTEM);
+    addSyncMessage(`Found ${vendorsToSync.length} connected vendor(s): ${vendorsToSync.join(', ')}`, MessageType.INFO);
+    
+    const baseUrl = import.meta.env.VITE_BASE_URL || 'https://production-gateway.snorkell.ai/api';
+    const token = readToken();
+    
+    let completedSyncs = 0;
+    const totalSyncs = vendorsToSync.length;
+
+    // Clear existing event sources
+    syncEventSourcesRef.current.forEach(source => source.close());
+    syncEventSourcesRef.current = [];
+
+    vendorsToSync.forEach((vendor) => {
+      const vendorLower = vendor.toLowerCase();
+      addSyncMessage(`Initiating sync for ${vendor}...`, MessageType.INFO);
+      
+      let url = `${baseUrl}/v2/${vendorLower}/reinstall`;
+      if (vendorLower === 'gitlab') {
+        url = `${baseUrl}/v1/${vendorLower}/reinstall`;
+      } else if (vendorLower === 'azure') {
+        url = `${baseUrl}/v1/${vendorLower}/reinstall`;
+      }
+
+      try {
+        const eventSource = new EventSourceWithAuth(url, {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+
+        syncEventSourcesRef.current.push(eventSource);
+
+        eventSource.onopen = () => {
+          addSyncMessage(`✓ Connected to ${vendor} sync stream`, MessageType.SUCCESS);
+        };
+
+        eventSource.onmessage = (event) => {
+          try {
+            const data = JSON.parse(event.data);
+            if (data.message) {
+              addSyncMessage(`[${vendor}] ${data.message}`, MessageType.INFO);
+            }
+
+            if (data.message === 'COMPLETE') {
+              completedSyncs++;
+              addSyncMessage(`✓ ${vendor} sync completed!`, MessageType.COMPLETE);
+              eventSource.close();
+              
+              if (completedSyncs === totalSyncs) {
+                addSyncMessage('🎉 All vendor syncs completed successfully!', MessageType.COMPLETE);
+                setIsSyncComplete(true);
+                // Refresh repos after successful sync
+                fetchRepos();
+              }
+            }
+          } catch {
+            if (event.data === 'COMPLETE') {
+              completedSyncs++;
+              addSyncMessage(`✓ ${vendor} sync completed!`, MessageType.COMPLETE);
+              eventSource.close();
+              
+              if (completedSyncs === totalSyncs) {
+                addSyncMessage('🎉 All vendor syncs completed successfully!', MessageType.COMPLETE);
+                setIsSyncComplete(true);
+                // Refresh repos after successful sync
+                fetchRepos();
+              }
+            } else {
+              addSyncMessage(`[${vendor}] ${event.data}`, MessageType.INFO);
+            }
+          }
+        };
+
+        eventSource.onerror = (error) => {
+          addSyncMessage(`❌ Error syncing ${vendor}: Connection failed or was interrupted`, MessageType.ERROR);
+          console.error(`EventSource error for ${vendor}:`, error);
+          completedSyncs++;
+          
+          if (completedSyncs === totalSyncs) {
+            setIsSyncing(false);
+          }
+        };
+      } catch (error) {
+        console.error(`Failed to start sync for ${vendor}:`, error);
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+        addSyncMessage(`❌ Failed to start ${vendor} sync: ${errorMessage}`, MessageType.ERROR);
+        completedSyncs++;
+        
+        if (completedSyncs === totalSyncs) {
+          setIsSyncing(false);
+        }
+      }
+    });
+  }, [connectedVendors, isSyncing, fetchRepos, addSyncMessage]);
 
   // Function to sync all connected vendors
   const handleSyncAllVendors = useCallback(() => {
@@ -609,7 +795,7 @@ export const ListAllRepos: React.FC = () => {
         }
       }
     });
-  }, [vendorOptions, isSyncing, fetchRepos]);
+  }, [vendorOptions, isSyncing, fetchRepos, addSyncMessage]);
 
   // Close the sync modal
   const handleCloseSyncModal = () => {
@@ -634,9 +820,30 @@ export const ListAllRepos: React.FC = () => {
   // Component to handle installation status checking when repos are empty
   interface EmptyReposHandlerProps {
     connectedVendors: string[];
+    handleSyncAllVendors: () => void;
+    // Add sync modal props
+    isSyncModalVisible: boolean;
+    syncTerminalMessages: TerminalMessage[];
+    isSyncing: boolean;
+    isSyncComplete: boolean;
+    handleCloseSyncModal: () => void;
+    handleSyncTerminate: () => Promise<{ message: string }>;
+    dummySyncStatusCheck: () => Promise<{ percentage: number; messages: string[] }>;
+    setSyncTerminalMessages: (messages: TerminalMessage[]) => void;
   }
 
-  const EmptyReposHandler: React.FC<EmptyReposHandlerProps> = ({ connectedVendors }) => {
+  const EmptyReposHandler: React.FC<EmptyReposHandlerProps> = ({ 
+    connectedVendors, 
+    handleSyncAllVendors,
+    isSyncModalVisible,
+    syncTerminalMessages,
+    isSyncing,
+    isSyncComplete,
+    handleCloseSyncModal,
+    handleSyncTerminate,
+    dummySyncStatusCheck,
+    setSyncTerminalMessages
+  }) => {
     const [installationStatuses, setInstallationStatuses] = useState<Record<string, InstallationStatus>>({});
     const [hasActiveInstallation, setHasActiveInstallation] = useState<boolean>(false);
     const [shouldStopPolling, setShouldStopPolling] = useState<boolean>(false);
@@ -783,7 +990,20 @@ export const ListAllRepos: React.FC = () => {
     }
 
     // If polling was stopped due to "no_status" or no active installation, show the regular "Connect Your Repositories" screen
-    return <EmptyReposMessage connectedVendors={connectedVendors} />;
+    return (
+      <EmptyReposMessage 
+        connectedVendors={connectedVendors} 
+        handleSyncAllVendors={handleSyncAllVendorsEmptyState}
+        isSyncModalVisible={isSyncModalVisible}
+        syncTerminalMessages={syncTerminalMessages}
+        isSyncing={isSyncing}
+        isSyncComplete={isSyncComplete}
+        handleCloseSyncModal={handleCloseSyncModal}
+        handleSyncTerminate={handleSyncTerminate}
+        dummySyncStatusCheck={dummySyncStatusCheck}
+        setSyncTerminalMessages={setSyncTerminalMessages}
+      />
+    );
   };
 
   useEffect(() => {
@@ -832,7 +1052,20 @@ export const ListAllRepos: React.FC = () => {
   }
   
   if (!isLoading && repos.length === 0) {
-    return <EmptyReposHandler connectedVendors={connectedVendors} />;
+    return (
+      <EmptyReposHandler 
+        connectedVendors={connectedVendors} 
+        handleSyncAllVendors={handleSyncAllVendorsEmptyState}
+        isSyncModalVisible={isSyncModalVisible}
+        syncTerminalMessages={syncTerminalMessages}
+        isSyncing={isSyncing}
+        isSyncComplete={isSyncComplete}
+        handleCloseSyncModal={handleCloseSyncModal}
+        handleSyncTerminate={handleSyncTerminate}
+        dummySyncStatusCheck={dummySyncStatusCheck}
+        setSyncTerminalMessages={setSyncTerminalMessages}
+      />
+    );
   }
 
   return (
