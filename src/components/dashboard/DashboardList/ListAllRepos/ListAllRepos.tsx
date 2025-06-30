@@ -552,7 +552,7 @@ export const ListAllRepos: React.FC = () => {
               <SearchDropdown repos={repos} />
             </div>
             {vendorOptions.filter(v => v !== 'All').length > 0 && (
-              <Tooltip title="Sync all connected vendors">
+              <Tooltip title="Sync all Git Repositories">
                 <Button 
                   type="default"
                   icon={<SyncOutlined />}
