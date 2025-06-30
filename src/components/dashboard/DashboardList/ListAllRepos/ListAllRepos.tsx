@@ -39,6 +39,23 @@ interface EmptyReposMessageProps {
   setSyncTerminalMessages: (messages: TerminalMessage[]) => void;
 }
 
+/**
+ * React component to display a message and handle installations for empty repositories.
+ *
+ * This component manages the installation process for BitBucket, GitLab, and Azure DevOps,
+ * including handling state management, UI rendering, and interaction with server endpoints.
+ * It also includes modals for displaying terminal messages and syncing vendors.
+ *
+ * @param connectedVendors - An array of connected vendor names.
+ * @param handleSyncAllVendors - A function to sync all connected vendors.
+ * @param isSyncModalVisible - A boolean indicating if the sync modal is visible.
+ * @param syncTerminalMessages - Messages for the sync terminal.
+ * @param isSyncComplete - A boolean indicating if the sync process is complete.
+ * @param handleCloseSyncModal - A function to close the sync modal.
+ * @param handleSyncTerminate - A function to terminate the sync process.
+ * @param dummySyncStatusCheck - A dummy function for status check during sync.
+ * @param setSyncTerminalMessages - A function to update sync terminal messages.
+ */
 const EmptyReposMessage: React.FC<EmptyReposMessageProps> = ({ 
   connectedVendors, 
   handleSyncAllVendors,
@@ -170,6 +187,9 @@ const EmptyReposMessage: React.FC<EmptyReposMessageProps> = ({
   };
   
   // Helper function to add a message to the terminal
+  /**
+   * Adds a message to the terminal messages with a given content and type.
+   */
   const addMessage = (content: string, type: MessageType = MessageType.INFO) => {
     const newMessage: TerminalMessage = {
       content,
@@ -501,6 +521,22 @@ EmptyReposMessage.propTypes = {
   setSyncTerminalMessages: PropTypes.func.isRequired,
 };
 
+/**
+ * A React component that displays a list of Git repositories grouped by organization and provides functionalities to search, sync, and view usage details of each repository.
+ *
+ * @component
+ * @name RepositoryList
+ * @param {Object} props - Component properties.
+ * @param {Function} fetchRepos - Function to fetch the list of repositories.
+ * @param {Array} repos - Array of repository objects.
+ * @param {boolean} isLoading - Boolean indicating whether data is being loaded.
+ * @param {Array} connectedVendors - Array of vendors that are already connected.
+ * @param {string} selectedVendor - Currently selected vendor for filtering repositories.
+ * @param {Function} setSelectedVendor - Function to set the selected vendor.
+ * @param {Object} navigate - Object used for navigation (likely from React Router).
+ *
+ * @returns {JSX.Element} The component's JSX structure.
+ */
 export const ListAllRepos: React.FC = () => {
   const navigate = useNavigate();
   const user = useAppSelector((state) => state.user.user);
@@ -832,6 +868,18 @@ export const ListAllRepos: React.FC = () => {
     setSyncTerminalMessages: (messages: TerminalMessage[]) => void;
   }
 
+  /**
+   * Handles the display and management of empty repositories by checking installation statuses for connected vendors.
+   *
+   * This component manages the state of installation statuses for connected vendors, polls these statuses every 5 seconds,
+   * and displays an in-progress message if any installations are ongoing. If no active installations are detected or polling
+   * is stopped due to specific conditions, it renders a regular "Connect Your Repositories" screen.
+   *
+   * @param props - An object containing various properties such as connected vendors, sync handlers, modal visibility status,
+   *                terminal messages, and more.
+   * @returns A React component that either displays an in-progress message or the regular empty repositories screen based
+   *          on the current installation statuses and polling state.
+   */
   const EmptyReposHandler: React.FC<EmptyReposHandlerProps> = ({ 
     connectedVendors, 
     handleSyncAllVendors,
