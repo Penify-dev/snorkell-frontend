@@ -27,4 +27,6 @@ export interface UserModel {
   isVerified?: boolean;
   countRepoGen: number;
   connectedVendors: string[]; // the values are GITHUB, GITLAB, BITBUCKET, AZUREDEVOPS
+  onboardingChannel: string; // the value is 'email' or 'chat'
+  timeCreated: string;
 }

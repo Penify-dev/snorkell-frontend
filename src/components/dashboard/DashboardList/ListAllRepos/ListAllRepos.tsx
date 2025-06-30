@@ -73,7 +73,7 @@ const EmptyReposMessage: React.FC = () => {
     try {
       // Create EventSource to connect to streaming endpoint with auth headers
       const baseUrl = import.meta.env.VITE_BASE_URL || 'https://production-gateway.snorkell.ai/api';
-      let url = `${baseUrl}/v2/${vendor}/install`;
+      let url = `${baseUrl}/v2/${vendor}/reinstall`;
       if (vendor === 'gitlab') {
         url = `${baseUrl}/v1/${vendor}/reinstall`;
       } else if (vendor === 'azure') {
