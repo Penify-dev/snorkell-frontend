@@ -98,7 +98,7 @@ const EmptyReposMessage: React.FC<EmptyReposMessageProps> = ({
     
     try {
       // Create EventSource to connect to streaming endpoint with auth headers
-      const baseUrl = import.meta.env.VITE_BASE_URL || 'https://production-gateway.snorkell.ai/api';
+      const baseUrl = import.meta.env.VITE_BASE_URL || 'https://production-gateway.penify.dev/api';
       let url = `${baseUrl}/v2/${vendor}/reinstall`;
       if (vendor === 'gitlab') {
         url = `${baseUrl}/v1/${vendor}/reinstall`;
@@ -594,7 +594,7 @@ export const ListAllRepos: React.FC = () => {
     addSyncMessage('Starting sync for all connected vendors...', MessageType.SYSTEM);
     addSyncMessage(`Found ${vendorsToSync.length} connected vendor(s): ${vendorsToSync.join(', ')}`, MessageType.INFO);
     
-    const baseUrl = import.meta.env.VITE_BASE_URL || 'https://production-gateway.snorkell.ai/api';
+    const baseUrl = import.meta.env.VITE_BASE_URL || 'https://production-gateway.penify.dev/api';
     const token = readToken();
     
     let completedSyncs = 0;
@@ -704,7 +704,7 @@ export const ListAllRepos: React.FC = () => {
     addSyncMessage('Starting sync for all connected vendors...', MessageType.SYSTEM);
     addSyncMessage(`Found ${connectedVendors.length} connected vendor(s): ${connectedVendors.join(', ')}`, MessageType.INFO);
     
-    const baseUrl = import.meta.env.VITE_BASE_URL || 'https://production-gateway.snorkell.ai/api';
+    const baseUrl = import.meta.env.VITE_BASE_URL || 'https://production-gateway.penify.dev/api';
     const token = readToken();
     
     let completedSyncs = 0;

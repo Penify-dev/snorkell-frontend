@@ -39,7 +39,7 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
     
     try {
       // Create EventSource to connect to streaming endpoint with auth headers
-      const baseUrl = import.meta.env.VITE_BASE_URL || 'https://production-gateway.snorkell.ai/api';
+      const baseUrl = import.meta.env.VITE_BASE_URL || 'https://production-gateway.penify.dev/api';
       let url = `${baseUrl}/v2/${vendor}/install`;
       if (vendor === 'gitlab') {
         url = `${baseUrl}/v1/${vendor}/reinstall`;
