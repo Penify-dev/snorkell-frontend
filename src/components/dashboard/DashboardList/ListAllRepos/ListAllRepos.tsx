@@ -39,6 +39,22 @@ interface EmptyReposMessageProps {
   setSyncTerminalMessages: (messages: TerminalMessage[]) => void;
 }
 
+/**
+ * Component for displaying and managing the connection of Git repositories.
+ *
+ * This component handles the installation of various Git providers (BitBucket, GitLab, Azure DevOps) and manages the installation process through a terminal interface. It maintains state for installation progress, modal visibility, and terminal messages, while providing functions to initiate installations and handle user interactions. The component also ensures proper cleanup of resources upon unmounting.
+ *
+ * @param connectedVendors - An array of currently connected vendor names.
+ * @param handleSyncAllVendors - Function to synchronize all connected vendors.
+ * @param isSyncModalVisible - Boolean indicating if the sync modal is visible.
+ * @param syncTerminalMessages - Array of messages for the sync terminal.
+ * @param isSyncComplete - Boolean indicating if the sync process is complete.
+ * @param handleCloseSyncModal - Function to close the sync modal.
+ * @param handleSyncTerminate - Function to terminate the sync process.
+ * @param dummySyncStatusCheck - Function to check the status of the sync process.
+ * @param setSyncTerminalMessages - Function to update the sync terminal messages.
+ * @returns A React element representing the component.
+ */
 const EmptyReposMessage: React.FC<EmptyReposMessageProps> = ({ 
   connectedVendors, 
   handleSyncAllVendors,
@@ -82,6 +98,16 @@ const EmptyReposMessage: React.FC<EmptyReposMessageProps> = ({
   };
 
   // Common installation function
+  /**
+   * Initiates the installation process for a specified vendor application.
+   *
+   * The function sets the installation state, prepares the connection to the server, and handles the streaming of installation messages.
+   * It constructs the appropriate URL based on the vendor and optional parameters, manages authentication, and processes messages from the server to update the installation status.
+   *
+   * @param vendor - The vendor for which the application is being installed. Can be 'bitbucket', 'gitlab', or 'azure'.
+   * @param azureOrgName - Optional organization name for Azure DevOps, used as a query parameter.
+   * @param azurePAT - Optional personal access token for Azure DevOps, added to the request headers.
+   */
   const startInstallation = (vendor: 'bitbucket' | 'gitlab' | 'azure', azureOrgName?: string, azurePAT?: string) => {
     setIsInstalling(true);
     setIsModalVisible(true);
@@ -501,6 +527,16 @@ EmptyReposMessage.propTypes = {
   setSyncTerminalMessages: PropTypes.func.isRequired,
 };
 
+/**
+ * Component that lists all repositories and manages synchronization with connected vendors.
+ *
+ * This component fetches the user's repositories, handles synchronization with various vendor APIs,
+ * and displays the repositories grouped by organization. It manages loading states, vendor selection,
+ * and sync status messages. The component also includes a modal for displaying sync progress and
+ * handles installation status checks for connected vendors.
+ *
+ * @returns {JSX.Element} The rendered component.
+ */
 export const ListAllRepos: React.FC = () => {
   const navigate = useNavigate();
   const user = useAppSelector((state) => state.user.user);
