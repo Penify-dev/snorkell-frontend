@@ -14,6 +14,15 @@ interface ConnectMoreVendorsProps {
   onVendorConnected: () => void;
 }
 
+/**
+ * Connects to various vendor services and manages the synchronization process.
+ *
+ * This component handles the installation and synchronization of vendors such as BitBucket, GitLab, and Azure DevOps. It manages the state of the synchronization process, including modal visibility, terminal messages, and connection status. The component utilizes an EventSource to handle real-time updates during the sync process and provides user feedback through terminal messages. It also checks for existing vendor connections and renders appropriate UI elements based on the connected vendors.
+ *
+ * @param existingVendors - An array of currently connected vendor names.
+ * @param onVendorConnected - A callback function to be called when a vendor is successfully connected.
+ * @returns JSX.Element representing the component.
+ */
 const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors, onVendorConnected }) => {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [terminalMessages, setTerminalMessages] = useState<TerminalMessage[]>([]);
@@ -24,6 +33,19 @@ const ConnectMoreVendors: React.FC<ConnectMoreVendorsProps> = ({ existingVendors
   let eventSourceWithAuth: EventSourceWithAuth | null = null;
 
   // Common sync function
+  /**
+   * Initiates the installation process for a specified vendor.
+   *
+   * This function sets up the synchronization process by displaying relevant messages,
+   * establishing a connection to the server using EventSource, and handling messages
+   * received from the server. It also manages authentication tokens and error handling
+   * during the connection process. The function adapts the URL and headers based on the
+   * vendor type and optional parameters provided.
+   *
+   * @param vendor - The vendor for which to start the installation ('bitbucket', 'gitlab', or 'azure').
+   * @param azureOrgName - Optional organization name for Azure DevOps.
+   * @param azurePAT - Optional personal access token for Azure DevOps.
+   */
   const startInstallation = (vendor: 'bitbucket' | 'gitlab' | 'azure', azureOrgName?: string, azurePAT?: string) => {
     setIsSyncing(true);
     setIsModalVisible(true);
