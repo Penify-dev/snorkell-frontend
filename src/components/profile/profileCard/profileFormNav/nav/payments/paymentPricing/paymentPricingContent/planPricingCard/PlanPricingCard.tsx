@@ -18,11 +18,43 @@ export const PlanPricingCard: React.FC = () => {
     privateFeature,
     publicFeature,
     additionalFeature,
+    selectedPlan,
+    setSelectedPlan,
   } = useContext(PaymentContext);
 
+  const handleCardClick = () => {
+    if (!isActiveSubscription) {
+      setSelectedPlan(className);
+    }
+  };
+
+  const handleButtonClick = (e: React.MouseEvent) => {
+    e.stopPropagation(); // Prevent card click event
+    if (isActiveSubscription) {
+      // Do nothing for active plan
+      return;
+    }
+    if (isSelected) {
+      // If selected, trigger purchase
+      handlePlanClick();
+    } else {
+      // If not selected, select the plan first
+      setSelectedPlan(className);
+    }
+  };
+
+  const isSelected = selectedPlan === className;
+  const isActiveSubscription = subscribedPlan === className;
+
   return (
-    <PricingCard>
-      <Title level={5}>{planName}</Title>
+    <PricingCard 
+      onClick={handleCardClick}
+      className={`${isSelected ? 'selected-plan' : ''} ${isActiveSubscription ? 'active-subscription' : ''}`}
+      style={{ cursor: isActiveSubscription ? 'default' : 'pointer' }}
+    >
+      <Title level={5}>
+        {planName}
+      </Title>
 
       <>
         {planName !== 'Elite' ? (
@@ -42,11 +74,15 @@ export const PlanPricingCard: React.FC = () => {
       <>
         {planName !== 'Elite' ? (
           <BaseButton
-            onClick={handlePlanClick}
-            className={`${className} ${subscribedPlan === className ? 'active-plan' : ''}`}
-            style={{ marginTop: '.75rem' }}
+            onClick={handleButtonClick}
+            className={`${className} ${isActiveSubscription ? 'active-plan' : ''} ${isSelected ? 'selected-plan' : ''}`}
+            style={{ 
+              marginTop: '.75rem',
+              cursor: isActiveSubscription ? 'default' : 'pointer'
+            }}
+            disabled={isActiveSubscription}
           >
-            {subscribedPlan === className ? 'Active Plan' : 'Checkout'}
+            {isActiveSubscription ? 'Active Plan' : isSelected ? 'Buy' : 'Select Plan'}
           </BaseButton>
         ) : null}
       </>

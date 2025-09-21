@@ -21,6 +21,8 @@ export interface PaymentContextProps {
   privateFeature: string[];
   publicFeature: string[];
   additionalFeature: string[];
+  selectedPlan: string;
+  setSelectedPlan: (plan: string) => void;
 }
 
 const defaultPaymentContext: PaymentContextProps = {
@@ -31,7 +33,7 @@ const defaultPaymentContext: PaymentContextProps = {
   planName: '',
   getCurrencySymbol: (prev) => prev,
   currency: '',
-  convertPrices: (prev) => 0,
+  convertPrices: () => 0,
   priceAmount: '',
   priceID: '',
   switchState: false,
@@ -44,6 +46,8 @@ const defaultPaymentContext: PaymentContextProps = {
   privateFeature: [],
   publicFeature: [],
   additionalFeature: [],
+  selectedPlan: '',
+  setSelectedPlan: () => {},
 };
 
 export const PaymentContext = createContext<PaymentContextProps>(defaultPaymentContext);

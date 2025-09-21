@@ -6,6 +6,8 @@ import { PlanPricingCard } from './planPricingCard/PlanPricingCard';
 import { PlanCheckoutModal } from './planCheckoutModal/PlanCheckoutModal';
 import { PaymentContext } from '../paymentContext/PaymentContext';
 import { getCurrencySymbol } from '@app/utils/utils';
+import { cashfreeStandardCheckout } from '@app/api/cashfree.api';
+import { paypalStandardCheckout } from '@app/api/paypal.api';
 
 type ProductPayPerMonthType = {
   planAmountPerMonth: string;
@@ -30,6 +32,8 @@ type PaymentContentProps = {
   setSwithState: (prev: boolean) => void;
   currency: string;
   exchangeRateUSDToINR: number;
+  selectedPlan: string;
+  setSelectedPlan: (plan: string) => void;
 };
 
 export const PaymentPricingContent: React.FC<PaymentContentProps> = ({
@@ -44,6 +48,8 @@ export const PaymentPricingContent: React.FC<PaymentContentProps> = ({
   setSwithState,
   currency,
   exchangeRateUSDToINR,
+  selectedPlan,
+  setSelectedPlan,
 }) => {
   const [isCheckoutModelOpen, setIsCheckoutModalOpen] = useState<boolean>(false);
   const [isSubscriptionEnabled, setIsSubscriptionEnabled] = useState<boolean>(false);
@@ -70,17 +76,34 @@ export const PaymentPricingContent: React.FC<PaymentContentProps> = ({
   const priceID = switchState ? productPaymentPerYear.price_id_yearly : productPaymentPerMonth.price_id_monthly;
 
   const handlePlanClick = () => {
-    const openCheckoutModel = ['Premium', 'Pro'].indexOf(planName) >= 0;
-    setIsCheckoutModalOpen(openCheckoutModel);
+    if (currency === "INR") {
+      cashfreeStandardCheckout(priceID, checkedItems.join(","))
+    } else {
+      paypalStandardCheckout(priceID, checkedItems.join(","))
+    }
   };
 
-  const id = useAppSelector((state) => state.user?.user?.id);
+  const user = useAppSelector((state) => state.user?.user);
 
   useEffect(() => {
-    if (id) {
+    if (user?.planType) {
+      // Map the user's planType to the corresponding className
+      const planMapping: { [key: string]: string } = {
+        'FREE': 'freemium-plan',
+        'FREEMIUM': 'freemium-plan',
+        'PREMIUM': 'basic-plan',
+        'PRO': 'pro-plan',
+        'ELITE': 'elite-plan'
+      };
+      
+      const mappedPlan = planMapping[user.planType.toUpperCase()] || 'freemium-plan';
+      console.log('User plan type:', user.planType, 'Mapped to:', mappedPlan);
+      setSubscribedPlan(mappedPlan);
+    } else {
+      console.log('No user plan type found, defaulting to freemium-plan');
       setSubscribedPlan('freemium-plan');
     }
-  }, [id]);
+  }, [user?.planType]);
 
   useEffect(() => {
     const openCheckoutModel = planNameFromUrl === planName;
@@ -110,6 +133,8 @@ export const PaymentPricingContent: React.FC<PaymentContentProps> = ({
     privateFeature,
     publicFeature,
     additionalFeature,
+    selectedPlan,
+    setSelectedPlan,
   };
 
   return (

@@ -16,6 +16,7 @@ import { Flex } from 'antd';
 import pricingData from './payment.json';
 import { PaymentPricingContent } from './paymentPricingContent/PaymentPricingContent';
 import { getPlanPrice, PlanTypes } from '@app/api/payment.api';
+import { useAppSelector } from '@app/hooks/reduxHooks';
 
 export const PaymentPricing = () => {
   const location = useLocation();
@@ -23,9 +24,11 @@ export const PaymentPricing = () => {
 
   const { t } = useTranslation();
   const { isTablet } = useResponsive();
+  const user = useAppSelector((state) => state.user?.user);
 
   const [currency, setCurrency] = useState(searchParams.get('currency') || 'INR');
   const [switchState, setSwithState] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState<string>('freemium-plan');
 
   const [exchangeRateUSDToINR, setExchangeRateUSDToINR] = useState(83);
 
@@ -81,6 +84,22 @@ export const PaymentPricing = () => {
     }
   }, []);
 
+  // Initialize selectedPlan based on user's current plan type
+  useEffect(() => {
+    if (user?.planType) {
+      const planMapping: { [key: string]: string } = {
+        'FREE': 'freemium-plan',
+        'FREEMIUM': 'freemium-plan',
+        'PREMIUM': 'basic-plan',
+        'PRO': 'pro-plan',
+        'ELITE': 'elite-plan'
+      };
+      
+      const mappedPlan = planMapping[user.planType.toUpperCase()] || 'freemium-plan';
+      setSelectedPlan(mappedPlan);
+    }
+  }, [user?.planType]);
+
   const content = (
     <BaseRow gutter={[24, 24]}>
       <BaseCol span={24}>
@@ -115,6 +134,8 @@ export const PaymentPricing = () => {
               setSwithState={setSwithState}
               currency={currency}
               exchangeRateUSDToINR={exchangeRateUSDToINR}
+              selectedPlan={selectedPlan}
+              setSelectedPlan={setSelectedPlan}
             />
           ))}
         </BaseRow>

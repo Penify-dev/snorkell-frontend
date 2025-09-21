@@ -173,27 +173,15 @@ const DocstringStyleModal: React.FC<DocstringStyleModalProps> = ({
           <div>
             <Title level={4} style={{ margin: 0, color: '#1677ff', fontWeight: 600, fontSize: 19 }}>Configure Docstring Styles</Title>
             <ModalSubtitle>
-              Personalize how your docstring is generated.
-            </ModalSubtitle>
-          </div>
-        </ModalHeader>
-        <InfoAlert style={{ margin: 5 }}
-          message={
-            <span>
-              <BlogLink
+              Personalize how your docstring is generated. <BlogLink
                 href="https://blogs.penify.dev/docs/common-docstring-format-in-python.html"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={e => e.stopPropagation()}
-              >
-                Learn more
-              </BlogLink>
-            </span>
-          }
-          description="Configure the docstring style and max line length."
-          type="info"
-          showIcon
-        />
+              >Learn more.</BlogLink>
+            </ModalSubtitle>
+          </div>
+        </ModalHeader>
         <Form
           form={form}
           layout="vertical"

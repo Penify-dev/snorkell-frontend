@@ -10,7 +10,7 @@ import {
   CodeOutlined
 } from '@ant-design/icons';
 import { AnalysisReport, BasicFunctionDocAnalysis, GitAppUsageType, FunctionDetail } from '@app/api/git.api';
-import { triggerAnalysisRepo, getAdvancedRepoAnalysisDetails, getAnalysisRepoStatus, terminateJob } from '@app/api/docgen.api';
+import { triggerDocGen, getAdvancedRepoAnalysisDetails, getDocGenStatus, terminateJob } from '@app/api/docgen.api';
 import DocumentationMetricsModal from './DocumentationMetricsModal';
 import { checkAzurePAT } from '@app/api/azure.api';
 import AzurePATModal from '../AzurePATModal/AzurePATModal';
@@ -135,6 +135,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
       
       
       if(report.readmeAnalysis) {
+        console.log('Readme analysis found:', report.readmeAnalysis);
         setReadmeScore(report.readmeAnalysis.calculatedQualityScore);
       }
       
@@ -146,11 +147,14 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
   };
 
   useEffect(() => {
-    if (repoDetails?.gitAppMetaData?.analysisReport) {
-      const report = repoDetails.gitAppMetaData.analysisReport;
+    console.log('RepoMetricsCards mounted with repoDetails:', repoDetails.organizationName);
+    if (repoDetails?.gitAppAdvancedMeta?.analysisReport) {
+      console.log('Basic function doc analysis found11111:');
+      const report = repoDetails.gitAppAdvancedMeta.analysisReport;
       updateMetricsFromReport(report);
       
       if (report.basicFuncDocAnalysis?.totalFunctions > 0) {
+        console.log('Basic function doc analysis found:', report.basicFuncDocAnalysis);
         setHasRepoAnalysis(true);
       }
       
@@ -218,7 +222,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
       }
       
       addTerminalMessage(`Triggering analysis...`, MessageType.INFO);
-      const response = await triggerAnalysisRepo(orgName, repoName, vendor, analysisType);
+      const response = await triggerDocGen(orgName, repoName, vendor, analysisType || '');
       setLroJobId(response.lroJobId);
       addTerminalMessage(`Analysis triggered successfully`, MessageType.SUCCESS);
     } catch (error) {
@@ -337,13 +341,12 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
       // Update the analysis report with the new data
       const newAnalysisReport = response;
       
-      if(!updatedRepoDetails.gitAppMetaData) {
-        updatedRepoDetails.gitAppMetaData = {
-          siteUrl: '',
+      if(!updatedRepoDetails.gitAppAdvancedMeta) {
+        updatedRepoDetails.gitAppAdvancedMeta = {
           analysisReport: {} as AnalysisReport
         };
       }
-      updatedRepoDetails.gitAppMetaData.analysisReport = newAnalysisReport;
+      updatedRepoDetails.gitAppAdvancedMeta.analysisReport = newAnalysisReport;
       
       // Update the local metrics based on the new report
       updateMetricsFromReport(newAnalysisReport);
@@ -582,7 +585,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
                 </IconWrapper>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                   <div>
-                    <MetricValue level={3}>{outdatedDocs}/{documentedFunctions}</MetricValue>
+                    <MetricValue level={3}>{outdatedDocs+(totalFunctions-documentedFunctions)}/{totalFunctions}</MetricValue>
                     <MetricLabel>Outdated Docs</MetricLabel>
                   </div>
                   <div>
@@ -594,10 +597,10 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
                   <div style={{ marginTop: '8px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
                       <Text type="secondary">Outdated</Text>
-                      <Text>{parseFloat(((outdatedDocs / totalFunctions) * 100).toFixed(1))}%</Text>
+                      <Text>{parseFloat((((outdatedDocs+(totalFunctions-documentedFunctions)) / totalFunctions) * 100).toFixed(1))}%</Text>
                     </div>
                     <Progress 
-                      percent={parseFloat(((outdatedDocs / totalFunctions) * 100).toFixed(0))} 
+                      percent={parseFloat((((outdatedDocs+(totalFunctions-documentedFunctions)) / totalFunctions) * 100).toFixed(1))} 
                       size="small" 
                       strokeColor="#fa8c16" 
                       showInfo={false}
@@ -664,11 +667,11 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
                 <IconWrapper style={{ color: '#52c41a' }}>
                   <BookOutlined />
                 </IconWrapper>
-                <MetricValue level={3}>{readmeScore.toFixed(1)}%/100</MetricValue>
+                <MetricValue level={3}>{readmeScore?.toFixed(1)|| 0}%</MetricValue>
                 <MetricLabel>Readme Quality Score</MetricLabel>
                 <Tooltip title="Quality assessment of readme documentation">
                   <Progress 
-                    percent={readmeScore.toFixed(1)} 
+                    percent={readmeScore?.toFixed(1)|| 0} 
                     size="small" 
                     strokeColor={readmeScore > 70 ? '#52c41a' : readmeScore > 40 ? '#faad14' : '#f5222d'} 
                   />
@@ -706,7 +709,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
       <ReadmeAnalysisModal
         visible={isReadmeModalVisible}
         onClose={() => setIsReadmeModalVisible(false)}
-        readmeAnalysis={repoDetails?.gitAppMetaData?.analysisReport?.readmeAnalysis}
+        readmeAnalysis={repoDetails?.gitAppAdvancedMeta?.analysisReport?.readmeAnalysis}
         repoName={repoDetails?.repoName}
         orgName={repoDetails?.organizationName}
         readmeSuggestion={readMeDetails}
@@ -728,7 +731,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
         orgName={orgName}
         repoName={repoName}
         vendor={repoDetails.vendor}
-        statusCheckFn={getAnalysisRepoStatus}
+        statusCheckFn={getDocGenStatus}
         onStatusUpdate={handleStatusUpdate} // Add the new status update handler
       />
 

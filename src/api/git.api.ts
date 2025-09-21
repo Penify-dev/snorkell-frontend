@@ -48,12 +48,6 @@ export enum FunctionOutdatedStatusEnum {
   CURRENT = "CURRENT"
 }
 
-export type FunctionOutdatedResponseSchema = {
-  status: FunctionOutdatedStatusEnum;
-  explanation: string;
-  docstring?: string;
-  grammarError?: boolean;
-}
 
 export type FunctionDetail = {
   name: string;
@@ -68,10 +62,14 @@ export type FunctionDetail = {
   halsteadVolume?: number;
   halsteadDifficulty?: number;
   halsteadEffort?: number;
+  grammarError: boolean;
+  funStartLine: number;
+  funEndLine: number;
+  suggestedDocstring?: string;
   
   complexityCategory?: ComplexityCategory;
-  languageType: string;
-  outdatedStatus?: FunctionOutdatedResponseSchema;
+  plName: string;
+  outdatedDocstring?: boolean;
   urgentDocumentation?: boolean;
   
   hasDocstring: boolean;
@@ -100,6 +98,14 @@ export type TextStatistics = {
   wordCount?: number;
   readmeScore?: number;
 }
+
+export type LLMReadmeAnalysisResponse = {
+  overallEvaluation: string[];
+  strengths: string[];
+  weaknesses: string[];
+  recommendations: string[];
+  score: number; // LLM interpretation score
+}
   
 export type ReadmeAnalysis = {
   lines: number;
@@ -109,7 +115,7 @@ export type ReadmeAnalysis = {
   url: string;
   brokenLinks: string[];
   grammarError: number;
-  llmInterpretationScore: number;
+  llmInterpretation: LLMReadmeAnalysisResponse;
   calculatedQualityScore: number;
 }
 
@@ -125,6 +131,11 @@ export type GitAppMetaData = {
   analysisReport: AnalysisReport;
 };
 
+export type GitAppAdvancedMetaData = {
+  analysisReport: AnalysisReport;
+};
+
+
 export enum PlanType {
   FREE = "FREE",
   PREMIUM = "PREMIUM",
@@ -139,11 +150,11 @@ export type GitAppUsageType = {
   vendor: string;
   planType: PlanType;
   gitAppMetaData: GitAppMetaData;
+  gitAppAdvancedMeta: GitAppAdvancedMetaData;
   isActive: boolean;
   isPrivate: boolean;
   isInstalled: boolean;
   userId: number;
-  full_repo_count: number;
 };
 
 export type InstallationStatus = {
