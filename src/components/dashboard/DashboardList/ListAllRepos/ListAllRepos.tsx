@@ -18,6 +18,7 @@ import { readToken } from '@app/services/localStorage.service';
 import { BitBucketOutlined } from '../../common/VendorDropdown/vendorIcons/VendorIcons';
 import './IntegrationButtons.css';
 import { AzureOutlined } from '../../common/VendorDropdown/vendorIcons/VendorIcons';
+import { decodeGitOrgName } from '@app/utils/gitNameEncoding';
 
 interface GroupedReposType {
   [key: string]: GitAppUsageType[];
@@ -320,28 +321,58 @@ export const ListAllRepos: React.FC = () => {
   const [selectedVendor, setSelectedVendor] = useState('all');
   const [vendorOptions, setVendorOptions] = useState<string[]>([]);
 
-  const fetchRepos = useCallback(() => {
-    getGitAppUsage()
-      .then((resp) => {
-        setRepos(resp);
+  const REPO_CACHE_KEY = 'penify.repoListCache.v1';
 
-        const uniqueVendors = Array.from(new Set(resp.map((item) => item.vendor)));
-        setVendorOptions(['All', ...uniqueVendors]);
-        
-        // If there's only one vendor, automatically select it
-        if (uniqueVendors.length === 1) {
-          setSelectedVendor(uniqueVendors[0].toLowerCase());
-        }
-      })
-      .catch((err) => {
-        console.error(err);
-      })
-      .finally(() => setIsLoading(false));
+  const applyRepoList = useCallback((resp: GitAppUsageType[]) => {
+    setRepos(resp);
+
+    const uniqueVendors = Array.from(new Set(resp.map((item) => item.vendor)));
+    setVendorOptions(['All', ...uniqueVendors]);
+
+    if (uniqueVendors.length === 1) {
+      setSelectedVendor(uniqueVendors[0].toLowerCase());
+    }
   }, []);
 
+  const loadCachedRepos = useCallback((): boolean => {
+    const cached = localStorage.getItem(REPO_CACHE_KEY);
+    if (!cached) return false;
+
+    try {
+      const parsed = JSON.parse(cached) as { repos: GitAppUsageType[]; updatedAt: number };
+      if (Array.isArray(parsed.repos)) {
+        applyRepoList(parsed.repos);
+        setIsLoading(false);
+        return true;
+      }
+    } catch {
+      // Ignore cache parsing errors
+    }
+
+    return false;
+  }, [applyRepoList]);
+
+  const fetchRepos = useCallback(
+    async ({ showLoader }: { showLoader: boolean }) => {
+      if (showLoader) setIsLoading(true);
+
+      try {
+        const resp = await getGitAppUsage();
+        applyRepoList(resp);
+        localStorage.setItem(REPO_CACHE_KEY, JSON.stringify({ repos: resp, updatedAt: Date.now() }));
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [applyRepoList],
+  );
+
   useEffect(() => {
-    fetchRepos();
-  }, [fetchRepos]);
+    const hadCache = loadCachedRepos();
+    fetchRepos({ showLoader: !hadCache });
+  }, [fetchRepos, loadCachedRepos]);
 
   const filteredRepos = useMemo(() => {
     if (selectedVendor === 'all') {
@@ -400,7 +431,7 @@ export const ListAllRepos: React.FC = () => {
         <Flex align="center" gap="small">
           <ConnectMoreVendors 
             existingVendors={vendorOptions.filter(v => v !== 'All')} 
-            onVendorConnected={fetchRepos} 
+            onVendorConnected={() => fetchRepos({ showLoader: true })} 
           />
           {vendorOptions.filter(v => v !== 'All').length > 1 && (
             <VendorDropdown
@@ -417,7 +448,7 @@ export const ListAllRepos: React.FC = () => {
           .sort(([a], [b]) => a.localeCompare(b))
           .map(([organization, repos]) => (
             <BaseCol key={organization} span={24}>
-              <OuterBaseCard title={organization} style={{ marginTop: '1rem', height: 'auto' }}>
+              <OuterBaseCard title={decodeGitOrgName(organization)} style={{ marginTop: '1rem', height: 'auto' }}>
                 <BaseRow gutter={[16, 16]}>
                   {repos
                     .sort((a, b) => {

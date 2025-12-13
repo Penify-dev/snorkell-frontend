@@ -77,7 +77,7 @@ const DocGenContentPage: React.FC = () => {
       {showAlert && user.countRepoGen > 4 && (
         <Alert
           message="Great News! 🎉"
-          description={`You have been awarded with "${user.countRepoGen}" Full Repository Documentation credits. You can continue to generate documentation for any repositories of your choice. Keep exploring and enhancing your codebase with our tools!`}
+          description={`You have been awarded with "${user.countRepoGen}" Full Repository Documentation credits. You can continue to generate documentation for any repositories of your choice.`}
           type="success"
           showIcon
           closable

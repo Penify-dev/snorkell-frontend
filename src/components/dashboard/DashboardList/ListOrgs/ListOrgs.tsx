@@ -9,6 +9,7 @@ import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
 import { EyeOutlined } from '@ant-design/icons';
 import { InnerBaseCard, OuterBaseCard, TransparentCard } from '../ListAllRepos/ListAllRepos.Styles';
 import { SearchDropdown } from '../../common/SearchDropdown/SearchDropdown';
+import { decodeGitOrgName } from '@app/utils/gitNameEncoding';
 
 export const ListOrgs: React.FC = () => {
   const navigate = useNavigate();
@@ -75,7 +76,7 @@ export const ListOrgs: React.FC = () => {
 
       <BaseRow gutter={[10, 10]}>
         <BaseCol key={orgName} span={24}>
-          <OuterBaseCard title={orgName} style={{ marginTop: '1rem', height: 'auto' }}>
+          <OuterBaseCard title={decodeGitOrgName(orgName || '')} style={{ marginTop: '1rem', height: 'auto' }}>
             <BaseRow gutter={[16, 16]}>
               {filteredRepos
                 .sort((a, b) => {

@@ -8,6 +8,7 @@ import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'reac
 import { MainBreadcrumb, MainBreadcrumbWrapper, RepoActionsContainer } from './MainNavs.Styles';
 import { useTranslation } from 'react-i18next';
 import { AzureOutlined, BitBucketOutlined } from '@app/components/dashboard/common/VendorDropdown/vendorIcons/VendorIcons';
+import { decodeGitOrgName } from '@app/utils/gitNameEncoding';
 
 
 const pathToBreadcrumbMap: Record<string, string> = {
@@ -23,27 +24,28 @@ const pathToBreadcrumbMap: Record<string, string> = {
 };
 
 const getVendorDetails = (vendor: string, orgName: string, repoName: string) => {
+  const decodedOrgName = decodeGitOrgName(orgName);
 
   switch (vendor) {
     case 'BITBUCKET':
       return {
-        url: `https://bitbucket.org/${orgName}/${repoName}`,
+        url: `https://bitbucket.org/${decodedOrgName}/${repoName}`,
         icon: <BitBucketOutlined className="repo-action-icon git-icon" />,
       };
     case 'GITLAB':
       return {
-        url: `https://gitlab.com/${orgName}/${repoName}`,
+        url: `https://gitlab.com/${decodedOrgName}/${repoName}`,
         icon: <GitlabOutlined className="repo-action-icon git-icon" />,
       };
     case 'AZUREDEVOPS':
       return {
-        url: `https://dev.azure.com/${orgName}/_git/${repoName}`,
+        url: `https://dev.azure.com/${decodedOrgName}/_git/${repoName}`,
         icon: <AzureOutlined className="repo-action-icon git-icon" />,
       };
     case 'GITHUB':
     default:
       return {
-        url: `https://github.com/${orgName}/${repoName}`,
+        url: `https://github.com/${decodedOrgName}/${repoName}`,
         icon: <GithubOutlined className="repo-action-icon git-icon" />,
       };
   }

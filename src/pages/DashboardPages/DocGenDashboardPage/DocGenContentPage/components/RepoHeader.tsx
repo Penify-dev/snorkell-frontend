@@ -15,6 +15,7 @@ import styled from 'styled-components';
 import { GitAppUsageType, PlanType } from '@app/api/git.api';
 import { useAppSelector } from '@app/hooks/reduxHooks';
 import { useTranslation } from 'react-i18next';
+import { decodeGitOrgName } from '@app/utils/gitNameEncoding';
 
 const { Header } = Layout;
 const { Title, Text } = Typography;
@@ -120,7 +121,7 @@ export const RepoHeader: React.FC<RepoHeaderProps> = ({
             
             <div>
               <RepoTitle level={3}>
-                {orgName}/{repoName}
+                {decodeGitOrgName(orgName)}/{repoName}
                 <PlanTag>{planName}</PlanTag>
                 {repoDetails?.isPrivate ? (
                   <StyledTag>Private</StyledTag>
@@ -197,14 +198,14 @@ export const RepoHeader: React.FC<RepoHeaderProps> = ({
         <Col xs={24} md={8} style={{ textAlign: 'right' }}>
           <Space direction="vertical" style={{ width: '100%' }} align="end">
             <Space wrap>
-              <ActionButton 
-                type="default"
-                icon={<GithubOutlined />}
-                href={`https://github.com/${orgName}/${repoName}`}
-                target="_blank"
-              >
-                View on GitHub
-              </ActionButton>
+                <ActionButton 
+                  type="default"
+                  icon={<GithubOutlined />}
+                  href={`https://github.com/${decodeGitOrgName(orgName)}/${repoName}`}
+                  target="_blank"
+                >
+                  View on GitHub
+                </ActionButton>
               
               {repoDetails?.gitAppMetaData?.siteUrl && (
                 <ActionButton 
@@ -220,7 +221,7 @@ export const RepoHeader: React.FC<RepoHeaderProps> = ({
             
             <Button 
               type="link" 
-              icon={<AzureOutlined />}
+              icon={<CloudDownloadOutlined />}
               style={{ marginTop: 8 }}
             >
               Export Analysis Report

@@ -5,6 +5,7 @@ import { BaseList } from '@app/components/common/BaseList/BaseList';
 import { HashLink } from 'react-router-hash-link';
 import { NotFound } from '@app/components/common/NotFound/NotFound';
 import { VendorIconKey, vendorIcon } from '../VendorDropdown/VendorDropdown';
+import { decodeGitOrgName } from '@app/utils/gitNameEncoding';
 
 type SearchDropdownProps = {
   repos: GitAppUsageType[];
@@ -42,7 +43,7 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({ repos }) => {
                 avatar={vendorIcon[item.vendor.toLowerCase() as VendorIconKey]}
                 description={
                   <Text>
-                    {item.organizationName} / {item.repoName}
+                    {decodeGitOrgName(item.organizationName)} / {item.repoName}
                   </Text>
                 }
               />
