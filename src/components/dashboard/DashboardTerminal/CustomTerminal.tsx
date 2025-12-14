@@ -326,6 +326,8 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
   // Use a ref to store the latest messages to avoid closure issues
   const messagesRef = useRef<TerminalMessage[]>(messages);
   const jobIdRef = useRef<string>(jobId);
+  const onStatusUpdateRef = useRef<CustomTerminalProps['onStatusUpdate']>(onStatusUpdate);
+  const statusCheckFnRef = useRef<CustomTerminalProps['statusCheckFn']>(statusCheckFn);
 
   // Update the ref when messages change
   useEffect(() => {
@@ -333,97 +335,104 @@ const CustomTerminal: React.FC<CustomTerminalProps> = ({
     setLocalMessages(messages);
   }, [messages]);
 
+  useEffect(() => {
+    onStatusUpdateRef.current = onStatusUpdate;
+  }, [onStatusUpdate]);
+
+  useEffect(() => {
+    statusCheckFnRef.current = statusCheckFn;
+  }, [statusCheckFn]);
+
 
   // Status polling logic
-  let countOfFailedStatus = 0;
+  const failedStatusCountRef = useRef(0);
   useEffect(() => {
     jobIdRef.current = jobId;
-    if(messages.length > 0) {
-      if( messages[messages.length - 1] && messages[messages.length - 1].type) {
-        const messageType = messages[messages.length - 1].type;
-        if ([MessageType.COMPLETE, MessageType.TERMINATED, MessageType.FAILED, MessageType.TIMEOUT].includes(messageType)) {
+    failedStatusCountRef.current = 0;
+
+    if (!jobId || !statusCheckFnRef.current) {
+      setLocalIsProcessing(false);
+      return;
+    }
+
+    setLocalIsProcessing(true);
+    const intervalId = setInterval(async () => {
+      const latestMessages = messagesRef.current;
+      if (latestMessages.length > 0) {
+        const lastType = latestMessages[latestMessages.length - 1]?.type;
+        if (
+          lastType &&
+          [MessageType.COMPLETE, MessageType.TERMINATED, MessageType.FAILED, MessageType.TIMEOUT].includes(lastType)
+        ) {
           setLocalIsProcessing(false);
+          clearInterval(intervalId);
           return;
         }
       }
-    }
-    if (jobId && statusCheckFn && messages) {
-      setLocalIsProcessing(true);
-      const intervalId = setInterval(async () => {
-        try {
-          const response: DocGenStatusReponse = await statusCheckFn(
-            orgName,
-            repoName,
-            vendor,
-            terminalKey,
-            jobId
-          );
-          
-          // Update percentage if provided
-          setLocalPercentage(response.percentage || 0);
-          if (onStatusUpdate && response.percentage) {
-            onStatusUpdate(response.percentage, undefined);
-          }
-          
-          // Process the messages
-          if (response.messages && Array.isArray(response.messages)) {
-            for (const message of response.messages) {
 
-              switch (message.trim()) {
-                case 'CANCELLED':
-                  addMessage('Complete!', MessageType.TERMINATED);
-                  break;
-                case 'COMPLETE':
-                  addMessage('Complete!', MessageType.COMPLETE);
-                  break;
-                case 'TIMEOUT':
-                  addMessage('Timeout', MessageType.TIMEOUT);
-                  break;
-                case 'TERMINATED':
-                  addMessage('Cancelled', MessageType.TERMINATED);
-                  break;
-                case 'FAILED':
-                  addMessage('Failed', MessageType.FAILED);
-                  break;
-                default:
-                  parseAndAddMessage(message);
-                  continue;
-              }
-              setTimeout(async () => {
-                setLocalIsProcessing(false);
-                const gitData = await getGitApp(orgName, repoName, vendor);
-                          
-                // Propagate status update to parent component
-                if (onStatusUpdate && gitData) {
-                  if(gitData.gitAppAdvancedMeta && gitData.gitAppAdvancedMeta.analysisReport) {
-                    onStatusUpdate(100, gitData.gitAppAdvancedMeta.analysisReport);
-                  } else {
-                    onStatusUpdate(100, undefined);
-                  }
-                  
-                }
+      try {
+        const response: DocGenStatusReponse = await statusCheckFnRef.current(
+          orgName,
+          repoName,
+          vendor,
+          terminalKey,
+          jobId,
+        );
 
-                clearInterval(intervalId);
-              }, 100);
+        const nextPercentage = response.percentage || 0;
+        setLocalPercentage(nextPercentage);
+        onStatusUpdateRef.current?.(nextPercentage, undefined);
+
+        if (response.messages && Array.isArray(response.messages)) {
+          for (const message of response.messages) {
+            const trimmed = message.trim();
+            const isTerminalState = ['CANCELLED', 'COMPLETE', 'TIMEOUT', 'TERMINATED', 'FAILED'].includes(trimmed);
+
+            if (!isTerminalState) {
+              parseAndAddMessage(message);
+              continue;
             }
-          }
-        } catch (error) {
-          console.error('Error checking status:', error);
-          addMessage(`Error checking status: ${error}`, MessageType.ERROR);
-          countOfFailedStatus++;
-          if (countOfFailedStatus >= 5) {
-            addMessage('Failed to check status after multiple attempts.', MessageType.FAILED);
+
+            const type =
+              trimmed === 'COMPLETE'
+                ? MessageType.COMPLETE
+                : trimmed === 'FAILED'
+                  ? MessageType.FAILED
+                  : trimmed === 'TIMEOUT'
+                    ? MessageType.TIMEOUT
+                    : MessageType.TERMINATED;
+
+            addMessage(trimmed === 'CANCELLED' ? 'Cancelled' : trimmed, type);
+
             setLocalIsProcessing(false);
             clearInterval(intervalId);
+
+            try {
+              const gitData = await getGitApp(orgName, repoName, vendor);
+              onStatusUpdateRef.current?.(100, gitData?.gitAppAdvancedMeta?.analysisReport, type);
+            } catch (err) {
+              console.error('Error fetching repo data after completion:', err);
+              onStatusUpdateRef.current?.(100, undefined, type);
+            }
+            return;
           }
         }
-      }, 3000); // Poll every 3 seconds
-      
-      return () => {
-        
-      };
-    }
-  }, [jobId, orgName, repoName]);
+      } catch (error) {
+        console.error('Error checking status:', error);
+        addMessage(`Error checking status: ${error}`, MessageType.ERROR);
+        failedStatusCountRef.current += 1;
+        if (failedStatusCountRef.current >= 5) {
+          addMessage('Failed to check status after multiple attempts.', MessageType.FAILED);
+          setLocalIsProcessing(false);
+          clearInterval(intervalId);
+        }
+      }
+    }, 3000);
+
+    return () => {
+      clearInterval(intervalId);
+    };
+  }, [jobId, orgName, repoName, vendor, terminalKey]);
 
   // Function to format JSON with syntax highlighting
   const formatJson = (jsonString: string): string => {

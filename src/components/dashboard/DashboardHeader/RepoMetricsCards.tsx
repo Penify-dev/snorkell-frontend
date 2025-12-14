@@ -1,15 +1,13 @@
-import React, { useEffect, useState } from 'react';
-import { Row, Col, Typography, Tooltip, Progress, Button } from 'antd';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Row, Col, Typography, Tooltip, Progress } from 'antd';
 import { 
   FileOutlined, 
   WarningOutlined, 
   BookOutlined, 
-  ScanOutlined,
   LoadingOutlined,
-  ReloadOutlined,
   CodeOutlined
 } from '@ant-design/icons';
-import { AnalysisReport, BasicFunctionDocAnalysis, GitAppUsageType, FunctionDetail } from '@app/api/git.api';
+import { AnalysisReport, BasicFunctionDocAnalysis, GitAppUsageType, FunctionDetail, getGitApp } from '@app/api/git.api';
 import { triggerDocGen, getAdvancedRepoAnalysisDetails, getDocGenStatus, terminateJob } from '@app/api/docgen.api';
 import DocumentationMetricsModal from './DocumentationMetricsModal';
 import { checkAzurePAT } from '@app/api/azure.api';
@@ -23,7 +21,6 @@ import {
   MetricCard,
   NoAnalysisContent,
   IconWrapper,
-  RefreshButton,
   MetricValue,
   MetricLabel,
   AnalysisPlaceholder,
@@ -38,13 +35,6 @@ const { Text } = Typography;
 
 interface RepoMetricsCardsProps {
   repoDetails: GitAppUsageType;
-  documentationStats: {
-    totalFunctions: number;
-    documentedFunctions: number;
-    outdatedDocs: number;
-    readmeScore: number;
-    codeCoverage: number;
-  };
   onRunFullAnalysis?: (func: () => void) => void; // Change to pass the function instead
 }
 
@@ -53,9 +43,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
   const [hasAdvancedRepoAnalysis, setHasAdvancedRepoAnalysis] = useState(false);
   const [hasReadMeAnalysis, setHasReadmeAnalysis] = useState(false);
 
-  const [isRepoAnalyzing, setIsRepoAnalyzing] = useState(false);
-  const [isAdvancedRepoAnalyzing, setIsAdvancedRepoAnalyzing] = useState(false);
-  const [isReadMeAnalyzing, setIsReadMeAnalyzing] = useState(false);
+  const [isDocQualityAnalyzing, setIsDocQualityAnalyzing] = useState(false);
   const [progress, setProgress] = useState(0);
   
   // State for documentation metrics modal
@@ -68,7 +56,6 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
   const [isReadmeModalVisible, setIsReadmeModalVisible] = useState(false);
   
   const [functionDetails, setFunctionDetails] = useState<FunctionDetail[]>([]);
-  const [readMeDetails, setReadMeDetails] = useState<string>("");
   const [loadingFunctionDetails, setLoadingFunctionDetails] = useState(false);
   
   // State for terminal logs modal
@@ -78,11 +65,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
 
   // Azure PAT modal state
   const [azurePATModalVisible, setAzurePATModalVisible] = useState(false);
-  const [pendingAnalysis, setPendingAnalysis] = useState<{
-    setIsAnalyzing: React.Dispatch<React.SetStateAction<boolean>>;
-    hasReportAnalysis: React.Dispatch<React.SetStateAction<boolean>>;
-    analysisType?: string;
-  } | null>(null);
+  const [resumeAfterPat, setResumeAfterPat] = useState(false);
 
   // Use state for metrics instead of variables
   const [totalFunctions, setTotalFunctions] = useState(-1);
@@ -93,6 +76,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
   const [codeCoverage, setCodeCoverage] = useState(-1);
   const { repoName, organizationName: orgName } = repoDetails;
   const [lroJobId, setLroJobId] = useState('');
+  const completionHandledRef = useRef(false);
 
   // Basic function doc analysis from repo details
   const [basicFuncDocAnalysis, setBasicFuncDocAnalysis] = useState<BasicFunctionDocAnalysis | undefined>(undefined);
@@ -101,7 +85,7 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
   const [programmingLanguages, setProgrammingLanguages] = useState<Record<string, number>>({});
 
   // Add a message to the terminal
-  const addTerminalMessage = (content: string, type: MessageType = MessageType.INFO) => {
+  const addTerminalMessage = useCallback((content: string, type: MessageType = MessageType.INFO) => {
     const newMessage: TerminalMessage = {
       content,
       type,
@@ -110,12 +94,12 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
     };
     
     setTerminalMessages(prev => [...prev, newMessage]);
-  };
+  }, []);
 
   // Clear terminal messages
-  const clearTerminalMessages = () => {
+  const clearTerminalMessages = useCallback(() => {
     setTerminalMessages([]);
-  };
+  }, []);
 
   // Function to update metrics from analysis report
   const updateMetricsFromReport = (report: AnalysisReport) => {
@@ -169,69 +153,83 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
     }
   }, [repoDetails]);
 
+  useEffect(() => {
+    completionHandledRef.current = false;
+  }, [lroJobId]);
+
   const documentationPercentage = Math.round((documentedFunctions / totalFunctions) * 100) || 0;
   
-  const runAnalysis = async (setIsAnalyzing: React.Dispatch<React.SetStateAction<boolean>>, hasReportAnalysis: React.Dispatch<React.SetStateAction<boolean>>, analysisType?: string) => {
-    setIsAnalyzing(true);
-    hasReportAnalysis(false);
-    const orgName = repoDetails?.organizationName;
-    const repoName = repoDetails?.repoName;
-    const vendor = repoDetails?.vendor;
-    
-    // Set current analysis type and show terminal
-    setCurrentAnalysisType(analysisType || "coverage");
+  const runDocQualityAnalysis = useCallback(async () => {
+    if (!repoDetails?.organizationName || !repoDetails?.repoName) return;
+    if (isDocQualityAnalyzing) {
+      setIsTerminalVisible(true);
+      return;
+    }
+
+    setIsDocQualityAnalyzing(true);
+    setProgress(0);
+    setLroJobId('');
+
+    setCurrentAnalysisType('docQuality');
     setIsTerminalVisible(true);
     clearTerminalMessages();
-    
-    // Add initial messages
-    addTerminalMessage(`Starting ${analysisType || "coverage"} analysis for ${orgName}/${repoName}`, MessageType.SYSTEM);
-    addTerminalMessage(`Repository: ${orgName}/${repoName}`, MessageType.INFO);
-    addTerminalMessage(`Analysis Type: ${analysisType || "coverage"}`, MessageType.INFO);
+
+    addTerminalMessage(
+      `Starting doc-quality analysis for ${repoDetails.organizationName}/${repoDetails.repoName}`,
+      MessageType.SYSTEM,
+    );
+    addTerminalMessage(
+      `Repository: ${repoDetails.organizationName}/${repoDetails.repoName}`,
+      MessageType.INFO,
+    );
+    addTerminalMessage(`Analysis Type: docQuality`, MessageType.INFO);
 
     try {
-      // Check if this is an Azure DevOps repository
-      if (vendor === 'AZURE') {
+      if (repoDetails.vendor === 'AZUREDEVOPS') {
         addTerminalMessage(`Checking Azure DevOps credentials...`, MessageType.INFO);
-        
         try {
-          // Check if the Azure DevOps PAT is valid
-          const patResponse = await checkAzurePAT();
-          
+          const patResponse = await checkAzurePAT(repoDetails.organizationName);
           if (!patResponse.isValid) {
-            // Store the current analysis request for resuming after PAT is provided
-            setPendingAnalysis({
-              setIsAnalyzing,
-              hasReportAnalysis,
-              analysisType
-            });
-            
-            // Show PAT input modal
+            setIsDocQualityAnalyzing(false);
+            setResumeAfterPat(true);
             setAzurePATModalVisible(true);
-            
-            addTerminalMessage(`Azure DevOps Personal Access Token required`, MessageType.WARNING);
+            addTerminalMessage(
+              `Azure DevOps Personal Access Token required`,
+              MessageType.WARNING,
+            );
             return;
           }
-          
           addTerminalMessage(`Azure DevOps credentials validated`, MessageType.SUCCESS);
         } catch (patError) {
           console.error('Error checking Azure PAT:', patError);
-          addTerminalMessage(`Error checking Azure credentials: ${patError}`, MessageType.ERROR);
-          setIsAnalyzing(false);
+          addTerminalMessage(
+            `Error checking Azure credentials: ${patError}`,
+            MessageType.ERROR,
+          );
+          setIsDocQualityAnalyzing(false);
           return;
         }
       }
-      
+
       addTerminalMessage(`Triggering analysis...`, MessageType.INFO);
-      const response = await triggerDocGen(orgName, repoName, vendor, analysisType || '');
+      const response = await triggerDocGen(
+        repoDetails.organizationName,
+        repoDetails.repoName,
+        repoDetails.vendor,
+        'docQuality',
+      );
       setLroJobId(response.lroJobId);
       addTerminalMessage(`Analysis triggered successfully`, MessageType.SUCCESS);
     } catch (error) {
       console.error('Error triggering analysis:', error);
-      setIsAnalyzing(false);
+      setIsDocQualityAnalyzing(false);
       addTerminalMessage(`Error triggering analysis: ${error}`, MessageType.ERROR);
-      return;
     }
-  };
+  }, [addTerminalMessage, clearTerminalMessages, isDocQualityAnalyzing, repoDetails]);
+
+  useEffect(() => {
+    onRunFullAnalysis?.(runDocQualityAnalysis);
+  }, [onRunFullAnalysis, runDocQualityAnalysis]);
 
   // Function to fetch function details for the outdated docs modal
   const fetchFunctionDetails = async () => {
@@ -262,48 +260,16 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
     }
   };
 
-  const fetchReadMeDetails = async () => {
-    if (!repoDetails?.organizationName || !repoDetails?.repoName || !repoDetails?.installationId) {
-      console.error('Missing repository information');
-      return;
-    }
-    try {
-      setLoadingFunctionDetails(true);
-      addTerminalMessage(`Fetching README details for ${repoDetails.organizationName}/${repoDetails.repoName}`, MessageType.INFO);
-      let details = await getAdvancedRepoAnalysisDetails(
-        repoDetails.organizationName,
-        repoDetails.repoName,
-        repoDetails.vendor,
-        'readme'
-      );
-      details = details as Record<string, string>;
-      if(details && details["content"]) {
-        setReadMeDetails(details["content"]);
-      }
-      // Add handling for suggestion
-      if(details && details["suggestion"]) {
-        setReadmeSuggestion(details["suggestion"]);
-        addTerminalMessage(`Successfully retrieved README suggestion`, MessageType.SUCCESS);
-      }
-      addTerminalMessage(`Successfully retrieved README details`, MessageType.SUCCESS);
-    } catch (error) {
-      console.error('Error fetching README details:', error);
-      addTerminalMessage(`Error fetching README details: ${error}`, MessageType.ERROR);
-    } finally {
-      setLoadingFunctionDetails(false);
-    }
-  };
-
   // Handler to open the documentation metrics modal
   const handleDocMetricsClick = () => {
-    if (hasRepoAnalysis && !isRepoAnalyzing) {
+    if (hasRepoAnalysis && !isDocQualityAnalyzing) {
       setIsDocMetricsModalVisible(true);
     }
   };
 
   // Handler to open the outdated docs modal
   const handleOutdatedDocsClick = () => {
-    if (hasAdvancedRepoAnalysis && !isAdvancedRepoAnalyzing) {
+    if (hasAdvancedRepoAnalysis && !isDocQualityAnalyzing) {
       setIsOutdatedDocsModalVisible(true);
       fetchFunctionDetails();
     }
@@ -311,9 +277,8 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
   
   // Handler to open the README analysis modal
   const handleReadmeAnalysisClick = () => {
-    if (hasReadMeAnalysis && !isReadMeAnalyzing) {
+    if (hasReadMeAnalysis && !isDocQualityAnalyzing) {
       setIsReadmeModalVisible(true);
-      fetchReadMeDetails();
     }
   };
 
@@ -332,75 +297,61 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
   };
 
   // Add a handler function for status updates from the terminal
-  const handleStatusUpdate = (percentage: number, response?: AnalysisReport ) => {
+  const handleStatusUpdate = (percentage: number, response?: AnalysisReport) => {
     setProgress(percentage);
+    if (percentage >= 100 && !completionHandledRef.current) {
+      completionHandledRef.current = true;
+      setIsDocQualityAnalyzing(false);
+
+      if (!response) {
+        void (async () => {
+          try {
+            const gitData = await getGitApp(orgName, repoName, repoDetails.vendor);
+            const latestReport = gitData?.gitAppAdvancedMeta?.analysisReport;
+            if (latestReport) {
+              updateMetricsFromReport(latestReport);
+              setHasRepoAnalysis(!!latestReport.basicFuncDocAnalysis?.totalFunctions);
+              setHasAdvancedRepoAnalysis(!!latestReport.advancedFuncDocAnalysis);
+              setHasReadmeAnalysis(
+                !!latestReport.readmeAnalysis &&
+                  latestReport.readmeAnalysis.calculatedQualityScore >= 0,
+              );
+            }
+          } catch (error) {
+            console.error('Error fetching analysis report:', error);
+          }
+        })();
+      }
+    }
+
     if (response) {
-      // Create a clone of the current repoDetails to avoid direct mutation
-      const updatedRepoDetails = { ...repoDetails };
-      
-      // Update the analysis report with the new data
-      const newAnalysisReport = response;
-      
-      if(!updatedRepoDetails.gitAppAdvancedMeta) {
-        updatedRepoDetails.gitAppAdvancedMeta = {
-          analysisReport: {} as AnalysisReport
-        };
-      }
-      updatedRepoDetails.gitAppAdvancedMeta.analysisReport = newAnalysisReport;
-      
-      // Update the local metrics based on the new report
-      updateMetricsFromReport(newAnalysisReport);
-      
-      // Update progress state
-      
-      
-      
-      // Set analysis flags based on the updated report
-      if (newAnalysisReport.basicFuncDocAnalysis?.totalFunctions > 0) {
-        setHasRepoAnalysis(true);
-        setIsRepoAnalyzing(false);
-      }
-      
-      if (newAnalysisReport.advancedFuncDocAnalysis) {
-        setHasAdvancedRepoAnalysis(true);
-        setIsAdvancedRepoAnalyzing(false);
-      }
-      
-      if (newAnalysisReport.readmeAnalysis && newAnalysisReport.readmeAnalysis.calculatedQualityScore >= 0) {
-        setHasReadmeAnalysis(true);
-        setIsReadMeAnalyzing(false);
-      }
-    
+      updateMetricsFromReport(response);
+      setHasRepoAnalysis(!!response.basicFuncDocAnalysis?.totalFunctions);
+      setHasAdvancedRepoAnalysis(!!response.advancedFuncDocAnalysis);
+      setHasReadmeAnalysis(!!response.readmeAnalysis && response.readmeAnalysis.calculatedQualityScore >= 0);
+      if (percentage >= 100) setIsDocQualityAnalyzing(false);
     }
   };
 
   // Handle PAT modal submission success
   const handlePATSubmitSuccess = () => {
     setAzurePATModalVisible(false);
-    
-    // Resume the pending analysis if there is one
-    if (pendingAnalysis) {
-      runAnalysis(
-        pendingAnalysis.setIsAnalyzing,
-        pendingAnalysis.hasReportAnalysis,
-        pendingAnalysis.analysisType
-      );
-      
-      // Clear the pending analysis
-      setPendingAnalysis(null);
+    if (resumeAfterPat) {
+      setResumeAfterPat(false);
+      void runDocQualityAnalysis();
     }
   };
   
   // Handle PAT modal cancellation
   const handlePATModalCancel = () => {
     setAzurePATModalVisible(false);
-    
-    // If there was a pending analysis, mark it as not analyzing anymore
-    if (pendingAnalysis) {
-      pendingAnalysis.setIsAnalyzing(false);
-      setPendingAnalysis(null);
-      
-      addTerminalMessage(`Analysis cancelled: Azure DevOps credentials required`, MessageType.ERROR);
+    if (resumeAfterPat) {
+      setResumeAfterPat(false);
+      setIsDocQualityAnalyzing(false);
+      addTerminalMessage(
+        `Analysis cancelled: Azure DevOps credentials required`,
+        MessageType.ERROR,
+      );
     }
   };
 
@@ -410,42 +361,19 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
         <Col xs={24} sm={12} md={8} lg={6}>
           <MetricCard 
             onClick={handleDocMetricsClick}
-            style={{ cursor: hasRepoAnalysis && !isRepoAnalyzing ? 'pointer' : 'default' }}
+            style={{ cursor: hasRepoAnalysis && !isDocQualityAnalyzing ? 'pointer' : 'default' }}
           >
-            {hasRepoAnalysis && !isRepoAnalyzing && (
-              <RefreshButton 
-                type="text" 
-                size="small" 
-                icon={<ReloadOutlined />} 
-                onClick={(e) => { 
-                  e.stopPropagation(); 
-                  runAnalysis(setIsRepoAnalyzing, setHasRepoAnalysis, "basicDoc");
-                }}
-              />
-            )}
-            
-            {!hasRepoAnalysis && !isRepoAnalyzing ? (
+            {isDocQualityAnalyzing ? (
+              <NoAnalysisContent>
+                <LoadingOutlined style={{ fontSize: 24, color: '#1890ff', marginBottom: 16 }} spin />
+                <Text>Analyzing doc quality: {progress}%</Text>
+              </NoAnalysisContent>
+            ) : !hasRepoAnalysis ? (
               <NoAnalysisContent>
                 <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
                   <FileOutlined />
                 </IconWrapper>
-                <AnalysisPlaceholder>No Repository Analysis Data</AnalysisPlaceholder>
-                <Button 
-                  type="primary" 
-                  size="small"
-                  icon={<ScanOutlined />} 
-                  onClick={(e) => { 
-                    e.stopPropagation(); // Prevent card click handler
-                    runAnalysis(setIsRepoAnalyzing, setHasRepoAnalysis, "basicDoc");
-                  }}
-                >
-                  Analyze Repository
-                </Button>
-              </NoAnalysisContent>
-            ) : isRepoAnalyzing ? (
-              <NoAnalysisContent>
-                <LoadingOutlined style={{ fontSize: 24, color: '#1890ff', marginBottom: 16 }} spin />
-                <Text>Analyzing files: {progress}%</Text>
+                <AnalysisPlaceholder>Run Doc Quality analysis to see metrics</AnalysisPlaceholder>
               </NoAnalysisContent>
             ) : (
               <>
@@ -464,37 +392,17 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
 
         <Col xs={24} sm={12} md={8} lg={6}>
           <MetricCard>
-            {hasRepoAnalysis && !isRepoAnalyzing && (
-              <RefreshButton 
-                type="text" 
-                size="small" 
-                icon={<ReloadOutlined />} 
-                onClick={(e) => { 
-                  e.stopPropagation(); 
-                  runAnalysis(setIsRepoAnalyzing, setHasRepoAnalysis, undefined);
-                }}
-              />
-            )}
-            
-            {(!hasRepoAnalysis && !isRepoAnalyzing) || Object.keys(programmingLanguages).length === 0 ? (
+            {isDocQualityAnalyzing ? (
+              <NoAnalysisContent>
+                <LoadingOutlined style={{ fontSize: 24, color: '#722ed1', marginBottom: 16 }} spin />
+                <Text>Analyzing doc quality: {progress}%</Text>
+              </NoAnalysisContent>
+            ) : Object.keys(programmingLanguages).length === 0 ? (
               <NoAnalysisContent>
                 <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
                   <CodeOutlined />
                 </IconWrapper>
-                <AnalysisPlaceholder>Languages not analyzed</AnalysisPlaceholder>
-                <Button 
-                  type="primary" 
-                  size="small"
-                  icon={<ScanOutlined />} 
-                  onClick={() =>{ runAnalysis(setIsRepoAnalyzing, setHasRepoAnalysis, 'basicDoc')}}
-                >
-                  Analyze Languages
-                </Button>
-              </NoAnalysisContent>
-            ) : isRepoAnalyzing ? (
-              <NoAnalysisContent>
-                <LoadingOutlined style={{ fontSize: 24, color: '#722ed1', marginBottom: 16 }} spin />
-                <Text>Analyzing repository: {progress}%</Text>
+                <AnalysisPlaceholder>Run Doc Quality analysis to detect languages</AnalysisPlaceholder>
               </NoAnalysisContent>
             ) : (
               <>
@@ -544,39 +452,19 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
         <Col xs={24} sm={12} md={8} lg={6}>
           <MetricCard 
             onClick={handleOutdatedDocsClick}
-            style={{ cursor: hasAdvancedRepoAnalysis && !isAdvancedRepoAnalyzing ? 'pointer' : 'default' }}
+            style={{ cursor: hasAdvancedRepoAnalysis && !isDocQualityAnalyzing ? 'pointer' : 'default' }}
           >
-            {hasAdvancedRepoAnalysis && !isAdvancedRepoAnalyzing && (
-              <RefreshButton 
-                type="text" 
-                size="small" 
-                icon={<ReloadOutlined />} 
-                onClick={(e) => { 
-                  e.stopPropagation(); 
-                  runAnalysis(setIsAdvancedRepoAnalyzing, setHasAdvancedRepoAnalysis, "advancedDoc");
-                }}
-              />
-            )}
-            
-            {!hasAdvancedRepoAnalysis && !isAdvancedRepoAnalyzing ? (
+            {isDocQualityAnalyzing ? (
+              <NoAnalysisContent>
+                <LoadingOutlined style={{ fontSize: 24, color: '#f5222d', marginBottom: 16 }} spin />
+                <Text>Analyzing doc quality: {progress}%</Text>
+              </NoAnalysisContent>
+            ) : !hasAdvancedRepoAnalysis ? (
               <NoAnalysisContent>
                 <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
                   <WarningOutlined />
                 </IconWrapper>
-                <AnalysisPlaceholder>No documentation issues data</AnalysisPlaceholder>
-                <Button 
-                  type="primary" 
-                  size="small"
-                  icon={<ScanOutlined />} 
-                  onClick={() =>{ runAnalysis(setIsAdvancedRepoAnalyzing, setHasAdvancedRepoAnalysis, "advancedDoc")}}
-                >
-                  Find Issues
-                </Button>
-              </NoAnalysisContent>
-            ) : isAdvancedRepoAnalyzing ? (
-              <NoAnalysisContent>
-                <LoadingOutlined style={{ fontSize: 24, color: '#f5222d', marginBottom: 16 }} spin />
-                <Text>Finding documentation issues: {progress}%</Text>
+                <AnalysisPlaceholder>Run Doc Quality analysis to detect issues</AnalysisPlaceholder>
               </NoAnalysisContent>
             ) : (
               <>
@@ -625,42 +513,19 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
         <Col xs={24} sm={12} md={8} lg={6}>
           <MetricCard
             onClick={handleReadmeAnalysisClick}
-            style={{ cursor: hasReadMeAnalysis && !isReadMeAnalyzing ? 'pointer' : 'default' }}
+            style={{ cursor: hasReadMeAnalysis && !isDocQualityAnalyzing ? 'pointer' : 'default' }}
           >
-            {hasReadMeAnalysis && !isReadMeAnalyzing && (
-              <RefreshButton 
-                type="text" 
-                size="small" 
-                icon={<ReloadOutlined />} 
-                onClick={(e) => { 
-                  e.stopPropagation(); 
-                  runAnalysis(setIsReadMeAnalyzing, setHasReadmeAnalysis, "readme");
-                }}
-              />
-            )}
-            
-            {!hasReadMeAnalysis && !isReadMeAnalyzing ? (
+            {isDocQualityAnalyzing ? (
+              <NoAnalysisContent>
+                <LoadingOutlined style={{ fontSize: 24, color: '#52c41a', marginBottom: 16 }} spin />
+                <Text>Analyzing doc quality: {progress}%</Text>
+              </NoAnalysisContent>
+            ) : !hasReadMeAnalysis ? (
               <NoAnalysisContent>
                 <IconWrapper style={{ color: '#d9d9d9', justifyContent: 'center' }}>
                   <BookOutlined />
                 </IconWrapper>
-                <AnalysisPlaceholder>README not analyzed</AnalysisPlaceholder>
-                <Button 
-                  type="primary" 
-                  size="small"
-                  icon={<ScanOutlined />} 
-                  onClick={(e) => { 
-                    e.stopPropagation();
-                    runAnalysis(setIsReadMeAnalyzing, setHasReadmeAnalysis, "readme")
-                  }}
-                >
-                  Score README
-                </Button>
-              </NoAnalysisContent>
-            ) : isReadMeAnalyzing ? (
-              <NoAnalysisContent>
-                <LoadingOutlined style={{ fontSize: 24, color: '#52c41a', marginBottom: 16 }} spin />
-                <Text>Analyzing README: {progress}%</Text>
+                <AnalysisPlaceholder>Run Doc Quality analysis to score README</AnalysisPlaceholder>
               </NoAnalysisContent>
             ) : (
               <>
@@ -681,9 +546,9 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
           </MetricCard>
         </Col>
         
-        {isRepoAnalyzing && (
+        {isDocQualityAnalyzing && (
           <Col span={24} style={{ textAlign: 'center', marginTop: 16 }}>
-            <Text type="secondary">Analyzing repository documentation... Please wait</Text>
+            <Text type="secondary">Analyzing documentation quality... Please wait</Text>
           </Col>
         )}
       </Row>
@@ -712,7 +577,6 @@ const RepoMetricsCards: React.FC<RepoMetricsCardsProps> = ({ repoDetails, onRunF
         readmeAnalysis={repoDetails?.gitAppAdvancedMeta?.analysisReport?.readmeAnalysis}
         repoName={repoDetails?.repoName}
         orgName={repoDetails?.organizationName}
-        readmeSuggestion={readMeDetails}
       />
 
       {/* Replace Modal with direct CustomTerminal */}

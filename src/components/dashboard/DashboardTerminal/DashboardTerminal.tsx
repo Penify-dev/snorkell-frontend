@@ -1,5 +1,5 @@
-import React, { useState, useRef } from 'react';
-import { Row, Col, Typography, Space, Divider, Button } from 'antd';
+import React, { useMemo, useRef } from 'react';
+import { Divider, Button, Typography } from 'antd';
 import styled from 'styled-components';
 import { BaseRow } from '@app/components/common/BaseRow/BaseRow';
 import { BaseCol } from '@app/components/common/BaseCol/BaseCol';
@@ -8,18 +8,7 @@ import { useAppSelector } from '@app/hooks/reduxHooks';
 import DocumentationTools from './DocumentationTools';
 import RepoMetricsCards from '../DashboardHeader/RepoMetricsCards';
 import { ScanOutlined } from '@ant-design/icons';
-import { useTranslation } from 'react-i18next';
 import DocumentationInsights from './DocumentationInsights';
-
-const { Title } = Typography;
-
-const PageHeader = styled.div`
-  margin-bottom: 24px;
-`;
-
-const SectionTitle = styled(Title)`
-  margin-bottom: 16px !important;
-`;
 
 const DashboardContainer = styled.div`
   margin-bottom: 40px;
@@ -58,12 +47,10 @@ interface DashboardTerminalProps {
 
 export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetails }) => {
   const user = useAppSelector((state) => state.user.user);
-  const { t } = useTranslation();
-  let hasAnalysisReport = false;
-  if (repoDetails?.gitAppAdvancedMeta?.analysisReport) {
-    hasAnalysisReport = true;
-  }
-  const [hasRunAnalysis, setHasRunAnalysis] = useState(true);
+  const hasAnalysisReport = useMemo(
+    () => !!repoDetails?.gitAppAdvancedMeta?.analysisReport,
+    [repoDetails],
+  );
   
   // Create a ref to store the runFullAnalysis function from RepoMetricsCards
   const repoMetricsRef = useRef<(() => void) | null>(null);
@@ -78,34 +65,30 @@ export const DashboardTerminal: React.FC<DashboardTerminalProps> = ({ repoDetail
     if (repoMetricsRef.current) {
       repoMetricsRef.current(); // This will call runFullDocumentationAnalysis in RepoMetricsCards
     }
-    setHasRunAnalysis(true);
   };
 
   if (!user) return null;
 
-  // Get language data from repoDetails if available
-  const languageData = repoDetails?.gitAppAdvancedMeta?.analysisReport?.programmingLanguages || {};
-
   return (
     <TerminalContainer>
       <DashboardContainer>
-        {!hasRunAnalysis && (
-          <AnalysisPrompt>
-            <Typography.Text className="title">
-              Repository Documentation Analysis
-            </Typography.Text>
-            <div className="description">
-              Run an analysis to see detailed documentation metrics for your repository
-            </div>
-            <Button 
-              type="primary" 
-              icon={<ScanOutlined />}
-              onClick={runFullAnalysis}
-            >
-              Run Full Documentation Analysis
-            </Button>
-          </AnalysisPrompt>
-        )}
+        <AnalysisPrompt>
+          <Typography.Text className="title">
+            Doc Quality Analysis
+          </Typography.Text>
+          <div className="description">
+            Coverage, outdated docs, README quality, and language breakdown.
+          </div>
+          <Button
+            type="primary"
+            size="large"
+            block
+            icon={<ScanOutlined />}
+            onClick={runFullAnalysis}
+          >
+            {hasAnalysisReport ? 'Re-run Doc Quality Analysis' : 'Analyze Doc Quality of Repository'}
+          </Button>
+        </AnalysisPrompt>
       
         {/* Repository Metrics Overview */}
         <BaseRow gutter={[0, 24]}>

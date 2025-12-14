@@ -13,7 +13,6 @@ interface ReadmeAnalysisModalProps {
   readmeAnalysis?: ReadmeAnalysis;
   repoName?: string;
   orgName?: string;
-  readmeSuggestion?: string;
 }
 
 // Enterprise-grade styled components
@@ -223,8 +222,7 @@ const ReadmeAnalysisModal: React.FC<ReadmeAnalysisModalProps> = ({
   onClose,
   readmeAnalysis,
   repoName,
-  orgName,
-  readmeSuggestion
+  orgName
 }) => {
   const [activeTab, setActiveTab] = useState('1');
 

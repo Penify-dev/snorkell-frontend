@@ -11,7 +11,6 @@ import {
 } from '@ant-design/icons';
 import styled from 'styled-components';
 import { GitAppUsageType } from '@app/api/git.api';
-import { c } from 'node_modules/vite/dist/node/types.d-aGj9QkWt';
 
 const { Text, Title } = Typography;
 
