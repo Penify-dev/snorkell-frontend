@@ -108,7 +108,7 @@ export const triggerDocGen = (
   archDocConfig?: ArchDocConfig,
 ): Promise<DocGenInitialResponse> => {
   const data = buildDocGenData(orgName, repoName, vendor);
-  const url = `/v1/git/generate/${genType}/doc`;
+  const url = `/v1/git/job/${genType}/start`;
   return httpApi.post<DocGenInitialResponse>(url, { ...data, style_guide: styleGuide, arch_doc_config: archDocConfig }).then(({ data }) => data);
 };
 
@@ -119,15 +119,14 @@ export const getDocGenStatus = (
   genType: string,
   lroJobId: string,
 ): Promise<DocGenStatusReponse> => {
-  const data = buildDocGenData(orgName, repoName, vendor);
-  const url = `/v1/git/generate/${genType}/doc/status?jobId=${lroJobId}`;
-  return httpApi.post<DocGenStatusReponse>(url, { ...data }).then(({ data }) => data);
+  const url = `/v1/git/job/${lroJobId}/status`;
+  return httpApi.get<DocGenStatusReponse>(url).then(({ data }) => data);
 };
 
 export const terminateJob = (
   lroJobId: string,
 ): Promise<Record<string, string>> => {
-  const url = `/v1/git/lro/${lroJobId}/terminate`;
+  const url = `/v1/git/job/${lroJobId}/terminate`;
   return httpApi.post<Record<string, string>>(url).then(({ data }) => data);
 };
 
@@ -165,7 +164,7 @@ export const getAdvancedRepoAnalysisDetails = (
   analysisType: string,
 ): Promise<FunctionDetail[] | Record<string, string>> => {
   const data = buildDocGenData(orgName, repoName, vendor);
-  const url = `/v1/git/analyze/repo/${analysisType}/details`;
+  const url = `/v1/git/job/${analysisType}/details`;
   
   return httpApi.post<FunctionDetail[] | Record<string, string>>(url, { ...data }).then(({ data }) => data); // Extract the message 
 };

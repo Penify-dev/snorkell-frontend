@@ -442,7 +442,11 @@
     "profilePage": "My Profile",
     "title": "Penify",
     "upgrade": "Upgrade Plan",
-    "userSection": "My Account"
+    "userSection": "My Account",
+    "repoSection": "Repository Navigation",
+    "analyze": "Repository Analysis",
+    "docufy": "Documentation",
+    "security": "Security Insights"
   },
   "time": {
     "annually": "Annually",

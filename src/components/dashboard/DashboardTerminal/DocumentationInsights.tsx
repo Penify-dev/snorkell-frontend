@@ -93,7 +93,7 @@ const DocumentationInsights: React.FC<DocumentationInsightsProps> = ({ repoDetai
   const [hasData, setHasData] = useState(false);
   
   // Extract data from repoDetails if available
-  const analysisReport = repoDetails?.gitAppMetaData?.analysisReport;
+  const analysisReport = repoDetails?.gitAppAdvancedMeta?.analysisReport;
   const basicFuncDocAnalysis = analysisReport?.basicFuncDocAnalysis;
   const advancedFuncDocAnalysis = analysisReport?.advancedFuncDocAnalysis;
   const readmeAnalysis = analysisReport?.readmeAnalysis;
@@ -193,7 +193,7 @@ const DocumentationInsights: React.FC<DocumentationInsightsProps> = ({ repoDetai
           icon: <WarningOutlined />,
           iconColor: '#faad14',
           title: 'README needs improvement',
-          description: `Current quality score: ${readmeAnalysis.calculatedQualityScore.toFixed(1)}%`,
+          description: `Current quality score: ${readmeAnalysis?.calculatedQualityScore?.toFixed(1)}%`,
           priority: readmeAnalysis.calculatedQualityScore < 30 ? 'high' : 'medium'
         });
       } else if (readmeAnalysis.calculatedQualityScore >= 80) {
@@ -201,7 +201,7 @@ const DocumentationInsights: React.FC<DocumentationInsightsProps> = ({ repoDetai
           icon: <CheckCircleOutlined />,
           iconColor: '#52c41a',
           title: 'README quality is excellent',
-          description: `Quality score: ${readmeAnalysis.calculatedQualityScore.toFixed(1)}%`,
+          description: `Quality score: ${readmeAnalysis?.calculatedQualityScore?.toFixed(1)}%`,
           priority: 'low'
         });
       }

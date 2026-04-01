@@ -158,10 +158,14 @@ export const AllJobsList: React.FC = () => {
 
     try {
       const { logs } = await getLroJobLogs(job.id || -1);
-      for (const log of logs.split('\n')) {
+      // this is the seperator we use to split logs in backend
+      // '\n|||' is used to separate log messages in the backend
+      // it is used to split logs into individual messages
+      for (const log of logs.split('\n|||')) { 
         if (!log.trim()) continue;
         
         const [logType, ts, msg] = log.split('::');
+        if(!msg ) continue;
         const message: TerminalMessage = {
           content: msg,
           type: MessageType[logType.toUpperCase() as keyof typeof MessageType] || MessageType.INFO,

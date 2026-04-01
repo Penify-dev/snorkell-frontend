@@ -23,6 +23,9 @@ import GoogleOauthPage from '@app/pages/AuthPages/GoogleOAuthPage/GoogleOAuthPag
 import GithubOAuthPage from '@app/pages/AuthPages/GithubOAuthPage/GithubOAuthPage';
 import DocGenContentPage from '@app/pages/DashboardPages/DocGenDashboardPage/DocGenContentPage/DocGenContentPage';
 import DocGenOrgPage from '@app/pages/DashboardPages/DocGenDashboardPage/DocGenOrgPage/DocGenOrgPage';
+import AnalyzePage from '@app/pages/DashboardPages/DocGenDashboardPage/RepoPages/AnalyzePage';
+import DocufyPage from '@app/pages/DashboardPages/DocGenDashboardPage/RepoPages/DocufyPage';
+import SecurityPage from '@app/pages/DashboardPages/DocGenDashboardPage/RepoPages/SecurityPage';
 import { LocalHostLogin } from '../auth/LocalHostLogin/LocalHostLogin';
 import { trackPageView } from '@app/config/mixpanel';
 import { trackGAPageView } from '@app/config/ga';
@@ -125,6 +128,33 @@ export const AppRouter: React.FC = () => {
               element={
                 <RequireAuth>
                   <DocGenContent />
+                </RequireAuth>
+              }
+            />
+
+            <Route
+              path={`${DOC_GEN_DASHBOARD_PATH}/:vendor/:orgName/:repoName/analyze`}
+              element={
+                <RequireAuth>
+                  <AnalyzePage />
+                </RequireAuth>
+              }
+            />
+
+            <Route
+              path={`${DOC_GEN_DASHBOARD_PATH}/:vendor/:orgName/:repoName/docufy`}
+              element={
+                <RequireAuth>
+                  <DocufyPage />
+                </RequireAuth>
+              }
+            />
+
+            <Route
+              path={`${DOC_GEN_DASHBOARD_PATH}/:vendor/:orgName/:repoName/security`}
+              element={
+                <RequireAuth>
+                  <SecurityPage />
                 </RequireAuth>
               }
             />
