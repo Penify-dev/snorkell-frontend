@@ -21,7 +21,7 @@
     "antd": "^5.20.6",
     "antd-mask-input": "^2.0.7",
     "antd-phone-input": "^0.3.9",
-    "axios": "^1.7.7",
+    "axios": "^1.15.2",
     "axios-mock-adapter": "^2.0.0",
     "country-list": "^2.3.0",
     "credit-card-type": "^10.0.1",
